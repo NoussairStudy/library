@@ -46,7 +46,7 @@ h4{font-size:17px;margin:18px 0 6px;color:var(--navy)}
 .teach tr.dim td{color:var(--mute)}
 .teach ul{padding-left:22px}
 .mistake{background:var(--badbg);border-left:4px solid var(--bad);padding:10px 14px;border-radius:8px;margin:12px 0}
-.mistake::before{content:"⚠ Common mistake";display:block;font-weight:700;color:var(--bad);font-size:14px}
+.mistake::before{content:"Common mistake";display:block;font-weight:700;color:var(--bad);font-size:14px}
 .tip{background:var(--warnbg);border-left:4px solid #e0a500;padding:10px 14px;border-radius:8px;margin:12px 0}
 .model{background:#eef2fb;border-left:4px solid var(--navy);padding:12px 16px;border-radius:8px;margin:12px 0;font-size:18px}
 .reading{background:#fbfaf5;border:1px solid #ece6cf;padding:12px 18px;border-radius:10px;font-size:18px;line-height:1.8}
@@ -152,16 +152,22 @@ select,input.f{font:inherit;padding:8px 10px;border:2px solid var(--line);border
 label.fl{display:block;font-weight:600;font-size:14px;color:var(--mute);margin:10px 0 3px}
 .toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 16px;border-radius:20px;font-size:14px;z-index:40;opacity:0;transition:opacity .3s;pointer-events:none}
 .toast.show{opacity:.95}
+.exam{background:#f3f5fb;border:1px solid #d5dcec;border-left:4px solid var(--red);padding:12px 16px;border-radius:10px;margin:14px 0}
+.exam .t{font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--red);margin-bottom:2px}
+.stagenav{display:flex;justify-content:space-between;gap:8px;margin:10px 0}
+.brand{cursor:pointer}
+.subtitle{font-size:18px;color:var(--mute);margin:0 0 10px}
+.swipehint{font-size:13px;color:var(--mute);text-align:center;margin-top:6px}
 .warnbox{background:var(--warnbg);border-radius:10px;padding:10px 14px;font-size:15px;margin:10px 0}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="row">
-    <div class="brand">Lingua<b>Solo</b></div>
+    <div class="brand" id="brand" title="Back to the start of the lesson">Lingua<b>Solo</b></div>
     <div class="ctitle" id="ctitle"></div>
-    <div class="timer" id="timer" title="Time spent on this lesson">⏱ 00:00 / 90:00</div>
-    <button class="tbtn" id="slowBtn" aria-pressed="false" title="Play French audio slowly">🐢 Slow audio</button>
+    <div class="timer" id="timer" title="Time spent on this lesson">Time 00:00 / 90:00</div>
+    <button class="tbtn" id="slowBtn" aria-pressed="false" title="Play French audio slowly">Slow audio</button>
   </div>
   <div class="course"><span class="lbl" id="lessonLbl"></span><div class="segs" id="segs"></div></div>
   <nav class="nav" id="nav"></nav>
@@ -177,7 +183,8 @@ const LESSON = {
   course: "TCF Speaking from Zero – Task 1",
   number: 1,
   total: 15,
-  title: "Hello! Who are you? Sounds, greetings, être, origin, numbers 0–20 and age",
+  title: "Introduce yourself in French",
+  subtitle: "Your first French sounds, greetings, the verb être, your nationality and origin, numbers 0 to 20 and your age",
   canSay: [
     "Greet the examiner politely: <span class='fr'>Bonjour madame.</span>",
     "Say your name: <span class='fr'>Je m'appelle Karim.</span>",
@@ -206,6 +213,7 @@ const LESSON = {
   /* ===================== STAGE 1: SOUNDS ===================== */
   {
     id: "s1", part: 1, minutes: 15, title: "French sounds: the 5 secrets of pronunciation",
+    exam: "Pronunciation is part of your speaking score. After years of preparing students for the TCF, I can tell you that one of the most common ways to lose points is pronouncing letters that should be silent, above all the final <b>s</b>: saying \"vou<b>s</b>\", \"Pari<b>s</b>\" or \"je sui<b>s</b>\". The examiner hears it in your very first sentence, and it keeps coming back in every answer. Master Secret 1 today and you avoid this from the start.",
     blocks: [
       { t: "teach", html: `
 <p>French spelling looks scary, but it follows rules. Today you learn the <b>five secrets</b> that make 80% of the difference. You will use all of them in your TCF introduction.</p>
@@ -269,6 +277,7 @@ const LESSON = {
   /* ===================== STAGE 2: GREETINGS ===================== */
   {
     id: "s2", part: 1, minutes: 15, title: "Greetings and “je m'appelle”",
+    exam: "Task 1 starts the moment you sit down. The examiner greets you and you answer <span class='fr'>Bonjour madame</span> or <span class='fr'>Bonjour monsieur</span>. Using <b>vous</b>, never <b>tu</b>, shows the examiner you know the polite register the exam expects. Never say <span class='fr'>Salut</span> to the examiner.",
     blocks: [
       { t: "teach", html: `
 <p>The first 10 seconds of your TCF speaking exam are greetings. A polite, natural start immediately makes a good impression on the examiner.</p>
@@ -320,6 +329,7 @@ const LESSON = {
   /* ===================== STAGE 3: ÊTRE ===================== */
   {
     id: "s3", part: 1, minutes: 15, title: "The verb être (to be): je suis, tu es, il/elle est",
+    exam: "The verb <b>être</b> is in almost every Task 1 answer: your nationality, your job, how you feel. A mistake I hear very often from English speakers is <i>je suis vingt ans</i> (from \"I am twenty\"). In French, age uses <b>avoir</b>: <span class='fr'>j'ai vingt ans</span>. The examiner notices this mix-up immediately.",
     blocks: [
       { t: "teach", html: `
 <p><b>être</b> = to be. It's the most important verb in French, and you'll use it in almost every answer of TCF Task 1.</p>
@@ -369,6 +379,7 @@ const LESSON = {
   /* ===================== STAGE 4: NATIONALITY ===================== */
   {
     id: "s4", part: 2, minutes: 15, title: "Nationality and country: je suis…, je viens de…",
+    exam: "<span class='fr'>Vous venez d'où ?</span> is one of the classic Task 1 questions. The examiner listens for two things: the right small word (<b>du, de, d', des</b>) and the feminine form if you are a woman. <span class='fr'>marocaine</span> does not sound like <span class='fr'>marocain</span>: the n is pronounced. So this mistake is heard, not only written.",
     blocks: [
       { t: "teach", html: `
 <p>In TCF Task 1, the examiner almost always asks where you are from. You need two sentences: your <b>nationality</b> (with être) and your <b>country</b> (with venir de).</p>
@@ -418,6 +429,7 @@ const LESSON = {
   /* ===================== STAGE 5: NUMBERS AND AGE ===================== */
   {
     id: "s5", part: 2, minutes: 15, title: "Numbers 0–20 and your age: j'ai … ans",
+    exam: "<span class='fr'>Quel âge avez-vous ?</span> comes up in nearly every Task 1. Answer with a full sentence, <span class='fr'>J'ai vingt ans</span>, and make the liaison. Numbers come back later for dates, prices and phone numbers, so learn 0 to 20 perfectly now.",
     blocks: [
       { t: "teach", html: `
 <p>Tap each number to hear it. Then read the notes: the tricky part is how final letters change.</p>
@@ -464,6 +476,7 @@ ${[["0","zéro"],["1","un"],["2","deux"],["3","trois"],["4","quatre"],["5","cinq
   /* ===================== STAGE 6: TCF TASK 1 ===================== */
   {
     id: "s6", part: 2, minutes: 15, tcf: true, title: "TCF Task 1: introduce yourself to the examiner",
+    exam: "Task 1 lasts about 2 minutes, with no preparation time. It is the most predictable part of the speaking test: the questions are about you. That makes it the part where good preparation pays off the most.",
     blocks: [
       { t: "teach", html: `
 <h4>What happens in TCF Speaking Task 1</h4>
@@ -498,6 +511,7 @@ ${[["0","zéro"],["1","un"],["2","deux"],["3","trois"],["4","quatre"],["5","cinq
   /* ===================== STAGE 7: READING ===================== */
   {
     id: "s7", part: 2, minutes: 8, title: "Reading: Sofia introduces herself",
+    exam: "There is no reading in the speaking test, but model texts like this one give you ready-made sentences you can reuse when you talk about yourself to the examiner.",
     blocks: [
       { t: "teach", html: `
 <p>Read the text. Tap any sentence to hear it. New words: <span class="fr">mon ami</span> = my friend, <span class="fr">aujourd'hui</span> = today, <span class="fr">mais</span> = but, <span class="fr">nous sommes</span> = we are.</p>
@@ -543,6 +557,7 @@ ${[["0","zéro"],["1","un"],["2","deux"],["3","trois"],["4","quatre"],["5","cinq
     seconds: 30
   }
 };
+
 
 </script>
 <script>
@@ -596,7 +611,22 @@ function pickVoice(){
   voice = fr[0] || null;
 }
 if("speechSynthesis" in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+var AUDIO=null, curAudio=null;
+function setAudio(map){ AUDIO={}; Object.keys(map).forEach(function(k){ var v=map[k]; AUDIO[akey(k)]= v.indexOf("data:")===0||v.indexOf("http")===0 ? v : "data:audio/mpeg;base64,"+v; }); }
+if(typeof LESSON_AUDIO!=="undefined") setAudio(LESSON_AUDIO);
+else { var aurl=null; try{ aurl=window.LS_AUDIO_URL||(window.parent!==window&&window.parent.LS_AUDIO_URL); }catch(e){}
+  if(aurl) fetch(aurl).then(function(r){return r.json();}).then(setAudio).catch(function(){}); }
+function akey(t){ return t.normalize("NFC").replace(/[’‘]/g,"'").replace(/[—–]/g," ").replace(/\s+/g," ").trim().toLowerCase(); }
 function speak(text, node, forceSlow){
+  if(AUDIO){ var src=AUDIO[akey(text)];
+    if(src){ if("speechSynthesis" in window) speechSynthesis.cancel(); if(curAudio){ curAudio.pause(); }
+      if(speaking) speaking.classList.remove("playing");
+      var a=new Audio(src); a.playbackRate=(slow||forceSlow)?0.7:1; if("preservesPitch" in a) a.preservesPitch=true;
+      if(node){ speaking=node; node.classList.add("playing"); a.onended=a.onerror=function(){ node.classList.remove("playing"); }; }
+      curAudio=a; a.play().catch(function(){ node&&node.classList.remove("playing"); }); return; } }
+  speakTTS(text,node,forceSlow);
+}
+function speakTTS(text, node, forceSlow){
   if(!("speechSynthesis" in window)){ toast("Audio is not supported in this browser"); return; }
   text = text.replace(/[—–]/g," ").replace(/\s+/g," ").trim();
   if(!text) return;
@@ -622,7 +652,7 @@ setInterval(function(){
   var now = Date.now();
   if(!document.hidden && !S.finished){ S.elapsed += Math.min(5,(now-tick)/1000); }
   tick = now;
-  $("#timer").textContent = "⏱ " + fmt(S.elapsed) + " / 90:00";
+  $("#timer").textContent = "Time " + fmt(S.elapsed) + " / 90:00";
   if(Math.round(S.elapsed)%10===0) save();
 }, 1000);
 
@@ -703,11 +733,11 @@ function grade(user, acc, alt, allowExtra){
 }
 function noteHtml(r){
   var h="";
-  if(r.notes.acc.length) h+='<div class="note">✍️ Accepted, but watch the accents: <b>'+esc(uniq(r.notes.acc).join(", "))+'</b>. Accents change the sound, so learn them with the word.</div>';
-  if(r.notes.typo.length) h+='<div class="note">🔤 Small typo accepted: the correct spelling is <b>'+esc(uniq(r.notes.typo).join(", "))+'</b>.</div>';
-  if(r.notes.apo.length) h+='<div class="note">❜ Don\'t forget the apostrophe: <b>'+esc(uniq(r.notes.apo).join(", "))+'</b>.</div>';
-  if(r.extra) h+='<div class="note">➕ You added extra details. Accepted: in the exam, more correct French = more points.</div>';
-  if(r.missOpt && !r.extra) h+='<div class="note">✂️ A shorter answer is fine here. The full version is: <span class="fr">'+esc(r.cand)+'</span></div>';
+  if(r.notes.acc.length) h+='<div class="note">Accepted, but watch the accents: <b>'+esc(uniq(r.notes.acc).join(", "))+'</b>. Accents change the sound, so learn them with the word.</div>';
+  if(r.notes.typo.length) h+='<div class="note">Small typo accepted: the correct spelling is <b>'+esc(uniq(r.notes.typo).join(", "))+'</b>.</div>';
+  if(r.notes.apo.length) h+='<div class="note">Don\'t forget the apostrophe: <b>'+esc(uniq(r.notes.apo).join(", "))+'</b>.</div>';
+  if(r.extra) h+='<div class="note">You added extra details. Accepted: in the exam, more correct French = more points.</div>';
+  if(r.missOpt && !r.extra) h+='<div class="note">A shorter answer is fine here. The full version is: <span class="fr">'+esc(r.cand)+'</span></div>';
   return h;
 }
 function uniq(a){ return a.filter(function(x,i){return a.indexOf(x)===i;}); }
@@ -769,10 +799,10 @@ function renderItem(b, practice){
   function status(){
     var r=store(practice)[b.key]; var st=$(".st",box);
     if(!r){ st.textContent=""; return; }
-    st.innerHTML = practice ? (r.last?'<span style="color:var(--ok)">✓ fixed</span>':'') : (r.ok?'<span style="color:var(--ok)">✓ correct</span>':'<span style="color:var(--bad)">✗ first try</span>');
+    st.innerHTML = practice ? (r.last?'<span style="color:var(--ok)">fixed</span>':'') : (r.ok?'<span style="color:var(--ok)">correct</span>':'<span style="color:var(--bad)">missed on first try</span>');
   }
   function submit(){
-    var val=api.value(); if(api.empty(val)){ toast("Answer first 🙂"); return; }
+    var val=api.value(); if(api.empty(val)){ toast("Answer first "); return; }
     var res=api.check(val);
     var st=store(practice);
     if(!st[b.key]) st[b.key]={ok:res.ok, v:val, t:Date.now()};
@@ -784,7 +814,7 @@ function renderItem(b, practice){
     fb.innerHTML=feedback(b,res,val); fb.className="";
     ctl.innerHTML="";
     if(!res.ok){
-      var t=el("button","btn ghost sm","↺ Try again"); t.type="button";
+      var t=el("button","btn ghost sm","Try again"); t.type="button";
       t.onclick=function(){ fb.innerHTML=""; api.reset(); drawCtl(); };
       ctl.appendChild(t); ctl.appendChild(el("span","retry", practice?"":"Retries don't change your score, but they help you remember."));
     }
@@ -792,7 +822,7 @@ function renderItem(b, practice){
   function drawCtl(){
     ctl.innerHTML="";
     if(b.t!=="mc"){ var c=el("button","btn","Check"); c.type="button"; c.onclick=submit; ctl.appendChild(c); }
-    if(b.hint){ var h=el("button","btn ghost sm","💡 Hint"); h.type="button"; h.onclick=function(){ if(!$(".hint",box)){ var d=el("div","hint","💡 "+b.hint); body.appendChild(d);} h.disabled=true; }; ctl.appendChild(h); }
+    if(b.hint){ var h=el("button","btn ghost sm","Hint"); h.type="button"; h.onclick=function(){ if(!$(".hint",box)){ var d=el("div","hint","<b>Hint:</b> "+b.hint); body.appendChild(d);} h.disabled=true; }; ctl.appendChild(h); }
     if(b.t==="order"){ var rs=el("button","btn ghost sm","Clear"); rs.type="button"; rs.onclick=function(){ api.reset(); }; ctl.appendChild(rs); }
   }
   api.onPick = submit;
@@ -805,11 +835,11 @@ function renderItem(b, practice){
 function feedback(b,res,val){
   var h="";
   if(res.ok){
-    h+='<div class="fb ok"><div class="h">'+pick(["✓ Correct!","✓ Exactly right!","✓ Très bien !","✓ Well done!","✓ Parfait !"],b.key)+'</div>';
+    h+='<div class="fb ok"><div class="h">'+pick(["Correct.","Exactly right.","Très bien.","Well done.","Parfait."],b.key)+'</div>';
     if(res.notes) h+=res.notes;
     if(res.model) h+='<div class="line"><span class="lab">Model answer</span><span class="fr">'+esc(res.model)+'</span></div>';
   } else {
-    h+='<div class="fb bad"><div class="h">✗ Not quite. Here is what to fix:</div>';
+    h+='<div class="fb bad"><div class="h">Not quite. Here is what to fix:</div>';
     h+=res.detail||"";
   }
   h+='<div class="why">'+b.exp+'</div></div>';
@@ -954,12 +984,12 @@ function renderVideos(key){
   var list=L.videos[key]||[];
   var c=el("div","card");
   var names={nasal:"nasal vowels",r:"the French R",silent:"silent final letters",liaison:"liaison"};
-  c.innerHTML='<h3>🎬 Watch: '+names[key]+'</h3><p class="small">Real lessons by French teachers on YouTube. Watch one, then come back and tap the examples above to imitate them.</p>';
+  c.innerHTML='<h3>Watch: '+names[key]+'</h3><p class="small">Real lessons by French teachers on YouTube. Watch one, then come back and tap the examples above to imitate them.</p>';
   var g=el("div","vids"); c.appendChild(g);
   list.forEach(function(v){
     var d=el("div","vid");
     var f=el("div","vframe"); f.style.backgroundImage="url(https://i.ytimg.com/vi/"+v.id+"/hqdefault.jpg)";
-    var p=el("button","vplay","▶"); p.type="button"; p.setAttribute("aria-label","Play "+v.title);
+    var p=el("button","vplay","&#9654;"); p.type="button"; p.setAttribute("aria-label","Play "+v.title);
     f.appendChild(p);
     f.onclick=function(){ if($("iframe",f)) return; var i=document.createElement("iframe"); i.src="https://www.youtube-nocookie.com/embed/"+v.id+"?autoplay=1&rel=0"; i.allow="autoplay; encrypted-media; picture-in-picture; fullscreen"; i.allowFullscreen=true; i.title=v.title; f.innerHTML=""; f.appendChild(i); };
     d.appendChild(f);
@@ -1007,7 +1037,7 @@ function builderText(B){
 function renderBuilder(){
   var B=S.builder;
   var c=el("div","card");
-  c.innerHTML='<div class="kicker">Your turn</div><h3>🧱 Build YOUR introduction, step by step</h3><p>Choose your real information. The page writes your French introduction using only today\'s grammar. Listen to it, then practise it out loud until you can say it without reading.</p>';
+  c.innerHTML='<div class="kicker">Your turn</div><h3>Build YOUR introduction, step by step</h3><p>Choose your real information. The page writes your French introduction using only today\'s grammar. Listen to it, then practise it out loud until you can say it without reading.</p>';
   var f=el("div","grid2");
   f.innerHTML=
    '<div><label class="fl">1. Greeting (the examiner is…)</label><select id="bGreet"><option>Bonjour madame</option><option>Bonjour monsieur</option><option>Bonsoir madame</option><option>Bonsoir monsieur</option></select></div>'+
@@ -1021,7 +1051,7 @@ function renderBuilder(){
   var out=el("div","model"); out.id="bOut"; c.appendChild(out);
   var expl=el("div","small"); c.appendChild(expl);
   var bt=el("div","btns");
-  bt.innerHTML='<button class="btn" type="button" id="bListen">🔊 Listen</button><button class="btn ghost" type="button" id="bSlow">🐢 Listen slowly</button><button class="btn ghost" type="button" id="bCopy">Copy</button>';
+  bt.innerHTML='<button class="btn" type="button" id="bListen">Listen</button><button class="btn ghost" type="button" id="bSlow">Listen slowly</button><button class="btn ghost" type="button" id="bCopy">Copy</button>';
   c.appendChild(bt);
   function sync(){
     $("#bGreet",c).value=B.greet||"Bonjour madame"; $("#bName",c).value=B.name||""; $("#bG",c).value=B.g||"m";
@@ -1050,7 +1080,7 @@ function renderBuilder(){
 /* ---------- recorder ---------- */
 function renderRecorder(){
   var R=L.recorder, c=el("div","card");
-  c.innerHTML='<div class="kicker">Speak out loud</div><h3>🎙️ Exam simulation: answer 3 examiner questions</h3><p>For each question: press <b>Listen</b> to hear the examiner, then <b>Record</b> and answer out loud. You have <b>'+R.seconds+' seconds</b> per answer, as in a real exam rhythm. Then play yourself back and compare with the model. Speak in full sentences!</p>';
+  c.innerHTML='<div class="kicker">Speak out loud</div><h3>Exam simulation: answer 3 examiner questions</h3><p>For each question: press <b>Listen</b> to hear the examiner, then <b>Record</b> and answer out loud. You have <b>'+R.seconds+' seconds</b> per answer, as in a real exam rhythm. Then play yourself back and compare with the model. Speak in full sentences!</p>';
   var supported = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
   if(!supported) c.appendChild(el("div","warnbox","Recording isn't available in this browser. You can still do the task: press Start timer and answer out loud, then read the model answer and compare."));
   var stream=null;
@@ -1059,8 +1089,8 @@ function renderRecorder(){
     var mine = qi===0&&S.builder.name ? "" : "";
     d.innerHTML='<div class="small">Question '+(qi+1)+' of '+R.questions.length+'</div><div style="font-size:19px"><span class="fr">'+esc(q.q)+'</span></div><div class="small">'+esc(q.en)+'</div>';
     var bt=el("div","btns"); d.appendChild(bt);
-    var lb=el("button","btn ghost sm","🔊 Listen"); lb.type="button"; lb.onclick=function(){ speak(q.q,$(".fr",d)); }; bt.appendChild(lb);
-    var rb=el("button","btn red sm",supported?"● Record":"▶ Start timer"); rb.type="button"; bt.appendChild(rb);
+    var lb=el("button","btn ghost sm","Listen"); lb.type="button"; lb.onclick=function(){ speak(q.q,$(".fr",d)); }; bt.appendChild(lb);
+    var rb=el("button","btn red sm",supported?"Record":"Start timer"); rb.type="button"; bt.appendChild(rb);
     var cd=el("span","cd"); bt.appendChild(cd);
     var player=el("div"); d.appendChild(player);
     var model=el("div"); d.appendChild(model);
@@ -1072,14 +1102,14 @@ function renderRecorder(){
     if(S.rec[qi]&&S.rec[qi].done) showModel();
     var mr=null, timer=null, left=0;
     function finish(){
-      clearInterval(timer); cd.textContent=""; rb.textContent=supported?"● Record again":"▶ Start again"; rb.disabled=false;
+      clearInterval(timer); cd.textContent=""; rb.textContent=supported?"Record again":"Start again"; rb.disabled=false;
       S.rec[qi]=S.rec[qi]||{}; S.rec[qi].done=true; save(); showModel(); updateProgress();
     }
     rb.onclick=function(){
       if(mr && mr.state==="recording"){ mr.stop(); return; }
       if(timer && !supported){ finish(); return; }
       function countdown(){ left=R.seconds; cd.textContent=left+"s"; timer=setInterval(function(){ left--; cd.textContent=left+"s"; if(left<=0){ if(mr&&mr.state==="recording") mr.stop(); else finish(); } },1000); }
-      if(!supported){ rb.textContent="■ Stop"; countdown(); return; }
+      if(!supported){ rb.textContent="Stop"; countdown(); return; }
       var go=function(st){
         stream=st; var chunks=[];
         try{ mr=new MediaRecorder(st); }catch(e){ toast("Recording failed: "+e.message); return; }
@@ -1093,8 +1123,8 @@ function renderRecorder(){
       };
       if(stream && stream.active) go(stream);
       else navigator.mediaDevices.getUserMedia({audio:true}).then(go).catch(function(){
-        c.insertBefore(el("div","warnbox","🎙️ The microphone is blocked. Allow microphone access in your browser (the icon in the address bar) and try again, or press Start timer and answer out loud without recording."),c.children[3]);
-        supported=false; rb.textContent="▶ Start timer";
+        c.insertBefore(el("div","warnbox","The microphone is blocked. Allow microphone access in your browser (the icon in the address bar) and try again, or press Start timer and answer out loud without recording."),c.children[3]);
+        supported=false; rb.textContent="Start timer";
       });
     };
     c.appendChild(d);
@@ -1121,7 +1151,7 @@ function buildChrome(){
   var segs=$("#segs"); segs.innerHTML="";
   for(var i=1;i<=L.total;i++){ var s=el("div","seg"); s.title="Lesson "+i+(i===L.number?" (this lesson)":""); s.appendChild(el("i")); segs.appendChild(s); }
   var nav=$("#nav"); nav.innerHTML="";
-  var views=[["intro","Start"]].concat(STAGES.map(function(s){ return [s.id, s.isBreak?"☕ Break":(s.tcf?"🎯 ":"")+STAGE_NUM[s.id]+". "+short(s.title,s.id)]; })).concat([["results","🏁 Results"]]);
+  var views=[["intro","Start"]].concat(STAGES.map(function(s){ return [s.id, s.isBreak?"Break":(s.tcf?"":"")+STAGE_NUM[s.id]+". "+short(s.title,s.id)]; })).concat([["results","Results"]]);
   views.forEach(function(v){ var p=el("button","pill",esc(v[1])); p.type="button"; p.dataset.v=v[0]; p.onclick=function(){ go(v[0]); }; nav.appendChild(p); });
 }
 var SHORT={s1:"Sounds",s2:"Greetings",s3:"être",s4:"Nationality",s5:"Numbers & age",s6:"TCF Task 1",s7:"Reading",s8:"Final challenge"};
@@ -1136,37 +1166,53 @@ function go(v){
   else { var st=STAGES.filter(function(s){return s.id===v;})[0]; st.isBreak?viewBreak(m,st):viewStage(m,st); }
   window.scrollTo(0,0); updateProgress();
 }
-function nextOf(v){ var ids=["intro"].concat(STAGES.map(function(s){return s.id;})).concat(["results"]); return ids[ids.indexOf(v)+1]; }
+function nextOf(v){ var ids=VIEWS(); return ids[ids.indexOf(v)+1]; }
+function prevOf(v){ var ids=VIEWS(); return ids[ids.indexOf(v)-1]; }
+function VIEWS(){ return ["intro"].concat(STAGES.map(function(s){return s.id;})).concat(["results"]); }
+function viewName(v){ if(v==="intro") return "Start"; if(v==="results") return "Results"; var st=STAGES.filter(function(s){return s.id===v;})[0]; return st? (st.isBreak?"Break":STAGE_NUM[st.id]+". "+short(st.title,st.id)) : ""; }
+function stageNav(v, bottom){
+  var d=el("div","stagenav"), p=prevOf(v), n=nextOf(v);
+  if(p){ var a=el("button","btn ghost sm","&larr; "+esc(viewName(p))); a.type="button"; a.onclick=function(){ go(p); }; d.appendChild(a); } else d.appendChild(el("span"));
+  if(n && !bottom){ var b=el("button","btn ghost sm",esc(viewName(n))+" &rarr;"); b.type="button"; b.onclick=function(){ go(n); }; d.appendChild(b); }
+  return d;
+}
 
 function viewIntro(m){
   var started=answered()>0;
-  m.appendChild(el("div","card",'<div class="kicker">'+esc(L.course)+' · Lesson '+L.number+' of '+L.total+'</div><h1>'+esc(L.title)+'</h1><p>Welcome! This lesson takes about <b>90 minutes</b>, in two halves of about 45 minutes with a short speaking break in the middle. Take your time: depth beats speed.</p>'));
-  m.appendChild(el("div","card method",'<h3>How this course works</h3><p class="big">This course is 80% core French and 20% TCF exam practice. You learn the basics first, and every lesson ends by using them in a real Task 1 exam situation.</p><div class="split"><div class="a"></div><div class="b"></div></div><div class="legend"><span>80% core French: sounds, words, grammar</span><span>20% TCF Task 1</span></div><p style="margin-bottom:0">By lesson 15 you can do <b>TCF Speaking Task 1 (entretien dirigé)</b> with confidence: greet the examiner, talk about yourself, your family, your work, your free time and your plans, in clear full sentences.</p>'));
-  var cs=el("div","card",'<h3>✅ By the end of this lesson you can…</h3><ul class="cansay">'+L.canSay.map(function(x){return "<li>"+x+"</li>";}).join("")+'</ul>');
-  m.appendChild(cs);
-  var plan='<h3>🗺️ Today\'s plan</h3><table class="plan">', part=0;
+  m.appendChild(el("div","card",'<div class="kicker">'+esc(L.course)+' · Lesson '+L.number+' of '+L.total+'</div><h1>Lesson '+L.number+': '+esc(L.title)+'</h1><p class="subtitle">'+esc(L.subtitle||"")+'</p>'+
+    '<p>In this first lesson you build the foundation of everything you will say in the exam: how French sounds, how to greet the examiner politely, and how to give the basic facts about yourself in correct, complete sentences. It takes about <b>90 minutes</b>, in two halves of about 45 minutes with a short speaking break in the middle.</p>'));
+  m.appendChild(el("div","card",'<h3>What you will be able to say after this lesson</h3><ul class="cansay">'+L.canSay.map(function(x){return "<li>"+x+"</li>";}).join("")+'</ul>'));
+  m.appendChild(el("div","card",'<h3>About TCF Speaking, Task 1</h3>'+
+    '<p>The TCF Canada speaking test (<i>expression orale</i>) is a face-to-face conversation with an examiner. It lasts about 12 minutes and has three tasks:</p>'+
+    '<table class="plan"><tr><td><b>Task 1: entretien dirigé</b> (guided interview). The examiner asks questions about you: your name, where you come from, your family, your work, your free time.</td><td>about 2 min, no preparation</td></tr>'+
+    '<tr><td><b>Task 2: exercice en interaction.</b> You ask the examiner questions to get information in an everyday situation.</td><td>about 5 min 30</td></tr>'+
+    '<tr><td><b>Task 3: expression d\'un point de vue.</b> You give and defend your opinion on a topic.</td><td>about 4 min 30</td></tr></table>'+
+    '<p>This course prepares you for <b>Task 1</b>. It is the most predictable task, because every question is about you, so it is the best place to secure points. The examiner listens to how clearly you speak (pronunciation), whether your sentences are correct, and whether you answer with complete sentences instead of single words.</p>'));
+  m.appendChild(el("div","card method",'<h3>How this course works</h3><p class="big">This course is 80% core French and 20% TCF exam practice. You learn the basics first, and every lesson ends by using them in a real Task 1 exam situation.</p><div class="split"><div class="a"></div><div class="b"></div></div><div class="legend"><span>80% core French: sounds, words, grammar</span><span>20% TCF Task 1</span></div><p style="margin-bottom:0">By lesson 15 you will be able to do Task 1 with confidence: greet the examiner, talk about yourself, your family, your work, your free time and your plans, in clear full sentences.</p>'));
+  var plan='<h3>Today\'s plan</h3><table class="plan">', part=0;
   STAGES.forEach(function(s){
     if(s.part && s.part!==part){ part=s.part; plan+='<tr class="part"><td>Part '+part+(part===1?": first 45 minutes":": second 45 minutes")+'</td><td></td></tr>'; }
-    if(s.isBreak) plan+='<tr><td>☕ '+esc(s.title)+'</td><td>3 min</td></tr>';
-    else plan+='<tr><td>'+(s.tcf?"🎯 ":"")+STAGE_NUM[s.id]+'. '+esc(s.title)+'</td><td>~'+s.minutes+' min</td></tr>';
+    if(s.isBreak) plan+='<tr><td>'+esc(s.title)+'</td><td>3 min</td></tr>';
+    else plan+='<tr><td>'+STAGE_NUM[s.id]+'. '+esc(s.title)+'</td><td>~'+s.minutes+' min</td></tr>';
   });
-  plan+='</table>';
-  m.appendChild(el("div","card",plan));
-  m.appendChild(el("div","card",'<h3>🧭 How to use this page</h3><ul>'+
-   '<li><b>Tap any <span class="fr">French word</span></b> to hear it. Turn on <b>🐢 Slow audio</b> (top right) to hear it slowly. Repeat out loud every time: your mouth must learn, not only your eyes.</li>'+
-   '<li>Read the explanation first, then do the exercises. Every answer gives you an explanation, right or wrong.</li>'+
+  m.appendChild(el("div","card",plan+'</table>'));
+  m.appendChild(el("div","card",'<h3>How to use this page</h3><ul>'+
+   '<li><b>Tap any French word</b>, like <span class="fr">bonjour</span>, to hear it. Turn on <b>Slow audio</b> (top right) to hear it slowly. Repeat out loud every time: your mouth has to learn, not only your eyes.</li>'+
+   '<li>Read the explanation first, then do the exercises. Every answer comes with an explanation, right or wrong.</li>'+
    '<li><b>Your first answer counts</b> for the score. You can try again afterwards to practise.</li>'+
-   '<li>Typing accents: use the accent buttons that appear at the bottom when you type. Missing accents are accepted with a note.</li>'+
-   '<li>Your progress is saved automatically in this browser. You can close the page and come back.</li>'+
-   '<li>At the end you get your score, a list of your mistakes, a "practise my mistakes" button and a summary to send to your teacher.</li></ul>'+
-   '<p class="small">No French voice? On iPhone: Settings → Accessibility → Spoken Content → Voices → French. On Android: Settings → Text-to-speech → install French. On Windows: Settings → Time & language → Speech → add French.</p>'));
-  var b=el("div","btns"); var st=el("button","btn red",started?"Continue where I stopped →":"Start the lesson →"); st.type="button";
+   '<li>To type accents, use the accent buttons that appear at the bottom of the screen. Missing accents are accepted, with a note.</li>'+
+   '<li>Move between sections with the menu at the top, the Previous and Next buttons, or by swiping left and right on your phone. Tap <b>LinguaSolo</b> at the top to come back to this page.</li>'+
+   '<li>Your progress is saved automatically. You can close the page and continue later.</li>'+
+   '<li>At the end you get your score, your mistakes with explanations, a "Practise my mistakes" button, and a summary you can send to me.</li></ul>'));
+  var b=el("div","btns"); var st=el("button","btn red",started?"Continue where I stopped &rarr;":"Start the lesson &rarr;"); st.type="button";
   st.onclick=function(){ var first=STAGES.filter(function(s){return !stageDone(s);})[0]; go(started&&first?first.id:STAGES[0].id); };
   b.appendChild(st); m.appendChild(b);
 }
 function viewStage(m, st){
   var idx=STAGE_NUM[st.id];
-  var h=el("div","card",'<div class="kicker">Part '+st.part+' · Stage '+idx+' of '+NSTAGES+(st.tcf?' · TCF exam practice':'')+' · about '+st.minutes+' min</div><h2>'+esc(st.title)+'</h2><div class="small" id="stagecount"></div><div class="stagebar" id="stagebar"><i></i></div>');
+  m.appendChild(stageNav(st.id));
+  var h=el("div","card",'<div class="kicker">Part '+st.part+' · Stage '+idx+' of '+NSTAGES+(st.tcf?' · TCF exam practice':'')+' · about '+st.minutes+' min</div><h2>'+esc(st.title)+'</h2><div class="small" id="stagecount"></div><div class="stagebar" id="stagebar"><i></i></div>'+
+    (st.exam?'<div class="exam"><div class="t">In the TCF exam</div>'+st.exam+'</div>':''));
   m.appendChild(h);
   st.blocks.forEach(function(b){
     if(b.t==="teach") m.appendChild(renderTeach(b));
@@ -1176,13 +1222,14 @@ function viewStage(m, st){
     else m.appendChild(renderItem(b,false));
   });
   var nx=nextOf(st.id), b=el("div","btns");
-  var n=el("button","btn red",nx==="results"?"See my results →":nx==="break"?"Take the speaking break →":"Next stage →"); n.type="button";
+  var n=el("button","btn red",nx==="results"?"See my results &rarr;":nx==="break"?"Take the speaking break &rarr;":"Next: "+esc(viewName(nx))+" &rarr;"); n.type="button";
   n.onclick=function(){
     var left=st.items.filter(function(x){return !S.ans[x.key];}).length;
     if(left && !confirmInline(n,left)) return;
     go(nx);
   };
   b.appendChild(n); m.appendChild(b);
+  m.appendChild(stageNav(st.id,true));
 }
 function confirmInline(btn,left){
   if(btn.dataset.sure) return true;
@@ -1190,17 +1237,17 @@ function confirmInline(btn,left){
   return false;
 }
 function viewBreak(m, st){
-  var c=el("div","card",'<div class="kicker">Half time</div><h2>☕ Speaking break: 3 minutes</h2><p>Great work: the first half is done! Stand up, drink some water, and use these 3 minutes to <b>speak</b>. Say everything out loud, not in your head.</p><ol>'+
+  var c=el("div","card",'<div class="kicker">Half time</div><h2>Speaking break: 3 minutes</h2><p>Great work: the first half is done! Stand up, drink some water, and use these 3 minutes to <b>speak</b>. Say everything out loud, not in your head.</p><ol>'+
    '<li>Say 3 times, a bit faster each time: <span class="fr">Bonjour madame ! Je m\'appelle …</span> (your name).</li>'+
    '<li>Ask and answer: <span class="fr">Comment allez-vous ? Je vais bien, merci. Et vous ?</span></li>'+
    '<li>Say who you are, with <i>être</i>: <span class="fr">Je suis étudiant.</span> / <span class="fr">Je suis étudiante.</span></li>'+
    '<li>Exaggerate the French sounds: <span class="fr">bonjour</span>, <span class="fr">vous êtes</span>, <span class="fr">très bien</span>.</li></ol><div class="bigtimer" id="bt">03:00</div>');
   m.appendChild(c);
-  var b=el("div","btns"); var s=el("button","btn","▶ Start the 3-minute timer"); s.type="button";
+  var b=el("div","btns"); var s=el("button","btn","Start the 3-minute timer"); s.type="button";
   var n=el("button","btn red","Start part 2 →"); n.type="button";
   b.appendChild(s); b.appendChild(n); c.appendChild(b);
   var left=180, t=null;
-  s.onclick=function(){ if(t) return; s.disabled=true; t=setInterval(function(){ left--; var e=$("#bt"); if(!e){clearInterval(t);return;} e.textContent=fmt(left); if(left<=0){ clearInterval(t); e.textContent="Time! 🎉"; speak("Bravo ! On continue."); } },1000); };
+  s.onclick=function(){ if(t) return; s.disabled=true; t=setInterval(function(){ left--; var e=$("#bt"); if(!e){clearInterval(t);return;} e.textContent=fmt(left); if(left<=0){ clearInterval(t); e.textContent="Time! "; speak("Bravo ! On continue."); } },1000); };
   n.onclick=function(){ clearInterval(t); S.breakDone=true; save(); go(nextOf(st.id)); };
 }
 function mistakes(){ return ITEMS.filter(function(b){ return S.ans[b.key] && !S.ans[b.key].ok; }); }
@@ -1231,19 +1278,36 @@ function viewResults(m){
     bars+='<div class="r"><span>'+STAGE_NUM[st.id]+'. '+esc(st.title)+'</span><b style="text-align:right">'+sc[0]+' / '+sc[1]+'</b><div class="b"><i style="width:'+p+'%;background:'+(p>=80?"var(--ok)":p>=60?"#e0a500":"var(--bad)")+'"></i></div></div>'; });
   bars+='</div>';
   var recN=[0,1,2].filter(function(i){return S.rec[i]&&S.rec[i].done;}).length;
-  bars+='<p class="small">🎙️ Speaking simulation: '+recN+' / 3 questions answered out loud.</p>';
+  bars+='<p class="small">Speaking simulation: '+recN+' / 3 questions answered out loud.</p>';
   m.appendChild(el("div","card",bars));
   var ms=mistakes();
-  var ml=el("div","card mlist",'<h3>📝 Your mistakes ('+ms.length+')</h3>'+(ms.length?'':'<p>No mistakes on first attempt. Impressive! 🎉</p>'));
+  var ml=el("div","card mlist",'<h3>Your mistakes ('+ms.length+')</h3>'+(ms.length?'':'<p>No mistakes on first attempt. Impressive! </p>'));
   ms.forEach(function(b){
     ml.appendChild(el("div","m",'<div class="small">Stage '+STAGE_NUM[b.stage.id]+' · Question '+b.n+'</div><div>'+b.q+'</div><div><span class="w-bad">'+esc(answerText(b,S.ans[b.key].v))+'</span> → <span class="fr">'+esc(correctText(b))+'</span></div><div class="small">'+b.exp+'</div>'));
   });
-  if(ms.length){ var pb=el("div","btns"); var p=el("button","btn red","🔁 Practise my mistakes"); p.type="button"; p.onclick=function(){ S.prac={}; save(); go("practice"); }; pb.appendChild(p); ml.appendChild(pb); }
+  if(ms.length){ var pb=el("div","btns"); var p=el("button","btn red","Practise my mistakes"); p.type="button"; p.onclick=function(){ S.prac={}; save(); go("practice"); }; pb.appendChild(p); ml.appendChild(pb); }
   m.appendChild(ml);
   var sum=summary();
-  var sc=el("div","card",'<h3>📋 Summary for your teacher</h3><p>Copy this and send it to your teacher (or paste it back to your tutor) before Lesson 2. Add any question you have at the end.</p>');
+  var sc=el("div","card",'<h3>Send your summary to your teacher</h3><p>This summary shows me your score and exactly where you made mistakes, so I can help you before Lesson 2. Add any question you have in the box below, then press <b>Send to my teacher</b>.</p>');
   var ta=el("textarea","sum"); ta.value=sum; ta.readOnly=true; sc.appendChild(ta);
-  var cb=el("div","btns"); var cp=el("button","btn","Copy summary"); cp.type="button"; cp.onclick=function(){ copy(ta.value); }; cb.appendChild(cp);
+  sc.appendChild(el("label","fl","Your message or questions (optional)"));
+  var q=el("textarea","sum"); q.style.minHeight="90px"; q.placeholder="For example: I don't understand when to use du or de."; q.value=S.msg||""; q.oninput=function(){ S.msg=q.value; save(); }; sc.appendChild(q);
+  var cb=el("div","btns");
+  var snd=el("button","btn red","Send to my teacher"); snd.type="button";
+  var stt=el("span","small");
+  snd.onclick=function(){
+    var text=ta.value+(q.value.trim()?"\n\nMessage from the student:\n"+q.value.trim():"");
+    var sender=null; try{ if(window.parent!==window && typeof window.parent.LS_SEND==="function") sender=window.parent.LS_SEND; }catch(e){}
+    if(!sender && typeof window.LS_SEND==="function") sender=window.LS_SEND;
+    if(!sender){ copy(text); stt.innerHTML='Summary copied. Paste it in the message form on <a href="https://linguasolo.com/contact/" target="_blank" rel="noopener">linguasolo.com/contact</a>.'; return; }
+    snd.disabled=true; stt.textContent="Sending...";
+    Promise.resolve(sender(text, L)).then(function(r){ if(r&&r.ok){ S.sent=Date.now(); save(); stt.textContent="Sent. I will read it and reply by email."; snd.textContent="Sent"; } else { snd.disabled=false; stt.textContent=(r&&r.message)||"Could not send. Please copy the summary and use the contact page."; } },
+      function(){ snd.disabled=false; stt.textContent="Could not send. Please copy the summary and use the contact page."; });
+  };
+  if(S.sent){ stt.textContent="You already sent this summary. You can send it again if you redo exercises."; }
+  cb.appendChild(snd);
+  var cp=el("button","btn ghost","Copy summary"); cp.type="button"; cp.onclick=function(){ copy(ta.value+(q.value.trim()?"\n\nMessage from the student:\n"+q.value.trim():"")); }; cb.appendChild(cp);
+  cb.appendChild(stt);
   var rs=el("button","btn ghost sm","Restart the lesson from zero"); rs.type="button";
   rs.onclick=function(){ if(rs.dataset.sure){ S=blank(); save(); buildChrome(); go("intro"); } else { rs.dataset.sure=1; rs.textContent="This erases your answers. Tap again to confirm"; } };
   cb.appendChild(rs); sc.appendChild(cb);
@@ -1264,13 +1328,13 @@ function summary(){
 }
 function viewPractice(m){
   var ms=mistakes();
-  m.appendChild(el("div","card",'<div class="kicker">Practice mode</div><h2>🔁 Practise my mistakes</h2><p>Here are the '+ms.length+' questions you missed. Read the explanation again, then answer. This does not change your score: it is for your memory. Tip: say each answer out loud before you type it.</p>'));
+  m.appendChild(el("div","card",'<div class="kicker">Practice mode</div><h2>Practise my mistakes</h2><p>Here are the '+ms.length+' questions you missed. Read the explanation again, then answer. This does not change your score: it is for your memory. Tip: say each answer out loud before you type it.</p>'));
   ms.forEach(function(b){ m.appendChild(renderItem(b,true)); });
   var b=el("div","btns"); var r=el("button","btn","← Back to results"); r.type="button"; r.onclick=function(){ go("results"); }; b.appendChild(r); m.appendChild(b);
 }
 function copy(t){
   if(!t){ toast("Nothing to copy yet"); return; }
-  var done=function(){ toast("Copied ✓"); };
+  var done=function(){ toast("Copied"); };
   if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done,fallback); else fallback();
   function fallback(){ var a=document.createElement("textarea"); a.value=t; a.style.position="fixed"; a.style.opacity="0"; document.body.appendChild(a); a.select(); try{document.execCommand("copy"); done();}catch(e){ toast("Select the text and copy it"); } a.remove(); }
 }
@@ -1278,7 +1342,18 @@ function notifyComplete(pct){
   try{ if(window.parent && window.parent!==window) window.parent.postMessage({type:"linguasolo:lesson-complete", lesson:L.id, score:pct, summary:summary()}, "*"); }catch(e){}
 }
 
-window.LS_GRADE = grade;
+window.LS_GRADE = grade; window.LS_HAS = function(t){ return !!(AUDIO && AUDIO[akey(t)]); };
+/* ---------- swipe & home ---------- */
+$("#brand").addEventListener("click",function(){ go("intro"); });
+(function(){
+  var x0=null,y0=null,t0=0,skip=false;
+  document.addEventListener("touchstart",function(e){ if(e.touches.length!==1){x0=null;return;} var t=e.target;
+    skip=!!(t.closest&&t.closest("input,textarea,select,.zone,.bank,table,.nav,.vframe,audio,.accents"));
+    x0=e.touches[0].clientX; y0=e.touches[0].clientY; t0=Date.now(); },{passive:true});
+  document.addEventListener("touchend",function(e){ if(x0===null||skip) return; var dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0;
+    x0=null; if(Date.now()-t0>800||Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.8) return;
+    var v=S.view, to=dx<0?nextOf(v):prevOf(v); if(v==="practice") to=dx>0?"results":null; if(to){ go(to); toast(viewName(to)); } },{passive:true});
+})();
 /* ---------- boot ---------- */
 buildChrome();
 var startView = S.view && (S.view==="intro"||S.view==="results"||S.view==="practice"||STAGES.some(function(s){return s.id===S.view;})) ? S.view : "intro";
