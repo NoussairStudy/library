@@ -25,8 +25,13 @@ a{color:var(--navy2)}
 .segs{display:flex;gap:3px;flex:1}
 .seg{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.18);overflow:hidden}
 .seg i{display:block;height:100%;background:var(--red);width:0;transition:width .4s}
-.nav{max-width:880px;margin:0 auto;padding:0 10px 8px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
-.nav::-webkit-scrollbar{display:none}
+.navwrap{max-width:880px;margin:0 auto;padding:0 6px 6px;display:flex;align-items:center;gap:4px}
+.nav{flex:1;display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.55) rgba(255,255,255,.12);scroll-behavior:smooth}
+.nav::-webkit-scrollbar{height:6px}.nav::-webkit-scrollbar-track{background:rgba(255,255,255,.12);border-radius:3px}.nav::-webkit-scrollbar-thumb{background:rgba(255,255,255,.55);border-radius:3px}
+.navarrow{flex:0 0 auto;width:30px;height:30px;border:0;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:18px;line-height:30px;padding:0;margin-bottom:8px}
+.navarrow:disabled{opacity:.3}
+.pill.home{position:sticky;left:0;z-index:2;background:#2b3c63;box-shadow:8px 0 8px var(--navy)}
+.pill.home.on{background:#fff}
 .pill{border:0;border-radius:20px;padding:4px 11px;font-size:13px;background:rgba(255,255,255,.12);color:#fff;white-space:nowrap}
 .pill.on{background:#fff;color:var(--navy);font-weight:700}
 .pill.done::after{content:" ✓";color:#7ee2a4}
@@ -170,7 +175,7 @@ label.fl{display:block;font-weight:600;font-size:14px;color:var(--mute);margin:1
     <button class="tbtn" id="slowBtn" aria-pressed="false" title="Play French audio slowly">Slow audio</button>
   </div>
   <div class="course"><span class="lbl" id="lessonLbl"></span><div class="segs" id="segs"></div></div>
-  <nav class="nav" id="nav"></nav>
+  <div class="navwrap"><button class="navarrow" id="navL" type="button" aria-label="Scroll sections left">&lsaquo;</button><nav class="nav" id="nav"></nav><button class="navarrow" id="navR" type="button" aria-label="Scroll sections right">&rsaquo;</button></div>
 </header>
 <main id="main"></main>
 <div class="accents" id="accents"><span class="cap">Accents</span></div>
@@ -1153,6 +1158,11 @@ function buildChrome(){
   var nav=$("#nav"); nav.innerHTML="";
   var views=[["intro","Start"]].concat(STAGES.map(function(s){ return [s.id, s.isBreak?"Break":(s.tcf?"":"")+STAGE_NUM[s.id]+". "+short(s.title,s.id)]; })).concat([["results","Results"]]);
   views.forEach(function(v){ var p=el("button","pill",esc(v[1])); p.type="button"; p.dataset.v=v[0]; p.onclick=function(){ go(v[0]); }; nav.appendChild(p); });
+  var L1=$("#navL"), R1=$("#navR");
+  function arrows(){ L1.disabled=nav.scrollLeft<=2; R1.disabled=nav.scrollLeft+nav.clientWidth>=nav.scrollWidth-2; }
+  L1.onclick=function(){ nav.scrollBy({left:-nav.clientWidth*0.7}); }; R1.onclick=function(){ nav.scrollBy({left:nav.clientWidth*0.7}); };
+  nav.addEventListener("scroll",arrows); window.addEventListener("resize",arrows); setTimeout(arrows,50);
+  nav.firstChild.classList.add("home"); nav.firstChild.innerHTML="&#8962; Start";
 }
 var SHORT={s1:"Sounds",s2:"Greetings",s3:"être",s4:"Nationality",s5:"Numbers & age",s6:"TCF Task 1",s7:"Reading",s8:"Final challenge"};
 function short(t,id){ return SHORT[id]||t.split(":")[0].slice(0,24); }
@@ -1290,6 +1300,11 @@ function viewResults(m){
   var sum=summary();
   var sc=el("div","card",'<h3>Send your summary to your teacher</h3><p>This summary shows me your score and exactly where you made mistakes, so I can help you before Lesson 2. Add any question you have in the box below, then press <b>Send to my teacher</b>.</p>');
   var ta=el("textarea","sum"); ta.value=sum; ta.readOnly=true; sc.appendChild(ta);
+  var U={}; try{ U=(window.parent!==window&&window.parent.LS_USER)||{}; }catch(e){}
+  if(!S.who) S.who={name:U.name||"",email:U.email||""};
+  var g2=el("div","grid2"); g2.innerHTML='<div><label class="fl">Your name</label><input class="f" id="whoName" maxlength="60"></div><div><label class="fl">Your email (for my reply)</label><input class="f" id="whoEmail" type="email" maxlength="100"></div>';
+  sc.appendChild(g2); $("#whoName",g2).value=S.who.name||""; $("#whoEmail",g2).value=S.who.email||"";
+  $$("input",g2).forEach(function(i){ i.oninput=function(){ S.who={name:$("#whoName",g2).value,email:$("#whoEmail",g2).value}; save(); }; });
   sc.appendChild(el("label","fl","Your message or questions (optional)"));
   var q=el("textarea","sum"); q.style.minHeight="90px"; q.placeholder="For example: I don't understand when to use du or de."; q.value=S.msg||""; q.oninput=function(){ S.msg=q.value; save(); }; sc.appendChild(q);
   var cb=el("div","btns");
@@ -1300,8 +1315,10 @@ function viewResults(m){
     var sender=null; try{ if(window.parent!==window && typeof window.parent.LS_SEND==="function") sender=window.parent.LS_SEND; }catch(e){}
     if(!sender && typeof window.LS_SEND==="function") sender=window.LS_SEND;
     if(!sender){ copy(text); stt.innerHTML='Summary copied. Paste it in the message form on <a href="https://linguasolo.com/contact/" target="_blank" rel="noopener">linguasolo.com/contact</a>.'; return; }
+    var nm=$("#whoName",g2).value.trim(), em=$("#whoEmail",g2).value.trim();
+    if(!nm||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ stt.textContent="Please write your name and a valid email so I can reply."; return; }
     snd.disabled=true; stt.textContent="Sending...";
-    Promise.resolve(sender(text, L)).then(function(r){ if(r&&r.ok){ S.sent=Date.now(); save(); stt.textContent="Sent. I will read it and reply by email."; snd.textContent="Sent"; } else { snd.disabled=false; stt.textContent=(r&&r.message)||"Could not send. Please copy the summary and use the contact page."; } },
+    Promise.resolve(sender(text, L, {name:nm,email:em})).then(function(r){ if(r&&r.ok){ S.sent=Date.now(); save(); stt.textContent="Sent. I will read it and reply by email."; snd.textContent="Sent"; } else { snd.disabled=false; stt.textContent=(r&&r.message)||"Could not send. Please copy the summary and use the contact page."; } },
       function(){ snd.disabled=false; stt.textContent="Could not send. Please copy the summary and use the contact page."; });
   };
   if(S.sent){ stt.textContent="You already sent this summary. You can send it again if you redo exercises."; }
