@@ -1,0 +1,385 @@
+<script>
+/* LinguaSolo – TCF Speaking from Zero – Task 1 – Lesson 1 content
+   Markup helpers inside teach HTML: <span class="fr">…</span> = tap-to-hear French. */
+const LESSON = {
+  id: "tcf-s1-l01",
+  course: "TCF Speaking from Zero – Task 1",
+  number: 1,
+  total: 15,
+  title: "Introduce yourself in French",
+  subtitle: "Your first French sounds, greetings, the verb être, your nationality and origin, numbers 0 to 20 and your age",
+  canSay: [
+    "Greet the examiner politely: <span class='fr'>Bonjour madame.</span>",
+    "Say your name: <span class='fr'>Je m'appelle Karim.</span>",
+    "Say how you are: <span class='fr'>Je vais bien, merci.</span>",
+    "Say who you are: <span class='fr'>Je suis étudiant.</span>",
+    "Say your nationality and origin: <span class='fr'>Je suis marocain, je viens du Maroc.</span>",
+    "Count from 0 to 20 and say your age: <span class='fr'>J'ai vingt ans.</span>"
+  ],
+  videos: {
+    nasal: [
+      { id: "81_IUit_LLA", title: "Master the 4 French Nasal Vowels: AN IN ON (UN)", channel: "The perfect French with Dylane" },
+      { id: "65DcZfYWyeM", title: "How to pronounce French nasal sounds (EN, EM, AN, AM and more)", channel: "Bla Bla Kaity" }
+    ],
+    r: [
+      { id: "We1FyoDg0G0", title: "How to pronounce the R in French", channel: "Bla Bla Kaity" },
+      { id: "yDxNq90bW3g", title: "How to Pronounce the French “R” (3 Easy Tips)", channel: "MyFrenchStory" }
+    ],
+    silent: [
+      { id: "l_uCUZzFbBs", title: "Mastering Silent Letters in French (Ultimate Guide for Beginners)", channel: "Learn French with Lexie" }
+    ],
+    liaison: [
+      { id: "fANlFHzif-k", title: "When to link French words, Pt. 1: Required liaisons", channel: "Bla Bla Kaity" }
+    ]
+  },
+  stages: [
+  /* ===================== STAGE 1: SOUNDS ===================== */
+  {
+    id: "s1", part: 1, minutes: 15, title: "French sounds: the 5 secrets of pronunciation",
+    exam: "Pronunciation is part of your speaking score. After years of preparing students for the TCF, I can tell you that one of the most common ways to lose points is pronouncing letters that should be silent, above all the final <b>s</b>: saying \"vou<b>s</b>\", \"Pari<b>s</b>\" or \"je sui<b>s</b>\". The examiner hears it in your very first sentence, and it keeps coming back in every answer. Master Secret 1 today and you avoid this from the start.",
+    blocks: [
+      { t: "teach", html: `
+<p>French spelling looks scary, but it follows rules. Today you learn the <b>five secrets</b> that make 80% of the difference. You will use all of them in your TCF introduction.</p>
+<h4>Secret 1: Most final letters are silent</h4>
+<p>In English you pronounce almost every letter. In French, the <b>last consonant</b> of a word is usually <b>not pronounced</b>, and a final <b>-e</b> is silent too.</p>
+<table><tr><th>Written</th><th>Sounds like</th><th>Silent letters</th></tr>
+<tr><td><span class="fr">Paris</span></td><td>pa-ree</td><td>s</td></tr>
+<tr><td><span class="fr">petit</span></td><td>puh-tee</td><td>t</td></tr>
+<tr><td><span class="fr">vous</span></td><td>voo</td><td>s</td></tr>
+<tr><td><span class="fr">France</span></td><td>frahns</td><td>e</td></tr></table>
+<p><b>The exception:</b> the letters <b>C, R, F, L</b> are often pronounced at the end. Remember the English word <b>CaReFuL</b>: <span class="fr">avec</span> (a-vek), <span class="fr">bonjour</span> (the r is heard), <span class="fr">neuf</span>, <span class="fr">il</span>.</p>
+<p>The letter <b>h</b> is always silent: <span class="fr">hôtel</span> sounds like "o-tel".</p>
+<div class="mistake"><b>Common mistake for English speakers:</b> pronouncing the s in <span class="fr">Paris</span> or the t in <span class="fr">et</span> (and). Both are silent: <span class="fr">et</span> sounds like "ay".</div>
+<h4>Secret 2: Nasal vowels (the sound goes through your nose)</h4>
+<p>When a vowel is followed by <b>n</b> or <b>m</b> in the same syllable, you usually do <b>not</b> say the n. Instead, the vowel goes through your nose. There are three main nasal sounds:</p>
+<table><tr><th>Spelling</th><th>Sound</th><th>Examples from today</th></tr>
+<tr><td>an, am, en, em</td><td>"ahn" (mouth open, like a surprised "ah")</td><td><span class="fr">France</span>, <span class="fr">ans</span>, <span class="fr">enchanté</span></td></tr>
+<tr><td>on, om</td><td>"ohn" (round lips)</td><td><span class="fr">bonjour</span>, <span class="fr">onze</span>, <span class="fr">non</span></td></tr>
+<tr><td>in, im, ain, ein, un</td><td>"ahn" with a smile, like the "a" in "bank" without the n</td><td><span class="fr">vingt</span>, <span class="fr">cinq</span>, <span class="fr">marocain</span>, <span class="fr">un</span></td></tr></table>
+<div class="mistake"><b>Common mistake:</b> saying a clear English "n" at the end, like "bon-jour" with a strong n. Stop the sound before your tongue touches the top of your mouth.</div>
+<div class="tip"><b>Important:</b> if the n is followed by a vowel, it is NOT nasal: <span class="fr">marocain</span> (nasal) but <span class="fr">marocaine</span> (you hear the n). This is exactly how masculine and feminine sound different!</div>
+`},
+      { t: "video", key: "nasal" },
+      { t: "teach", html: `
+<h4>Secret 3: The French R</h4>
+<p>The French R is made at the <b>back of the throat</b>, not with the tip of the tongue. Put the tip of your tongue behind your bottom teeth, then make a soft sound like gently gargling water, or like a soft "h" in the throat.</p>
+<p>Practise with: <span class="fr">merci</span>, <span class="fr">trois</span>, <span class="fr">quatre</span>, <span class="fr">France</span>, <span class="fr">bonjour</span>.</p>
+<div class="mistake"><b>Common mistake:</b> using the English R (tongue curled) or a rolled Spanish/Arabic R. Examiners understand you anyway, so don't panic, but a soft throat R makes you sound much more natural.</div>
+`},
+      { t: "video", key: "r" },
+      { t: "teach", html: `
+<h4>Secret 4: Liaison (linking words)</h4>
+<p>A silent final consonant <b>wakes up</b> when the next word starts with a vowel or h. The two words are said as one:</p>
+<table><tr><th>Written</th><th>Said</th><th>Linking sound</th></tr>
+<tr><td><span class="fr">vous êtes</span></td><td>voo-<b>z</b>et</td><td>s → z</td></tr>
+<tr><td><span class="fr">deux ans</span></td><td>deu-<b>z</b>ahn</td><td>x → z</td></tr>
+<tr><td><span class="fr">vingt ans</span></td><td>vin-<b>t</b>ahn</td><td>t</td></tr>
+<tr><td><span class="fr">neuf ans</span></td><td>neu-<b>v</b>ahn</td><td>f → v</td></tr></table>
+<div class="mistake"><b>Never</b> link after <span class="fr">et</span> (and): <span class="fr">et elle</span> is "ay-el", not "ay-tel".</div>
+<h4>Secret 5: Elision (je → j')</h4>
+<p>Small words like <b>je</b>, <b>me</b>, <b>de</b> drop their vowel before another vowel and take an apostrophe: <span class="fr">je + ai = j'ai</span>, <span class="fr">je me appelle = je m'appelle</span>, <span class="fr">de Algérie = d'Algérie</span>. This is not optional: <i>je ai</i> is wrong.</p>
+`},
+      { t: "video", key: "silent" },
+      { t: "video", key: "liaison" },
+      { t: "mc", q: "In <span class='fr'>Paris</span>, is the final <b>s</b> pronounced?", o: ["Yes, like English", "No, it is silent", "Only in questions"], a: 1, exp: "Final consonants are usually silent in French (Secret 1). <span class='fr'>Paris</span> = pa-ree." },
+      { t: "mc", q: "In <span class='fr'>petit</span>, what happens to the final <b>t</b>?", o: ["It is silent", "It sounds like d", "It is strongly pronounced"], a: 0, exp: "T is not one of the CaReFuL letters (C, R, F, L), so it is silent: puh-tee." },
+      { t: "mc", q: "Which word contains a <b>nasal vowel</b>?", o: ["merci", "bonjour", "Paris"], a: 1, exp: "<span class='fr'>bonjour</span> starts with <b>bon</b>: o + n in the same syllable = nasal \"ohn\"." },
+      { t: "mc", q: "Which nasal sound is in <span class='fr'>France</span>?", o: ["an (\"ahn\", open mouth)", "on (\"ohn\", round lips)", "in (\"ahn\" with a smile)"], a: 0, exp: "a + n = the open nasal sound \"ahn\". Same sound as <span class='fr'>ans</span> and <span class='fr'>enchanté</span>." },
+      { t: "mc", q: "Which nasal sound is in <span class='fr'>vingt</span> (20)?", o: ["an", "on", "in"], a: 2, exp: "i + n = the \"in\" sound (smile while saying it). The g and t are silent: <span class='fr'>vingt</span> = \"van\" with a nasal a." },
+      { t: "mc", q: "Which nasal sound is in <span class='fr'>onze</span> (11)?", o: ["an", "on", "in"], a: 1, exp: "o + n = \"on\", round lips. Here the n is followed by z (a consonant), so it stays nasal." },
+      { t: "mc", q: "Which final letters are OFTEN pronounced in French?", o: ["S, T, D, X", "C, R, F, L (CaReFuL)", "All vowels"], a: 1, exp: "Remember the English word CaReFuL: C, R, F, L are often heard at the end, like in <span class='fr'>avec</span>, <span class='fr'>bonjour</span>, <span class='fr'>neuf</span>, <span class='fr'>il</span>." },
+      { t: "mc", q: "In <span class='fr'>vous êtes</span>, do you hear a <b>z</b> sound between the words?", o: ["Yes: voo-zet", "No: voo-et", "Yes, but only in writing"], a: 0, exp: "This is a liaison: the silent s of <span class='fr'>vous</span> wakes up as a z because <span class='fr'>êtes</span> starts with a vowel." },
+      { t: "mc", q: "How do you say <span class='fr'>deux ans</span> (two years)?", o: ["deu-ahn", "deu-zahn", "deuks-ahn"], a: 1, exp: "Liaison: the silent x of <span class='fr'>deux</span> becomes a z before the vowel of <span class='fr'>ans</span>." },
+      { t: "mc", q: "How do you say <span class='fr'>neuf ans</span> (nine years)?", o: ["neuf-ahn", "neu-vahn", "neu-ahn"], a: 1, exp: "A special liaison: f becomes v in <span class='fr'>neuf ans</span> (and <span class='fr'>neuf heures</span>)." },
+      { t: "mc", q: "<b>je + ai</b> becomes…", o: ["je ai", "j'ai", "jai"], a: 1, exp: "Elision (Secret 5): je loses its e before a vowel and takes an apostrophe. <span class='fr'>j'ai</span> = I have." },
+      { t: "mc", q: "How does the <b>h</b> sound in <span class='fr'>hôtel</span>?", o: ["Like English h", "Silent", "Like a French R"], a: 1, exp: "The French h is always silent: <span class='fr'>hôtel</span> = o-tel." },
+      { t: "mc", q: "In <span class='fr'>merci</span>, the r is made…", o: ["at the back of the throat", "with a curled tongue like English", "by rolling the tongue tip"], a: 0, exp: "The French R comes from the back of the throat, a soft gargle. Tongue tip stays down behind the bottom teeth." },
+      { t: "mc", q: "How do you say <span class='fr'>et elle</span> (and she)?", o: ["ay-tel", "ay-el", "et-el"], a: 1, exp: "Never make a liaison after <span class='fr'>et</span>. Its t is always silent: \"ay-el\"." }
+    ]
+  },
+  /* ===================== STAGE 2: GREETINGS ===================== */
+  {
+    id: "s2", part: 1, minutes: 15, title: "Greetings and “je m'appelle”",
+    exam: "Task 1 starts the moment you sit down. The examiner greets you and you answer <span class='fr'>Bonjour madame</span> or <span class='fr'>Bonjour monsieur</span>. Using <b>vous</b>, never <b>tu</b>, shows the examiner you know the polite register the exam expects. Never say <span class='fr'>Salut</span> to the examiner.",
+    blocks: [
+      { t: "teach", html: `
+<p>The first 10 seconds of your TCF speaking exam are greetings. A polite, natural start immediately makes a good impression on the examiner.</p>
+<h4>Saying hello and goodbye</h4>
+<table><tr><th>French</th><th>English</th><th>When</th></tr>
+<tr><td><span class="fr">Bonjour</span></td><td>Hello / Good morning</td><td>All day, until about 6 pm. Safe and polite.</td></tr>
+<tr><td><span class="fr">Bonsoir</span></td><td>Good evening</td><td>From about 6 pm</td></tr>
+<tr><td><span class="fr">Salut</span></td><td>Hi</td><td>Friends only, never with the examiner</td></tr>
+<tr><td><span class="fr">Au revoir</span></td><td>Goodbye</td><td>Any time</td></tr>
+<tr><td><span class="fr">Merci</span></td><td>Thank you</td><td>Any time</td></tr></table>
+<p>Add <span class="fr">madame</span> (to a woman) or <span class="fr">monsieur</span> (to a man): <span class="fr">Bonjour madame.</span> <span class="fr">Au revoir monsieur.</span> This sounds very polite in French.</p>
+<h4>Your name: je m'appelle</h4>
+<p><span class="fr">Je m'appelle Karim.</span> = My name is Karim. Literally it means "I call myself Karim". The verb is <b>s'appeler</b> (to be called):</p>
+<table><tr><th>French</th><th>English</th></tr>
+<tr><td><span class="fr">je m'appelle</span></td><td>my name is</td></tr>
+<tr><td><span class="fr">tu t'appelles</span></td><td>your name is (friend)</td></tr>
+<tr><td><span class="fr">il s'appelle / elle s'appelle</span></td><td>his / her name is</td></tr>
+<tr><td><span class="fr">vous vous appelez</span></td><td>your name is (polite)</td></tr></table>
+<p>Notice: <span class="fr">appelle</span>, <span class="fr">appelles</span> and <span class="fr">appelez</span>: the endings are different in writing, but <span class="fr">appelle</span> and <span class="fr">appelles</span> sound exactly the same.</p>
+<h4>Asking someone's name</h4>
+<p>Polite (examiner, strangers): <span class="fr">Comment vous appelez-vous ?</span><br>Friendly: <span class="fr">Tu t'appelles comment ?</span></p>
+<h4>Tu or vous?</h4>
+<p>French has two words for "you". <b>tu</b> = a friend, child or family member. <b>vous</b> = polite, for strangers, older people and… the examiner. In the TCF, the examiner says <b>vous</b> to you, and you say <b>vous</b> back.</p>
+<h4>How are you?</h4>
+<table><tr><th>Question</th><th>Answer</th></tr>
+<tr><td><span class="fr">Comment allez-vous ?</span> (polite)</td><td><span class="fr">Je vais bien, merci. Et vous ?</span></td></tr>
+<tr><td><span class="fr">Ça va ?</span> (friendly)</td><td><span class="fr">Ça va bien, merci. Et toi ?</span></td></tr></table>
+<p><span class="fr">Très bien</span> = very well. <span class="fr">Enchanté</span> = nice to meet you. A woman writes <span class="fr">enchantée</span> (extra e, same sound).</p>
+<div class="mistake"><b>Common mistakes:</b><br>✗ <i>Je suis appelle Karim</i> → ✓ <span class="fr">Je m'appelle Karim.</span> (no "suis" with appelle)<br>✗ <i>Je appelle</i> → ✓ <span class="fr">je m'appelle</span> (you need m')<br>✗ <i>Bonjour</i> at 9 pm → ✓ <span class="fr">Bonsoir</span><br>✗ <i>Salut</i> to the examiner → ✓ <span class="fr">Bonjour madame / monsieur</span></div>
+`},
+      { t: "mc", q: "It's 8 pm and you meet the examiner. You say:", o: ["Bonjour", "Bonsoir", "Salut"], a: 1, exp: "After about 6 pm, use <span class='fr'>Bonsoir</span>. <span class='fr'>Salut</span> is only for friends." },
+      { t: "mc", q: "The examiner politely asks your name. Which question will you hear?", o: ["Tu t'appelles comment ?", "Comment vous appelez-vous ?", "Ça va ?"], a: 1, exp: "The examiner uses <b>vous</b>: <span class='fr'>Comment vous appelez-vous ?</span> The tu version is for friends." },
+      { t: "mc", q: "<span class='fr'>Je m'appelle</span> literally means…", o: ["I am called / I call myself", "I am name", "I have a name"], a: 0, exp: "s'appeler = to call oneself. That's why there is <b>m'</b> (myself) in <span class='fr'>je m'appelle</span>." },
+      { t: "mc", q: "A woman writes \"Nice to meet you\". She writes:", o: ["Enchanté", "Enchantée", "Enchantés"], a: 1, exp: "A woman adds an <b>e</b>: <span class='fr'>enchantée</span>. It sounds exactly the same as <span class='fr'>enchanté</span>." },
+      { t: "mc", q: "The examiner asks <span class='fr'>Comment allez-vous ?</span> The best answer is:", o: ["Je m'appelle bien.", "Je vais bien, merci. Et vous ?", "Salut, ça va."], a: 1, exp: "<span class='fr'>Comment allez-vous ?</span> = How are you? Answer with <span class='fr'>Je vais bien, merci</span>, and politely return the question with <span class='fr'>Et vous ?</span>" },
+      { t: "mc", q: "With the examiner you use…", o: ["tu", "vous"], a: 1, exp: "<b>vous</b> is the polite \"you\". It's always the right choice with the examiner, strangers and older people." },
+      { t: "type", q: "Translate: <b>My name is Sara.</b>", a: ["Je m'appelle Sara."], alt: ["Mon nom est Sara.", "Je suis Sara."], hint: "Start with je m'…", exp: "<span class='fr'>Je m'appelle Sara.</span> is the most natural way. (<span class='fr'>Je suis Sara</span> and <span class='fr'>Mon nom est Sara</span> are also understood.)" },
+      { t: "type", q: "Translate: <b>Hello, sir.</b>", a: ["Bonjour monsieur."], hint: "Bonjour + the polite word for a man", exp: "<span class='fr'>Bonjour monsieur.</span> Adding <span class='fr'>monsieur</span> or <span class='fr'>madame</span> is very polite in French." },
+      { t: "type", q: "Translate: <b>Goodbye, madam.</b>", a: ["Au revoir madame."], hint: "Two words for goodbye: au …", exp: "<span class='fr'>Au revoir madame.</span> Note: <span class='fr'>revoir</span> is one word." },
+      { t: "type", q: "Translate (polite): <b>Very well, thank you. And you?</b>", a: ["Très bien, merci. Et vous ?"], alt: ["Très bien merci et vous", "Je vais très bien, merci. Et vous ?"], hint: "très … , merci. Et …", exp: "<span class='fr'>Très bien, merci. Et vous ?</span> With the examiner, use <span class='fr'>vous</span> (not toi)." },
+      { t: "gaps", q: "Complete:", text: "___, je m'___ Léa. ___ !", a: [["Bonjour", "Bonsoir"], ["appelle"], ["Enchantée"]], alt: [[], [], ["Enchanté"]], hint: "Greeting, then the verb ending for je, then \"nice to meet you\" for a woman", exp: "<span class='fr'>Bonjour, je m'appelle Léa. Enchantée !</span> Léa is a woman, so <span class='fr'>enchantée</span> takes an e. With <b>je</b>, the ending is <b>-elle</b>: <span class='fr'>appelle</span>." },
+      { t: "gaps", q: "Complete the polite dialogue:", text: "— Comment ___-vous ?\n— Je ___ bien, merci.", a: [["allez"], ["vais"]], hint: "Both blanks are forms of the verb aller (to go)", exp: "French uses the verb <b>aller</b> (to go) for \"how are you\": <span class='fr'>Comment allez-vous ? Je vais bien.</span> Literally: \"How do you go? I go well.\"" },
+      { t: "gaps", q: "Complete (friendly):", text: "— Tu t'___ comment ?\n— Je m'___ Omar.", a: [["appelles"], ["appelle"]], hint: "With tu, add an s", exp: "<span class='fr'>tu t'appelles</span> (with s) and <span class='fr'>je m'appelle</span> (no s). They sound identical, only the spelling changes." },
+      { t: "order", q: "Build the sentence: <b>Hello madam, my name is Nadia, nice to meet you.</b>", w: ["Bonjour", "madame,", "je", "m'appelle", "Nadia,", "enchantée."], exp: "Greeting + madame, then <span class='fr'>je m'appelle</span> + name, then <span class='fr'>enchantée</span> (Nadia is a woman, so the extra e)." },
+      { t: "order", q: "Build the sentence: <b>Good evening sir, how are you? Very well, thank you.</b>", w: ["Bonsoir", "monsieur,", "comment", "allez-vous ?", "Très", "bien,", "merci."], exp: "<span class='fr'>Bonsoir monsieur, comment allez-vous ? Très bien, merci.</span> In questions with vous, the verb and vous are joined with a hyphen: <span class='fr'>allez-vous</span>." },
+      { t: "gaps", q: "Mini-dialogue with the examiner. Complete your answers:", text: "Examiner: Bonjour ! Comment vous appelez-vous ?\nYou: Je ___ Ahmed.\nExaminer: Enchantée. Comment allez-vous ?\nYou: Je vais ___, merci. Et ___ ?", a: [["m'appelle"], ["bien", "très bien"], ["vous"]], hint: "name verb / well / polite you", exp: "<span class='fr'>Je m'appelle Ahmed. … Je vais bien, merci. Et vous ?</span> Always return the question politely with <span class='fr'>Et vous ?</span>" }
+    ]
+  },
+  /* ===================== STAGE 3: ÊTRE ===================== */
+  {
+    id: "s3", part: 1, minutes: 15, title: "The verb être (to be): je suis, tu es, il/elle est",
+    exam: "The verb <b>être</b> is in almost every Task 1 answer: your nationality, your job, how you feel. A mistake I hear very often from English speakers is <i>je suis vingt ans</i> (from \"I am twenty\"). In French, age uses <b>avoir</b>: <span class='fr'>j'ai vingt ans</span>. The examiner notices this mix-up immediately.",
+    blocks: [
+      { t: "teach", html: `
+<p><b>être</b> = to be. It's the most important verb in French, and you'll use it in almost every answer of TCF Task 1.</p>
+<table><tr><th>French</th><th>Pronunciation</th><th>English</th></tr>
+<tr><td><span class="fr">je suis</span></td><td>zhuh swee</td><td>I am</td></tr>
+<tr><td><span class="fr">tu es</span></td><td>tu ay</td><td>you are (friend)</td></tr>
+<tr><td><span class="fr">il est</span></td><td>eel ay</td><td>he is</td></tr>
+<tr><td><span class="fr">elle est</span></td><td>el ay</td><td>she is</td></tr>
+<tr class="dim"><td><span class="fr">nous sommes</span></td><td>noo som</td><td>we are</td></tr>
+<tr class="dim"><td><span class="fr">vous êtes</span></td><td>voo-zet (liaison!)</td><td>you are (polite / plural)</td></tr>
+<tr class="dim"><td><span class="fr">ils sont / elles sont</span></td><td>eel sohn / el sohn</td><td>they are</td></tr></table>
+<p>Today, focus on the first four. You'll hear <span class="fr">vous êtes</span> from the examiner: <span class="fr">Vous êtes étudiant ?</span> = Are you a student?</p>
+<p><b>Sound tip:</b> <span class="fr">es</span> and <span class="fr">est</span> sound exactly the same ("ay"). The s and t are silent.</p>
+<h4>What you can say with être</h4>
+<table><tr><th>Use</th><th>Example</th></tr>
+<tr><td>Your job or studies</td><td><span class="fr">Je suis étudiant.</span> <span class="fr">Elle est infirmière.</span></td></tr>
+<tr><td>Your nationality (next stage)</td><td><span class="fr">Je suis marocain.</span></td></tr>
+<tr><td>How you feel or your situation</td><td><span class="fr">Je suis content.</span> <span class="fr">Il est marié.</span></td></tr></table>
+<h4>Useful words for today</h4>
+<p><span class="fr">étudiant / étudiante</span> (student), <span class="fr">professeur</span> (teacher), <span class="fr">ingénieur</span> (engineer), <span class="fr">médecin</span> (doctor), <span class="fr">infirmier / infirmière</span> (nurse), <span class="fr">content / contente</span> (happy), <span class="fr">fatigué / fatiguée</span> (tired), <span class="fr">marié / mariée</span> (married), <span class="fr">mon mari</span> (my husband), <span class="fr">ma femme</span> (my wife), <span class="fr">très</span> (very), <span class="fr">et</span> (and), <span class="fr">ou</span> (or), <span class="fr">non</span> (no), <span class="fr">oui</span> (yes).</p>
+<h4>Masculine and feminine</h4>
+<p>Many words add an <b>-e</b> for a woman: <span class="fr">étudiant → étudiante</span>, <span class="fr">content → contente</span>, <span class="fr">marié → mariée</span>. Listen: in <span class="fr">étudiante</span> and <span class="fr">contente</span> you now <b>hear the t</b>, because it's no longer the last letter.</p>
+<div class="mistake"><b>Common mistakes for English speakers:</b><br>✗ <i>Je suis <b>un</b> étudiant</i> → ✓ <span class="fr">Je suis étudiant.</span> French does NOT use "a/an" with a job after être.<br>✗ <i>Je suis 20 ans</i> → ✓ <span class="fr">J'ai vingt ans.</span> For age, French says "I <b>have</b> 20 years" (stage 5).<br>✗ <i>Je es</i> → ✓ <span class="fr">je suis</span>. être is irregular: every form is different.</div>
+`},
+      { t: "mc", q: "\"I am\" in French is…", o: ["je es", "je suis", "je est"], a: 1, exp: "<span class='fr'>je suis</span>. être is irregular, so each person has its own form." },
+      { t: "mc", q: "\"She is\" in French is…", o: ["elle es", "elle est", "elle suis"], a: 1, exp: "<span class='fr'>elle est</span> (and <span class='fr'>il est</span> for he). The t is silent: \"el ay\"." },
+      { t: "mc", q: "\"You are\" (to a friend) is…", o: ["tu es", "tu est", "tu suis"], a: 0, exp: "<span class='fr'>tu es</span>. es (tu) and est (il/elle) sound the same but are written differently." },
+      { t: "mc", q: "How is <span class='fr'>est</span> pronounced?", o: ["\"est\" like in English", "\"ay\", the s and t are silent", "\"es\" with an s"], a: 1, exp: "Final consonants are silent (Secret 1): <span class='fr'>est</span> = \"ay\"." },
+      { t: "mc", q: "Which sentence is correct?", o: ["Je suis un étudiant.", "Je suis étudiant.", "Je étudiant."], a: 1, exp: "No article (un/une) with a job after être: <span class='fr'>Je suis étudiant.</span>" },
+      { t: "mc", q: "How do you say <b>I am 18 years old</b>?", o: ["Je suis dix-huit ans.", "J'ai dix-huit ans.", "Je suis dix-huit."], a: 1, exp: "Age uses <b>avoir</b> (to have), not être: <span class='fr'>J'ai dix-huit ans.</span> You'll practise this in stage 5." },
+      { t: "mc", q: "A woman says <b>I am married</b>:", o: ["Je suis marié.", "Je suis mariée.", "Je est mariée."], a: 1, exp: "Feminine adds an e: <span class='fr'>mariée</span>. Same sound as <span class='fr'>marié</span>." },
+      { t: "gaps", q: "Complete with être:", text: "Je ___ ingénieur et ma femme ___ médecin.", a: [["suis"], ["est"]], hint: "je … / she (ma femme) …", exp: "<span class='fr'>je suis</span>, and <span class='fr'>ma femme</span> = she, so <span class='fr'>est</span>." },
+      { t: "gaps", q: "Complete:", text: "— Tu ___ fatigué ?\n— Non, je ___ content.", a: [["es"], ["suis"]], hint: "tu … / je …", exp: "<span class='fr'>Tu es fatigué ? Non, je suis content.</span> Remember: tu → es (no t)." },
+      { t: "gaps", q: "Complete:", text: "Il ___ étudiant et elle ___ étudiante.", a: [["est"], ["est"]], hint: "Same form for he and she", exp: "<span class='fr'>il est</span> and <span class='fr'>elle est</span>: same verb form. Only the word changes: étudiant / étudiante." },
+      { t: "type", q: "Translate (you are a man): <b>I am a student.</b>", a: ["Je suis étudiant."], alt: ["Je suis étudiante."], hint: "Remember: no \"un\"", exp: "<span class='fr'>Je suis étudiant.</span> (a woman writes <span class='fr'>étudiante</span>). No un before the job." },
+      { t: "type", q: "Translate: <b>She is a teacher.</b>", a: ["Elle est professeur."], alt: ["Elle est professeure.", "Elle est prof."], hint: "elle + être + job, no article", exp: "<span class='fr'>Elle est professeur.</span> In Canada and France you'll also see <span class='fr'>professeure</span> for a woman. Both are accepted." },
+      { t: "type", q: "Translate (to a friend): <b>Are you tired?</b>", a: ["Tu es fatigué ?"], alt: ["Tu es fatiguée ?", "Es-tu fatigué ?", "Es-tu fatiguée ?"], hint: "In spoken French, a question can be a normal sentence with a rising voice", exp: "<span class='fr'>Tu es fatigué ?</span> The easiest way to ask a question in French: say the sentence with your voice going up at the end." },
+      { t: "type", q: "Translate: <b>He is married.</b>", a: ["Il est marié."], hint: "il + est + …", exp: "<span class='fr'>Il est marié.</span> For a woman: <span class='fr'>Elle est mariée.</span>" },
+      { t: "order", q: "Build: <b>I am a student and I am very happy.</b> (a woman speaking)", w: ["Je", "suis", "étudiante", "et", "je", "suis", "très", "contente."], exp: "Feminine forms: <span class='fr'>étudiante</span>, <span class='fr'>contente</span>. <span class='fr'>très</span> (very) goes before the adjective, like in English." },
+      { t: "order", q: "Build: <b>My husband is an engineer and he is happy.</b>", w: ["Mon", "mari", "est", "ingénieur", "et", "il", "est", "content."], exp: "<span class='fr'>Mon mari est ingénieur</span>: no article before the job. <span class='fr'>mari</span> is a man, so <span class='fr'>content</span> (no e)." },
+      { t: "order", q: "Build (polite question): <b>Are you a teacher or are you a student?</b>", w: ["Vous", "êtes", "professeur", "ou", "vous", "êtes", "étudiant ?"], exp: "<span class='fr'>Vous êtes</span> (voo-zet, liaison!) is the polite \"you are\". <span class='fr'>ou</span> = or." },
+      { t: "gaps", q: "The examiner asks about your job. Complete:", text: "Examiner: Vous êtes étudiant ?\nYou: Non, je ___ ingénieur. Et ma femme, elle ___ infirmière.", a: [["suis"], ["est"]], hint: "je … / elle …", exp: "<span class='fr'>Non, je suis ingénieur. Et ma femme, elle est infirmière.</span> Adding one extra detail (your wife's job) makes your answer richer, which examiners like." }
+    ]
+  },
+  /* ===================== BREAK ===================== */
+  { id: "break", part: 0, title: "Speaking break (3 minutes)", isBreak: true },
+  /* ===================== STAGE 4: NATIONALITY ===================== */
+  {
+    id: "s4", part: 2, minutes: 15, title: "Nationality and country: je suis…, je viens de…",
+    exam: "<span class='fr'>Vous venez d'où ?</span> is one of the classic Task 1 questions. The examiner listens for two things: the right small word (<b>du, de, d', des</b>) and the feminine form if you are a woman. <span class='fr'>marocaine</span> does not sound like <span class='fr'>marocain</span>: the n is pronounced. So this mistake is heard, not only written.",
+    blocks: [
+      { t: "teach", html: `
+<p>In TCF Task 1, the examiner almost always asks where you are from. You need two sentences: your <b>nationality</b> (with être) and your <b>country</b> (with venir de).</p>
+<h4>Nationalities: masculine and feminine</h4>
+<table><tr><th>Man</th><th>Woman</th><th>English</th></tr>
+<tr><td><span class="fr">marocain</span></td><td><span class="fr">marocaine</span></td><td>Moroccan</td></tr>
+<tr><td><span class="fr">algérien</span></td><td><span class="fr">algérienne</span></td><td>Algerian</td></tr>
+<tr><td><span class="fr">tunisien</span></td><td><span class="fr">tunisienne</span></td><td>Tunisian</td></tr>
+<tr><td><span class="fr">canadien</span></td><td><span class="fr">canadienne</span></td><td>Canadian</td></tr>
+<tr><td><span class="fr">français</span></td><td><span class="fr">française</span></td><td>French</td></tr>
+<tr><td><span class="fr">libanais</span></td><td><span class="fr">libanaise</span></td><td>Lebanese</td></tr>
+<tr><td><span class="fr">sénégalais</span></td><td><span class="fr">sénégalaise</span></td><td>Senegalese</td></tr>
+<tr><td><span class="fr">russe</span></td><td><span class="fr">russe</span></td><td>Russian (already ends in -e: no change)</td></tr></table>
+<p><b>The patterns:</b> most words just add <b>-e</b>. Words ending in <b>-ien</b> double the n: <b>-ienne</b>. Words already ending in <b>-e</b> don't change.</p>
+<p><b>Listen to the difference!</b> <span class="fr">marocain</span> ends with a nasal sound (Secret 2), but in <span class="fr">marocaine</span> you clearly hear the n. In <span class="fr">français</span> the s is silent, in <span class="fr">française</span> you hear a z.</p>
+<div class="mistake"><b>Common mistake:</b> In French, nationalities are written with a <b>small letter</b>: <span class="fr">Je suis marocain.</span> (✗ <i>Marocain</i>). Countries keep a capital: <span class="fr">le Maroc</span>.</div>
+<h4>Where you come from: je viens de…</h4>
+<p><b>venir</b> = to come: <span class="fr">je viens</span>, <span class="fr">tu viens</span>, <span class="fr">il / elle vient</span>, <span class="fr">vous venez</span>. The examiner asks: <span class="fr">Vous venez d'où ?</span> or <span class="fr">D'où venez-vous ?</span> = Where do you come from?</p>
+<p>Countries in French are masculine or feminine, and that changes the little word after <b>viens</b>:</p>
+<table><tr><th>Country</th><th>Type</th><th>I come from…</th></tr>
+<tr><td><span class="fr">le Maroc</span>, <span class="fr">le Canada</span>, <span class="fr">le Liban</span>, <span class="fr">le Sénégal</span></td><td>masculine</td><td><span class="fr">je viens du Maroc</span> (de + le = <b>du</b>)</td></tr>
+<tr><td><span class="fr">la France</span>, <span class="fr">la Tunisie</span>, <span class="fr">la Russie</span></td><td>feminine</td><td><span class="fr">je viens de France</span> (<b>de</b>)</td></tr>
+<tr><td><span class="fr">l'Algérie</span>, <span class="fr">l'Égypte</span>, <span class="fr">l'Iran</span></td><td>starts with a vowel</td><td><span class="fr">je viens d'Algérie</span> (<b>d'</b>)</td></tr>
+<tr><td><span class="fr">les États-Unis</span></td><td>plural</td><td><span class="fr">je viens des États-Unis</span> (de + les = <b>des</b>)</td></tr></table>
+<div class="tip"><b>Shortcut:</b> most countries ending in <b>-e</b> are feminine (la France, la Tunisie, la Russie). Most others are masculine (le Maroc, le Canada). A few exceptions exist, like <span class="fr">le Mexique</span>.</div>
+<div class="mistake"><b>Common mistake:</b> ✗ <i>Je viens de le Maroc</i> → ✓ <span class="fr">Je viens du Maroc.</span> de + le always becomes du.</div>
+<p class="small">Bonus for later: to say where you live, use <span class="fr">J'habite à Montréal.</span> (city) or <span class="fr">J'habite au Canada.</span> You'll practise it in lesson 2.</p>
+`},
+      { t: "mc", q: "Feminine of <span class='fr'>marocain</span>:", o: ["marocainne", "marocaine", "marocain"], a: 1, exp: "Just add e: <span class='fr'>marocaine</span>. Now you hear the n." },
+      { t: "mc", q: "Feminine of <span class='fr'>canadien</span>:", o: ["canadiene", "canadienne", "canadien"], a: 1, exp: "Words in -ien double the n: <span class='fr'>canadienne</span> (like algérienne, tunisienne)." },
+      { t: "mc", q: "Feminine of <span class='fr'>russe</span>:", o: ["russee", "russe", "russienne"], a: 1, exp: "It already ends in e, so no change: <span class='fr'>il est russe, elle est russe</span>." },
+      { t: "mc", q: "Which is written correctly?", o: ["Je suis Marocain.", "Je suis marocain.", "Je suis maroc."], a: 1, exp: "Nationalities take a small letter in French: <span class='fr'>Je suis marocain.</span>" },
+      { t: "mc", q: "<span class='fr'>le Maroc</span> → I come from Morocco:", o: ["Je viens de Maroc.", "Je viens du Maroc.", "Je viens de le Maroc."], a: 1, exp: "le Maroc is masculine: de + le = <b>du</b>. <span class='fr'>Je viens du Maroc.</span>" },
+      { t: "mc", q: "<span class='fr'>la France</span> → I come from France:", o: ["Je viens de France.", "Je viens du France.", "Je viens de la France."], a: 0, exp: "Feminine country: just <b>de</b>. <span class='fr'>Je viens de France.</span>" },
+      { t: "mc", q: "<span class='fr'>l'Algérie</span> → I come from Algeria:", o: ["Je viens de Algérie.", "Je viens du Algérie.", "Je viens d'Algérie."], a: 2, exp: "Elision before a vowel (Secret 5): de → d'. <span class='fr'>Je viens d'Algérie.</span>" },
+      { t: "mc", q: "<span class='fr'>les États-Unis</span> → I come from the USA:", o: ["Je viens des États-Unis.", "Je viens de États-Unis.", "Je viens du États-Unis."], a: 0, exp: "Plural country: de + les = <b>des</b>. Liaison: des_États = \"day-zay-ta\"." },
+      { t: "gaps", q: "A man from Morocco. Complete:", text: "Je suis ___ et je viens ___ Maroc.", a: [["marocain"], ["du"]], hint: "masculine nationality / de + le", exp: "<span class='fr'>Je suis marocain et je viens du Maroc.</span>" },
+      { t: "gaps", q: "A woman from Tunisia. Complete:", text: "Elle est ___ et elle vient ___ Tunisie.", a: [["tunisienne"], ["de"]], hint: "-ien → -ienne / feminine country", exp: "<span class='fr'>Elle est tunisienne et elle vient de Tunisie.</span> la Tunisie is feminine, so de." },
+      { t: "gaps", q: "The examiner asks. Complete (you are a Lebanese man):", text: "Examiner: Vous venez d'où ?\nYou: Je ___ du Liban, je suis ___.", a: [["viens"], ["libanais"]], hint: "venir with je / nationality", exp: "<span class='fr'>Je viens du Liban, je suis libanais.</span> (le Liban → du Liban)." },
+      { t: "type", q: "Translate (you are a woman): <b>I am Canadian.</b>", a: ["Je suis canadienne."], hint: "-ien becomes -ienne", exp: "<span class='fr'>Je suis canadienne.</span> Small c, double n." },
+      { t: "type", q: "Translate: <b>I come from Morocco.</b>", a: ["Je viens du Maroc."], hint: "le Maroc → du", exp: "<span class='fr'>Je viens du Maroc.</span>" },
+      { t: "type", q: "Translate: <b>She is French and she comes from France.</b>", a: ["Elle est française et elle vient de France."], hint: "elle est … et elle vient de …", exp: "<span class='fr'>Elle est française et elle vient de France.</span> Feminine nationality (française) and feminine country (de)." },
+      { t: "order", q: "Build: <b>I am Algerian and I come from Algeria.</b> (a woman speaking)", w: ["Je", "suis", "algérienne", "et", "je", "viens", "d'Algérie."], exp: "<span class='fr'>algérienne</span> (feminine, -ienne) and <span class='fr'>d'Algérie</span> (vowel → d')." },
+      { t: "order", q: "Build: <b>My husband is Tunisian, he comes from Tunisia.</b>", w: ["Mon", "mari", "est", "tunisien,", "il", "vient", "de", "Tunisie."], exp: "<span class='fr'>il vient</span> (he comes) + <span class='fr'>de Tunisie</span> (feminine country)." }
+    ]
+  },
+  /* ===================== STAGE 5: NUMBERS AND AGE ===================== */
+  {
+    id: "s5", part: 2, minutes: 15, title: "Numbers 0–20 and your age: j'ai … ans",
+    exam: "<span class='fr'>Quel âge avez-vous ?</span> comes up in nearly every Task 1. Answer with a full sentence, <span class='fr'>J'ai vingt ans</span>, and make the liaison. Numbers come back later for dates, prices and phone numbers, so learn 0 to 20 perfectly now.",
+    blocks: [
+      { t: "teach", html: `
+<p>Tap each number to hear it. Then read the notes: the tricky part is how final letters change.</p>
+<div class="numgrid">
+${[["0","zéro"],["1","un"],["2","deux"],["3","trois"],["4","quatre"],["5","cinq"],["6","six"],["7","sept"],["8","huit"],["9","neuf"],["10","dix"],["11","onze"],["12","douze"],["13","treize"],["14","quatorze"],["15","quinze"],["16","seize"],["17","dix-sept"],["18","dix-huit"],["19","dix-neuf"],["20","vingt"]].map(([n,w])=>`<div class="num"><b>${n}</b><span class="fr">${w}</span></div>`).join("")}
+</div>
+<h4>Pronunciation notes</h4>
+<ul>
+<li><span class="fr">sept</span> = "set": the p is silent.</li>
+<li><span class="fr">vingt</span> = "van" (nasal): g and t are silent… except in liaison: <span class="fr">vingt ans</span> = "van-tahn".</li>
+<li><span class="fr">cinq</span>, <span class="fr">six</span>, <span class="fr">huit</span>, <span class="fr">dix</span>: when you say the number alone, you pronounce the last letter (sank, sees, weet, dees).</li>
+<li>17, 18, 19 are built like "ten-seven, ten-eight, ten-nine": <span class="fr">dix-sept</span>, <span class="fr">dix-huit</span>, <span class="fr">dix-neuf</span> (with hyphens).</li>
+</ul>
+<h4>Your age: avoir + number + ans</h4>
+<p>French doesn't say "I am 20". It says "I <b>have</b> 20 years": <span class="fr">J'ai vingt ans.</span> The verb is <b>avoir</b> (to have): <span class="fr">j'ai</span> (I have), <span class="fr">tu as</span>, <span class="fr">il / elle a</span>, <span class="fr">vous avez</span>.</p>
+<p>The examiner asks: <span class="fr">Quel âge avez-vous ?</span> = How old are you? You answer: <span class="fr">J'ai … ans.</span></p>
+<table><tr><th>Liaison with ans</th><th>Said</th></tr>
+<tr><td><span class="fr">un an</span></td><td>un-nahn</td></tr>
+<tr><td><span class="fr">deux ans, trois ans, six ans, dix ans</span></td><td>deu-zahn, trwa-zahn, see-zahn, dee-zahn</td></tr>
+<tr><td><span class="fr">neuf ans</span></td><td>neu-vahn</td></tr>
+<tr><td><span class="fr">vingt ans</span></td><td>van-tahn</td></tr></table>
+<div class="mistake"><b>Common mistakes:</b><br>✗ <i>Je suis vingt ans</i> → ✓ <span class="fr">J'ai vingt ans.</span><br>✗ <i>J'ai vingt</i> (forgetting <b>ans</b>) → ✓ <span class="fr">J'ai vingt ans.</span> In French you must say "years".<br>✗ <i>Je ai</i> → ✓ <span class="fr">j'ai</span></div>
+<p>Family words for the exercises: <span class="fr">mon fils</span> (my son, the l is silent: "fees"), <span class="fr">ma fille</span> (my daughter, "fee-y").</p>
+<div class="tip"><b>Bonus: your real age.</b> If you are over 20, here are the tens so you can say your age in the exam today: <span class="fr">trente</span> (30), <span class="fr">quarante</span> (40), <span class="fr">cinquante</span> (50), <span class="fr">soixante</span> (60). Then add the unit with a hyphen: <span class="fr">trente-deux</span> (32), <span class="fr">quarante-cinq</span> (45). For 21, 31, 41…: <span class="fr">vingt et un</span>, <span class="fr">trente et un</span>. You'll study these properly in lesson 2.</div>
+`},
+      { t: "mc", q: "7 in French:", o: ["six", "sept", "seize"], a: 1, exp: "<span class='fr'>sept</span> = \"set\", the p is silent. (six = 6, seize = 16)" },
+      { t: "mc", q: "15 in French:", o: ["quinze", "quatorze", "cinq"], a: 0, exp: "<span class='fr'>quinze</span> = 15. quatorze = 14, cinq = 5." },
+      { t: "mc", q: "12 in French:", o: ["deux", "douze", "dix"], a: 1, exp: "<span class='fr'>douze</span> = 12. Don't confuse it with deux (2)." },
+      { t: "mc", q: "<span class='fr'>seize</span> means…", o: ["6", "16", "7"], a: 1, exp: "<span class='fr'>seize</span> = 16. Careful: it looks like English \"six\" but it's sixteen." },
+      { t: "mc", q: "<span class='fr'>dix-neuf</span> means…", o: ["9", "19", "10"], a: 1, exp: "dix (10) + neuf (9) = <b>19</b>." },
+      { t: "type", q: "Write in letters: <b>14</b>", a: ["quatorze"], hint: "starts with quat…", exp: "<span class='fr'>quatorze</span>." },
+      { t: "type", q: "Write in letters: <b>18</b>", a: ["dix-huit"], alt: ["dix huit"], hint: "ten-eight, with a hyphen", exp: "<span class='fr'>dix-huit</span> (with a hyphen)." },
+      { t: "type", q: "Write in letters: <b>20</b>", a: ["vingt"], hint: "5 letters, two silent ones at the end", exp: "<span class='fr'>vingt</span>: g and t are silent." },
+      { t: "mc", q: "In <span class='fr'>sept</span>, the p is…", o: ["pronounced", "silent"], a: 1, exp: "<span class='fr'>sept</span> = \"set\"." },
+      { t: "mc", q: "<span class='fr'>dix ans</span> is pronounced…", o: ["dees-ahn", "dee-zahn", "deeks-ahn"], a: 1, exp: "Liaison: the x becomes z before a vowel: dee-zahn." },
+      { t: "gaps", q: "Complete:", text: "J'___ dix-sept ___.", a: [["ai"], ["ans"]], hint: "avoir with je / the word for years", exp: "<span class='fr'>J'ai dix-sept ans.</span> Never forget <b>ans</b>." },
+      { t: "gaps", q: "Complete the exam question and answer:", text: "— Quel âge ___-vous ?\n— J'ai vingt ___.", a: [["avez"], ["ans"]], hint: "avoir with vous / years", exp: "<span class='fr'>Quel âge avez-vous ? J'ai vingt ans.</span> (vingt ans = \"van-tahn\")" },
+      { t: "type", q: "Translate: <b>I am 19 years old.</b>", a: ["J'ai dix-neuf ans."], alt: ["J'ai 19 ans."], hint: "French says \"I have … years\"", exp: "<span class='fr'>J'ai dix-neuf ans.</span> (Writing 19 in numbers is also correct.)" },
+      { t: "type", q: "Translate: <b>She is 11 years old.</b>", a: ["Elle a onze ans."], alt: ["Elle a 11 ans."], hint: "avoir with elle = a", exp: "<span class='fr'>Elle a onze ans.</span> With il/elle, avoir becomes <b>a</b>." },
+      { t: "mc", q: "Which sentence is correct?", o: ["Je suis seize ans.", "J'ai seize ans.", "J'ai seize."], a: 1, exp: "avoir + number + <b>ans</b>: <span class='fr'>J'ai seize ans.</span>" },
+      { t: "order", q: "Build: <b>My son is six, my daughter is three.</b>", w: ["Mon", "fils", "a", "six", "ans,", "ma", "fille", "a", "trois", "ans."], exp: "<span class='fr'>Mon fils a six ans, ma fille a trois ans.</span> il/elle → <b>a</b>. Liaisons: six_ans (see-zahn), trois_ans (trwa-zahn)." }
+    ]
+  },
+  /* ===================== STAGE 6: TCF TASK 1 ===================== */
+  {
+    id: "s6", part: 2, minutes: 15, tcf: true, title: "TCF Task 1: introduce yourself to the examiner",
+    exam: "Task 1 lasts about 2 minutes, with no preparation time. It is the most predictable part of the speaking test: the questions are about you. That makes it the part where good preparation pays off the most.",
+    blocks: [
+      { t: "teach", html: `
+<h4>What happens in TCF Speaking Task 1</h4>
+<p><b>Task 1 (entretien dirigé)</b> lasts about <b>2 minutes</b>, with no preparation time. The examiner asks you simple questions about yourself, and you answer. The goal is to show you can talk about yourself clearly and politely.</p>
+<p>Here are the questions you can already answer after today:</p>
+<table><tr><th>The examiner asks</th><th>Meaning</th><th>Your answer starts with</th></tr>
+<tr><td><span class="fr">Comment vous appelez-vous ?</span></td><td>What's your name?</td><td><span class="fr">Je m'appelle…</span></td></tr>
+<tr><td><span class="fr">Comment allez-vous ?</span></td><td>How are you?</td><td><span class="fr">Je vais bien, merci.</span></td></tr>
+<tr><td><span class="fr">Vous êtes de quelle nationalité ?</span></td><td>What's your nationality?</td><td><span class="fr">Je suis…</span></td></tr>
+<tr><td><span class="fr">Vous venez d'où ?</span></td><td>Where do you come from?</td><td><span class="fr">Je viens du / de / d'…</span></td></tr>
+<tr><td><span class="fr">Quel âge avez-vous ?</span></td><td>How old are you?</td><td><span class="fr">J'ai … ans.</span></td></tr>
+<tr><td><span class="fr">Qu'est-ce que vous faites dans la vie ?</span></td><td>What do you do (for a living)?</td><td><span class="fr">Je suis étudiant / ingénieur…</span></td></tr></table>
+<h4>Model answer (only today's French)</h4>
+<div class="model"><span class="fr">Bonjour madame ! Je m'appelle Karim. Je vais bien, merci. Et vous ? Je suis marocain, je viens du Maroc. J'ai vingt ans. Je suis étudiant. Ma femme s'appelle Nora. Elle est française, elle vient de France. Elle est infirmière.</span></div>
+<p class="small">Why this answer works: a polite greeting, short complete sentences, one extra detail (his wife). Speaking in full sentences is better than one-word answers.</p>
+<div class="tip"><b>Exam strategy:</b> never answer with one word. If the examiner asks <span class="fr">Vous venez d'où ?</span>, don't just say "Maroc". Say <span class="fr">Je viens du Maroc, je suis marocain.</span> Two sentences = more points.</div>
+`},
+      { t: "mc", q: "The examiner asks <span class='fr'>Vous venez d'où ?</span> This means:", o: ["What is your name?", "Where do you come from?", "How old are you?"], a: 1, exp: "<span class='fr'>venir</span> = to come, <span class='fr'>d'où</span> = from where." },
+      { t: "mc", q: "<span class='fr'>Quel âge avez-vous ?</span> means:", o: ["How are you?", "How old are you?", "What do you do?"], a: 1, exp: "Literally \"What age do you have?\": answer with <span class='fr'>J'ai … ans</span>." },
+      { t: "mc", q: "<span class='fr'>Qu'est-ce que vous faites dans la vie ?</span> asks about…", o: ["your job or studies", "your country", "your family"], a: 0, exp: "\"What do you do in life?\" = your job. Answer: <span class='fr'>Je suis étudiant / ingénieur / médecin…</span>" },
+      { t: "mc", q: "<span class='fr'>Vous êtes de quelle nationalité ?</span> The best answer (Moroccan woman):", o: ["Maroc.", "Je suis marocaine.", "Je suis du Maroc nationalité."], a: 1, exp: "Answer with a full sentence and the feminine form: <span class='fr'>Je suis marocaine.</span>" },
+      { t: "mc", q: "The examiner asks <span class='fr'>Quel âge avez-vous ?</span> Which answer gets the most credit?", o: ["Vingt.", "J'ai vingt ans.", "Je suis vingt ans."], a: 1, exp: "A full, correct sentence: <span class='fr'>J'ai vingt ans.</span> \"Vingt\" alone is too short, and \"je suis vingt ans\" is a grammar mistake." },
+      { t: "mc", q: "Which answer to <span class='fr'>Vous venez d'où ?</span> is best for the exam?", o: ["Du Maroc.", "Je viens du Maroc, je suis marocain.", "Maroc, oui."], a: 1, exp: "Two complete sentences show more French: origin + nationality." },
+      { t: "type", q: "You are Karim from the model. Answer: <span class='fr'>Comment vous appelez-vous ?</span>", a: ["Je m'appelle Karim."], alt: ["Bonjour, je m'appelle Karim."], hint: "Je m'…", exp: "<span class='fr'>Je m'appelle Karim.</span>" },
+      { t: "type", q: "You are Karim. Answer: <span class='fr'>Vous venez d'où ?</span>", a: ["Je viens du Maroc."], alt: ["Je viens du Maroc, je suis marocain.", "Je suis marocain, je viens du Maroc."], hint: "le Maroc → du", exp: "<span class='fr'>Je viens du Maroc.</span> Even better: add <span class='fr'>je suis marocain</span>." },
+      { t: "type", q: "You are Karim (20 years old). Answer: <span class='fr'>Quel âge avez-vous ?</span>", a: ["J'ai vingt ans."], alt: ["J'ai 20 ans."], hint: "j'ai … ans", exp: "<span class='fr'>J'ai vingt ans.</span> (liaison: van-tahn)" },
+      { t: "order", q: "Build Karim's sentence: <b>My name is Karim and I come from Morocco.</b>", w: ["Je", "m'appelle", "Karim", "et", "je", "viens", "du", "Maroc."], exp: "Two pieces of information in one sentence, linked with <span class='fr'>et</span> (and)." },
+      { t: "builder" },
+      { t: "recorder" }
+    ]
+  },
+  /* ===================== STAGE 7: READING ===================== */
+  {
+    id: "s7", part: 2, minutes: 8, title: "Reading: Sofia introduces herself",
+    exam: "There is no reading in the speaking test, but model texts like this one give you ready-made sentences you can reuse when you talk about yourself to the examiner.",
+    blocks: [
+      { t: "teach", html: `
+<p>Read the text. Tap any sentence to hear it. New words: <span class="fr">mon ami</span> = my friend, <span class="fr">aujourd'hui</span> = today, <span class="fr">mais</span> = but, <span class="fr">nous sommes</span> = we are.</p>
+<div class="reading">
+<p><span class="fr">Bonjour ! Je m'appelle Sofia.</span> <span class="fr">Je suis russe, je viens de Russie.</span> <span class="fr">J'ai dix-neuf ans et je suis étudiante.</span></p>
+<p><span class="fr">Mon ami s'appelle Youssef.</span> <span class="fr">Il est tunisien, il vient de Tunisie.</span> <span class="fr">Il a vingt ans et il est ingénieur.</span></p>
+<p><span class="fr">Aujourd'hui, nous sommes fatigués, mais nous sommes très contents !</span></p>
+</div>`},
+      { t: "mc", q: "What is Sofia's nationality?", o: ["Tunisian", "Russian", "French"], a: 1, exp: "<span class='fr'>Je suis russe, je viens de Russie.</span>" },
+      { t: "mc", q: "How old is Sofia?", o: ["9", "19", "20"], a: 1, exp: "<span class='fr'>J'ai dix-neuf ans</span> = 19." },
+      { t: "mc", q: "What does Youssef do?", o: ["He is a student.", "He is an engineer.", "He is a doctor."], a: 1, exp: "<span class='fr'>il est ingénieur</span>." },
+      { t: "mc", q: "Where does Youssef come from?", o: ["Tunisia", "Morocco", "Russia"], a: 0, exp: "<span class='fr'>Il vient de Tunisie.</span>" },
+      { t: "mc", q: "True or false: Today Sofia and Youssef are tired but very happy.", o: ["True", "False"], a: 0, exp: "<span class='fr'>nous sommes fatigués, mais nous sommes très contents</span>: tired but very happy." },
+      { t: "type", q: "Answer in French as Sofia: <span class='fr'>Qu'est-ce que vous faites dans la vie ?</span>", a: ["Je suis étudiante."], alt: ["Je suis étudiante, j'ai dix-neuf ans."], hint: "Sofia is a woman: feminine form", exp: "<span class='fr'>Je suis étudiante.</span> (feminine: Sofia is a woman)" }
+    ]
+  },
+  /* ===================== STAGE 8: FINAL CHALLENGE ===================== */
+  {
+    id: "s8", part: 2, minutes: 12, title: "Final mixed challenge",
+    blocks: [
+      { t: "teach", html: `<p>Everything from today, mixed. No new rules: if you hesitate, use the hint. Your first answer counts for the score.</p>` },
+      { t: "mc", q: "When do you say <span class='fr'>Bonsoir</span>?", o: ["In the morning", "In the evening", "To say goodbye to friends"], a: 1, exp: "<span class='fr'>Bonsoir</span> = good evening, from about 6 pm." },
+      { t: "gaps", q: "Complete Inès's introduction:", text: "Bonjour ! Je ___ Inès, je ___ française et j'___ quinze ans.", a: [["m'appelle"], ["suis"], ["ai"]], hint: "name verb / être / avoir", exp: "<span class='fr'>Je m'appelle Inès, je suis française et j'ai quinze ans.</span> Three different verbs: s'appeler, être, avoir." },
+      { t: "type", q: "Translate: <b>He comes from Canada.</b>", a: ["Il vient du Canada."], hint: "le Canada → du", exp: "<span class='fr'>Il vient du Canada.</span> le Canada is masculine." },
+      { t: "type", q: "Translate: <b>I am 13 years old.</b>", a: ["J'ai treize ans."], alt: ["J'ai 13 ans."], hint: "avoir + number + ans", exp: "<span class='fr'>J'ai treize ans.</span>" },
+      { t: "order", q: "Build: <b>Hello sir, I am Canadian and I am 20 years old.</b>", w: ["Bonjour", "monsieur,", "je", "suis", "canadien", "et", "j'ai", "vingt", "ans."], exp: "être for nationality (<span class='fr'>je suis canadien</span>), avoir for age (<span class='fr'>j'ai vingt ans</span>)." },
+      { t: "order", q: "Build: <b>Her name is Mina and she comes from Lebanon.</b>", w: ["Elle", "s'appelle", "Mina", "et", "elle", "vient", "du", "Liban."], exp: "<span class='fr'>elle s'appelle</span> (her name is), <span class='fr'>du Liban</span> (le Liban, masculine)." },
+      { t: "order", q: "Build: <b>Are you French? No, I am Russian.</b>", w: ["Vous", "êtes", "français ?", "Non,", "je", "suis", "russe."], exp: "<span class='fr'>Vous êtes français ?</span> A question with rising intonation. <span class='fr'>russe</span> is the same for men and women." },
+      { t: "order", q: "Build: <b>I am well, thank you, and you, madam?</b>", w: ["Je", "vais", "bien,", "merci,", "et", "vous,", "madame ?"], exp: "<span class='fr'>Je vais bien, merci, et vous, madame ?</span> The perfect polite answer to <span class='fr'>Comment allez-vous ?</span>" },
+      { t: "mc", q: "<span class='fr'>vingt ans</span> is pronounced…", o: ["van-ahn", "van-tahn", "vingt-ahns"], a: 1, exp: "Liaison: the silent t of vingt wakes up before <span class='fr'>ans</span>." },
+      { t: "gaps", q: "Complete the exam dialogue:", text: "— Quel âge ___-vous ?\n— J'ai dix-huit ans.\n— Vous ___ d'où ?\n— Je viens ___ France.", a: [["avez"], ["venez"], ["de"]], hint: "avoir / venir with vous / feminine country", exp: "<span class='fr'>avez-vous</span> (avoir), <span class='fr'>vous venez</span> (venir), <span class='fr'>de France</span> (la France is feminine)." },
+      { t: "type", q: "Translate: <b>We are tired.</b>", a: ["Nous sommes fatigués."], alt: ["Nous sommes fatiguées."], hint: "nous + être = nous sommes", exp: "<span class='fr'>Nous sommes fatigués.</span> With nous (more than one person), add <b>-s</b>: fatigués (or fatiguées for all women)." },
+      { t: "mc", q: "Find the mistake: <i>Je suis un ingénieur.</i>", o: ["Je suis ingénieur.", "J'ai un ingénieur.", "Je suis une ingénieur."], a: 0, exp: "No article with a job after être: <span class='fr'>Je suis ingénieur.</span>" }
+    ]
+  }
+  ],
+  recorder: {
+    questions: [
+      { q: "Bonjour ! Comment vous appelez-vous ?", en: "Hello! What's your name?", model: "Bonjour madame ! Je m'appelle Karim. Je vais bien, merci." },
+      { q: "Vous venez d'où ?", en: "Where do you come from?", model: "Je suis marocain, je viens du Maroc." },
+      { q: "Quel âge avez-vous ? Et qu'est-ce que vous faites dans la vie ?", en: "How old are you? And what do you do?", model: "J'ai vingt ans. Je suis étudiant." }
+    ],
+    seconds: 30
+  }
+};
+
+
+</script>

@@ -187,7 +187,7 @@ const LESSON = {
   id: "tcf-s1-l01",
   course: "TCF Speaking from Zero – Task 1",
   number: 1,
-  total: 15,
+  total: 100,
   title: "Introduce yourself in French",
   subtitle: "Your first French sounds, greetings, the verb être, your nationality and origin, numbers 0 to 20 and your age",
   canSay: [
@@ -1152,9 +1152,9 @@ function updateProgress(){
 }
 function buildChrome(){
   $("#ctitle").textContent=L.course;
-  $("#lessonLbl").textContent="Lesson "+L.number+" of "+L.total;
+  $("#lessonLbl").textContent="Lesson "+L.number+" progress";
   var segs=$("#segs"); segs.innerHTML="";
-  for(var i=1;i<=L.total;i++){ var s=el("div","seg"); s.title="Lesson "+i+(i===L.number?" (this lesson)":""); s.appendChild(el("i")); segs.appendChild(s); }
+  var s=el("div","seg"); s.title="Questions answered in this lesson"; s.appendChild(el("i")); segs.appendChild(s);
   var nav=$("#nav"); nav.innerHTML="";
   var views=[["intro","Start"]].concat(STAGES.map(function(s){ return [s.id, s.isBreak?"Break":(s.tcf?"":"")+STAGE_NUM[s.id]+". "+short(s.title,s.id)]; })).concat([["results","Results"]]);
   views.forEach(function(v){ var p=el("button","pill",esc(v[1])); p.type="button"; p.dataset.v=v[0]; p.onclick=function(){ go(v[0]); }; nav.appendChild(p); });
@@ -1189,7 +1189,7 @@ function stageNav(v, bottom){
 
 function viewIntro(m){
   var started=answered()>0;
-  m.appendChild(el("div","card",'<div class="kicker">'+esc(L.course)+' · Lesson '+L.number+' of '+L.total+'</div><h1>Lesson '+L.number+': '+esc(L.title)+'</h1><p class="subtitle">'+esc(L.subtitle||"")+'</p>'+
+  m.appendChild(el("div","card",'<div class="kicker">'+esc(L.course)+' · Lesson '+L.number+'</div><h1>Lesson '+L.number+': '+esc(L.title)+'</h1><p class="subtitle">'+esc(L.subtitle||"")+'</p>'+
     '<p>In this first lesson you build the foundation of everything you will say in the exam: how French sounds, how to greet the examiner politely, and how to give the basic facts about yourself in correct, complete sentences. It takes about <b>90 minutes</b>, in two halves of about 45 minutes with a short speaking break in the middle.</p>'));
   m.appendChild(el("div","card",'<h3>What you will be able to say after this lesson</h3><ul class="cansay">'+L.canSay.map(function(x){return "<li>"+x+"</li>";}).join("")+'</ul>'));
   m.appendChild(el("div","card",'<h3>About TCF Speaking, Task 1</h3>'+
@@ -1198,7 +1198,7 @@ function viewIntro(m){
     '<tr><td><b>Task 2: exercice en interaction.</b> You ask the examiner questions to get information in an everyday situation.</td><td>about 5 min 30</td></tr>'+
     '<tr><td><b>Task 3: expression d\'un point de vue.</b> You give and defend your opinion on a topic.</td><td>about 4 min 30</td></tr></table>'+
     '<p>This course prepares you for <b>Task 1</b>. It is the most predictable task, because every question is about you, so it is the best place to secure points. The examiner listens to how clearly you speak (pronunciation), whether your sentences are correct, and whether you answer with complete sentences instead of single words.</p>'));
-  m.appendChild(el("div","card method",'<h3>How this course works</h3><p class="big">This course is 80% core French and 20% TCF exam practice. You learn the basics first, and every lesson ends by using them in a real Task 1 exam situation.</p><div class="split"><div class="a"></div><div class="b"></div></div><div class="legend"><span>80% core French: sounds, words, grammar</span><span>20% TCF Task 1</span></div><p style="margin-bottom:0">By lesson 15 you will be able to do Task 1 with confidence: greet the examiner, talk about yourself, your family, your work, your free time and your plans, in clear full sentences.</p>'));
+  m.appendChild(el("div","card method",'<h3>How this course works</h3><p class="big">This course is 80% core French and 20% TCF exam practice. You learn the basics first, and every lesson ends by using them in a real Task 1 exam situation.</p><div class="split"><div class="a"></div><div class="b"></div></div><div class="legend"><span>80% core French: sounds, words, grammar</span><span>20% TCF Task 1</span></div><p style="margin-bottom:0">By the end of the A1 level you will be able to do Task 1 with confidence: greet the examiner, talk about yourself, your family, your work, your free time and your plans, in clear full sentences.</p>'));
   var plan='<h3>Today\'s plan</h3><table class="plan">', part=0;
   STAGES.forEach(function(s){
     if(s.part && s.part!==part){ part=s.part; plan+='<tr class="part"><td>Part '+part+(part===1?": first 45 minutes":": second 45 minutes")+'</td><td></td></tr>'; }
@@ -1332,7 +1332,7 @@ function viewResults(m){
 }
 function summary(){
   var ok=ITEMS.filter(function(b){return S.ans[b.key]&&S.ans[b.key].ok;}).length;
-  var lines=["LinguaSolo · "+L.course+" · Lesson "+L.number+"/"+L.total+" summary",
+  var lines=["LinguaSolo · "+L.course+" · Lesson "+L.number+" summary",
     "Date: "+new Date().toISOString().slice(0,10)+" · Time spent: "+Math.round(S.elapsed/60)+" min",
     "Score (first attempts): "+ok+"/"+TOTAL+" ("+Math.round(ok/TOTAL*100)+"%) · Answered: "+answered()+"/"+TOTAL, "", "Per stage:"];
   STAGES.forEach(function(st){ if(st.isBreak) return; var sc=stageScore(st); lines.push("  "+STAGE_NUM[st.id]+". "+st.title+": "+sc[0]+"/"+sc[1]); });

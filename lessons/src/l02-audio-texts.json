@@ -1,0 +1,1546 @@
+[
+ {
+  "t": "Vous habitez où ?",
+  "v": "f"
+ },
+ {
+  "t": "Vous parlez quelles langues ?",
+  "v": "f"
+ },
+ {
+  "t": "Vous êtes marié ?",
+  "v": "f"
+ },
+ {
+  "t": "Vous avez des enfants ?",
+  "v": "f"
+ },
+ {
+  "t": "je parle, tu parles, il parle, nous parlons, vous parlez, ils parlent",
+  "v": "f"
+ },
+ {
+  "t": "nous avons, vous avez, ils ont",
+  "v": "f"
+ },
+ {
+  "t": "ils sont",
+  "v": "f"
+ },
+ {
+  "t": "ils ont",
+  "v": "f"
+ },
+ {
+  "t": "J'habite à …",
+  "v": "f"
+ },
+ {
+  "t": "Je parle …",
+  "v": "f"
+ },
+ {
+  "t": "J'habite à Montréal, au Canada.",
+  "v": "f"
+ },
+ {
+  "t": "Je parle arabe, anglais et un peu français.",
+  "v": "f"
+ },
+ {
+  "t": "Je travaille dans un hôpital.",
+  "v": "f"
+ },
+ {
+  "t": "J'étudie le français.",
+  "v": "f"
+ },
+ {
+  "t": "J'ai deux frères et une sœur.",
+  "v": "f"
+ },
+ {
+  "t": "Ma femme s'appelle Lina.",
+  "v": "f"
+ },
+ {
+  "t": "Je n'ai pas d'enfants.",
+  "v": "f"
+ },
+ {
+  "t": "Je ne parle pas russe.",
+  "v": "f"
+ },
+ {
+  "t": "J'aime le sport et la musique.",
+  "v": "f"
+ },
+ {
+  "t": "ils parlent",
+  "v": "f"
+ },
+ {
+  "t": "je parle",
+  "v": "f"
+ },
+ {
+  "t": "tu parles",
+  "v": "f"
+ },
+ {
+  "t": "il parle",
+  "v": "f"
+ },
+ {
+  "t": "nous parlons",
+  "v": "f"
+ },
+ {
+  "t": "vous parlez",
+  "v": "f"
+ },
+ {
+  "t": "parler",
+  "v": "f"
+ },
+ {
+  "t": "souvent",
+  "v": "f"
+ },
+ {
+  "t": "comment",
+  "v": "f"
+ },
+ {
+  "t": "étudiant",
+  "v": "f"
+ },
+ {
+  "t": "marié",
+  "v": "f"
+ },
+ {
+  "t": "frère",
+  "v": "f"
+ },
+ {
+  "t": "mère",
+  "v": "f"
+ },
+ {
+  "t": "père",
+  "v": "f"
+ },
+ {
+  "t": "être",
+  "v": "f"
+ },
+ {
+  "t": "je",
+  "v": "f"
+ },
+ {
+  "t": "le",
+  "v": "f"
+ },
+ {
+  "t": "de",
+  "v": "f"
+ },
+ {
+  "t": "les",
+  "v": "f"
+ },
+ {
+  "t": "le frère",
+  "v": "f"
+ },
+ {
+  "t": "les frères",
+  "v": "f"
+ },
+ {
+  "t": "nous habitons",
+  "v": "f"
+ },
+ {
+  "t": "vous avez",
+  "v": "f"
+ },
+ {
+  "t": "elles aiment",
+  "v": "f"
+ },
+ {
+  "t": "Ils ont deux enfants.",
+  "v": "f"
+ },
+ {
+  "t": "Ils sont mariés.",
+  "v": "f"
+ },
+ {
+  "t": "étudier",
+  "v": "f"
+ },
+ {
+  "t": "nous travaillons",
+  "v": "f"
+ },
+ {
+  "t": "j'habite",
+  "v": "f"
+ },
+ {
+  "t": "je travaille",
+  "v": "f"
+ },
+ {
+  "t": "je suis",
+  "v": "f"
+ },
+ {
+  "t": "tu habites",
+  "v": "f"
+ },
+ {
+  "t": "elle parle",
+  "v": "f"
+ },
+ {
+  "t": "il habite",
+  "v": "f"
+ },
+ {
+  "t": "vous habitez",
+  "v": "f"
+ },
+ {
+  "t": "elles habitent",
+  "v": "f"
+ },
+ {
+  "t": "habiter",
+  "v": "f"
+ },
+ {
+  "t": "travailler",
+  "v": "f"
+ },
+ {
+  "t": "aimer",
+  "v": "f"
+ },
+ {
+  "t": "adorer",
+  "v": "f"
+ },
+ {
+  "t": "détester",
+  "v": "f"
+ },
+ {
+  "t": "regarder",
+  "v": "f"
+ },
+ {
+  "t": "écouter",
+  "v": "f"
+ },
+ {
+  "t": "chercher",
+  "v": "f"
+ },
+ {
+  "t": "j'aime",
+  "v": "f"
+ },
+ {
+  "t": "j'étudie",
+  "v": "f"
+ },
+ {
+  "t": "j'écoute",
+  "v": "f"
+ },
+ {
+  "t": "j'adore",
+  "v": "f"
+ },
+ {
+  "t": "on habite à Montréal",
+  "v": "f"
+ },
+ {
+  "t": "nous habitons à Montréal",
+  "v": "f"
+ },
+ {
+  "t": "J'aime le sport.",
+  "v": "f"
+ },
+ {
+  "t": "J'adore la musique.",
+  "v": "f"
+ },
+ {
+  "t": "Je déteste l'hiver.",
+  "v": "f"
+ },
+ {
+  "t": "Vous habitez à Montréal ?",
+  "v": "f"
+ },
+ {
+  "t": "Tu parles anglais ?",
+  "v": "f"
+ },
+ {
+  "t": "J'habite",
+  "v": "f"
+ },
+ {
+  "t": "Je travaille.",
+  "v": "f"
+ },
+ {
+  "t": "ils travaillent",
+  "v": "f"
+ },
+ {
+  "t": "Vous parlez français ?",
+  "v": "f"
+ },
+ {
+  "t": "Ils aiment le café.",
+  "v": "f"
+ },
+ {
+  "t": "On parle français.",
+  "v": "f"
+ },
+ {
+  "t": "J'habite à Lyon et je travaille dans une banque.",
+  "v": "f"
+ },
+ {
+  "t": "Tu parles anglais ? Oui, et j'étudie le français.",
+  "v": "f"
+ },
+ {
+  "t": "— Tu parles anglais ? — Oui, et j'étudie le français.",
+  "v": "f"
+ },
+ {
+  "t": "Nous habitons à Ottawa et vous habitez à Québec.",
+  "v": "f"
+ },
+ {
+  "t": "Elle étudie le français et elle adore la musique.",
+  "v": "f"
+ },
+ {
+  "t": "J'habite à Montréal.",
+  "v": "f"
+ },
+ {
+  "t": "Moi, j'habite à Montréal.",
+  "v": "f"
+ },
+ {
+  "t": "Nous parlons français.",
+  "v": "f"
+ },
+ {
+  "t": "Ils travaillent à Paris.",
+  "v": "f"
+ },
+ {
+  "t": "Vous parlez anglais ?",
+  "v": "f"
+ },
+ {
+  "t": "Parlez-vous anglais ?",
+  "v": "f"
+ },
+ {
+  "t": "Est-ce que vous parlez anglais ?",
+  "v": "f"
+ },
+ {
+  "t": "J'étudie le français et j'adore la musique.",
+  "v": "f"
+ },
+ {
+  "t": "Nous habitons à Québec et nous parlons français.",
+  "v": "f"
+ },
+ {
+  "t": "Tu travailles dans un hôpital ?",
+  "v": "f"
+ },
+ {
+  "t": "dans",
+  "v": "f"
+ },
+ {
+  "t": "Oui, j'ai deux enfants.",
+  "v": "f"
+ },
+ {
+  "t": "J'ai un frère.",
+  "v": "f"
+ },
+ {
+  "t": "j'ai vingt ans",
+  "v": "f"
+ },
+ {
+  "t": "j'ai",
+  "v": "f"
+ },
+ {
+  "t": "tu as",
+  "v": "f"
+ },
+ {
+  "t": "il a / elle a / on a",
+  "v": "f"
+ },
+ {
+  "t": "nous avons",
+  "v": "f"
+ },
+ {
+  "t": "ils ont / elles ont",
+  "v": "f"
+ },
+ {
+  "t": "un frère",
+  "v": "f"
+ },
+ {
+  "t": "une sœur",
+  "v": "f"
+ },
+ {
+  "t": "des enfants",
+  "v": "f"
+ },
+ {
+  "t": "la sœur",
+  "v": "f"
+ },
+ {
+  "t": "les enfants",
+  "v": "f"
+ },
+ {
+  "t": "J'ai des amis à Paris.",
+  "v": "f"
+ },
+ {
+  "t": "un frère, deux frères",
+  "v": "f"
+ },
+ {
+  "t": "un enfant",
+  "v": "f"
+ },
+ {
+  "t": "un ami / une amie",
+  "v": "f"
+ },
+ {
+  "t": "un appartement",
+  "v": "f"
+ },
+ {
+  "t": "une maison",
+  "v": "f"
+ },
+ {
+  "t": "une voiture",
+  "v": "f"
+ },
+ {
+  "t": "un chat",
+  "v": "f"
+ },
+ {
+  "t": "un chien",
+  "v": "f"
+ },
+ {
+  "t": "un travail",
+  "v": "f"
+ },
+ {
+  "t": "une entreprise",
+  "v": "f"
+ },
+ {
+  "t": "un hôpital",
+  "v": "f"
+ },
+ {
+  "t": "une école",
+  "v": "f"
+ },
+ {
+  "t": "J'ai des amis.",
+  "v": "f"
+ },
+ {
+  "t": "J'ai trente ans.",
+  "v": "f"
+ },
+ {
+  "t": "tu es",
+  "v": "f"
+ },
+ {
+  "t": "J'ai des amis à Toronto.",
+  "v": "f"
+ },
+ {
+  "t": "J'ai un frère et il a deux enfants.",
+  "v": "f"
+ },
+ {
+  "t": "Vous avez des enfants ? Oui, nous avons une fille.",
+  "v": "f"
+ },
+ {
+  "t": "— Vous avez des enfants ? — Oui, nous avons une fille.",
+  "v": "f"
+ },
+ {
+  "t": "Elle a un chat et des chiens.",
+  "v": "f"
+ },
+ {
+  "t": "Ils sont mariés et ils ont une maison à Laval.",
+  "v": "f"
+ },
+ {
+  "t": "J'ai une sœur.",
+  "v": "f"
+ },
+ {
+  "t": "J'ai une soeur.",
+  "v": "f"
+ },
+ {
+  "t": "Elle a deux frères.",
+  "v": "f"
+ },
+ {
+  "t": "Avez-vous des enfants ?",
+  "v": "f"
+ },
+ {
+  "t": "Est-ce que vous avez des enfants ?",
+  "v": "f"
+ },
+ {
+  "t": "Nous avons une maison et une voiture.",
+  "v": "f"
+ },
+ {
+  "t": "ils sont mariés",
+  "v": "f"
+ },
+ {
+  "t": "ils ont un fils",
+  "v": "f"
+ },
+ {
+  "t": "Ils sont mariés et ils ont un fils.",
+  "v": "f"
+ },
+ {
+  "t": "Parlez-moi de votre famille.",
+  "v": "f"
+ },
+ {
+  "t": "ma femme",
+  "v": "f"
+ },
+ {
+  "t": "mes parents",
+  "v": "f"
+ },
+ {
+  "t": "Je n'ai pas d'enfants",
+  "v": "f"
+ },
+ {
+  "t": "le père",
+  "v": "f"
+ },
+ {
+  "t": "la mère",
+  "v": "f"
+ },
+ {
+  "t": "les parents",
+  "v": "f"
+ },
+ {
+  "t": "le fils",
+  "v": "f"
+ },
+ {
+  "t": "la fille",
+  "v": "f"
+ },
+ {
+  "t": "le mari",
+  "v": "f"
+ },
+ {
+  "t": "la femme",
+  "v": "f"
+ },
+ {
+  "t": "le grand-père",
+  "v": "f"
+ },
+ {
+  "t": "la grand-mère",
+  "v": "f"
+ },
+ {
+  "t": "l'oncle",
+  "v": "f"
+ },
+ {
+  "t": "la tante",
+  "v": "f"
+ },
+ {
+  "t": "le cousin",
+  "v": "f"
+ },
+ {
+  "t": "la cousine",
+  "v": "f"
+ },
+ {
+  "t": "marié / mariée",
+  "v": "f"
+ },
+ {
+  "t": "célibataire",
+  "v": "f"
+ },
+ {
+  "t": "divorcé / divorcée",
+  "v": "f"
+ },
+ {
+  "t": "fils",
+  "v": "f"
+ },
+ {
+  "t": "femme",
+  "v": "f"
+ },
+ {
+  "t": "fille",
+  "v": "f"
+ },
+ {
+  "t": "mon frère",
+  "v": "f"
+ },
+ {
+  "t": "ma sœur",
+  "v": "f"
+ },
+ {
+  "t": "ton frère",
+  "v": "f"
+ },
+ {
+  "t": "ta sœur",
+  "v": "f"
+ },
+ {
+  "t": "tes parents",
+  "v": "f"
+ },
+ {
+  "t": "son frère",
+  "v": "f"
+ },
+ {
+  "t": "sa sœur",
+  "v": "f"
+ },
+ {
+  "t": "ses parents",
+  "v": "f"
+ },
+ {
+  "t": "votre frère, votre sœur",
+  "v": "f"
+ },
+ {
+  "t": "vos parents",
+  "v": "f"
+ },
+ {
+  "t": "notre frère, notre sœur",
+  "v": "f"
+ },
+ {
+  "t": "nos parents",
+  "v": "f"
+ },
+ {
+  "t": "son mari",
+  "v": "f"
+ },
+ {
+  "t": "sa femme",
+  "v": "f"
+ },
+ {
+  "t": "mon amie",
+  "v": "f"
+ },
+ {
+  "t": "ton école",
+  "v": "f"
+ },
+ {
+  "t": "Je parle russe.",
+  "v": "f"
+ },
+ {
+  "t": "Je n'habite pas à Paris.",
+  "v": "f"
+ },
+ {
+  "t": "Je ne suis pas marié.",
+  "v": "f"
+ },
+ {
+  "t": "Je n'ai pas de frère.",
+  "v": "f"
+ },
+ {
+  "t": "J'ai une voiture.",
+  "v": "f"
+ },
+ {
+  "t": "Je n'ai pas de voiture.",
+  "v": "f"
+ },
+ {
+  "t": "J'ai des enfants.",
+  "v": "f"
+ },
+ {
+  "t": "Je ne parle pas.",
+  "v": "f"
+ },
+ {
+  "t": "ma mère",
+  "v": "f"
+ },
+ {
+  "t": "Parlez-moi de…",
+  "v": "f"
+ },
+ {
+  "t": "Je parle chinois",
+  "v": "f"
+ },
+ {
+  "t": "Je ne parle pas chinois.",
+  "v": "f"
+ },
+ {
+  "t": "Je suis célibataire.",
+  "v": "f"
+ },
+ {
+  "t": "Mon père s'appelle Ali et ma mère s'appelle Samira.",
+  "v": "f"
+ },
+ {
+  "t": "Ton frère et tes sœurs habitent à Toronto ?",
+  "v": "f"
+ },
+ {
+  "t": "Elle n'a pas de voiture.",
+  "v": "f"
+ },
+ {
+  "t": "Je n'ai pas d'enfant.",
+  "v": "f"
+ },
+ {
+  "t": "Moi, je n'ai pas d'enfants.",
+  "v": "f"
+ },
+ {
+  "t": "Ma femme ne parle pas anglais.",
+  "v": "f"
+ },
+ {
+  "t": "Son mari est canadien.",
+  "v": "f"
+ },
+ {
+  "t": "Mes parents habitent à Rabat.",
+  "v": "f"
+ },
+ {
+  "t": "Je ne suis pas marié et je n'ai pas d'enfants.",
+  "v": "f"
+ },
+ {
+  "t": "au Canada",
+  "v": "f"
+ },
+ {
+  "t": "en France",
+  "v": "f"
+ },
+ {
+  "t": "aux États-Unis",
+  "v": "f"
+ },
+ {
+  "t": "J'habite à Toronto.",
+  "v": "f"
+ },
+ {
+  "t": "Elle travaille à Paris.",
+  "v": "f"
+ },
+ {
+  "t": "en Algérie",
+  "v": "f"
+ },
+ {
+  "t": "en Tunisie",
+  "v": "f"
+ },
+ {
+  "t": "en Inde",
+  "v": "f"
+ },
+ {
+  "t": "en Russie",
+  "v": "f"
+ },
+ {
+  "t": "en Chine",
+  "v": "f"
+ },
+ {
+  "t": "en Iran",
+  "v": "f"
+ },
+ {
+  "t": "en Ontario",
+  "v": "f"
+ },
+ {
+  "t": "au Maroc",
+  "v": "f"
+ },
+ {
+  "t": "au Liban",
+  "v": "f"
+ },
+ {
+  "t": "au Sénégal",
+  "v": "f"
+ },
+ {
+  "t": "au Mexique",
+  "v": "f"
+ },
+ {
+  "t": "au Québec",
+  "v": "f"
+ },
+ {
+  "t": "aux Philippines",
+  "v": "f"
+ },
+ {
+  "t": "au Manitoba",
+  "v": "f"
+ },
+ {
+  "t": "en Alberta",
+  "v": "f"
+ },
+ {
+  "t": "en Colombie-Britannique",
+  "v": "f"
+ },
+ {
+  "t": "en Nouvelle-Écosse",
+  "v": "f"
+ },
+ {
+  "t": "Je viens du Maroc.",
+  "v": "f"
+ },
+ {
+  "t": "J'habite au Maroc.",
+  "v": "f"
+ },
+ {
+  "t": "Je viens de France.",
+  "v": "f"
+ },
+ {
+  "t": "J'habite en France.",
+  "v": "f"
+ },
+ {
+  "t": "Je viens d'Iran.",
+  "v": "f"
+ },
+ {
+  "t": "J'habite en Iran.",
+  "v": "f"
+ },
+ {
+  "t": "Je viens des États-Unis.",
+  "v": "f"
+ },
+ {
+  "t": "J'habite aux États-Unis.",
+  "v": "f"
+ },
+ {
+  "t": "J'habite à Calgary, en Alberta.",
+  "v": "f"
+ },
+ {
+  "t": "J'habite à Casablanca, au Maroc.",
+  "v": "f"
+ },
+ {
+  "t": "le français",
+  "v": "f"
+ },
+ {
+  "t": "l'anglais",
+  "v": "f"
+ },
+ {
+  "t": "l'arabe",
+  "v": "f"
+ },
+ {
+  "t": "l'espagnol",
+  "v": "f"
+ },
+ {
+  "t": "le russe",
+  "v": "f"
+ },
+ {
+  "t": "le chinois",
+  "v": "f"
+ },
+ {
+  "t": "le persan",
+  "v": "f"
+ },
+ {
+  "t": "l'ourdou",
+  "v": "f"
+ },
+ {
+  "t": "le portugais",
+  "v": "f"
+ },
+ {
+  "t": "le turc",
+  "v": "f"
+ },
+ {
+  "t": "Je parle anglais.",
+  "v": "f"
+ },
+ {
+  "t": "J'aime l'espagnol.",
+  "v": "f"
+ },
+ {
+  "t": "Je parle bien anglais.",
+  "v": "f"
+ },
+ {
+  "t": "Je parle un peu français.",
+  "v": "f"
+ },
+ {
+  "t": "Ma langue maternelle est l'arabe.",
+  "v": "f"
+ },
+ {
+  "t": "J'habite au Canada.",
+  "v": "f"
+ },
+ {
+  "t": "à Québec",
+  "v": "f"
+ },
+ {
+  "t": "Je viens du Maroc, mais j'habite au Canada, à Montréal.",
+  "v": "f"
+ },
+ {
+  "t": "Elle vient d'Inde et elle habite en Alberta.",
+  "v": "f"
+ },
+ {
+  "t": "Elle vient d' Inde et elle habite en Alberta.",
+  "v": "f"
+ },
+ {
+  "t": "J'habite à Montréal, au Québec.",
+  "v": "f"
+ },
+ {
+  "t": "Ils parlent espagnol et un peu français.",
+  "v": "f"
+ },
+ {
+  "t": "Elles parlent espagnol et un peu français.",
+  "v": "f"
+ },
+ {
+  "t": "Ils parlent espagnol et un peu le français.",
+  "v": "f"
+ },
+ {
+  "t": "Nous habitons aux États-Unis.",
+  "v": "f"
+ },
+ {
+  "t": "On habite aux États-Unis.",
+  "v": "f"
+ },
+ {
+  "t": "Nous habitons aux Etats-Unis.",
+  "v": "f"
+ },
+ {
+  "t": "Ma langue maternelle est le russe, mais je parle bien anglais.",
+  "v": "f"
+ },
+ {
+  "t": "nouveau",
+  "v": "f"
+ },
+ {
+  "t": "bienvenue",
+  "v": "f"
+ },
+ {
+  "t": "Bonjour monsieur. Vous êtes nouveau ?",
+  "v": "f"
+ },
+ {
+  "t": "Oui, bonjour madame. Je m'appelle Omar Benali.",
+  "v": "m"
+ },
+ {
+  "t": "Enchantée. Vous venez d'où, monsieur Benali ?",
+  "v": "f"
+ },
+ {
+  "t": "Je viens d'Algérie, mais j'habite au Canada, à Laval.",
+  "v": "m"
+ },
+ {
+  "t": "Je parle arabe, français et un peu anglais. Ma langue maternelle est l'arabe.",
+  "v": "m"
+ },
+ {
+  "t": "Oui, je suis marié. Ma femme s'appelle Lina. Elle est infirmière, elle travaille dans un hôpital.",
+  "v": "m"
+ },
+ {
+  "t": "Oui, nous avons deux enfants, un fils et une fille. Mon fils a six ans et ma fille a trois ans.",
+  "v": "m"
+ },
+ {
+  "t": "Et vous, vous travaillez ?",
+  "v": "f"
+ },
+ {
+  "t": "Non, je ne travaille pas. J'étudie le français pour le TCF.",
+  "v": "m"
+ },
+ {
+  "t": "Très bien. Bienvenue, monsieur Benali !",
+  "v": "f"
+ },
+ {
+  "t": "Je viens d'Algérie.",
+  "v": "f"
+ },
+ {
+  "t": "J'habite au Canada, à Laval.",
+  "v": "f"
+ },
+ {
+  "t": "… et un peu anglais.",
+  "v": "f"
+ },
+ {
+  "t": "Elle est infirmière, elle travaille dans un hôpital.",
+  "v": "f"
+ },
+ {
+  "t": "Nous avons deux enfants, un fils et une fille.",
+  "v": "f"
+ },
+ {
+  "t": "Mon fils a six ans",
+  "v": "f"
+ },
+ {
+  "t": "ma fille a trois ans",
+  "v": "f"
+ },
+ {
+  "t": "J'étudie le français pour le TCF.",
+  "v": "f"
+ },
+ {
+  "t": "Je ne travaille pas.",
+  "v": "f"
+ },
+ {
+  "t": "Nous avons deux enfants.",
+  "v": "f"
+ },
+ {
+  "t": "Nous avons 2 enfants.",
+  "v": "f"
+ },
+ {
+  "t": "J'habite à Laval, et je travaille à Montréal.",
+  "v": "f"
+ },
+ {
+  "t": "et",
+  "v": "f"
+ },
+ {
+  "t": "mais",
+  "v": "f"
+ },
+ {
+  "t": "J'habite à … , au / en …",
+  "v": "f"
+ },
+ {
+  "t": "Vous êtes marié ? / mariée ?",
+  "v": "f"
+ },
+ {
+  "t": "Oui, je suis marié. / Non, je suis célibataire.",
+  "v": "f"
+ },
+ {
+  "t": "Oui, j'ai … / Non, je n'ai pas d'enfants.",
+  "v": "f"
+ },
+ {
+  "t": "Ma famille …, mon père …, ma mère …",
+  "v": "f"
+ },
+ {
+  "t": "Vous travaillez ?",
+  "v": "f"
+ },
+ {
+  "t": "Oui, je travaille dans … / Non, j'étudie …",
+  "v": "f"
+ },
+ {
+  "t": "Qu'est-ce que vous aimez ?",
+  "v": "f"
+ },
+ {
+  "t": "J'aime le / la / les …",
+  "v": "f"
+ },
+ {
+  "t": "J'habite à Laval, au Québec, mais je travaille à Montréal. Je parle arabe et anglais, et j'étudie le français. Je suis mariée. Mon mari s'appelle Youssef, il est ingénieur. Nous avons une fille, elle a quatre ans. Mes parents n'habitent pas au Canada, ils habitent au Maroc. J'aime la musique et le sport.",
+  "v": "f"
+ },
+ {
+  "t": "Non, je n'ai pas d'enfants, mais j'ai deux frères.",
+  "v": "f"
+ },
+ {
+  "t": "Vous êtes mariée ?",
+  "v": "f"
+ },
+ {
+  "t": "mon mari",
+  "v": "f"
+ },
+ {
+  "t": "J'habite à Laval, au Canada.",
+  "v": "f"
+ },
+ {
+  "t": "J'habite à Laval.",
+  "v": "f"
+ },
+ {
+  "t": "J'habite à Laval, au Québec.",
+  "v": "f"
+ },
+ {
+  "t": "Oui, nous avons deux enfants, un fils et une fille.",
+  "v": "f"
+ },
+ {
+  "t": "Oui, nous avons deux enfants.",
+  "v": "f"
+ },
+ {
+  "t": "Oui, j'ai deux enfants, un fils et une fille.",
+  "v": "f"
+ },
+ {
+  "t": "J'habite à Laval, mais je travaille à Montréal.",
+  "v": "f"
+ },
+ {
+  "t": "Mes parents n'habitent pas au Canada, ils habitent au Maroc.",
+  "v": "f"
+ },
+ {
+  "t": "à tous",
+  "v": "f"
+ },
+ {
+  "t": "une grande entreprise",
+  "v": "f"
+ },
+ {
+  "t": "pour le moment",
+  "v": "f"
+ },
+ {
+  "t": "difficile",
+  "v": "f"
+ },
+ {
+  "t": "nouveaux",
+  "v": "f"
+ },
+ {
+  "t": "aussi",
+  "v": "f"
+ },
+ {
+  "t": "Bonjour à tous !",
+  "v": "f"
+ },
+ {
+  "t": "Je m'appelle Daniela, je suis colombienne.",
+  "v": "f"
+ },
+ {
+  "t": "J'habite à Montréal avec ma famille.",
+  "v": "f"
+ },
+ {
+  "t": "Mon mari, Andrés, est ingénieur.",
+  "v": "f"
+ },
+ {
+  "t": "Il travaille dans une grande entreprise.",
+  "v": "f"
+ },
+ {
+  "t": "Nous avons une fille, Sofia.",
+  "v": "f"
+ },
+ {
+  "t": "Elle a huit ans et elle adore l'école.",
+  "v": "f"
+ },
+ {
+  "t": "Moi, je ne travaille pas pour le moment : j'étudie le français.",
+  "v": "f"
+ },
+ {
+  "t": "Je parle espagnol et anglais, mais le français, c'est difficile !",
+  "v": "f"
+ },
+ {
+  "t": "Mes parents habitent en Colombie, à Bogota.",
+  "v": "f"
+ },
+ {
+  "t": "Ils ne parlent pas français.",
+  "v": "f"
+ },
+ {
+  "t": "Et vous ? Vous êtes aussi nouveaux à Montréal ?",
+  "v": "f"
+ },
+ {
+  "t": "Je suis colombienne.",
+  "v": "f"
+ },
+ {
+  "t": "Mon mari, Andrés, est ingénieur. Il travaille dans une grande entreprise.",
+  "v": "f"
+ },
+ {
+  "t": "Je ne travaille pas pour le moment : j'étudie le français.",
+  "v": "f"
+ },
+ {
+  "t": "Oui, nous avons une fille, Sofia. Elle a huit ans.",
+  "v": "f"
+ },
+ {
+  "t": "Oui, nous avons une fille.",
+  "v": "f"
+ },
+ {
+  "t": "Oui, j'ai une fille.",
+  "v": "f"
+ },
+ {
+  "t": "Oui, nous avons une fille, Sofia.",
+  "v": "f"
+ },
+ {
+  "t": "Oui, j'ai une fille, Sofia.",
+  "v": "f"
+ },
+ {
+  "t": "Oui, une fille.",
+  "v": "f"
+ },
+ {
+  "t": "Elles ___ deux enfants.",
+  "v": "f"
+ },
+ {
+  "t": "Elles ont deux enfants.",
+  "v": "f"
+ },
+ {
+  "t": "sa mère",
+  "v": "f"
+ },
+ {
+  "t": "Je parle français, mais mon mari ne parle pas français.",
+  "v": "f"
+ },
+ {
+  "t": "Je parle (parler) français, mais mon mari ne parle (parler) pas français.",
+  "v": "f"
+ },
+ {
+  "t": "Je suis ingénieur et j'ai trente ans.",
+  "v": "f"
+ },
+ {
+  "t": "Ma sœur habite en France.",
+  "v": "f"
+ },
+ {
+  "t": "Ma soeur habite en France.",
+  "v": "f"
+ },
+ {
+  "t": "Nous n'avons pas de voiture.",
+  "v": "f"
+ },
+ {
+  "t": "On n'a pas de voiture.",
+  "v": "f"
+ },
+ {
+  "t": "Tu aimes le sport ?",
+  "v": "f"
+ },
+ {
+  "t": "Est-ce que tu aimes le sport ?",
+  "v": "f"
+ },
+ {
+  "t": "Aimes-tu le sport ?",
+  "v": "f"
+ },
+ {
+  "t": "du Liban",
+  "v": "f"
+ },
+ {
+  "t": "Je viens du Liban et j'habite au Canada.",
+  "v": "f"
+ },
+ {
+  "t": "Vos enfants parlent français ?",
+  "v": "f"
+ },
+ {
+  "t": "Je travaille dans une banque.",
+  "v": "f"
+ },
+ {
+  "t": "Je n'ai pas de frères.",
+  "v": "f"
+ },
+ {
+  "t": "Mes parents habitent à Tunis et ils parlent arabe et français.",
+  "v": "f"
+ },
+ {
+  "t": "Mes parents habitent (habiter) à Tunis et ils parlent (parler) arabe et français.",
+  "v": "f"
+ },
+ {
+  "t": "Vous travaillez où ? Nous travaillons à Gatineau.",
+  "v": "f"
+ },
+ {
+  "t": "Vous travaillez (travailler) où ? Nous travaillons (travailler) à Gatineau.",
+  "v": "f"
+ },
+ {
+  "t": "Tu as des frères ? Moi, j'ai une sœur.",
+  "v": "f"
+ },
+ {
+  "t": "ma grand-mère",
+  "v": "f"
+ },
+ {
+  "t": "mon école",
+  "v": "f"
+ },
+ {
+  "t": "Il a un chien.",
+  "v": "f"
+ },
+ {
+  "t": "Il n'a pas de chien.",
+  "v": "f"
+ },
+ {
+  "t": "Mon frère est célibataire.",
+  "v": "f"
+ },
+ {
+  "t": "Ses parents habitent en Chine.",
+  "v": "f"
+ },
+ {
+  "t": "Je ne parle pas le russe.",
+  "v": "f"
+ },
+ {
+  "t": "Elles adorent la musique.",
+  "v": "f"
+ },
+ {
+  "t": "Elles aiment la musique.",
+  "v": "f"
+ },
+ {
+  "t": "Elles aiment beaucoup la musique.",
+  "v": "f"
+ },
+ {
+  "t": "Mon mari travaille dans une école et je travaille dans un hôpital.",
+  "v": "f"
+ },
+ {
+  "t": "Vous avez des frères et sœurs ?",
+  "v": "f"
+ },
+ {
+  "t": "Elles ont une maison.",
+  "v": "f"
+ },
+ {
+  "t": "Je m'appelle Amina. J'habite à Ottawa, en Ontario, mais je viens du Maroc. Je parle arabe, anglais et un peu français. Je suis mariée. Mon mari s'appelle Karim, il est informaticien. Nous n'avons pas d'enfants. Mes parents habitent au Maroc, à Rabat. Mon père est professeur et ma mère ne travaille pas. J'ai un frère, il étudie à Montréal. J'aime ma famille !",
+  "v": "f"
+ },
+ {
+  "t": "J'ai vingt-cinq ans.",
+  "v": "f"
+ },
+ {
+  "t": "Je viens ___ Tunisie.",
+  "v": "f"
+ },
+ {
+  "t": "de Tunisie",
+  "v": "f"
+ },
+ {
+  "t": "algérienne",
+  "v": "f"
+ },
+ {
+  "t": "Bonjour madame, je m'appelle Sami et je suis étudiant.",
+  "v": "f"
+ },
+ {
+  "t": "Comment allez-vous ?",
+  "v": "f"
+ },
+ {
+  "t": "Vous allez bien ?",
+  "v": "f"
+ },
+ {
+  "t": "J'habite à Laval, au Québec, mais je travaille à Montréal.",
+  "v": "f"
+ },
+ {
+  "t": "Je parle arabe et anglais, et j'étudie le français.",
+  "v": "f"
+ },
+ {
+  "t": "Je suis mariée. Mon mari s'appelle Youssef, il est ingénieur. Nous avons une fille, elle a quatre ans. Mes parents habitent au Maroc.",
+  "v": "f"
+ },
+ {
+  "t": "Je suis marié et nous avons deux enfants, un fils et une fille. Ma femme s'appelle Lina, elle est infirmière. J'ai aussi deux sœurs. Elles habitent en Algérie.",
+  "v": "f"
+ },
+ {
+  "t": "Vous habitez où ? Vous aimez votre ville ?",
+  "v": "f"
+ },
+ {
+  "t": "J'habite à Toronto, en Ontario. J'aime la ville, mais je déteste l'hiver !",
+  "v": "f"
+ },
+ {
+  "t": "Bravo ! On continue.",
+  "v": "f"
+ }
+]
