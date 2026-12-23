@@ -1465,7 +1465,7 @@ function viewIntro(m){
   var plan='<h3>Le plan de la leçon</h3><table class="plan">', part=0;
   STAGES.forEach(function(s){
     if(s.part && s.part!==part){ part=s.part; plan+='<tr class="part"><td>'+(part===1?"Partie 1 : 45 premières minutes":part===2?"Partie 2 : 45 dernières minutes":"Après la leçon")+'</td><td></td></tr>'; }
-    if(s.isBreak) plan+='<tr><td>'+esc(s.title)+'</td><td>3 min</td></tr>';
+    if(s.isBreak) plan+='<tr><td>'+esc(s.title)+'</td><td>~5 min</td></tr>';
     else plan+='<tr><td>'+(s.homework?"":STAGE_NUM[s.id]+'. ')+esc(s.title)+'</td><td>~'+s.minutes+' min</td></tr>';
   });
   m.appendChild(el("div","card",plan+'</table>'));
@@ -1511,6 +1511,13 @@ function confirmInline(btn,left){
   return false;
 }
 function viewBreak(m, st){
+  if(L.recorders && L.recorders["break"]){
+    m.appendChild(el("div","card",'<div class="kicker">Mi-temps</div><h2>'+esc(st.title)+'</h2>'+(L.breakHtml||"")));
+    m.appendChild(renderRecorder("break"));
+    var bb=el("div","btns"), nb=el("button","btn red","Partie 2 &rarr;"); nb.type="button"; bb.appendChild(nb); m.appendChild(bb);
+    nb.onclick=function(){ S.breakDone=true; save(); go(nextOf(st.id)); };
+    return;
+  }
   var c=el("div","card",'<div class="kicker">Mi-temps</div><h2>Pause orale : 3 minutes</h2>'+(L.breakHtml||"")+'<div class="bigtimer" id="bt">03:00</div>');
   m.appendChild(c);
   var b=el("div","btns"); var s=el("button","btn","Lancer le chrono (3 min)"); s.type="button";

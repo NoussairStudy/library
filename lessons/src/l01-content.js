@@ -46,7 +46,7 @@ const LESSON = {
     "<tr><td><b>Speaking</b> (expression orale), with an examiner who plays a role. Section A: ask questions to <b>obtain information</b>. Section B: argue to <b>convince</b> someone.</td><td>15 min (5 + 10)</td></tr></table>" +
     "<p>Today's French prepares you for <b>Section A</b>: greeting the examiner politely and asking simple questions with <b>vous</b>. You also learn to answer the same questions, which you need in every conversation.</p>"
   },
-  breakHtml: "<div class='info'>Great work: the first half is done! Stand up, drink some water, and use these 3 minutes to <b>speak</b>. Say everything out loud, not in your head.</div><ol><li>Say 3 times, a bit faster each time: <span class='fr'>Bonjour madame ! Je m'appelle …</span> (your name).</li><li>Ask and answer: <span class='fr'>Comment allez-vous ? Je vais bien, merci. Et vous ?</span></li><li>Say who you are, with être: <span class='fr'>Je suis étudiant.</span> / <span class='fr'>Je suis étudiante.</span> Then say it in the negative: <span class='fr'>Je ne suis pas étudiant.</span></li><li>Exaggerate the French sounds: <span class='fr'>bonjour</span>, <span class='fr'>vous êtes</span>, <span class='fr'>très bien</span>.</li></ol>",
+  breakHtml: "<div class='info'>Half-time check. Everything you learned in Part 1 (greetings, your name, être, questions and ne … pas) is exactly what the examiner uses in the first minute of the exam. Answer 4 real questions about <b>you</b>: record, listen to yourself, compare with the model, then <b>record a second time</b>. The second try is where you improve.</div>",
   nextLesson: "La leçon 2",
   videos: {
     nasal: { label: "the nasal vowels", list: [
@@ -290,7 +290,7 @@ Before a vowel, <b>ne</b> becomes <b>n'</b> (elision, Secret 5): <span class="fr
     ]
   },
   /* ===================== BREAK ===================== */
-  { id: "break", part: 0, title: "Pause orale (3 minutes)", isBreak: true },
+  { id: "break", part: 0, title: "Mini-entretien : 4 questions sur vous", isBreak: true },
   /* ===================== STAGE 4: NATIONALITY ===================== */
   {
     id: "s4", part: 2, minutes: 15, title: "La nationalité et le pays : je suis…, je viens de…",
@@ -532,6 +532,18 @@ The examiner asks: <span class="fr">Quel âge avez-vous ?</span> = How old are y
   }
   ],
   recorders: {
+    "break": {
+      title: "L'examinateur vous pose 4 questions",
+      seconds: 20,
+      how: "Press <b>Écouter</b> to hear the question, then <b>Enregistrer</b> and answer with the truth about you, in a full sentence.",
+      questions: [
+        { q: "Bonjour ! Comment vous appelez-vous ?", en: "Greet back, then say your name.", model: "Bonjour madame ! Je m'appelle Priya." },
+        { q: "Comment allez-vous ?", en: "Answer, then return the question.", model: "Je vais bien, merci. Et vous ?" },
+        { q: "Vous êtes étudiant ?", en: "Yes: oui + full sentence. No: ne … pas + what you really are.", model: "Non, je ne suis pas étudiante, je suis infirmière." },
+        { q: "Vous êtes marié ?", en: "Answer with the truth, in a full sentence.", model: "Oui, je suis mariée. / Non, je ne suis pas marié." }
+      ],
+      check: "Compare: did you say <i>Bonjour madame</i> before your name? Did you return the question with <i>Et vous ?</i> Is the verb between <i>ne</i> and <i>pas</i>? Is the s of <i>suis</i> silent? Now record once more."
+    },
     main: { tcf: {
       title: "Simulation d'examen : répondez à 3 questions",
       seconds: 30,
