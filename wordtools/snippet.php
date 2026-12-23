@@ -17,7 +17,7 @@ function ls_wt_words( $uid ) { $w = get_user_meta( $uid, 'ls_words', true ); $w 
 function ls_wt_save_words( $uid, $w ) { update_user_meta( $uid, 'ls_words', wp_json_encode( array_slice( array_values( $w ), 0, 3000 ) ) ); }
 function ls_wt_clean_word( $w ) {
 	$w = (array) $w; $o = array();
-	foreach ( array( 'fr' => 120, 'type' => 40, 'en' => 200, 'nat' => 200, 'lang' => 8, 'ex' => 200 ) as $k => $max ) {
+	foreach ( array( 'fr' => 120, 'type' => 40, 'en' => 200, 'nat' => 200, 'lang' => 8, 'ex' => 200, 'src' => 80 ) as $k => $max ) {
 		$o[ $k ] = isset( $w[ $k ] ) ? mb_substr( sanitize_text_field( (string) $w[ $k ] ), 0, $max ) : '';
 	}
 	$o['t'] = isset( $w['t'] ) ? (int) $w['t'] : time() * 1000; $o['k'] = isset( $w['k'] ) ? max( 0, min( 5, (int) $w['k'] ) ) : 0;

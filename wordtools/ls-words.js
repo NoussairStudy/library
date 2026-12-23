@@ -74,7 +74,7 @@ function loadWords(){
 function has(fr){ fr = norm(fr); return words.some(function(w){ return norm(w.fr) === fr; }); }
 function addWord(w){
   if (!w || !w.fr || has(w.fr)) return Promise.resolve(false);
-  w = {fr:w.fr, type:w.type||"", en:w.en||"", nat:w.nat||"", lang:LANG, ex:w.ex||"", t:Date.now(), k:0};
+  w = {fr:w.fr, type:w.type||"", en:w.en||"", nat:w.nat||"", lang:LANG, ex:w.ex||"", src:w.src||lessonName(), t:Date.now(), k:0};
   words.unshift(w); refreshCount();
   if (!C.logged){ localSet(); return Promise.resolve(true); }
   return req("POST", "/words", {action:"add", word:w}).then(function(j){ words = j.words || words; refreshCount(); return true; })
@@ -90,8 +90,13 @@ function markWord(fr, known){
   if (!C.logged){ localSet(); return; }
   req("POST", "/words", {action:"mark", fr:fr, known:!!known}).catch(function(){});
 }
+function lessonName(){
+  try { var f = document.querySelector("#ls-lesson iframe"); var t = f && f.contentDocument && f.contentDocument.title; if (t) return t.split(" · ")[0].slice(0, 80); } catch(e){}
+  var h = document.querySelector("h1"); return h ? h.textContent.trim().slice(0, 80) : "";
+}
 window.LinguaSolo = window.LinguaSolo || {};
-window.LinguaSolo.addWord = addWord; window.LinguaSolo.hasWord = has;
+window.LinguaSolo.addWord = addWord;
+window.LinguaSolo.review = function(onlyLesson){ revOnlyLesson = onlyLesson !== false; rev = null; open("rev"); }; window.LinguaSolo.hasWord = has;
 
 /* ---------- styles ---------- */
 var CSS = ""
@@ -113,6 +118,8 @@ var CSS = ""
 + ".lswt-sug{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.lswt-sug button{border:1px solid #cfd6e4;background:#fff;border-radius:16px;padding:4px 10px;font:600 13px/1.3 inherit;font-family:inherit;cursor:pointer;color:#1d2433}.lswt-sug button.on{background:#0c2048;border-color:#0c2048;color:#fff}"
 + ".lswt-vh{border:1px solid #e6eaf2;border-radius:12px;padding:12px;margin-top:10px}.lswt-tch{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}.lswt-tch button{border:0;background:#f1f3f8;border-radius:9px;padding:7px 10px;font:600 13px/1.2 inherit;font-family:inherit;cursor:pointer;color:#1d2433}.lswt-tch button.on{background:#e63946;color:#fff}.lswt-tch button.more{background:none;color:#0c2048;text-decoration:underline}"
 + ".lswt-ct{width:100%;border-collapse:collapse;font-size:17px}.lswt-ct td{padding:8px 4px;border-bottom:1px solid #eef1f6;color:#0c2048}"
++ ".lswt-tip{position:fixed;right:118px;top:50%;transform:translateY(-50%);width:300px;z-index:99992;background:#fff;border:2px solid #0c2048;border-radius:14px;box-shadow:0 12px 36px rgba(12,32,72,.25);padding:14px;font:14px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#1d2433}.lswt-tip b{color:#0c2048}"
++ "@media (max-width:900px){.lswt-tip{right:12px;left:12px;top:auto;bottom:76px;transform:none;width:auto}}"
 + ".lswt-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0c2048;color:#fff;padding:10px 16px;border-radius:10px;z-index:99999;font:14px/1.3 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif}"
 + "@media (max-width:900px){.lswt-dock{top:auto;bottom:16px;right:12px;transform:none;flex-direction:row;gap:8px}.lswt-btn{flex-direction:row;padding:10px 12px;border-radius:24px}.lswt-btn svg{width:22px;height:22px}"
 + ".lswt-panel{top:auto;bottom:0;right:0;left:0;transform:none;width:auto;max-width:none;height:min(78vh,620px);border-radius:16px 16px 0 0}}";
@@ -120,7 +127,7 @@ var CSS = ""
 var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h8M8 3v2M5.5 5c.8 3 3 5.5 6 7M10.5 5c-.8 3.5-3.2 6.5-6.5 8"/><path d="M13 21l4-10 4 10M14.5 17.5h5"/></svg>';
 
 /* ---------- panel ---------- */
-var dock, btn, panel, body, tab = "find", dir = "to", lastQ = "", rev = null;
+var revOnlyLesson = false, dock, btn, panel, body, tab = "find", dir = "to", lastQ = "", rev = null;
 function el(tag, cls, html){ var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
 function toast(t){ var d = el("div", "lswt-toast", esc(t)); document.body.appendChild(d); setTimeout(function(){ d.remove(); }, 2200); }
 function refreshCount(){ if (!btn) return; var n = btn.querySelector(".n"); n.textContent = words.length; n.style.display = words.length ? "" : "none"; var t = panel && panel.querySelector('[data-t="list"]'); if (t) t.textContent = "Mes mots (" + words.length + ")"; }
@@ -227,9 +234,18 @@ function renderList(){
 function renderRev(){
   body.innerHTML = "";
   if (!words.length){ body.appendChild(el("p", "lswt-s", "Ajoutez d'abord des mots à votre liste, puis revenez ici pour les réviser.")); return; }
+  var here = lessonName(), mine = words.filter(function(w){ return w.src && w.src === here; });
   if (!rev || !rev.list.length){
-    var list = words.slice().sort(function(a, b){ return (a.k||0) - (b.k||0) || Math.random() - .5; }).slice(0, 15);
-    rev = {list:list, i:0, ok:0};
+    var only = revOnlyLesson && mine.length;
+    var list = (only ? mine : words).slice().sort(function(a, b){ return (a.k||0) - (b.k||0) || Math.random() - .5; }).slice(0, 15);
+    rev = {list:list, i:0, ok:0, only:!!only};
+  }
+  if (mine.length && mine.length < words.length){
+    var sw = el("div", "lswt-dir");
+    sw.innerHTML = "<button type='button' data-o='1'>Cette leçon (" + mine.length + ")</button><button type='button' data-o='0'>Tous mes mots (" + words.length + ")</button>";
+    sw.querySelectorAll("button").forEach(function(b){ var o = b.getAttribute("data-o") === "1"; b.classList.toggle("on", o === !!rev.only);
+      b.onclick = function(){ revOnlyLesson = o; rev = null; renderRev(); }; });
+    body.appendChild(sw);
   }
   if (rev.i >= rev.list.length){
     body.appendChild(el("p", null, "<b>Bravo !</b> " + rev.ok + " / " + rev.list.length + " mots connus."));
@@ -382,7 +398,8 @@ function wordAt(doc, x, y, target){
           // which part of the word was pressed (for m'appelle)
           var rel = 0, w0 = b.width / Math.max(1, m[0].length); rel = Math.max(0, Math.floor((x - b.left) / (w0 || 1)));
           var full = (node.parentNode && node.parentNode.textContent) || t;
-          return {tok:tok, rel:rel, rect:b, ctx:full.trim().slice(0, 160)};
+          var frEl = node.parentNode && node.parentNode.closest ? node.parentNode.closest(".fr") : null;
+          return {tok:tok, rel:rel, rect:b, ctx:full.trim().slice(0, 160), el:frEl};
         }
       }
     }
@@ -432,10 +449,11 @@ function popup(doc, info){
       html = "<div><span class='f'>" + esc(res.word) + "</span></div><div class='l nt'>" + (C.live && C.logged ? "Traduction automatique…" : "Ce mot n'est pas encore dans le dictionnaire du cours.") + "</div>";
     }
     var fr = e ? e.fr : res.word, added = has(fr);
-    html += "<div class='row'><button type='button' class='a'" + (added ? " disabled" : "") + ">" + (added ? "Dans mes mots" : "+ Ajouter à mes mots") + "</button><button type='button' class='c'>Fermer</button></div>";
+    html += "<div class='row'><button type='button' class='a'" + (added ? " disabled" : "") + ">" + (added ? "Dans mes mots" : "+ Ajouter à mes mots") + "</button>" + (info.el ? "<button type='button' class='c l'>Écouter</button>" : "") + "<button type='button' class='c x'>Fermer</button></div>";
     p.innerHTML = html; place();
     var data = e ? {fr:e.fr, type:e.type, en:e.en, nat:nativeOf(e), ex:info.ctx} : {fr:res.word, type:"", en:"", ex:info.ctx};
-    p.querySelector(".c").onclick = function(ev){ ev.stopPropagation(); closePop(doc); };
+    p.querySelector(".c.x").onclick = function(ev){ ev.stopPropagation(); closePop(doc); };
+    var lb = p.querySelector(".c.l"); if (lb) lb.onclick = function(ev){ ev.stopPropagation(); var t = info.el; closePop(doc); t.dispatchEvent(new doc.defaultView.MouseEvent("click", {bubbles:true, cancelable:true})); };
     p.querySelector(".a").onclick = function(ev){ ev.stopPropagation(); var b = this; addWord(data).then(function(){ b.textContent = "Dans mes mots"; b.disabled = true; }); };
     if (!e && C.live && C.logged){
       live(res.word, "fr", LANG).then(function(t){ var nt = p.querySelector(".nt"); if (!nt) return; nt.className = ""; nt.textContent = (t && norm(t) !== norm(res.word)) ? t : "Pas de traduction trouvée."; data.en = LANG === "en" ? t : ""; data.nat = LANG === "en" ? "" : t; place(); })
@@ -493,8 +511,27 @@ function hookFrame(f){
 }
 function scanFrames(){ document.querySelectorAll("#ls-lesson iframe, iframe[data-ls-lesson]").forEach(hookFrame); }
 
+function bubble(html, actions){
+  var old = document.querySelector(".lswt-tip"); if (old) old.remove();
+  var b = el("div", "lswt-tip", html); var row = el("div", "lswt-row");
+  actions.forEach(function(a){ var x = el("button", a[2] || "lswt-no", esc(a[0])); x.type = "button"; x.onclick = function(){ b.remove(); a[1] && a[1](); }; row.appendChild(x); });
+  b.appendChild(row); document.body.appendChild(b); return b;
+}
+function firstHint(){
+  var k = "linguasolo:wt-hint"; try { if (localStorage.getItem(k)) return; } catch(e){ return; }
+  var touch = window.matchMedia("(pointer:coarse)").matches;
+  bubble("<b>Astuce : traduisez n'importe quel mot</b><div>" + (touch ? "Appuyez longtemps" : "Double-cliquez") + " sur un mot français de la leçon pour voir sa traduction, puis touchez « + Ajouter » pour le garder dans <b>Mes mots</b>. <span class='lswt-s'>(" + (touch ? "Press and hold" : "Double-click") + " any French word to translate it and save it.)</span></div><div style='margin-top:4px'><b>Conjuguer</b> : tous les temps d'un verbe.</div>",
+    [["Compris", function(){ try { localStorage.setItem(k, "1"); } catch(e){} }, "lswt-ok"]]);
+}
+function lessonDone(){
+  var here = lessonName(), n = words.filter(function(w){ return w.src === here; }).length;
+  if (n) bubble("<b>Leçon terminée !</b><div>Vous avez gardé " + n + " mot" + (n > 1 ? "s" : "") + " dans cette leçon. Révisez-les maintenant pour bien les retenir.</div>", [["Plus tard"], ["Réviser mes mots", function(){ window.LinguaSolo.review(true); }, "lswt-ok"]]);
+  else bubble("<b>Leçon terminée !</b><div>La prochaine fois, " + (window.matchMedia("(pointer:coarse)").matches ? "appuyez longtemps" : "double-cliquez") + " sur les mots que vous ne connaissez pas pour les garder et les réviser.</div>", [["Compris"]]);
+}
 function start(){
   build(); loadWords().then(refreshCount);
+  if (document.querySelector("#ls-lesson")) setTimeout(firstHint, 2500);
+  window.addEventListener("message", function(e){ if (e.data && e.data.type === "linguasolo:lesson-complete" && !window.__lswtDone){ window.__lswtDone = 1; setTimeout(lessonDone, 1200); } });
   scanFrames();
   new MutationObserver(scanFrames).observe(document.body, {childList:true, subtree:true});
   setTimeout(loadDict, 1500);
