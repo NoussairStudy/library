@@ -64,6 +64,9 @@ h4{font-size:17px;margin:18px 0 6px;color:var(--navy)}
 html.exam-tef .tcf:not(.exam)::before{content:"Examen TEF"}
 html.exam-tcf [data-exam="tef"],html.exam-tef [data-exam="tcf"]{display:none!important}
 .examchoice{border:2px solid #b5ddf5}
+.examline{font-size:15px;color:var(--mute);margin:-4px 2px 14px}
+.examline .btns{margin-top:6px}
+.linkbtn{background:none;border:0;padding:0;color:var(--navy2);text-decoration:underline;cursor:pointer;font:inherit}
 .info{background:#eaf7ee;border:1px solid #bfe3cb;border-left:5px solid #2e9e5b;padding:10px 14px;border-radius:8px;margin:12px 0}
 .info::before{content:"Info (English)";display:block;font-weight:800;color:#1f7a43;font-size:13px;letter-spacing:.5px;text-transform:uppercase;margin-bottom:2px}
 .ipa{font-family:"Doulos SIL","Charis SIL","Gentium Plus","Noto Sans","Segoe UI","DejaVu Sans",sans-serif;color:#5a3e9e;white-space:nowrap}
@@ -1450,10 +1453,18 @@ function stageNav(v, bottom){
 function viewIntro(m){
   var started=answered()>0;
   m.appendChild(el("div","card",'<div class="kicker">'+esc(L.course)+' · Leçon '+L.number+'</div><h1>Leçon '+L.number+' : '+esc(L.title)+'</h1><p class="subtitle">'+esc(L.subtitle||"")+'</p>'+(L.introHtml||"")));
-  var ex=el("div","card examchoice",'<h3>'+(EXAM_CHOSEN?'Votre examen : '+(EXAM==="tef"?"TEF Canada":"TCF Canada"):'Quel examen préparez-vous ?')+'</h3><div class="info">'+(EXAM_CHOSEN?'The exam tips and exam practice in every lesson are for this exam. You can change it at any time.':'Choose once. The French you learn is the same, but the exam tips and exam practice in every lesson will match your exam. You can change it later.')+'</div>');
-  var eb=el("div","btns");
+  var ex, eb=el("div","btns");
   [["tcf","TCF Canada"],["tef","TEF Canada"]].forEach(function(o){ var bt=el("button","btn"+(EXAM_CHOSEN&&EXAM===o[0]?"":" ghost"),(EXAM_CHOSEN&&EXAM===o[0]?"&#10003; ":"")+o[1]); bt.type="button"; bt.onclick=function(){ if(EXAM_CHOSEN&&EXAM===o[0]) return; setExam(o[0]); }; eb.appendChild(bt); });
-  ex.appendChild(eb); m.appendChild(ex);
+  if(EXAM_CHOSEN){
+    ex=el("div","examline",'Examen : <b>'+(EXAM==="tef"?"TEF Canada":"TCF Canada")+'</b> ');
+    var ch=el("button","linkbtn","changer"); ch.type="button"; ex.appendChild(ch);
+    eb.style.display="none"; ex.appendChild(eb);
+    ch.onclick=function(){ eb.style.display=""; ch.style.display="none"; };
+  } else {
+    ex=el("div","card examchoice",'<h3>Quel examen préparez-vous ?</h3><div class="info">Choose once. The French you learn is the same, but the exam tips and exam practice in every lesson will match your exam. You can change it later.</div>');
+    ex.appendChild(eb);
+  }
+  m.appendChild(ex);
   m.appendChild(el("div","card",'<h3>À la fin de la leçon, vous pouvez dire :</h3><ul class="cansay">'+L.canSay.map(function(x){return "<li>"+x+"</li>";}).join("")+'</ul>'));
   if(L.aboutHtml) m.appendChild(el("div","card",L.aboutHtml));
   var plan='<h3>Le plan de la leçon</h3><table class="plan">', part=0;
