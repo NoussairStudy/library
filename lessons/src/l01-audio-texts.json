@@ -8,11 +8,11 @@
   "v": "f"
  },
  {
-  "t": "Je suis étudiant.",
+  "t": "Je suis ingénieur.",
   "v": "f"
  },
  {
-  "t": "Je suis étudiante.",
+  "t": "Je suis infirmière.",
   "v": "f"
  },
  {
@@ -41,6 +41,10 @@
  },
  {
   "t": "Je vais bien, merci.",
+  "v": "f"
+ },
+ {
+  "t": "Je suis étudiant.",
   "v": "f"
  },
  {
@@ -472,6 +476,262 @@
   "v": "f"
  },
  {
+  "t": "comptable",
+  "v": "f"
+ },
+ {
+  "t": "architecte",
+  "v": "f"
+ },
+ {
+  "t": "boulanger",
+  "v": "f"
+ },
+ {
+  "t": "boulangère",
+  "v": "f"
+ },
+ {
+  "t": "employé de banque",
+  "v": "f"
+ },
+ {
+  "t": "employée de banque",
+  "v": "f"
+ },
+ {
+  "t": "ouvrier du bâtiment",
+  "v": "f"
+ },
+ {
+  "t": "ouvrière du bâtiment",
+  "v": "f"
+ },
+ {
+  "t": "homme d'affaires",
+  "v": "f"
+ },
+ {
+  "t": "femme d'affaires",
+  "v": "f"
+ },
+ {
+  "t": "aide-soignant",
+  "v": "f"
+ },
+ {
+  "t": "aide-soignante",
+  "v": "f"
+ },
+ {
+  "t": "caissier",
+  "v": "f"
+ },
+ {
+  "t": "caissière",
+  "v": "f"
+ },
+ {
+  "t": "éducateur",
+  "v": "f"
+ },
+ {
+  "t": "éducatrice",
+  "v": "f"
+ },
+ {
+  "t": "fonctionnaire",
+  "v": "f"
+ },
+ {
+  "t": "agent d'entretien",
+  "v": "f"
+ },
+ {
+  "t": "agente d'entretien",
+  "v": "f"
+ },
+ {
+  "t": "cuisinier",
+  "v": "f"
+ },
+ {
+  "t": "cuisinière",
+  "v": "f"
+ },
+ {
+  "t": "livreur",
+  "v": "f"
+ },
+ {
+  "t": "livreuse",
+  "v": "f"
+ },
+ {
+  "t": "dentiste",
+  "v": "f"
+ },
+ {
+  "t": "chauffeur",
+  "v": "f"
+ },
+ {
+  "t": "chauffeuse",
+  "v": "f"
+ },
+ {
+  "t": "électricien",
+  "v": "f"
+ },
+ {
+  "t": "électricienne",
+  "v": "f"
+ },
+ {
+  "t": "ouvrier",
+  "v": "f"
+ },
+ {
+  "t": "ouvrière",
+  "v": "f"
+ },
+ {
+  "t": "agriculteur",
+  "v": "f"
+ },
+ {
+  "t": "agricultrice",
+  "v": "f"
+ },
+ {
+  "t": "coiffeur",
+  "v": "f"
+ },
+ {
+  "t": "coiffeuse",
+  "v": "f"
+ },
+ {
+  "t": "informaticien",
+  "v": "f"
+ },
+ {
+  "t": "informaticienne",
+  "v": "f"
+ },
+ {
+  "t": "journaliste",
+  "v": "f"
+ },
+ {
+  "t": "avocat",
+  "v": "f"
+ },
+ {
+  "t": "avocate",
+  "v": "f"
+ },
+ {
+  "t": "gestionnaire",
+  "v": "f"
+ },
+ {
+  "t": "mécanicien",
+  "v": "f"
+ },
+ {
+  "t": "mécanicienne",
+  "v": "f"
+ },
+ {
+  "t": "pharmacien",
+  "v": "f"
+ },
+ {
+  "t": "pharmacienne",
+  "v": "f"
+ },
+ {
+  "t": "plombier",
+  "v": "f"
+ },
+ {
+  "t": "plombière",
+  "v": "f"
+ },
+ {
+  "t": "policier",
+  "v": "f"
+ },
+ {
+  "t": "policière",
+  "v": "f"
+ },
+ {
+  "t": "chercheur",
+  "v": "f"
+ },
+ {
+  "t": "chercheuse",
+  "v": "f"
+ },
+ {
+  "t": "retraité",
+  "v": "f"
+ },
+ {
+  "t": "retraitée",
+  "v": "f"
+ },
+ {
+  "t": "vendeur",
+  "v": "f"
+ },
+ {
+  "t": "vendeuse",
+  "v": "f"
+ },
+ {
+  "t": "secrétaire",
+  "v": "f"
+ },
+ {
+  "t": "militaire",
+  "v": "f"
+ },
+ {
+  "t": "père au foyer",
+  "v": "f"
+ },
+ {
+  "t": "mère au foyer",
+  "v": "f"
+ },
+ {
+  "t": "traducteur",
+  "v": "f"
+ },
+ {
+  "t": "traductrice",
+  "v": "f"
+ },
+ {
+  "t": "au chômage",
+  "v": "f"
+ },
+ {
+  "t": "serveur",
+  "v": "f"
+ },
+ {
+  "t": "serveuse",
+  "v": "f"
+ },
+ {
+  "t": "Je suis au chômage.",
+  "v": "f"
+ },
+ {
   "t": "très",
   "v": "f"
  },
@@ -497,6 +757,10 @@
  },
  {
   "t": "Il est étudiant et elle est étudiante.",
+  "v": "f"
+ },
+ {
+  "t": "Je suis étudiante.",
   "v": "f"
  },
  {
