@@ -767,12 +767,22 @@ function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){
    One course, two exams. Content can give any value as {tcf:..., tef:...}; a block or stage
    with exam:"tcf" or exam:"tef" only shows for that exam; HTML with data-exam="tcf|tef" is hidden for the other. */
 var EXAM_KEY = "linguasolo:exam";
-var EXAM = window.LS_EXAM || null;
-try { if(!EXAM) EXAM = localStorage.getItem(EXAM_KEY); } catch(e){}
+function hostVar(n){ var v=null; try{ v=window[n]; }catch(e){} if(!v){ try{ if(window.parent!==window) v=window.parent[n]; }catch(e){} } return v||null; }
+var EXAM = hostVar("LS_EXAM");
+try { if(EXAM!=="tcf" && EXAM!=="tef") EXAM = localStorage.getItem(EXAM_KEY); } catch(e){}
 var EXAM_CHOSEN = EXAM==="tcf" || EXAM==="tef";
 if(!EXAM_CHOSEN) EXAM = "tcf";
 var EXNAME = EXAM==="tef" ? "TEF" : "TCF";
-function setExam(x){ try { localStorage.setItem(EXAM_KEY, x); } catch(e){} if(window.LS_SET_EXAM) try { window.LS_SET_EXAM(x); } catch(e){} location.reload(); }
+function setExam(x){
+  try { localStorage.setItem(EXAM_KEY, x); } catch(e){}
+  try { window.LS_EXAM = x; if(window.parent!==window) window.parent.LS_EXAM = x; } catch(e){}
+  var api = hostVar("LS_EXAM_API"), done = false;
+  function fin(){ if(done) return; done = true; location.reload(); }
+  if(api && api.url){
+    try { fetch(api.url, {method:"POST", credentials:"same-origin", headers:{"Content-Type":"application/json","X-WP-Nonce":api.nonce||""}, body:JSON.stringify({exam:x})}).then(fin, fin); } catch(e){ fin(); }
+    setTimeout(fin, 4000);
+  } else fin();
+}
 function isVariant(v){ if(!v || typeof v!=="object" || Array.isArray(v)) return false; var k=Object.keys(v); return k.length>0 && k.every(function(x){ return x==="tcf"||x==="tef"; }); }
 function resolve(v){
   if(isVariant(v)) return resolve(v[EXAM]);
