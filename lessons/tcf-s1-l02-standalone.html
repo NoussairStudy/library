@@ -86,6 +86,8 @@ details.ipahelp summary{cursor:pointer;font-weight:700;color:var(--navy2)}
 /* tap to hear */
 .fr{color:var(--navy2);border-bottom:1.5px dotted #8ea2cc;cursor:pointer;border-radius:3px;transition:background .15s}
 .fr:hover{background:#e9eefa}
+.fr::after{content:"";display:inline-block;width:.78em;height:.78em;margin-left:.22em;vertical-align:-.06em;background:#8ea2cc;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9v6h4l5 4V5L8 9H4z' fill='black'/%3E%3Cpath d='M16.5 8.5a5 5 0 0 1 0 7'/%3E%3Cpath d='M19.5 5.5a9 9 0 0 1 0 13'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9v6h4l5 4V5L8 9H4z' fill='black'/%3E%3Cpath d='M16.5 8.5a5 5 0 0 1 0 7'/%3E%3Cpath d='M19.5 5.5a9 9 0 0 1 0 13'/%3E%3C/svg%3E") center/contain no-repeat}
+.fr:hover::after{background:var(--navy2)}
 .fr.playing{background:#ffe1e4}
 .spk{border:0;background:#eef2fb;border-radius:50%;width:30px;height:30px;font-size:15px;line-height:30px;padding:0;vertical-align:middle;margin-left:4px}
 /* buttons */
