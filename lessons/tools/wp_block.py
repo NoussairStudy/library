@@ -7,6 +7,7 @@ html = open(sys.argv[1], "rb").read()
 audio_url = sys.argv[2]; out = sys.argv[3]
 prev = {"url": sys.argv[4], "title": sys.argv[5]} if len(sys.argv) > 5 else None
 js = r"""(function(){
+function LS_BOOT(){
 window.LS_AUDIO_URL=%(audio)s;
 try{var cu=window._tutorobject&&_tutorobject.current_user&&_tutorobject.current_user.data; if(cu) window.LS_USER={name:cu.display_name||"",email:cu.user_email||""};}catch(e){}
 window.LS_SEND=function(text,L,who,subject){
@@ -39,6 +40,8 @@ fetch(PREV.url,{credentials:"same-origin",cache:"no-store"}).then(function(r){re
   if(/class="tutor-mark-as-complete-button[^"]*\bcompleted\b/.test(h)) mount();
   else locked("Lessons open one after the other. Finish <b>"+PREV.title.replace(/[<>&]/g,"")+"</b> first: go to its Results page at the end, and this lesson opens automatically.");
 }).catch(function(){ locked("We could not check your progress. Check your internet connection and reload this page."); });
+}
+if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",LS_BOOT); else LS_BOOT();
 })();""" % {"audio": json.dumps(audio_url), "prev": json.dumps(prev)}
 block = '<div id="ls-lesson"></div>\n<script type="text/plain" id="ls-lesson-data">' + base64.b64encode(html).decode() + '</script>\n<script src="data:text/javascript;base64,' + base64.b64encode(js.encode()).decode() + '"></script>'
 open(out, "w").write(block)
