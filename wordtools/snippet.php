@@ -39,6 +39,12 @@ add_action( 'rest_api_init', function () {
 		update_option( 'ls_wt_dict', wp_json_encode( $e ), false ); update_option( 'ls_wt_dict_v', (string) time(), false );
 		return array( 'ok' => true, 'count' => count( $e ) );
 	} ) );
+	register_rest_route( $ns, '/conj', array( 'methods' => 'POST', 'permission_callback' => function () { return current_user_can( 'manage_options' ); }, 'callback' => function ( $req ) {
+		$raw = $req->get_body(); $d = json_decode( $raw, true );
+		if ( ! is_array( $d ) || count( $d ) < 10 ) { return new WP_Error( 'bad', 'body must be the verb list', array( 'status' => 400 ) ); }
+		update_option( 'ls_wt_conj', wp_json_encode( $d, JSON_UNESCAPED_UNICODE ), false ); update_option( 'ls_wt_conj_v', (string) time(), false );
+		return array( 'ok' => true, 'count' => count( $d ) );
+	} ) );
 	register_rest_route( $ns, '/settings', array( 'methods' => 'POST', 'permission_callback' => function () { return current_user_can( 'manage_options' ); }, 'callback' => function ( $req ) {
 		$s = ls_wt_settings();
 		foreach ( array( 'provider', 'key' ) as $k ) { if ( null !== $req->get_param( $k ) ) { $s[ $k ] = sanitize_text_field( $req->get_param( $k ) ); } }
@@ -102,6 +108,16 @@ add_action( 'rest_api_init', function () {
 	} ) );
 } );
 
+add_action( 'init', function () {
+	if ( empty( $_GET['ls_conj'] ) || is_admin() ) { return; }
+	$raw = (string) get_option( 'ls_wt_conj', '' );
+	header( 'Content-Type: application/json; charset=utf-8' );
+	header( 'Cache-Control: public, max-age=604800' );
+	header_remove( 'Pragma' ); header_remove( 'Expires' );
+	echo $raw !== '' ? $raw : '[]';
+	exit;
+}, 1 );
+
 add_action( 'wp_footer', function () {
 	if ( is_admin() ) { return; }
 	$uid = get_current_user_id();
@@ -113,6 +129,7 @@ add_action( 'wp_footer', function () {
 		'langSet' => $uid ? ( '' !== (string) get_user_meta( $uid, 'ls_lang', true ) ) : false,
 		'langs'  => ls_wt_langs(),
 		'live'   => ls_wt_live_on(),
+		'conjUrl' => add_query_arg( array( 'ls_conj' => get_option( 'ls_wt_conj_v', '1' ) ), home_url( '/' ) ),
 	);
 	echo "\n<script id=\"ls-wt-cfg\">window.LS_WT=" . wp_json_encode( $cfg ) . ";</script>\n";
 	echo '<script id="ls-wt">' . "\n" . '__LS_WORDS_JS__' . "\n</script>\n";

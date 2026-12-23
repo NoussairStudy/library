@@ -39,6 +39,12 @@ add_action( 'rest_api_init', function () {
 		update_option( 'ls_wt_dict', wp_json_encode( $e ), false ); update_option( 'ls_wt_dict_v', (string) time(), false );
 		return array( 'ok' => true, 'count' => count( $e ) );
 	} ) );
+	register_rest_route( $ns, '/conj', array( 'methods' => 'POST', 'permission_callback' => function () { return current_user_can( 'manage_options' ); }, 'callback' => function ( $req ) {
+		$raw = $req->get_body(); $d = json_decode( $raw, true );
+		if ( ! is_array( $d ) || count( $d ) < 10 ) { return new WP_Error( 'bad', 'body must be the verb list', array( 'status' => 400 ) ); }
+		update_option( 'ls_wt_conj', wp_json_encode( $d, JSON_UNESCAPED_UNICODE ), false ); update_option( 'ls_wt_conj_v', (string) time(), false );
+		return array( 'ok' => true, 'count' => count( $d ) );
+	} ) );
 	register_rest_route( $ns, '/settings', array( 'methods' => 'POST', 'permission_callback' => function () { return current_user_can( 'manage_options' ); }, 'callback' => function ( $req ) {
 		$s = ls_wt_settings();
 		foreach ( array( 'provider', 'key' ) as $k ) { if ( null !== $req->get_param( $k ) ) { $s[ $k ] = sanitize_text_field( $req->get_param( $k ) ); } }
@@ -102,6 +108,16 @@ add_action( 'rest_api_init', function () {
 	} ) );
 } );
 
+add_action( 'init', function () {
+	if ( empty( $_GET['ls_conj'] ) || is_admin() ) { return; }
+	$raw = (string) get_option( 'ls_wt_conj', '' );
+	header( 'Content-Type: application/json; charset=utf-8' );
+	header( 'Cache-Control: public, max-age=604800' );
+	header_remove( 'Pragma' ); header_remove( 'Expires' );
+	echo $raw !== '' ? $raw : '[]';
+	exit;
+}, 1 );
+
 add_action( 'wp_footer', function () {
 	if ( is_admin() ) { return; }
 	$uid = get_current_user_id();
@@ -113,6 +129,7 @@ add_action( 'wp_footer', function () {
 		'langSet' => $uid ? ( '' !== (string) get_user_meta( $uid, 'ls_lang', true ) ) : false,
 		'langs'  => ls_wt_langs(),
 		'live'   => ls_wt_live_on(),
+		'conjUrl' => add_query_arg( array( 'ls_conj' => get_option( 'ls_wt_conj_v', '1' ) ), home_url( '/' ) ),
 	);
 	echo "\n<script id=\"ls-wt-cfg\">window.LS_WT=" . wp_json_encode( $cfg ) . ";</script>\n";
 	echo "<script id=\"ls-wt\">\n";
@@ -214,7 +231,8 @@ window.LinguaSolo.addWord = addWord; window.LinguaSolo.hasWord = has;
 
 /* ---------- styles ---------- */
 var CSS = ""
-+ ".lswt-btn{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:99990;display:flex;flex-direction:column;align-items:center;gap:4px;background:#0c2048;color:#fff;border:0;border-radius:16px;padding:12px 12px 10px;font:600 13px/1.1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;cursor:pointer;box-shadow:0 6px 22px rgba(12,32,72,.28)}"
++ ".lswt-dock{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:99990;display:flex;flex-direction:column;gap:10px}"
++ ".lswt-btn{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;background:#0c2048;color:#fff;border:0;border-radius:16px;padding:12px 12px 10px;font:600 13px/1.1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;cursor:pointer;box-shadow:0 6px 22px rgba(12,32,72,.28)}"
 + ".lswt-btn:hover{background:#16306a}.lswt-btn svg{width:28px;height:28px}.lswt-btn .n{background:#e63946;border-radius:9px;padding:1px 6px;font-size:11px;margin-top:2px}"
 + ".lswt-panel{position:fixed;right:22px;top:50%;transform:translateY(-50%);width:360px;max-width:calc(100vw - 24px);height:min(620px,calc(100vh - 40px));z-index:99991;background:#fff;border:1px solid #dfe4ee;border-radius:16px;box-shadow:0 16px 48px rgba(12,32,72,.25);display:none;flex-direction:column;overflow:hidden;font:15px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#1d2433}"
 + ".lswt-panel.open{display:flex}.lswt-hd{background:#0c2048;color:#fff;padding:12px 14px;display:flex;align-items:center;gap:8px}.lswt-hd b{flex:1;font-size:16px}.lswt-x{background:none;border:0;color:#fff;font-size:24px;line-height:1;cursor:pointer;padding:0 4px}"
@@ -228,14 +246,17 @@ var CSS = ""
 + ".lswt-card{border:2px solid #dfe4ee;border-radius:16px;padding:26px 16px;text-align:center;margin-top:6px;cursor:pointer;min-height:120px}.lswt-card .q{font-size:22px;font-weight:700;color:#0c2048}.lswt-card .a{margin-top:12px;font-size:20px;color:#1d2433}"
 + ".lswt-row{display:flex;gap:8px;margin-top:12px}.lswt-row button{flex:1;border:0;border-radius:10px;padding:10px;font:700 14px/1 inherit;font-family:inherit;cursor:pointer}.lswt-ok{background:#2a9d5c;color:#fff}.lswt-no{background:#f1f3f8;color:#1d2433}"
 + ".lswt-langs{display:flex;flex-wrap:wrap;gap:6px}.lswt-langs button{border:1px solid #cfd6e4;background:#f5f7fb;border-radius:10px;padding:8px 10px;font:600 14px/1.2 inherit;font-family:inherit;cursor:pointer;color:#1d2433}.lswt-langs button:hover{border-color:#0c2048}"
++ ".lswt-sug{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.lswt-sug button{border:1px solid #cfd6e4;background:#fff;border-radius:16px;padding:4px 10px;font:600 13px/1.3 inherit;font-family:inherit;cursor:pointer;color:#1d2433}.lswt-sug button.on{background:#0c2048;border-color:#0c2048;color:#fff}"
++ ".lswt-vh{border:1px solid #e6eaf2;border-radius:12px;padding:12px;margin-top:10px}.lswt-tch{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}.lswt-tch button{border:0;background:#f1f3f8;border-radius:9px;padding:7px 10px;font:600 13px/1.2 inherit;font-family:inherit;cursor:pointer;color:#1d2433}.lswt-tch button.on{background:#e63946;color:#fff}.lswt-tch button.more{background:none;color:#0c2048;text-decoration:underline}"
++ ".lswt-ct{width:100%;border-collapse:collapse;font-size:17px}.lswt-ct td{padding:8px 4px;border-bottom:1px solid #eef1f6;color:#0c2048}"
 + ".lswt-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0c2048;color:#fff;padding:10px 16px;border-radius:10px;z-index:99999;font:14px/1.3 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif}"
-+ "@media (max-width:900px){.lswt-btn{top:auto;bottom:18px;right:14px;transform:none;flex-direction:row;padding:10px 12px;border-radius:24px}.lswt-btn svg{width:22px;height:22px}"
++ "@media (max-width:900px){.lswt-dock{top:auto;bottom:16px;right:12px;transform:none;flex-direction:row;gap:8px}.lswt-btn{flex-direction:row;padding:10px 12px;border-radius:24px}.lswt-btn svg{width:22px;height:22px}"
 + ".lswt-panel{top:auto;bottom:0;right:0;left:0;transform:none;width:auto;max-width:none;height:min(78vh,620px);border-radius:16px 16px 0 0}}";
 
 var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h8M8 3v2M5.5 5c.8 3 3 5.5 6 7M10.5 5c-.8 3.5-3.2 6.5-6.5 8"/><path d="M13 21l4-10 4 10M14.5 17.5h5"/></svg>';
 
 /* ---------- panel ---------- */
-var btn, panel, body, tab = "find", dir = "to", lastQ = "", rev = null;
+var dock, btn, panel, body, tab = "find", dir = "to", lastQ = "", rev = null;
 function el(tag, cls, html){ var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
 function toast(t){ var d = el("div", "lswt-toast", esc(t)); document.body.appendChild(d); setTimeout(function(){ d.remove(); }, 2200); }
 function refreshCount(){ if (!btn) return; var n = btn.querySelector(".n"); n.textContent = words.length; n.style.display = words.length ? "" : "none"; var t = panel && panel.querySelector('[data-t="list"]'); if (t) t.textContent = "Mes mots (" + words.length + ")"; }
@@ -250,13 +271,14 @@ function build(){
     + "<div class='lswt-tabs'><button type='button' data-t='find' class='on'>Chercher</button><button type='button' data-t='list'>Mes mots (0)</button><button type='button' data-t='rev'>Réviser</button></div>"
     + "<div class='lswt-body'></div>"
     + "<div class='lswt-ft'>Ma langue : <select aria-label='Ma langue'>" + opts + "</select>" + (C.logged ? "" : "<span style='margin-left:auto'>Connectez-vous pour garder vos mots</span>") + "</div>";
-  document.body.appendChild(btn); document.body.appendChild(panel);
+  dock = el("div", "lswt-dock"); dock.appendChild(btn); document.body.appendChild(dock); document.body.appendChild(panel);
+  buildConj();
   body = panel.querySelector(".lswt-body");
   btn.onclick = function(){ open(tab); };
-  panel.querySelector(".lswt-x").onclick = function(){ panel.classList.remove("open"); btn.style.display = ""; };
+  panel.querySelector(".lswt-x").onclick = function(){ panel.classList.remove("open"); dock.style.display = ""; };
   panel.querySelectorAll(".lswt-tabs button").forEach(function(b){ b.onclick = function(){ show(b.getAttribute("data-t")); }; });
   panel.querySelector("select").onchange = function(){ setLang(this.value); show(tab); };
-  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && panel.classList.contains("open")){ panel.classList.remove("open"); btn.style.display = ""; } });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape"){ panel.classList.remove("open"); closeConj(); dock.style.display = ""; } });
 }
 function setLang(l){
   if (!LANGS[l]) return; LANG = l; LANG_SET = true; C.lang = l; trCache = {};
@@ -272,7 +294,7 @@ function chooser(doc, box, done){
     b.onclick = function(ev){ ev.stopPropagation(); setLang(k); done(); }; wrap.appendChild(b); });
   box.querySelector(".lswt-ch").appendChild(wrap);
 }
-function open(t){ panel.classList.add("open"); if (window.matchMedia("(max-width:900px)").matches) btn.style.display = "none"; show(t || tab); }
+function open(t){ closeConj(); panel.classList.add("open"); if (window.matchMedia("(max-width:900px)").matches) dock.style.display = "none"; show(t || tab); }
 function show(t){
   tab = t;
   if (!LANG_SET){ panel.querySelectorAll(".lswt-tabs button").forEach(function(b){ b.classList.remove("on"); }); chooser(document, body, function(){ show(t); }); return; } panel.querySelectorAll(".lswt-tabs button").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-t") === t); });
@@ -359,6 +381,112 @@ function renderRev(){
   card.onclick = function(){ card.querySelector(".a").style.visibility = ""; card.querySelector(".lswt-s").style.display = "none"; row.style.visibility = ""; };
   row.querySelector(".lswt-ok").onclick = function(){ markWord(w.fr, true); rev.ok++; rev.i++; renderRev(); };
   row.querySelector(".lswt-no").onclick = function(){ markWord(w.fr, false); rev.i++; renderRev(); };
+}
+
+
+/* ---------- verb conjugation ---------- */
+var CICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>';
+var TENSES = [["pres","Présent"],["pc","Passé composé"],["imp","Imparfait"],["fut","Futur simple"],["pqp","Plus-que-parfait"],["cond","Conditionnel présent"],["subj","Subjonctif présent"],["impe","Impératif"]];
+var MAIN_T = 4;
+var cbtn, cpanel, cbody, conj = null, conjP = null, cIdx = null, cForms = null, cState = {q:"", v:null, t:"pres", more:false};
+function loadConj(){
+  if (conjP) return conjP;
+  conjP = fetch(C.conjUrl || (location.origin + "/?ls_conj=1"), {credentials:"same-origin"}).then(function(r){ return r.json(); }).then(function(d){
+    conj = d.verbs || d; cIdx = {}; cForms = {};
+    conj.forEach(function(v, i){
+      cIdx[plain(v.i)] = i;
+      ["pres","imp","fut","cond","subj","impe"].forEach(function(t){ (v[t]||[]).forEach(function(row){
+        String(row).split(/, | \/ /).forEach(function(part){
+          var w = plain(part).split(" ").pop().replace(/^[a-z]'/, "").replace(/\(e\)s?|\(es\)/g, "");
+          w = w.replace(/-(toi|nous|vous)$/, "");
+          if (w && w.length > 1){ var a = cForms[w] = cForms[w] || []; if (a.indexOf(i) < 0) a.push(i); }
+        });
+      }); });
+    });
+    return conj;
+  }).catch(function(){ conj = []; cIdx = {}; cForms = {}; return conj; });
+  return conjP;
+}
+function conjSearch(q){
+  var p = plain(q).replace(/^(je|j'|tu|il|elle|on|nous|vous|ils|elles|que|qu')\s*/, "").replace(/^(se |s')/, ""), out = [];
+  if (!p) return out;
+  function push(i){ if (i != null && out.indexOf(i) < 0) out.push(i); }
+  push(cIdx[plain(q)]); push(cIdx[p]); push(cIdx["se " + p]); push(cIdx["s'" + p]);
+  (cForms[p] || []).forEach(push);
+  conj.forEach(function(v, i){ var n = plain(v.i).replace(/^(se |s')/, ""); if (n.indexOf(p) === 0) push(i); });
+  var pe = p.replace(/^to /, "");
+  if (pe.length > 1) conj.forEach(function(v, i){ var en = " " + plain(v.en).replace(/[^a-z ]/g, " ").replace(/\bto /g, "") + " "; if (en.indexOf(" " + pe + " ") >= 0) push(i); });
+  return out.slice(0, 10).map(function(i){ return conj[i]; });
+}
+function buildConj(){
+  cbtn = el("button", "lswt-btn", CICON + "<span>Conjuguer</span>"); cbtn.type = "button"; cbtn.setAttribute("aria-label", "Conjuguer un verbe");
+  cpanel = el("div", "lswt-panel"); cpanel.setAttribute("role", "dialog"); cpanel.setAttribute("aria-label", "Conjuguer");
+  cpanel.innerHTML = "<div class='lswt-hd'>" + CICON.replace("<svg", "<svg width='22' height='22'") + "<b>Conjuguer</b><button class='lswt-x' type='button' aria-label='Fermer'>&times;</button></div>"
+    + "<div class='lswt-body'></div><div class='lswt-ft' style='font-size:11px'>Conjugaisons : <a href='https://github.com/bretttolbert/verbecc' target='_blank' rel='noopener' style='color:inherit'>verbecc</a> (LGPL-3.0).</div>";
+  dock.appendChild(cbtn); document.body.appendChild(cpanel);
+  cbody = cpanel.querySelector(".lswt-body");
+  cbtn.onclick = function(){ openConj(); };
+  cpanel.querySelector(".lswt-x").onclick = function(){ closeConj(); dock.style.display = ""; };
+}
+function closeConj(){ if (cpanel) cpanel.classList.remove("open"); }
+function openConj(verb){
+  panel.classList.remove("open"); cpanel.classList.add("open");
+  if (window.matchMedia("(max-width:900px)").matches) dock.style.display = "none";
+  if (verb) cState.q = verb;
+  renderConj();
+}
+window.LinguaSolo.conjugate = function(v){ openConj(v); };
+function renderConj(){
+  cbody.innerHTML = "";
+  var inp = el("input", "lswt-in"); inp.type = "search"; inp.value = cState.q; inp.placeholder = "Un verbe : aller, suis, to go…"; inp.setAttribute("autocomplete", "off"); inp.setAttribute("enterkeyhint", "search");
+  var sug = el("div", "lswt-sug"), out = el("div");
+  cbody.appendChild(inp); cbody.appendChild(sug); cbody.appendChild(out);
+  var timer = null;
+  function run(){
+    var q = inp.value.trim(); cState.q = q; sug.innerHTML = ""; out.innerHTML = "";
+    if (!q){ out.appendChild(el("p", "lswt-s", "Tapez un verbe à l'infinitif (aller), une forme conjuguée (je suis) ou un verbe anglais (to go). (Type a French verb, a conjugated form or an English verb.)")); return; }
+    loadConj().then(function(){
+      var hits = conjSearch(q);
+      if (!hits.length){ out.appendChild(el("p", "lswt-s", "Verbe introuvable. Vérifiez l'orthographe. (Verb not found: check the spelling.)")); return; }
+      var cur = cState.v && hits.filter(function(h){ return h.i === cState.v; })[0] || hits[0];
+      if (hits.length > 1) hits.forEach(function(h){ var b = el("button", h === cur ? "on" : "", esc(h.i)); b.type = "button";
+        b.onclick = function(){ cState.v = h.i; run(); }; sug.appendChild(b); });
+      showVerb(out, cur);
+    });
+  }
+  inp.oninput = function(){ cState.v = null; clearTimeout(timer); timer = setTimeout(run, 300); };
+  inp.onkeydown = function(e){ if (e.key === "Enter"){ clearTimeout(timer); run(); } };
+  run(); setTimeout(function(){ if (!window.matchMedia("(pointer:coarse)").matches) inp.focus(); }, 30);
+}
+function showVerb(out, v){
+  var meaning = v.en || "", nat = "";
+  if (dict){ var e = findFr(v.i)[0]; if (e){ nat = nativeOf(e); } }
+  var aux = v.only3 ? "avoir" : (v.pc && v.pc[0] ? (/ suis /.test(" " + v.pc[0] + " ") ? "être" : "avoir") : "");
+  var hd = el("div", "lswt-vh");
+  hd.innerHTML = "<div><span class='lswt-fr' style='font-size:22px'>" + esc(v.i) + "</span></div>"
+    + (nat ? "<div class='lswt-nat' dir='auto'>" + esc(nat) + "</div>" : "") + (meaning ? "<div class='lswt-en'>" + esc(meaning) + "</div>" : "")
+    + "<div class='lswt-s' style='margin:4px 0 0'>" + (v.pp ? "Participe passé : <b>" + esc(v.pp) + "</b>" : "") + (aux ? " · Auxiliaire : <b>" + aux + "</b>" : "") + "</div>";
+  var add = el("button", "lswt-add", has(v.i) ? "Ajouté" : "+ Ajouter"); add.type = "button"; add.disabled = has(v.i); add.style.marginTop = "8px";
+  add.onclick = function(){ addWord({fr:v.i, type:"verbe", en:meaning, nat:nat}).then(function(){ add.textContent = "Ajouté"; add.disabled = true; }); };
+  hd.appendChild(add); out.appendChild(hd);
+  var tabs = el("div", "lswt-tch"), avail = TENSES.filter(function(t){ return v[t[0]]; });
+  if (!v[cState.t]) cState.t = "pres";
+  var idx = avail.map(function(t){ return t[0]; }).indexOf(cState.t);
+  if (idx >= MAIN_T) cState.more = true;
+  avail.forEach(function(t, k){
+    if (k >= MAIN_T && !cState.more) return;
+    var b = el("button", t[0] === cState.t ? "on" : "", esc(t[1])); b.type = "button";
+    b.onclick = function(){ cState.t = t[0]; out.innerHTML = ""; showVerb(out, v); }; tabs.appendChild(b);
+  });
+  if (avail.length > MAIN_T && !cState.more){ var m = el("button", "more", "Autres temps +"); m.type = "button"; m.onclick = function(){ cState.more = true; out.innerHTML = ""; showVerb(out, v); }; tabs.appendChild(m); }
+  out.appendChild(tabs);
+  var rows = v[cState.t] || [], tb = el("table", "lswt-ct");
+  var who = cState.t === "impe" ? ["(tu)", "(nous)", "(vous)"] : null;
+  tb.innerHTML = rows.map(function(r, k){ return "<tr><td>" + (who ? "<span class='lswt-s' style='margin:0'>" + who[k] + "</span> " : "") + esc(r) + "</td></tr>"; }).join("");
+  out.appendChild(tb);
+  if (v.only3) out.appendChild(el("p", "lswt-s", "Ce verbe s'utilise seulement avec « il ». (This verb is only used with « il ».)"));
+  if (v.note && (cState.t === "pc" || cState.t === "pqp")) out.appendChild(el("p", "lswt-s", esc(v.note)));
+  if (cState.t === "pc" && aux === "être") out.appendChild(el("p", "lswt-s", "Avec être, le participe s'accorde : elle est allée, ils sont allés. (With être, add -e for a woman and -s for plural.)"));
 }
 
 /* ---------- inside lessons: double-click / press and hold a French word ---------- */
