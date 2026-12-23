@@ -32,7 +32,7 @@ var PREV=%(prev)s;
 function locked(msg){
   root.innerHTML='<div class="ls-lock"><div class="ic">&#128274;</div><h2>This lesson is locked</h2><p>'+msg+'</p><a class="b" href="'+PREV.url+'">Go to '+PREV.title.replace(/[<>&]/g,"")+'</a></div>';
 }
-var admin=false; try{ admin=!!(window._tutorobject&&(_tutorobject.is_admin===true||_tutorobject.is_admin==="1"||_tutorobject.is_admin===1)); }catch(e){}
+var admin=false; try{ var ro=(_tutorobject.current_user||{}).roles||[]; admin=ro.indexOf("administrator")>=0; }catch(e){}
 if(!PREV||admin){ mount(); return; }
 root.innerHTML='<div class="ls-lock"><p>Loading your lesson…</p></div>';
 fetch(PREV.url,{credentials:"same-origin",cache:"no-store"}).then(function(r){return r.text();}).then(function(h){
