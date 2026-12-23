@@ -85,7 +85,7 @@ const LESSON = {
 <tr><td class="ipa">/ø/</td><td>say "é" with round lips</td><td><span class="fr">deux</span> <span class="ipa">/dø/</span></td></tr>
 <tr><td class="ipa">/œ/</td><td>say "è" with round lips</td><td><span class="fr">neuf</span> <span class="ipa">/nœf/</span></td></tr>
 <tr><td class="ipa">/ɥ/</td><td>a quick "u" sliding into the next vowel</td><td><span class="fr">suis</span> <span class="ipa">/sɥi/</span></td></tr>
-<tr><td class="ipa">/j/</td><td>like English "y" in "yes"</td><td><span class="fr">fille</span> <span class="ipa">/fij/</span></td></tr>
+<tr><td class="ipa">/j/</td><td>the "y" sound of English "yes". Careful: in phonetics <b>j</b> is NOT the English j. In <span class="fr">fille</span>, the letters <b>ill</b> make this sound and the l is silent: "fee-y".</td><td><span class="fr">fille</span> <span class="ipa">/fij/</span>, <span class="fr">bien</span> <span class="ipa">/bjɛ̃/</span></td></tr>
 <tr><td class="ipa">/ɑ̃/ /ɔ̃/ /ɛ̃/</td><td>nasal vowels: the air goes through your nose (Secret 2)</td><td><span class="fr">France</span> <span class="ipa">/fʁɑ̃s/</span>, <span class="fr">non</span> <span class="ipa">/nɔ̃/</span>, <span class="fr">vingt</span> <span class="ipa">/vɛ̃/</span></td></tr></table>
 <div class="tip">You don't need to memorise this table today. Come back to it when you see a symbol you don't know, and always tap the word to hear it.</div>
 <h4>Secret 1: most final letters are silent</h4>
