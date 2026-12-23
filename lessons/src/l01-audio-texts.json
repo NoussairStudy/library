@@ -1,0 +1,1226 @@
+[
+ {
+  "t": "Bonjour madame ! Je m'appelle …",
+  "v": "f"
+ },
+ {
+  "t": "Comment allez-vous ? Je vais bien, merci. Et vous ?",
+  "v": "f"
+ },
+ {
+  "t": "Je suis étudiant.",
+  "v": "f"
+ },
+ {
+  "t": "Je suis étudiante.",
+  "v": "f"
+ },
+ {
+  "t": "Je ne suis pas étudiant.",
+  "v": "f"
+ },
+ {
+  "t": "bonjour",
+  "v": "f"
+ },
+ {
+  "t": "vous êtes",
+  "v": "f"
+ },
+ {
+  "t": "très bien",
+  "v": "f"
+ },
+ {
+  "t": "Bonjour madame.",
+  "v": "f"
+ },
+ {
+  "t": "Je m'appelle Karim.",
+  "v": "f"
+ },
+ {
+  "t": "Je vais bien, merci.",
+  "v": "f"
+ },
+ {
+  "t": "Vous êtes étudiant ?",
+  "v": "f"
+ },
+ {
+  "t": "Je ne suis pas marié.",
+  "v": "f"
+ },
+ {
+  "t": "Je suis marocain, je viens du Maroc.",
+  "v": "f"
+ },
+ {
+  "t": "J'ai vingt ans.",
+  "v": "f"
+ },
+ {
+  "t": "merci",
+  "v": "f"
+ },
+ {
+  "t": "je",
+  "v": "f"
+ },
+ {
+  "t": "enchanté",
+  "v": "f"
+ },
+ {
+  "t": "le",
+  "v": "f"
+ },
+ {
+  "t": "et",
+  "v": "f"
+ },
+ {
+  "t": "elle",
+  "v": "f"
+ },
+ {
+  "t": "tu",
+  "v": "f"
+ },
+ {
+  "t": "vous",
+  "v": "f"
+ },
+ {
+  "t": "deux",
+  "v": "f"
+ },
+ {
+  "t": "neuf",
+  "v": "f"
+ },
+ {
+  "t": "suis",
+  "v": "f"
+ },
+ {
+  "t": "fille",
+  "v": "f"
+ },
+ {
+  "t": "France",
+  "v": "f"
+ },
+ {
+  "t": "non",
+  "v": "f"
+ },
+ {
+  "t": "vingt",
+  "v": "f"
+ },
+ {
+  "t": "Paris",
+  "v": "f"
+ },
+ {
+  "t": "petit",
+  "v": "f"
+ },
+ {
+  "t": "avec",
+  "v": "f"
+ },
+ {
+  "t": "il",
+  "v": "f"
+ },
+ {
+  "t": "hôtel",
+  "v": "f"
+ },
+ {
+  "t": "ans",
+  "v": "f"
+ },
+ {
+  "t": "onze",
+  "v": "f"
+ },
+ {
+  "t": "cinq",
+  "v": "f"
+ },
+ {
+  "t": "marocain",
+  "v": "f"
+ },
+ {
+  "t": "marocaine",
+  "v": "f"
+ },
+ {
+  "t": "trois",
+  "v": "f"
+ },
+ {
+  "t": "quatre",
+  "v": "f"
+ },
+ {
+  "t": "deux ans",
+  "v": "f"
+ },
+ {
+  "t": "vingt ans",
+  "v": "f"
+ },
+ {
+  "t": "neuf ans",
+  "v": "f"
+ },
+ {
+  "t": "et elle",
+  "v": "f"
+ },
+ {
+  "t": "j'ai",
+  "v": "f"
+ },
+ {
+  "t": "je m'appelle",
+  "v": "f"
+ },
+ {
+  "t": "d'Algérie",
+  "v": "f"
+ },
+ {
+  "t": "êtes",
+  "v": "f"
+ },
+ {
+  "t": "Bonjour madame",
+  "v": "f"
+ },
+ {
+  "t": "Bonjour monsieur",
+  "v": "f"
+ },
+ {
+  "t": "Salut",
+  "v": "f"
+ },
+ {
+  "t": "Bonjour",
+  "v": "f"
+ },
+ {
+  "t": "Bonsoir",
+  "v": "f"
+ },
+ {
+  "t": "Au revoir",
+  "v": "f"
+ },
+ {
+  "t": "Merci",
+  "v": "f"
+ },
+ {
+  "t": "madame",
+  "v": "f"
+ },
+ {
+  "t": "monsieur",
+  "v": "f"
+ },
+ {
+  "t": "Au revoir monsieur.",
+  "v": "f"
+ },
+ {
+  "t": "Au revoir madame.",
+  "v": "f"
+ },
+ {
+  "t": "Bonjour monsieur.",
+  "v": "f"
+ },
+ {
+  "t": "revoir",
+  "v": "f"
+ },
+ {
+  "t": "tu t'appelles",
+  "v": "f"
+ },
+ {
+  "t": "il s'appelle / elle s'appelle",
+  "v": "f"
+ },
+ {
+  "t": "vous vous appelez",
+  "v": "f"
+ },
+ {
+  "t": "appelle",
+  "v": "f"
+ },
+ {
+  "t": "appelles",
+  "v": "f"
+ },
+ {
+  "t": "Comment vous appelez-vous ?",
+  "v": "f"
+ },
+ {
+  "t": "Tu t'appelles comment ?",
+  "v": "f"
+ },
+ {
+  "t": "comment",
+  "v": "f"
+ },
+ {
+  "t": "Je m'appelle",
+  "v": "f"
+ },
+ {
+  "t": "Je m'appelle Sara.",
+  "v": "f"
+ },
+ {
+  "t": "Je suis Sara.",
+  "v": "f"
+ },
+ {
+  "t": "— Tu t'appelles comment ? — Je m'appelle Omar.",
+  "v": "f"
+ },
+ {
+  "t": "Comment allez-vous ?",
+  "v": "f"
+ },
+ {
+  "t": "Je vais bien, merci. Et vous ?",
+  "v": "f"
+ },
+ {
+  "t": "Ça va ?",
+  "v": "f"
+ },
+ {
+  "t": "Ça va bien, merci. Et toi ?",
+  "v": "f"
+ },
+ {
+  "t": "vous allez",
+  "v": "f"
+ },
+ {
+  "t": "je vais",
+  "v": "f"
+ },
+ {
+  "t": "bien",
+  "v": "f"
+ },
+ {
+  "t": "Enchanté",
+  "v": "f"
+ },
+ {
+  "t": "enchantée",
+  "v": "f"
+ },
+ {
+  "t": "Et vous ?",
+  "v": "f"
+ },
+ {
+  "t": "Très bien, merci. Et vous ?",
+  "v": "f"
+ },
+ {
+  "t": "Je vais très bien, merci. Et vous ?",
+  "v": "f"
+ },
+ {
+  "t": "Comment allez-vous ? Je vais bien, merci.",
+  "v": "f"
+ },
+ {
+  "t": "— Comment allez-vous ? — Je vais bien, merci.",
+  "v": "f"
+ },
+ {
+  "t": "Bonjour, je m'appelle Léa. Enchantée !",
+  "v": "f"
+ },
+ {
+  "t": "Bonjour madame, je m'appelle Nadia, enchantée.",
+  "v": "f"
+ },
+ {
+  "t": "Bonsoir monsieur, comment allez-vous ? Très bien, merci.",
+  "v": "f"
+ },
+ {
+  "t": "Je m'appelle Ahmed. … Je vais bien, merci. Et vous ?",
+  "v": "f"
+ },
+ {
+  "t": "— Bonjour ! Comment vous appelez-vous ? — Je m'appelle Ahmed. — Enchantée. Comment allez-vous ? — Je vais bien, merci. Et vous ?",
+  "v": "f"
+ },
+ {
+  "t": "j'ai vingt ans",
+  "v": "f"
+ },
+ {
+  "t": "je suis",
+  "v": "f"
+ },
+ {
+  "t": "tu es",
+  "v": "f"
+ },
+ {
+  "t": "il est",
+  "v": "f"
+ },
+ {
+  "t": "elle est",
+  "v": "f"
+ },
+ {
+  "t": "nous sommes",
+  "v": "f"
+ },
+ {
+  "t": "ils sont / elles sont",
+  "v": "f"
+ },
+ {
+  "t": "es",
+  "v": "f"
+ },
+ {
+  "t": "est",
+  "v": "f"
+ },
+ {
+  "t": "étudiant",
+  "v": "f"
+ },
+ {
+  "t": "étudiante",
+  "v": "f"
+ },
+ {
+  "t": "professeur",
+  "v": "f"
+ },
+ {
+  "t": "professeure",
+  "v": "f"
+ },
+ {
+  "t": "ingénieur",
+  "v": "f"
+ },
+ {
+  "t": "ingénieure",
+  "v": "f"
+ },
+ {
+  "t": "médecin",
+  "v": "f"
+ },
+ {
+  "t": "infirmier",
+  "v": "f"
+ },
+ {
+  "t": "infirmière",
+  "v": "f"
+ },
+ {
+  "t": "marié",
+  "v": "f"
+ },
+ {
+  "t": "mariée",
+  "v": "f"
+ },
+ {
+  "t": "content",
+  "v": "f"
+ },
+ {
+  "t": "contente",
+  "v": "f"
+ },
+ {
+  "t": "fatigué",
+  "v": "f"
+ },
+ {
+  "t": "fatiguée",
+  "v": "f"
+ },
+ {
+  "t": "très",
+  "v": "f"
+ },
+ {
+  "t": "ou",
+  "v": "f"
+ },
+ {
+  "t": "oui",
+  "v": "f"
+ },
+ {
+  "t": "mon mari",
+  "v": "f"
+ },
+ {
+  "t": "ma femme",
+  "v": "f"
+ },
+ {
+  "t": "Je suis ingénieur et ma femme est médecin.",
+  "v": "f"
+ },
+ {
+  "t": "Il est étudiant et elle est étudiante.",
+  "v": "f"
+ },
+ {
+  "t": "Elle est professeure.",
+  "v": "f"
+ },
+ {
+  "t": "Elle est professeur.",
+  "v": "f"
+ },
+ {
+  "t": "Elle est prof.",
+  "v": "f"
+ },
+ {
+  "t": "Je suis étudiante et je suis très contente.",
+  "v": "f"
+ },
+ {
+  "t": "Mon mari est ingénieur et il est content.",
+  "v": "f"
+ },
+ {
+  "t": "Vous êtes étudiant.",
+  "v": "f"
+ },
+ {
+  "t": "Tu es fatigué.",
+  "v": "f"
+ },
+ {
+  "t": "Tu es fatigué ?",
+  "v": "f"
+ },
+ {
+  "t": "Oui, je suis étudiant.",
+  "v": "f"
+ },
+ {
+  "t": "Vous êtes marié ?",
+  "v": "f"
+ },
+ {
+  "t": "Je suis marié.",
+  "v": "f"
+ },
+ {
+  "t": "Tu n'es pas fatigué.",
+  "v": "f"
+ },
+ {
+  "t": "Elle est médecin.",
+  "v": "f"
+ },
+ {
+  "t": "Elle n'est pas médecin.",
+  "v": "f"
+ },
+ {
+  "t": "n'es",
+  "v": "f"
+ },
+ {
+  "t": "n'est",
+  "v": "f"
+ },
+ {
+  "t": "Non, je ne suis pas étudiant, je suis ingénieur.",
+  "v": "f"
+ },
+ {
+  "t": "Vous êtes médecin.",
+  "v": "f"
+ },
+ {
+  "t": "Vous êtes médecin ?",
+  "v": "f"
+ },
+ {
+  "t": "Je suis fatigué",
+  "v": "f"
+ },
+ {
+  "t": "Je ne suis pas fatigué.",
+  "v": "f"
+ },
+ {
+  "t": "Elle ___ pas infirmière.",
+  "v": "f"
+ },
+ {
+  "t": "Tu es fatiguée ?",
+  "v": "f"
+ },
+ {
+  "t": "Es-tu fatigué ?",
+  "v": "f"
+ },
+ {
+  "t": "Es-tu fatiguée ?",
+  "v": "f"
+ },
+ {
+  "t": "Je ne suis pas mariée.",
+  "v": "f"
+ },
+ {
+  "t": "Il n'est pas médecin.",
+  "v": "f"
+ },
+ {
+  "t": "Tu es fatigué ? Non, je ne suis pas fatigué, je suis content.",
+  "v": "f"
+ },
+ {
+  "t": "— Tu es fatigué ? — Non, je ne suis pas fatigué, je suis content.",
+  "v": "f"
+ },
+ {
+  "t": "Vous êtes",
+  "v": "f"
+ },
+ {
+  "t": "Vous êtes professeur ou vous êtes étudiant ?",
+  "v": "f"
+ },
+ {
+  "t": "— Vous êtes étudiant ? — Non, je ne suis pas étudiant, je suis ingénieur.",
+  "v": "f"
+ },
+ {
+  "t": "Vous venez d'où ?",
+  "v": "f"
+ },
+ {
+  "t": "Je suis marocain.",
+  "v": "f"
+ },
+ {
+  "t": "Je suis marocaine.",
+  "v": "f"
+ },
+ {
+  "t": "algérien",
+  "v": "f"
+ },
+ {
+  "t": "algérienne",
+  "v": "f"
+ },
+ {
+  "t": "tunisien",
+  "v": "f"
+ },
+ {
+  "t": "tunisienne",
+  "v": "f"
+ },
+ {
+  "t": "canadien",
+  "v": "f"
+ },
+ {
+  "t": "canadienne",
+  "v": "f"
+ },
+ {
+  "t": "français",
+  "v": "f"
+ },
+ {
+  "t": "française",
+  "v": "f"
+ },
+ {
+  "t": "libanais",
+  "v": "f"
+ },
+ {
+  "t": "libanaise",
+  "v": "f"
+ },
+ {
+  "t": "russe",
+  "v": "f"
+ },
+ {
+  "t": "le Maroc",
+  "v": "f"
+ },
+ {
+  "t": "Je suis canadienne.",
+  "v": "f"
+ },
+ {
+  "t": "je viens",
+  "v": "f"
+ },
+ {
+  "t": "tu viens",
+  "v": "f"
+ },
+ {
+  "t": "il vient / elle vient",
+  "v": "f"
+ },
+ {
+  "t": "vous venez",
+  "v": "f"
+ },
+ {
+  "t": "où",
+  "v": "f"
+ },
+ {
+  "t": "le Canada",
+  "v": "f"
+ },
+ {
+  "t": "le Liban",
+  "v": "f"
+ },
+ {
+  "t": "je viens du Maroc",
+  "v": "f"
+ },
+ {
+  "t": "la France",
+  "v": "f"
+ },
+ {
+  "t": "la Tunisie",
+  "v": "f"
+ },
+ {
+  "t": "la Russie",
+  "v": "f"
+ },
+ {
+  "t": "je viens de France",
+  "v": "f"
+ },
+ {
+  "t": "l'Algérie",
+  "v": "f"
+ },
+ {
+  "t": "l'Iran",
+  "v": "f"
+ },
+ {
+  "t": "je viens d'Algérie",
+  "v": "f"
+ },
+ {
+  "t": "les États-Unis",
+  "v": "f"
+ },
+ {
+  "t": "je viens des États-Unis",
+  "v": "f"
+ },
+ {
+  "t": "le Mexique",
+  "v": "f"
+ },
+ {
+  "t": "Je viens du Maroc.",
+  "v": "f"
+ },
+ {
+  "t": "Je suis marocain et je viens du Maroc.",
+  "v": "f"
+ },
+ {
+  "t": "Elle est tunisienne et elle vient de Tunisie.",
+  "v": "f"
+ },
+ {
+  "t": "Je viens du Liban, je suis libanais.",
+  "v": "f"
+ },
+ {
+  "t": "— Vous venez d'où ? — Je viens du Liban, je suis libanais.",
+  "v": "f"
+ },
+ {
+  "t": "Elle est française et elle vient de France.",
+  "v": "f"
+ },
+ {
+  "t": "Je suis algérienne et je viens d'Algérie.",
+  "v": "f"
+ },
+ {
+  "t": "il vient de Tunisie",
+  "v": "f"
+ },
+ {
+  "t": "Mon mari est tunisien, il vient de Tunisie.",
+  "v": "f"
+ },
+ {
+  "t": "Quel âge avez-vous ?",
+  "v": "f"
+ },
+ {
+  "t": "J'ai vingt ans",
+  "v": "f"
+ },
+ {
+  "t": "zéro",
+  "v": "f"
+ },
+ {
+  "t": "un",
+  "v": "f"
+ },
+ {
+  "t": "six",
+  "v": "f"
+ },
+ {
+  "t": "sept",
+  "v": "f"
+ },
+ {
+  "t": "huit",
+  "v": "f"
+ },
+ {
+  "t": "dix",
+  "v": "f"
+ },
+ {
+  "t": "douze",
+  "v": "f"
+ },
+ {
+  "t": "treize",
+  "v": "f"
+ },
+ {
+  "t": "quatorze",
+  "v": "f"
+ },
+ {
+  "t": "quinze",
+  "v": "f"
+ },
+ {
+  "t": "seize",
+  "v": "f"
+ },
+ {
+  "t": "dix-sept",
+  "v": "f"
+ },
+ {
+  "t": "dix-huit",
+  "v": "f"
+ },
+ {
+  "t": "dix-neuf",
+  "v": "f"
+ },
+ {
+  "t": "dix huit",
+  "v": "f"
+ },
+ {
+  "t": "tu as",
+  "v": "f"
+ },
+ {
+  "t": "il a / elle a",
+  "v": "f"
+ },
+ {
+  "t": "vous avez",
+  "v": "f"
+ },
+ {
+  "t": "J'ai … ans.",
+  "v": "f"
+ },
+ {
+  "t": "un an",
+  "v": "f"
+ },
+ {
+  "t": "trois ans",
+  "v": "f"
+ },
+ {
+  "t": "six ans",
+  "v": "f"
+ },
+ {
+  "t": "dix ans",
+  "v": "f"
+ },
+ {
+  "t": "mon fils",
+  "v": "f"
+ },
+ {
+  "t": "ma fille",
+  "v": "f"
+ },
+ {
+  "t": "trente",
+  "v": "f"
+ },
+ {
+  "t": "quarante",
+  "v": "f"
+ },
+ {
+  "t": "cinquante",
+  "v": "f"
+ },
+ {
+  "t": "soixante",
+  "v": "f"
+ },
+ {
+  "t": "trente-deux",
+  "v": "f"
+ },
+ {
+  "t": "vingt et un",
+  "v": "f"
+ },
+ {
+  "t": "trente et un",
+  "v": "f"
+ },
+ {
+  "t": "J'ai dix-sept ans.",
+  "v": "f"
+ },
+ {
+  "t": "Quel âge avez-vous ? J'ai vingt ans.",
+  "v": "f"
+ },
+ {
+  "t": "— Quel âge avez-vous ? — J'ai vingt ans.",
+  "v": "f"
+ },
+ {
+  "t": "J'ai dix-neuf ans.",
+  "v": "f"
+ },
+ {
+  "t": "J'ai 19 ans.",
+  "v": "f"
+ },
+ {
+  "t": "Elle a onze ans.",
+  "v": "f"
+ },
+ {
+  "t": "Elle a 11 ans.",
+  "v": "f"
+ },
+ {
+  "t": "Mon fils a six ans, ma fille a trois ans.",
+  "v": "f"
+ },
+ {
+  "t": "Je m'appelle…",
+  "v": "f"
+ },
+ {
+  "t": "Vous êtes de quelle nationalité ?",
+  "v": "f"
+ },
+ {
+  "t": "Je suis…",
+  "v": "f"
+ },
+ {
+  "t": "Je viens du / de / d'…",
+  "v": "f"
+ },
+ {
+  "t": "Qu'est-ce que vous faites dans la vie ?",
+  "v": "f"
+ },
+ {
+  "t": "Je suis étudiant / ingénieur…",
+  "v": "f"
+ },
+ {
+  "t": "Oui, je suis marié. / Non, je ne suis pas marié.",
+  "v": "f"
+ },
+ {
+  "t": "Bonjour madame ! Je m'appelle Karim. Je vais bien, merci. Et vous ? Je suis marocain, je viens du Maroc. J'ai vingt ans. Je suis étudiant. Je ne suis pas marié.",
+  "v": "f"
+ },
+ {
+  "t": "Je viens du Maroc, je suis marocain.",
+  "v": "f"
+ },
+ {
+  "t": "venir",
+  "v": "f"
+ },
+ {
+  "t": "d'où",
+  "v": "f"
+ },
+ {
+  "t": "J'ai … ans",
+  "v": "f"
+ },
+ {
+  "t": "je suis marocain",
+  "v": "f"
+ },
+ {
+  "t": "J'ai 20 ans.",
+  "v": "f"
+ },
+ {
+  "t": "Je m'appelle Karim et je viens du Maroc.",
+  "v": "f"
+ },
+ {
+  "t": "mon ami",
+  "v": "f"
+ },
+ {
+  "t": "aujourd'hui",
+  "v": "f"
+ },
+ {
+  "t": "mais",
+  "v": "f"
+ },
+ {
+  "t": "fatigués",
+  "v": "f"
+ },
+ {
+  "t": "contents",
+  "v": "f"
+ },
+ {
+  "t": "Bonjour ! Je m'appelle Sofia.",
+  "v": "f"
+ },
+ {
+  "t": "Je suis russe, je viens de Russie.",
+  "v": "f"
+ },
+ {
+  "t": "J'ai dix-neuf ans et je suis étudiante.",
+  "v": "f"
+ },
+ {
+  "t": "Mon ami s'appelle Youssef.",
+  "v": "f"
+ },
+ {
+  "t": "Il est tunisien, il vient de Tunisie.",
+  "v": "f"
+ },
+ {
+  "t": "Il a vingt ans et il est ingénieur.",
+  "v": "f"
+ },
+ {
+  "t": "Aujourd'hui, nous sommes fatigués, mais nous sommes très contents !",
+  "v": "f"
+ },
+ {
+  "t": "J'ai dix-neuf ans",
+  "v": "f"
+ },
+ {
+  "t": "il est ingénieur",
+  "v": "f"
+ },
+ {
+  "t": "Il vient de Tunisie.",
+  "v": "f"
+ },
+ {
+  "t": "nous sommes fatigués, mais nous sommes très contents",
+  "v": "f"
+ },
+ {
+  "t": "Je suis étudiante, j'ai dix-neuf ans.",
+  "v": "f"
+ },
+ {
+  "t": "Je m'appelle Inès, je suis française et j'ai quinze ans.",
+  "v": "f"
+ },
+ {
+  "t": "Bonjour ! Je m'appelle Inès, je suis française et j'ai quinze ans.",
+  "v": "f"
+ },
+ {
+  "t": "Il vient du Canada.",
+  "v": "f"
+ },
+ {
+  "t": "J'ai treize ans.",
+  "v": "f"
+ },
+ {
+  "t": "J'ai 13 ans.",
+  "v": "f"
+ },
+ {
+  "t": "Elle n'est pas française.",
+  "v": "f"
+ },
+ {
+  "t": "Bonjour monsieur, je suis canadien et j'ai vingt ans.",
+  "v": "f"
+ },
+ {
+  "t": "Vous êtes français ? Non, je suis russe.",
+  "v": "f"
+ },
+ {
+  "t": "Je vais bien, merci, et vous, madame ?",
+  "v": "f"
+ },
+ {
+  "t": "avez-vous",
+  "v": "f"
+ },
+ {
+  "t": "de France",
+  "v": "f"
+ },
+ {
+  "t": "— Quel âge avez-vous ? — J'ai dix-huit ans. — Vous venez d'où ? — Je viens de France.",
+  "v": "f"
+ },
+ {
+  "t": "Nous sommes fatigués.",
+  "v": "f"
+ },
+ {
+  "t": "Nous sommes fatiguées.",
+  "v": "f"
+ },
+ {
+  "t": "ils sont",
+  "v": "f"
+ },
+ {
+  "t": "de Russie",
+  "v": "f"
+ },
+ {
+  "t": "Nous sommes étudiants et vous êtes professeur.",
+  "v": "f"
+ },
+ {
+  "t": "Il n'est pas content.",
+  "v": "f"
+ },
+ {
+  "t": "Je ne suis pas fatiguée.",
+  "v": "f"
+ },
+ {
+  "t": "Vous êtes infirmière ?",
+  "v": "f"
+ },
+ {
+  "t": "Ma femme a dix-sept ans.",
+  "v": "f"
+ },
+ {
+  "t": "Ma femme a 17 ans.",
+  "v": "f"
+ },
+ {
+  "t": "du Liban",
+  "v": "f"
+ },
+ {
+  "t": "Bonsoir, je m'appelle Ali, je viens du Liban.",
+  "v": "f"
+ },
+ {
+  "t": "Bonjour ! Je m'appelle Amina. Je suis marocaine, je viens du Maroc. J'ai vingt ans. Je suis étudiante. Je ne suis pas mariée. Mon ami s'appelle Youssef, il est tunisien et il est ingénieur.",
+  "v": "f"
+ },
+ {
+  "t": "Bonjour ! Comment vous appelez-vous ?",
+  "v": "f"
+ },
+ {
+  "t": "Bonjour madame ! Je m'appelle Karim. Je vais bien, merci.",
+  "v": "f"
+ },
+ {
+  "t": "Quel âge avez-vous ? Et qu'est-ce que vous faites dans la vie ?",
+  "v": "f"
+ },
+ {
+  "t": "J'ai vingt ans. Je suis étudiant.",
+  "v": "f"
+ },
+ {
+  "t": "Présentez-vous, s'il vous plaît.",
+  "v": "f"
+ },
+ {
+  "t": "Bonjour madame ! Je m'appelle Karim. Je suis marocain, je viens du Maroc. J'ai vingt ans. Je suis étudiant. Je ne suis pas marié.",
+  "v": "f"
+ },
+ {
+  "t": "Bravo ! On continue.",
+  "v": "f"
+ }
+]

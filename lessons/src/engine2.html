@@ -242,7 +242,7 @@ function renderItem(b, practice){
   var box=el("div","card ex"); box.id="ex-"+key;
   var rec=store(practice)[b.key];
   var head='<div class="qn"><span>'+(practice?"Practice":"Question "+b.n)+'</span><span class="tag">'+TYPE_LABEL[b.t]+'</span><span class="st"></span></div>';
-  box.innerHTML=head+'<div class="q">'+b.q+'</div>';
+  box.innerHTML=head+'<div class="q">'+b.q+'</div>'+(b.tip?'<div class="astuce"><b>Astuce:</b> '+b.tip+'</div>':'');
   var body=el("div"); box.appendChild(body);
   var fb=el("div"); box.appendChild(fb);
   var ctl=el("div","btns"); box.appendChild(ctl);
@@ -692,7 +692,7 @@ function viewStage(m, st){
   var idx=STAGE_NUM[st.id];
   m.appendChild(stageNav(st.id));
   var h=el("div","card",'<div class="kicker">'+(st.homework?'Extra work · about '+st.minutes+' min':'Part '+st.part+' · Stage '+idx+' of '+NSTAGES+(st.tcf?' · TCF exam practice':'')+' · about '+st.minutes+' min')+'</div><h2>'+esc(st.title)+'</h2><div class="small" id="stagecount"></div><div class="stagebar" id="stagebar"><i></i></div>'+
-    (st.exam?'<div class="exam"><div class="t">In the TCF exam</div>'+st.exam+'</div>':''));
+    (st.exam?'<div class="exam tcf"><div class="t">In the TCF exam</div>'+st.exam+'</div>':''));
   m.appendChild(h);
   st.blocks.forEach(function(b){
     if(b.t==="teach") m.appendChild(renderTeach(b));

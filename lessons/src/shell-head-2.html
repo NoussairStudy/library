@@ -50,9 +50,21 @@ h4{font-size:17px;margin:18px 0 6px;color:var(--navy)}
 .teach th{background:#eef2f9;color:var(--navy)}
 .teach tr.dim td{color:var(--mute)}
 .teach ul{padding-left:22px}
-.mistake{background:var(--badbg);border-left:4px solid var(--bad);padding:10px 14px;border-radius:8px;margin:12px 0}
-.mistake::before{content:"Common mistake";display:block;font-weight:700;color:var(--bad);font-size:14px}
-.tip{background:var(--warnbg);border-left:4px solid #e0a500;padding:10px 14px;border-radius:8px;margin:12px 0}
+/* colour code: rule = cream/yellow, warning = light red, TCF fact + tip = sky blue */
+.rule{background:#fff8e1;border:1px solid #f1dc9a;border-left:5px solid #e0a500;padding:10px 14px;border-radius:8px;margin:12px 0}
+.rule::before{content:"Rule";display:block;font-weight:800;color:#8a6200;font-size:13px;letter-spacing:.5px;text-transform:uppercase;margin-bottom:2px}
+.rule table{background:#fff;width:100%}
+.mistake{background:#ffe8ea;border:1px solid #f6c4c9;border-left:5px solid var(--bad);padding:10px 14px;border-radius:8px;margin:12px 0}
+.mistake::before{content:"Warning";display:block;font-weight:800;color:var(--bad);font-size:13px;letter-spacing:.5px;text-transform:uppercase;margin-bottom:2px}
+.tcf,.tip{background:#e3f3fd;border:1px solid #b5ddf5;border-left:5px solid #2b9bd8;padding:10px 14px;border-radius:8px;margin:12px 0}
+.tcf::before{content:"TCF fact";display:block;font-weight:800;color:#13689a;font-size:13px;letter-spacing:.5px;text-transform:uppercase;margin-bottom:2px}
+.tip::before{content:"Tip";display:block;font-weight:800;color:#13689a;font-size:13px;letter-spacing:.5px;text-transform:uppercase;margin-bottom:2px}
+.exam.tcf::before{content:none}
+.ipa{font-family:"Doulos SIL","Charis SIL","Gentium Plus","Noto Sans","Segoe UI","DejaVu Sans",sans-serif;color:#5a3e9e;white-space:nowrap}
+td.ipa{white-space:normal}
+.astuce{background:#e3f3fd;border-left:4px solid #2b9bd8;border-radius:6px;padding:5px 10px;margin:6px 0 4px;font-size:15px}
+.words{background:#f4f6fb;border:1px dashed #c7cfe2;border-radius:8px;padding:8px 12px;margin:10px 0;font-size:15px}
+.num .ipa{display:block;font-size:13px}
 .model{background:#eef2fb;border-left:4px solid var(--navy);padding:12px 16px;border-radius:8px;margin:12px 0;font-size:18px}
 .reading{background:#fbfaf5;border:1px solid #ece6cf;padding:12px 18px;border-radius:10px;font-size:18px;line-height:1.8}
 .numgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin:10px 0}
@@ -157,8 +169,8 @@ select,input.f{font:inherit;padding:8px 10px;border:2px solid var(--line);border
 label.fl{display:block;font-weight:600;font-size:14px;color:var(--mute);margin:10px 0 3px}
 .toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 16px;border-radius:20px;font-size:14px;z-index:40;opacity:0;transition:opacity .3s;pointer-events:none}
 .toast.show{opacity:.95}
-.exam{background:#f3f5fb;border:1px solid #d5dcec;border-left:4px solid var(--red);padding:12px 16px;border-radius:10px;margin:14px 0}
-.exam .t{font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--red);margin-bottom:2px}
+.exam{background:#e3f3fd;border:1px solid #b5ddf5;border-left:5px solid #2b9bd8;padding:12px 16px;border-radius:10px;margin:14px 0}
+.exam .t{font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#13689a;margin-bottom:2px}
 .stagenav{display:flex;justify-content:space-between;gap:8px;margin:10px 0}
 .brand{cursor:pointer}
 .subtitle{font-size:18px;color:var(--mute);margin:0 0 10px}
