@@ -23,8 +23,8 @@ const LESSON = {
     tcf: "<h3>Les couleurs du cours</h3>" +
     "<div class='rule'>A <b>rule</b>: the grammar or pronunciation point you need for the next exercises. Read it before you answer.</div>" +
     "<div class='mistake'>A <b>warning</b>: a mistake many students make. Read it twice.</div>" +
-    "<div class='tcf'>A <b>TCF fact</b>: where students win or lose points in the exam.</div>" +
-    "<div class='tip'>A <b>tip</b> (astuce): a trick that makes learning faster or easier.</div>" +
+    "<div class='tcf'>A <b>TCF fact</b> (sky blue): where students win or lose points in the exam.</div>" +
+    "<div class='tip'>A <b>tip</b> (astuce, purple): a trick that makes learning faster or easier.</div>" +
     "<div class='info'>Information about the lesson, in English. Everything else is in French, so you get used to it from day one.</div>" +
     "<p>Pronunciation is written in <b>phonetic symbols</b> between slashes, like <span class='ipa'>/bɔ̃.ʒuʁ/</span>. Stage 1 shows you how to read them, and you can always tap the French word to hear it.</p>" +
     "<h3>About the TCF Canada speaking test</h3><p>The speaking test (<i>expression orale</i>) is a face-to-face conversation with an examiner. It lasts 12 minutes and has three tasks:</p>" +
@@ -35,8 +35,8 @@ const LESSON = {
     tef: "<h3>Les couleurs du cours</h3>" +
     "<div class='rule'>A <b>rule</b>: the grammar or pronunciation point you need for the next exercises. Read it before you answer.</div>" +
     "<div class='mistake'>A <b>warning</b>: a mistake many students make. Read it twice.</div>" +
-    "<div class='tcf'>A <b>TEF fact</b>: where students win or lose points in the exam.</div>" +
-    "<div class='tip'>A <b>tip</b> (astuce): a trick that makes learning faster or easier.</div>" +
+    "<div class='tcf'>A <b>TEF fact</b> (sky blue): where students win or lose points in the exam.</div>" +
+    "<div class='tip'>A <b>tip</b> (astuce, purple): a trick that makes learning faster or easier.</div>" +
     "<div class='info'>Information about the lesson, in English. Everything else is in French, so you get used to it from day one.</div>" +
     "<p>Pronunciation is written in <b>phonetic symbols</b> between slashes, like <span class='ipa'>/bɔ̃.ʒuʁ/</span>. Stage 1 shows you how to read them, and you can always tap the French word to hear it.</p>" +
     "<h3>About TEF Canada</h3><p>TEF Canada for immigration has four tests:</p>" +

@@ -56,9 +56,10 @@ h4{font-size:17px;margin:18px 0 6px;color:var(--navy)}
 .rule table{background:#fff;width:100%}
 .mistake{background:#ffe8ea;border:1px solid #f6c4c9;border-left:5px solid var(--bad);padding:10px 14px;border-radius:8px;margin:12px 0}
 .mistake::before{content:"Attention";display:block;font-weight:800;color:var(--bad);font-size:13px;letter-spacing:.5px;text-transform:uppercase;margin-bottom:2px}
-.tcf,.tip{background:#e3f3fd;border:1px solid #b5ddf5;border-left:5px solid #2b9bd8;padding:10px 14px;border-radius:8px;margin:12px 0}
+.tcf{background:#e3f3fd;border:1px solid #b5ddf5;border-left:5px solid #2b9bd8;padding:10px 14px;border-radius:8px;margin:12px 0}
+.tip{background:#f1ecfb;border:1px solid #d6c8f2;border-left:5px solid #7c5cc4;padding:10px 14px;border-radius:8px;margin:12px 0}
 .tcf::before{content:"Examen TCF";display:block;font-weight:800;color:#13689a;font-size:13px;letter-spacing:.5px;text-transform:uppercase;margin-bottom:2px}
-.tip::before{content:"Astuce";display:block;font-weight:800;color:#13689a;font-size:13px;letter-spacing:.5px;text-transform:uppercase;margin-bottom:2px}
+.tip::before{content:"Astuce";display:block;font-weight:800;color:#5b3fa6;font-size:13px;letter-spacing:.5px;text-transform:uppercase;margin-bottom:2px}
 .exam.tcf::before{content:none}
 html.exam-tef .tcf:not(.exam)::before{content:"Examen TEF"}
 html.exam-tcf [data-exam="tef"],html.exam-tef [data-exam="tcf"]{display:none!important}
@@ -67,7 +68,7 @@ html.exam-tcf [data-exam="tef"],html.exam-tef [data-exam="tcf"]{display:none!imp
 .info::before{content:"Info (English)";display:block;font-weight:800;color:#1f7a43;font-size:13px;letter-spacing:.5px;text-transform:uppercase;margin-bottom:2px}
 .ipa{font-family:"Doulos SIL","Charis SIL","Gentium Plus","Noto Sans","Segoe UI","DejaVu Sans",sans-serif;color:#5a3e9e;white-space:nowrap}
 td.ipa{white-space:normal}
-.astuce{background:#e3f3fd;border-left:4px solid #2b9bd8;border-radius:6px;padding:5px 10px;margin:6px 0 4px;font-size:15px}
+.astuce{background:#f1ecfb;border-left:4px solid #7c5cc4;border-radius:6px;padding:5px 10px;margin:6px 0 4px;font-size:15px}
 .words{background:#f4f6fb;border:1px dashed #c7cfe2;border-radius:8px;padding:8px 12px;margin:10px 0;font-size:15px}
 .num .ipa{display:block;font-size:13px}
 .model{background:#eef2fb;border-left:4px solid var(--navy);padding:12px 16px;border-radius:8px;margin:12px 0;font-size:18px}
@@ -231,8 +232,8 @@ const LESSON = {
     tcf: "<h3>Les couleurs du cours</h3>" +
     "<div class='rule'>A <b>rule</b>: the grammar or pronunciation point you need for the next exercises. Read it before you answer.</div>" +
     "<div class='mistake'>A <b>warning</b>: a mistake many students make. Read it twice.</div>" +
-    "<div class='tcf'>A <b>TCF fact</b>: where students win or lose points in the exam.</div>" +
-    "<div class='tip'>A <b>tip</b> (astuce): a trick that makes learning faster or easier.</div>" +
+    "<div class='tcf'>A <b>TCF fact</b> (sky blue): where students win or lose points in the exam.</div>" +
+    "<div class='tip'>A <b>tip</b> (astuce, purple): a trick that makes learning faster or easier.</div>" +
     "<div class='info'>Information about the lesson, in English. Everything else is in French, so you get used to it from day one.</div>" +
     "<p>Pronunciation is written in <b>phonetic symbols</b> between slashes, like <span class='ipa'>/bɔ̃.ʒuʁ/</span>. Stage 1 shows you how to read them, and you can always tap the French word to hear it.</p>" +
     "<h3>About the TCF Canada speaking test</h3><p>The speaking test (<i>expression orale</i>) is a face-to-face conversation with an examiner. It lasts 12 minutes and has three tasks:</p>" +
@@ -243,8 +244,8 @@ const LESSON = {
     tef: "<h3>Les couleurs du cours</h3>" +
     "<div class='rule'>A <b>rule</b>: the grammar or pronunciation point you need for the next exercises. Read it before you answer.</div>" +
     "<div class='mistake'>A <b>warning</b>: a mistake many students make. Read it twice.</div>" +
-    "<div class='tcf'>A <b>TEF fact</b>: where students win or lose points in the exam.</div>" +
-    "<div class='tip'>A <b>tip</b> (astuce): a trick that makes learning faster or easier.</div>" +
+    "<div class='tcf'>A <b>TEF fact</b> (sky blue): where students win or lose points in the exam.</div>" +
+    "<div class='tip'>A <b>tip</b> (astuce, purple): a trick that makes learning faster or easier.</div>" +
     "<div class='info'>Information about the lesson, in English. Everything else is in French, so you get used to it from day one.</div>" +
     "<p>Pronunciation is written in <b>phonetic symbols</b> between slashes, like <span class='ipa'>/bɔ̃.ʒuʁ/</span>. Stage 1 shows you how to read them, and you can always tap the French word to hear it.</p>" +
     "<h3>About TEF Canada</h3><p>TEF Canada for immigration has four tests:</p>" +
