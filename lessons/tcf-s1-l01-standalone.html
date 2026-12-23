@@ -1545,16 +1545,11 @@ function viewIntro(m){
   m.appendChild(el("div","card",'<div class="kicker">'+esc(L.course)+' · Leçon '+L.number+'</div><h1>Leçon '+L.number+' : '+esc(L.title)+'</h1><p class="subtitle">'+esc(L.subtitle||"")+'</p>'+(L.introHtml||"")));
   var ex, eb=el("div","btns");
   [["tcf","TCF Canada"],["tef","TEF Canada"]].forEach(function(o){ var bt=el("button","btn"+(EXAM_CHOSEN&&EXAM===o[0]?"":" ghost"),(EXAM_CHOSEN&&EXAM===o[0]?"&#10003; ":"")+o[1]); bt.type="button"; bt.onclick=function(){ if(EXAM_CHOSEN&&EXAM===o[0]) return; setExam(o[0]); }; eb.appendChild(bt); });
-  if(EXAM_CHOSEN){
-    ex=el("div","examline",'Examen : <b>'+(EXAM==="tef"?"TEF Canada":"TCF Canada")+'</b> ');
-    var ch=el("button","linkbtn","changer"); ch.type="button"; ex.appendChild(ch);
-    eb.style.display="none"; ex.appendChild(eb);
-    ch.onclick=function(){ eb.style.display=""; ch.style.display="none"; };
-  } else {
-    ex=el("div","card examchoice",'<h3>Quel examen préparez-vous ?</h3><div class="info">Choose once. The French you learn is the same, but the exam tips and exam practice in every lesson will match your exam. You can change it later.</div>');
+  if(EXAM_CHOSEN){ ex=null; } else {
+    ex=el("div","card examchoice",'<h3>Quel examen préparez-vous ?</h3><div class="info">You choose only once. The French is the same for both exams; the exam tips and exam practice in all lessons will match your exam.</div>');
     ex.appendChild(eb);
   }
-  m.appendChild(ex);
+  if(ex) m.appendChild(ex);
   m.appendChild(el("div","card",'<h3>À la fin de la leçon, vous pouvez dire :</h3><ul class="cansay">'+L.canSay.map(function(x){return "<li>"+x+"</li>";}).join("")+'</ul>'));
   if(L.aboutHtml) m.appendChild(el("div","card",L.aboutHtml));
   var plan='<h3>Le plan de la leçon</h3><table class="plan">', part=0;
