@@ -284,7 +284,7 @@ function popup(doc, info){
   doc.body.appendChild(p);
   function place(){
     var r = info.rect, sx = win.scrollX || 0, sy = win.scrollY || 0, w = p.offsetWidth, h = p.offsetHeight;
-    var left = Math.max(8, Math.min(r.left + sx, sx + win.innerWidth - w - 8));
+    var left = Math.max(8, Math.min(r.left + sx, sx + doc.documentElement.clientWidth - w - 8));
     var top = r.bottom + sy + 8; if (r.bottom + h + 16 > win.innerHeight) top = r.top + sy - h - 8;
     p.style.left = left + "px"; p.style.top = Math.max(sy + 4, top) + "px";
   }
