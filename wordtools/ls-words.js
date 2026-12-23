@@ -1,0 +1,373 @@
+/* LinguaSolo word tools: floating "Traduire" button + panel (search, my words, review),
+   and press-and-hold / double-click translation inside lesson iframes.
+   Config comes from window.LS_WT = {api, nonce, logged, lang, langs, live}. */
+(function(){
+"use strict";
+var C = window.LS_WT || {}; if (window.__lsWT) return; window.__lsWT = 1;
+var API = (C.api || "/wp-json/linguasolo/v1").replace(/\/$/, "");
+var LANG = C.lang || "en";
+var LANGS = C.langs || {en:"English"};
+var LOCAL_KEY = "linguasolo:words";
+var words = [], dict = null, dictIdx = null, dictP = null, trCache = {};
+
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function norm(s){ return String(s||"").toLowerCase().replace(/[’`]/g,"'").replace(/\u0153/g,"oe").trim(); }
+function plain(s){ return norm(s).normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
+function req(method, path, body){
+  var h = {"Content-Type":"application/json"}; if (C.nonce) h["X-WP-Nonce"] = C.nonce;
+  return fetch(API + path, {method:method, headers:h, credentials:"same-origin", body: body ? JSON.stringify(body) : undefined})
+    .then(function(r){ return r.json().then(function(j){ if(!r.ok) throw j; return j; }); });
+}
+
+/* ---------- dictionary ---------- */
+function loadDict(){
+  if (dictP) return dictP;
+  dictP = fetch(API + "/dict", {credentials:"same-origin"}).then(function(r){ return r.json(); }).then(function(d){
+    dict = d.entries || []; dictIdx = {};
+    dict.forEach(function(e, i){ var k = norm(e[0]); (dictIdx[k] = dictIdx[k] || []).push(i); var p = plain(e[0]); if (p!==k) (dictIdx[p] = dictIdx[p] || []).push(i); });
+    return dict;
+  }).catch(function(){ dict = []; dictIdx = {}; return dict; });
+  return dictP;
+}
+function entry(i){ var e = dict[i]; return {fr:e[0], lemma:e[1], type:e[2], en:e[3], tr:(e[4]||{})}; }
+function findFr(w){
+  var k = norm(w), out = (dictIdx[k] || dictIdx[plain(w)] || []);
+  return out.map(entry);
+}
+function searchDict(q){
+  var k = norm(q), p = plain(q); if (!k) return [];
+  var exact = [], start = [], part = [];
+  dict.forEach(function(e, i){
+    var fr = plain(e[0]), en = plain(e[3]).replace(/\([^)]*\)/g," "), enWords = en.split(/[^a-z0-9'-]+/);
+    if (fr === p || enWords.indexOf(p) >= 0 || en.split(/\s*[\/;,]\s*/).indexOf(p) >= 0) exact.push(i);
+    else if (fr.indexOf(p) === 0 || (p.length > 2 && en.indexOf(p) >= 0)) start.push(i);
+    else if (p.length > 3 && fr.indexOf(p) > 0) part.push(i);
+  });
+  return exact.concat(start, part).slice(0, 12).map(entry);
+}
+function live(q, from, to){
+  var key = from + ">" + to + ":" + norm(q);
+  if (trCache[key]) return trCache[key];
+  return trCache[key] = req("GET", "/lookup?q=" + encodeURIComponent(q) + "&from=" + from + "&to=" + to).then(function(j){ return j.text || ""; });
+}
+function nativeOf(e){ return (LANG !== "en" && e.tr && e.tr[LANG]) || ""; }
+
+/* ---------- word list ---------- */
+function localGet(){ try { return JSON.parse(localStorage.getItem(LOCAL_KEY)) || []; } catch(e){ return []; } }
+function localSet(){ try { localStorage.setItem(LOCAL_KEY, JSON.stringify(words)); } catch(e){} }
+function loadWords(){
+  if (!C.logged){ words = localGet(); return Promise.resolve(words); }
+  return req("GET", "/words").then(function(j){
+    words = j.words || [];
+    var loc = localGet(); // move words saved before login
+    if (loc.length){ var todo = loc.filter(function(w){ return !has(w.fr); });
+      try { localStorage.removeItem(LOCAL_KEY); } catch(e){}
+      if (todo.length) return req("POST", "/words", {action:"merge", words:todo}).then(function(j2){ words = j2.words || words; return words; });
+    }
+    return words;
+  }).catch(function(){ words = localGet(); return words; });
+}
+function has(fr){ fr = norm(fr); return words.some(function(w){ return norm(w.fr) === fr; }); }
+function addWord(w){
+  if (!w || !w.fr || has(w.fr)) return Promise.resolve(false);
+  w = {fr:w.fr, type:w.type||"", en:w.en||"", nat:w.nat||"", lang:LANG, ex:w.ex||"", t:Date.now(), k:0};
+  words.unshift(w); refreshCount();
+  if (!C.logged){ localSet(); return Promise.resolve(true); }
+  return req("POST", "/words", {action:"add", word:w}).then(function(j){ words = j.words || words; refreshCount(); return true; })
+    .catch(function(){ toast("Pas enregistré. Vérifiez votre connexion."); return false; });
+}
+function removeWord(fr){
+  words = words.filter(function(w){ return norm(w.fr) !== norm(fr); }); refreshCount();
+  if (!C.logged){ localSet(); return Promise.resolve(); }
+  return req("POST", "/words", {action:"remove", fr:fr}).then(function(j){ words = j.words || words; refreshCount(); });
+}
+function markWord(fr, known){
+  words.forEach(function(w){ if (norm(w.fr) === norm(fr)) w.k = known ? Math.min(5, (w.k||0)+1) : 0; });
+  if (!C.logged){ localSet(); return; }
+  req("POST", "/words", {action:"mark", fr:fr, known:!!known}).catch(function(){});
+}
+window.LinguaSolo = window.LinguaSolo || {};
+window.LinguaSolo.addWord = addWord; window.LinguaSolo.hasWord = has;
+
+/* ---------- styles ---------- */
+var CSS = ""
++ ".lswt-btn{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:99990;display:flex;flex-direction:column;align-items:center;gap:4px;background:#0c2048;color:#fff;border:0;border-radius:16px;padding:12px 12px 10px;font:600 13px/1.1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;cursor:pointer;box-shadow:0 6px 22px rgba(12,32,72,.28)}"
++ ".lswt-btn:hover{background:#16306a}.lswt-btn svg{width:28px;height:28px}.lswt-btn .n{background:#e63946;border-radius:9px;padding:1px 6px;font-size:11px;margin-top:2px}"
++ ".lswt-panel{position:fixed;right:22px;top:50%;transform:translateY(-50%);width:360px;max-width:calc(100vw - 24px);height:min(620px,calc(100vh - 40px));z-index:99991;background:#fff;border:1px solid #dfe4ee;border-radius:16px;box-shadow:0 16px 48px rgba(12,32,72,.25);display:none;flex-direction:column;overflow:hidden;font:15px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#1d2433}"
++ ".lswt-panel.open{display:flex}.lswt-hd{background:#0c2048;color:#fff;padding:12px 14px;display:flex;align-items:center;gap:8px}.lswt-hd b{flex:1;font-size:16px}.lswt-x{background:none;border:0;color:#fff;font-size:24px;line-height:1;cursor:pointer;padding:0 4px}"
++ ".lswt-tabs{display:flex;border-bottom:1px solid #e6eaf2}.lswt-tabs button{flex:1;background:none;border:0;padding:10px 4px;font:600 14px/1 inherit;font-family:inherit;color:#5a6478;cursor:pointer;border-bottom:3px solid transparent}.lswt-tabs button.on{color:#0c2048;border-bottom-color:#e63946}"
++ ".lswt-body{flex:1;overflow:auto;padding:14px}.lswt-ft{border-top:1px solid #e6eaf2;padding:8px 14px;font-size:13px;color:#5a6478;display:flex;align-items:center;gap:6px}.lswt-ft select{font:inherit;border:1px solid #cfd6e4;border-radius:8px;padding:3px 6px}"
++ ".lswt-dir{display:flex;gap:6px;margin-bottom:8px}.lswt-dir button{flex:1;border:1px solid #cfd6e4;background:#f5f7fb;border-radius:10px;padding:7px 4px;font:600 13px/1.2 inherit;font-family:inherit;cursor:pointer;color:#1d2433}.lswt-dir button.on{background:#0c2048;border-color:#0c2048;color:#fff}"
++ ".lswt-in{width:100%;box-sizing:border-box;border:2px solid #cfd6e4;border-radius:12px;padding:10px 12px;font:16px/1.3 inherit;font-family:inherit}.lswt-in:focus{outline:0;border-color:#0c2048}"
++ ".lswt-r{border:1px solid #e6eaf2;border-radius:12px;padding:10px 12px;margin-top:8px;display:flex;gap:8px;align-items:flex-start}.lswt-r .w{flex:1;min-width:0}.lswt-fr{font-weight:700;color:#0c2048;font-size:17px}.lswt-ty{font-size:12px;color:#7a8396;margin-left:6px;font-weight:400}.lswt-en{color:#3b4456}.lswt-nat{color:#1d2433;font-weight:600}"
++ ".lswt-add{flex:none;border:0;background:#e63946;color:#fff;border-radius:9px;padding:6px 10px;font:700 13px/1 inherit;font-family:inherit;cursor:pointer}.lswt-add[disabled]{background:#c9d0dd;cursor:default}.lswt-del{flex:none;border:0;background:none;color:#9aa3b5;font-size:20px;cursor:pointer;line-height:1}"
++ ".lswt-s{font-size:13px;color:#7a8396;margin:10px 2px 0}.lswt-h{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#7a8396;margin:14px 2px 2px}"
++ ".lswt-card{border:2px solid #dfe4ee;border-radius:16px;padding:26px 16px;text-align:center;margin-top:6px;cursor:pointer;min-height:120px}.lswt-card .q{font-size:22px;font-weight:700;color:#0c2048}.lswt-card .a{margin-top:12px;font-size:20px;color:#1d2433}"
++ ".lswt-row{display:flex;gap:8px;margin-top:12px}.lswt-row button{flex:1;border:0;border-radius:10px;padding:10px;font:700 14px/1 inherit;font-family:inherit;cursor:pointer}.lswt-ok{background:#2a9d5c;color:#fff}.lswt-no{background:#f1f3f8;color:#1d2433}"
++ ".lswt-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0c2048;color:#fff;padding:10px 16px;border-radius:10px;z-index:99999;font:14px/1.3 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif}"
++ "@media (max-width:900px){.lswt-btn{top:auto;bottom:18px;right:14px;transform:none;flex-direction:row;padding:10px 12px;border-radius:24px}.lswt-btn svg{width:22px;height:22px}"
++ ".lswt-panel{top:auto;bottom:0;right:0;left:0;transform:none;width:auto;max-width:none;height:min(78vh,620px);border-radius:16px 16px 0 0}}";
+
+var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h8M8 3v2M5.5 5c.8 3 3 5.5 6 7M10.5 5c-.8 3.5-3.2 6.5-6.5 8"/><path d="M13 21l4-10 4 10M14.5 17.5h5"/></svg>';
+
+/* ---------- panel ---------- */
+var btn, panel, body, tab = "find", dir = "to", lastQ = "", rev = null;
+function el(tag, cls, html){ var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+function toast(t){ var d = el("div", "lswt-toast", esc(t)); document.body.appendChild(d); setTimeout(function(){ d.remove(); }, 2200); }
+function refreshCount(){ if (!btn) return; var n = btn.querySelector(".n"); n.textContent = words.length; n.style.display = words.length ? "" : "none"; var t = panel && panel.querySelector('[data-t="list"]'); if (t) t.textContent = "Mes mots (" + words.length + ")"; }
+
+function build(){
+  var st = el("style"); st.textContent = CSS; document.head.appendChild(st);
+  btn = el("button", "lswt-btn", ICON + "<span>Traduire</span><span class='n' style='display:none'>0</span>");
+  btn.type = "button"; btn.setAttribute("aria-label", "Traduire un mot et voir mes mots");
+  panel = el("div", "lswt-panel"); panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", "Traduire");
+  var opts = Object.keys(LANGS).map(function(k){ return "<option value='" + esc(k) + "'" + (k===LANG?" selected":"") + ">" + esc(LANGS[k]) + "</option>"; }).join("");
+  panel.innerHTML = "<div class='lswt-hd'>" + ICON.replace("<svg", "<svg width='22' height='22'") + "<b>Traduire</b><button class='lswt-x' type='button' aria-label='Fermer'>&times;</button></div>"
+    + "<div class='lswt-tabs'><button type='button' data-t='find' class='on'>Chercher</button><button type='button' data-t='list'>Mes mots (0)</button><button type='button' data-t='rev'>Réviser</button></div>"
+    + "<div class='lswt-body'></div>"
+    + "<div class='lswt-ft'>Ma langue : <select aria-label='Ma langue'>" + opts + "</select>" + (C.logged ? "" : "<span style='margin-left:auto'>Connectez-vous pour garder vos mots</span>") + "</div>";
+  document.body.appendChild(btn); document.body.appendChild(panel);
+  body = panel.querySelector(".lswt-body");
+  btn.onclick = function(){ open(tab); };
+  panel.querySelector(".lswt-x").onclick = function(){ panel.classList.remove("open"); btn.style.display = ""; };
+  panel.querySelectorAll(".lswt-tabs button").forEach(function(b){ b.onclick = function(){ show(b.getAttribute("data-t")); }; });
+  panel.querySelector("select").onchange = function(){ LANG = this.value; C.lang = LANG; trCache = {};
+    if (C.logged) req("POST", "/prefs", {lang:LANG}).catch(function(){}); else try { localStorage.setItem("linguasolo:lang", LANG); } catch(e){}
+    show(tab); };
+  if (!C.logged){ try { var l = localStorage.getItem("linguasolo:lang"); if (l && LANGS[l]){ LANG = l; panel.querySelector("select").value = l; } } catch(e){} }
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && panel.classList.contains("open")){ panel.classList.remove("open"); btn.style.display = ""; } });
+}
+function open(t){ panel.classList.add("open"); if (window.matchMedia("(max-width:900px)").matches) btn.style.display = "none"; show(t || tab); }
+function show(t){
+  tab = t; panel.querySelectorAll(".lswt-tabs button").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-t") === t); });
+  if (t === "find") renderFind(); else if (t === "list") renderList(); else renderRev();
+}
+function langName(){ return LANGS[LANG] || "English"; }
+function resultRow(e){
+  var nat = nativeOf(e), d = el("div", "lswt-r");
+  d.innerHTML = "<div class='w'><span class='lswt-fr'>" + esc(e.fr) + "</span><span class='lswt-ty'>" + esc(e.type) + "</span>"
+    + (nat ? "<div class='lswt-nat'>" + esc(nat) + "</div>" : "") + "<div class='lswt-en'>" + esc(e.en) + "</div></div>";
+  var a = el("button", "lswt-add", has(e.fr) ? "Ajouté" : "+ Ajouter"); a.type = "button"; a.disabled = has(e.fr);
+  a.onclick = function(){ addWord({fr:e.fr, type:e.type, en:e.en, nat:nat}).then(function(ok){ a.textContent = "Ajouté"; a.disabled = true; if (ok) toast("Ajouté à mes mots"); }); };
+  d.appendChild(a); return d;
+}
+function renderFind(){
+  body.innerHTML = "";
+  var dr = el("div", "lswt-dir"); var other = LANG === "en" ? "English" : langName();
+  dr.innerHTML = "<button type='button' data-d='to'>" + esc(other) + " → français</button><button type='button' data-d='from'>français → " + esc(other) + "</button>";
+  dr.querySelectorAll("button").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-d") === dir); b.onclick = function(){ dir = b.getAttribute("data-d"); renderFind(); }; });
+  var inp = el("input", "lswt-in"); inp.type = "search"; inp.value = lastQ; inp.setAttribute("autocomplete", "off"); inp.setAttribute("enterkeyhint", "search");
+  inp.placeholder = dir === "to" ? "Ex. : engineer" : "Ex. : ingénieur";
+  var res = el("div");
+  body.appendChild(dr); body.appendChild(inp); body.appendChild(res);
+  var timer = null, seq = 0;
+  function run(force){
+    var q = inp.value.trim(); lastQ = q; var my = ++seq; res.innerHTML = "";
+    if (!q){ res.appendChild(el("p", "lswt-s", dir === "to" ? "Type a word you want to say in French, for example your job." : "Tapez un mot français que vous ne connaissez pas.")); return; }
+    loadDict().then(function(){
+      if (my !== seq) return;
+      var hits = searchDict(q);
+      if (hits.length){ res.appendChild(el("div", "lswt-h", "Dans le cours")); hits.forEach(function(e){ res.appendChild(resultRow(e)); }); }
+      if (!C.live){ if (!hits.length) res.appendChild(el("p", "lswt-s", "Ce mot n'est pas encore dans le dictionnaire du cours. (This word is not in the course dictionary yet.)")); return; }
+      if (!C.logged){ if (!hits.length) res.appendChild(el("p", "lswt-s", "Connectez-vous pour la traduction automatique.")); return; }
+      var box = el("div"); res.appendChild(box);
+      if (hits.length && !force){ var more = el("button", "lswt-add", "Pas trouvé ? Traduction automatique"); more.type = "button"; more.style.marginTop = "10px";
+        more.onclick = function(){ run(true); }; box.appendChild(more); return; }
+      box.appendChild(el("p", "lswt-s", "Traduction automatique…"));
+      var from = dir === "to" ? "auto" : "fr", to = dir === "to" ? "fr" : LANG;
+      live(q, from, to).then(function(t){
+        if (my !== seq) return; box.innerHTML = "";
+        if (!t || norm(t) === norm(q)){ box.appendChild(el("p", "lswt-s", "Pas de traduction trouvée. Vérifiez l'orthographe.")); return; }
+        box.appendChild(el("div", "lswt-h", "Traduction automatique"));
+        var e = dir === "to" ? {fr:t, type:"", en:q} : {fr:q, type:"", en:t};
+        box.appendChild(resultRow(e));
+        if (dir === "to") box.appendChild(el("p", "lswt-s", "Automatic translation: check masculine and feminine forms with your teacher."));
+      }).catch(function(err){ if (my !== seq) return; box.innerHTML = ""; box.appendChild(el("p", "lswt-s", (err && err.message) || "La traduction automatique ne répond pas. Réessayez plus tard.")); });
+    });
+  }
+  inp.onkeydown = function(e){ if (e.key === "Enter"){ clearTimeout(timer); run(); } };
+  inp.oninput = function(){ clearTimeout(timer); timer = setTimeout(function(){ run(); }, 450); };
+  run(); setTimeout(function(){ if (!window.matchMedia("(pointer:coarse)").matches) inp.focus(); }, 30);
+}
+function renderList(){
+  body.innerHTML = "";
+  if (!words.length){ body.appendChild(el("p", "lswt-s", "Vous n'avez pas encore de mots. Dans une leçon, double-cliquez sur un mot français (sur téléphone : appuyez longtemps dessus), puis touchez « + Ajouter ». (No words yet: double-click a French word in a lesson, or press and hold it on a phone, then tap + Ajouter.)")); return; }
+  words.forEach(function(w){
+    var d = el("div", "lswt-r");
+    d.innerHTML = "<div class='w'><span class='lswt-fr'>" + esc(w.fr) + "</span><span class='lswt-ty'>" + esc(w.type) + "</span>"
+      + (w.nat ? "<div class='lswt-nat'>" + esc(w.nat) + "</div>" : "") + "<div class='lswt-en'>" + esc(w.en) + "</div>"
+      + (w.ex ? "<div class='lswt-s' style='margin:4px 0 0'>« " + esc(w.ex) + " »</div>" : "") + "</div>";
+    var x = el("button", "lswt-del", "&times;"); x.type = "button"; x.title = "Retirer"; x.setAttribute("aria-label", "Retirer " + w.fr);
+    x.onclick = function(){ removeWord(w.fr); d.remove(); if (!words.length) renderList(); };
+    d.appendChild(x); body.appendChild(d);
+  });
+}
+function renderRev(){
+  body.innerHTML = "";
+  if (!words.length){ body.appendChild(el("p", "lswt-s", "Ajoutez d'abord des mots à votre liste, puis revenez ici pour les réviser.")); return; }
+  if (!rev || !rev.list.length){
+    var list = words.slice().sort(function(a, b){ return (a.k||0) - (b.k||0) || Math.random() - .5; }).slice(0, 15);
+    rev = {list:list, i:0, ok:0};
+  }
+  if (rev.i >= rev.list.length){
+    body.appendChild(el("p", null, "<b>Bravo !</b> " + rev.ok + " / " + rev.list.length + " mots connus."));
+    var again = el("button", "lswt-add", "Recommencer"); again.type = "button"; again.onclick = function(){ rev = null; renderRev(); }; body.appendChild(again); return;
+  }
+  var w = rev.list[rev.i];
+  body.appendChild(el("div", "lswt-s", "Mot " + (rev.i+1) + " sur " + rev.list.length + " · Comment dit-on en français ?"));
+  var card = el("div", "lswt-card", "<div class='q'>" + esc(w.nat || w.en) + "</div><div class='a' style='visibility:hidden'>" + esc(w.fr) + "</div><div class='lswt-s'>Touchez pour voir la réponse</div>");
+  body.appendChild(card);
+  var row = el("div", "lswt-row"); row.style.visibility = "hidden";
+  row.innerHTML = "<button type='button' class='lswt-no'>À revoir</button><button type='button' class='lswt-ok'>Je sais</button>";
+  body.appendChild(row);
+  card.onclick = function(){ card.querySelector(".a").style.visibility = ""; card.querySelector(".lswt-s").style.display = "none"; row.style.visibility = ""; };
+  row.querySelector(".lswt-ok").onclick = function(){ markWord(w.fr, true); rev.ok++; rev.i++; renderRev(); };
+  row.querySelector(".lswt-no").onclick = function(){ markWord(w.fr, false); rev.i++; renderRev(); };
+}
+
+/* ---------- inside lessons: double-click / press and hold a French word ---------- */
+var IFR_CSS = ".lswt-pop{position:absolute;z-index:9999;max-width:300px;min-width:230px;box-sizing:border-box;background:#fff;border:1px solid #cfd6e4;border-radius:12px;box-shadow:0 10px 30px rgba(12,32,72,.22);padding:10px 12px;font:15px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#1d2433}"
++ ".lswt-pop .f{font-weight:700;color:#0c2048;font-size:17px}.lswt-pop .t{font-size:12px;color:#7a8396;margin-left:6px}.lswt-pop .l{font-size:13px;color:#5a6478}.lswt-pop .n{font-weight:600}.lswt-pop .row{display:flex;gap:6px;margin-top:8px}"
++ ".lswt-pop button{white-space:nowrap;border:0;border-radius:8px;padding:6px 10px;font:700 13px/1 inherit;font-family:inherit;cursor:pointer}.lswt-pop .a{background:#e63946;color:#fff}.lswt-pop .a[disabled]{background:#c9d0dd}.lswt-pop .c{background:#f1f3f8;color:#1d2433}"
++ "@media (pointer:coarse){.fr,.tl,button.opt,.model{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}}";
+var WORD_RE = /[A-Za-zÀ-ÖØ-öø-ÿœŒæÆ'’-]/;
+var SKIP = "span.ipa, button.play, textarea, input, select, .lswt-pop";
+var FR_ZONES = ".fr, .tl, .model, button.opt, [lang=fr]";
+
+function wordAt(doc, x, y, target){
+  // Find the word under the point by measuring each word of the text nodes in the pressed element.
+  // (Works even where text selection is turned off for phones.)
+  var root = (target && target.nodeType === 1 ? target : doc.elementFromPoint(x, y));
+  if (!root) return null;
+  var tw = doc.createTreeWalker(root, 4, null), node, re = /[A-Za-zÀ-ÖØ-öø-ÿœŒæÆ0-9'’-]+/g, rg = doc.createRange();
+  while ((node = tw.nextNode())){
+    if (node.parentNode && node.parentNode.closest && node.parentNode.closest(SKIP)) continue;
+    var t = node.data, m; re.lastIndex = 0;
+    while ((m = re.exec(t))){
+      rg.setStart(node, m.index); rg.setEnd(node, m.index + m[0].length);
+      var rs = rg.getClientRects();
+      for (var i = 0; i < rs.length; i++){ var b = rs[i];
+        if (x >= b.left - 2 && x <= b.right + 2 && y >= b.top - 2 && y <= b.bottom + 2){
+          var tok = m[0].replace(/’/g, "'").replace(/^[-']+|-+$/g, "");
+          if (!tok || /^[0-9]+$/.test(tok)) return null;
+          // which part of the word was pressed (for m'appelle)
+          var rel = 0, w0 = b.width / Math.max(1, m[0].length); rel = Math.max(0, Math.floor((x - b.left) / (w0 || 1)));
+          var full = (node.parentNode && node.parentNode.textContent) || t;
+          return {tok:tok, rel:rel, rect:b, ctx:full.trim().slice(0, 160)};
+        }
+      }
+    }
+  }
+  return null;
+}
+function candidates(tok, rel){
+  var lc = norm(tok), out = [lc];
+  // elision: m'appelle -> "m'" or "appelle" depending on where the student pressed
+  var ap = lc.indexOf("'");
+  if (ap > 0 && ap < lc.length - 1){
+    var a = lc.slice(0, ap + 1), b = lc.slice(ap + 1);
+    if (rel <= ap) out.push(a, b); else out.push(b, a);
+  }
+  lc.split("-").forEach(function(p){ if (p && out.indexOf(p) < 0) out.push(p); });
+  return out;
+}
+function lookupWord(tok, rel){
+  return loadDict().then(function(){
+    var c = candidates(tok, rel);
+    for (var i = 0; i < c.length; i++){ var h = findFr(c[i]); if (h.length) return {word:c[i], hits:h}; }
+    return {word:c[c.length > 1 && c[0].indexOf("'") > 0 ? 1 : 0], hits:[]};
+  });
+}
+function popup(doc, info){
+  var win = doc.defaultView; closePop(doc);
+  var p = doc.createElement("div"); p.className = "lswt-pop"; p.innerHTML = "<div class='l'>…</div>";
+  doc.body.appendChild(p);
+  function place(){
+    var r = info.rect, sx = win.scrollX || 0, sy = win.scrollY || 0, w = p.offsetWidth, h = p.offsetHeight;
+    var left = Math.max(8, Math.min(r.left + sx, sx + win.innerWidth - w - 8));
+    var top = r.bottom + sy + 8; if (r.bottom + h + 16 > win.innerHeight) top = r.top + sy - h - 8;
+    p.style.left = left + "px"; p.style.top = Math.max(sy + 4, top) + "px";
+  }
+  place();
+  lookupWord(info.tok, info.rel).then(function(res){
+    if (!p.parentNode) return;
+    var e = res.hits[0], html;
+    if (e){
+      var nat = nativeOf(e);
+      html = "<div><span class='f'>" + esc(e.fr) + "</span><span class='t'>" + esc(e.type) + "</span></div>"
+        + (e.lemma && norm(e.lemma) !== norm(e.fr) ? "<div class='l'>de : " + esc(e.lemma) + "</div>" : "")
+        + (nat ? "<div class='n'>" + esc(nat) + "</div>" : "") + "<div>" + esc(e.en) + "</div>";
+      if (res.hits.length > 1) html += res.hits.slice(1, 3).map(function(o){ return "<div class='l'>ou : " + esc(o.en) + "</div>"; }).join("");
+    } else {
+      html = "<div><span class='f'>" + esc(res.word) + "</span></div><div class='l nt'>" + (C.live && C.logged ? "Traduction automatique…" : "Ce mot n'est pas encore dans le dictionnaire du cours.") + "</div>";
+    }
+    var fr = e ? e.fr : res.word, added = has(fr);
+    html += "<div class='row'><button type='button' class='a'" + (added ? " disabled" : "") + ">" + (added ? "Dans mes mots" : "+ Ajouter à mes mots") + "</button><button type='button' class='c'>Fermer</button></div>";
+    p.innerHTML = html; place();
+    var data = e ? {fr:e.fr, type:e.type, en:e.en, nat:nativeOf(e), ex:info.ctx} : {fr:res.word, type:"", en:"", ex:info.ctx};
+    p.querySelector(".c").onclick = function(ev){ ev.stopPropagation(); closePop(doc); };
+    p.querySelector(".a").onclick = function(ev){ ev.stopPropagation(); var b = this; addWord(data).then(function(){ b.textContent = "Dans mes mots"; b.disabled = true; }); };
+    if (!e && C.live && C.logged){
+      live(res.word, "fr", LANG).then(function(t){ var nt = p.querySelector(".nt"); if (!nt) return; nt.className = ""; nt.textContent = (t && norm(t) !== norm(res.word)) ? t : "Pas de traduction trouvée."; data.en = LANG === "en" ? t : ""; data.nat = LANG === "en" ? "" : t; place(); })
+        .catch(function(){ var nt = p.querySelector(".nt"); if (nt) nt.textContent = "La traduction automatique ne répond pas."; });
+    }
+  });
+}
+function closePop(doc){ var o = doc.querySelector(".lswt-pop"); if (o) o.remove(); }
+
+function hookFrame(f){
+  if (f.__lswt) return;
+  function attach(){
+    var doc; try { doc = f.contentDocument; } catch(e){ return; }
+    if (!doc || !doc.body || doc.__lswt) return; doc.__lswt = 1; f.__lswt = 1;
+    var st = doc.createElement("style"); st.textContent = IFR_CSS; doc.head.appendChild(st);
+    var win = doc.defaultView, coarse = win.matchMedia && win.matchMedia("(pointer:coarse)").matches;
+    function allowed(t){ return t && t.closest && !t.closest(SKIP) && !!t.closest(FR_ZONES); }
+    function at(x, y, target){ if (!allowed(target)) return null; return wordAt(doc, x, y, target); }
+    // Desktop: double-click. The lesson plays the sentence on a single click, so the click is held back
+    // a moment and only passed on if no second click follows.
+    var held = null;
+    doc.addEventListener("click", function(e){
+      if (e.target.closest && e.target.closest(".lswt-pop")) return;
+      closePop(doc);
+      if (coarse || e.__lswtReplay || !e.isTrusted) return;
+      var fr = e.target.closest && e.target.closest(".fr");
+      if (!fr || e.target.closest("button")) return;
+      e.stopImmediatePropagation(); e.preventDefault();
+      if (e.detail > 1){ clearTimeout(held); held = null; return; }
+      var tgt = e.target, cx = e.clientX, cy = e.clientY;
+      held = setTimeout(function(){ held = null; var ev = new win.MouseEvent("click", {bubbles:true, cancelable:true, clientX:cx, clientY:cy}); ev.__lswtReplay = 1; tgt.dispatchEvent(ev); }, 260);
+    }, true);
+    doc.addEventListener("dblclick", function(e){
+      clearTimeout(held); held = null;
+      var w = at(e.clientX, e.clientY, e.target); if (!w) return;
+      e.preventDefault(); try { win.getSelection().removeAllRanges(); } catch(_){}
+      popup(doc, w);
+    }, true);
+    // Phone: press and hold a word.
+    var tt = null, sx = 0, sy = 0, fired = false;
+    doc.addEventListener("touchstart", function(e){
+      if (e.touches.length !== 1) return; var t = e.touches[0]; sx = t.clientX; sy = t.clientY; fired = false;
+      var target = e.target; clearTimeout(tt);
+      tt = setTimeout(function(){ var w = at(sx, sy, target); if (w){ fired = true; popup(doc, w); if (navigator.vibrate) try { navigator.vibrate(15); } catch(_){} } }, 480);
+    }, {passive:true, capture:true});
+    doc.addEventListener("touchmove", function(e){ var t = e.touches[0]; if (Math.abs(t.clientX - sx) > 10 || Math.abs(t.clientY - sy) > 10) clearTimeout(tt); }, {passive:true, capture:true});
+    doc.addEventListener("touchend", function(e){ clearTimeout(tt); if (fired){ e.preventDefault(); } }, {passive:false, capture:true});
+    doc.addEventListener("contextmenu", function(e){ if (fired || (coarse && allowed(e.target) && e.target.closest(".fr,.tl,button.opt,.model"))) e.preventDefault(); }, true);
+    doc.addEventListener("click", function(e){ if (fired && coarse){ fired = false; e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+    doc.addEventListener("scroll", function(){ closePop(doc); }, true);
+  }
+  f.addEventListener("load", attach);
+  if (f.contentDocument && f.contentDocument.readyState === "complete") attach();
+  else { var n = 0, iv = setInterval(function(){ try { if (f.contentDocument && f.contentDocument.readyState === "complete"){ attach(); clearInterval(iv); } } catch(e){ clearInterval(iv); } if (++n > 60) clearInterval(iv); }, 250); }
+}
+function scanFrames(){ document.querySelectorAll("#ls-lesson iframe, iframe[data-ls-lesson]").forEach(hookFrame); }
+
+function start(){
+  build(); loadWords().then(refreshCount);
+  scanFrames();
+  new MutationObserver(scanFrames).observe(document.body, {childList:true, subtree:true});
+  setTimeout(loadDict, 1500);
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
