@@ -2,8 +2,16 @@
 const fs = require("fs"), vm = require("vm");
 const code = fs.readFileSync(process.argv[2], "utf8") + "\n;this.__L = LESSON;";
 const ctx = {}; vm.createContext(ctx); vm.runInContext(code, ctx);
-const L = ctx.__L;
 const out = new Map();
+const RAW = ctx.__L;
+// Content can hold {tcf:..., tef:...} variants and exam-only stages/blocks: collect both exams.
+const isVar = v => v && typeof v === "object" && !Array.isArray(v) && Object.keys(v).length && Object.keys(v).every(k => k === "tcf" || k === "tef");
+const res = (v, ex) => isVar(v) ? res(v[ex], ex) : Array.isArray(v) ? v.map(x => res(x, ex)) : (v && typeof v === "object") ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, res(x, ex)])) : v;
+for (const EX of ["tcf", "tef"]) {
+const L = res(RAW, EX);
+L.stages = L.stages.filter(st => !st.exam_only || st.exam_only === EX);
+L.stages.forEach(st => { if (st.blocks) st.blocks = st.blocks.filter(b => !b.exam || b.exam === EX); });
+
 const dec = s => s.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, " ").trim();
 function add(t, v) { t = dec(String(t)); if (t && !out.has(t)) out.set(t, v || "f"); }
 function scan(h) {
@@ -26,5 +34,6 @@ L.stages.forEach(st => {
   });
 });
 Object.values(L.recorders || {}).forEach(r => r.questions.forEach(q => { add(q.q); add(q.model); }));
+}
 add("Bravo ! On continue.");
 process.stdout.write(JSON.stringify([...out].map(([t, v]) => ({ t, v })), null, 1));

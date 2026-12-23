@@ -52,14 +52,19 @@ h4{font-size:17px;margin:18px 0 6px;color:var(--navy)}
 .teach ul{padding-left:22px}
 /* colour code: rule = cream/yellow, warning = light red, TCF fact + tip = sky blue */
 .rule{background:#fff8e1;border:1px solid #f1dc9a;border-left:5px solid #e0a500;padding:10px 14px;border-radius:8px;margin:12px 0}
-.rule::before{content:"Rule";display:block;font-weight:800;color:#8a6200;font-size:13px;letter-spacing:.5px;text-transform:uppercase;margin-bottom:2px}
+.rule::before{content:"Règle";display:block;font-weight:800;color:#8a6200;font-size:13px;letter-spacing:.5px;text-transform:uppercase;margin-bottom:2px}
 .rule table{background:#fff;width:100%}
 .mistake{background:#ffe8ea;border:1px solid #f6c4c9;border-left:5px solid var(--bad);padding:10px 14px;border-radius:8px;margin:12px 0}
-.mistake::before{content:"Warning";display:block;font-weight:800;color:var(--bad);font-size:13px;letter-spacing:.5px;text-transform:uppercase;margin-bottom:2px}
+.mistake::before{content:"Attention";display:block;font-weight:800;color:var(--bad);font-size:13px;letter-spacing:.5px;text-transform:uppercase;margin-bottom:2px}
 .tcf,.tip{background:#e3f3fd;border:1px solid #b5ddf5;border-left:5px solid #2b9bd8;padding:10px 14px;border-radius:8px;margin:12px 0}
-.tcf::before{content:"TCF fact";display:block;font-weight:800;color:#13689a;font-size:13px;letter-spacing:.5px;text-transform:uppercase;margin-bottom:2px}
-.tip::before{content:"Tip";display:block;font-weight:800;color:#13689a;font-size:13px;letter-spacing:.5px;text-transform:uppercase;margin-bottom:2px}
+.tcf::before{content:"Examen TCF";display:block;font-weight:800;color:#13689a;font-size:13px;letter-spacing:.5px;text-transform:uppercase;margin-bottom:2px}
+.tip::before{content:"Astuce";display:block;font-weight:800;color:#13689a;font-size:13px;letter-spacing:.5px;text-transform:uppercase;margin-bottom:2px}
 .exam.tcf::before{content:none}
+html.exam-tef .tcf:not(.exam)::before{content:"Examen TEF"}
+html.exam-tcf [data-exam="tef"],html.exam-tef [data-exam="tcf"]{display:none!important}
+.examchoice{border:2px solid #b5ddf5}
+.info{background:#eaf7ee;border:1px solid #bfe3cb;border-left:5px solid #2e9e5b;padding:10px 14px;border-radius:8px;margin:12px 0}
+.info::before{content:"Info (English)";display:block;font-weight:800;color:#1f7a43;font-size:13px;letter-spacing:.5px;text-transform:uppercase;margin-bottom:2px}
 .ipa{font-family:"Doulos SIL","Charis SIL","Gentium Plus","Noto Sans","Segoe UI","DejaVu Sans",sans-serif;color:#5a3e9e;white-space:nowrap}
 td.ipa{white-space:normal}
 .astuce{background:#e3f3fd;border-left:4px solid #2b9bd8;border-radius:6px;padding:5px 10px;margin:6px 0 4px;font-size:15px}
@@ -116,7 +121,7 @@ input.gap.bad{border-color:var(--bad);background:var(--badbg)}
 .fb.bad .h{color:var(--bad)}
 .fb .note{background:var(--warnbg);border-radius:6px;padding:4px 10px;margin:6px 0;font-size:15px}
 .fb .why{margin-top:6px}
-.fb .why::before{content:"Why: ";font-weight:700}
+.fb .why::before{content:"Pourquoi : ";font-weight:700}
 .fb .line{margin:4px 0}
 .fb .lab{display:inline-block;min-width:150px;font-weight:600;color:var(--mute);font-size:14px}
 .w-bad{background:#f8c9ce;text-decoration:line-through;text-decoration-color:var(--bad);border-radius:4px;padding:0 3px}
@@ -189,10 +194,10 @@ textarea.wr{font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Ari
 <body>
 <header class="top">
   <div class="row">
-    <div class="brand" id="brand" title="Back to the start of the lesson">Lingua<b>Solo</b></div>
+    <div class="brand" id="brand" title="Retour au début de la leçon">Lingua<b>Solo</b></div>
     <div class="ctitle" id="ctitle"></div>
-    <div class="timer" id="timer" title="Time spent on this lesson">Time 00:00 / 90:00</div>
-    <button class="tbtn" id="slowBtn" aria-pressed="false" title="Play French audio slowly">Slow audio</button>
+    <div class="timer" id="timer" title="Temps passé sur la leçon">Temps 00:00 / 90:00</div>
+    <button class="tbtn" id="slowBtn" aria-pressed="false" title="Audio lent">Audio lent</button>
   </div>
   <div class="course"><span class="lbl" id="lessonLbl"></span><div class="segs" id="segs"></div></div>
   <div class="navwrap"><button class="navarrow" id="navL" type="button" aria-label="Scroll sections left">&lsaquo;</button><nav class="nav" id="nav"></nav><button class="navarrow" id="navR" type="button" aria-label="Scroll sections right">&rsaquo;</button></div>

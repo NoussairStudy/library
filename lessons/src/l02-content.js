@@ -3,10 +3,10 @@
    <button class="play" data-say="…">…</button> = play a sentence without showing it (dictation, listening). */
 const LESSON = {
   id: "tcf-s1-l02",
-  course: "TCF Speaking from Zero – Task 1",
+  course: "French & Exam TCF Canada / TEF Canada",
   number: 2,
   total: 100,
-  title: "Talk about your family and where you live",
+  title: "Parler de sa famille et de son lieu de vie",
   subtitle: "Regular -er verbs, the verb avoir, un / une / des, mon / ma / mes, saying no with ne… pas, cities, countries and languages",
   short: { s1: "Sounds", s2: "-er verbs", s3: "avoir", s4: "Family", s5: "Places & languages", s6: "Listening", s7: "TCF Task 1", s8: "Reading", s9: "Final challenge", hw: "Extra work" },
   canSay: [

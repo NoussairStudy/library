@@ -1292,6 +1292,58 @@
   "v": "f"
  },
  {
+  "t": "Vous êtes … ?",
+  "v": "f"
+ },
+ {
+  "t": "quel âge",
+  "v": "f"
+ },
+ {
+  "t": "Vous êtes étudiante ?",
+  "v": "f"
+ },
+ {
+  "t": "Vous êtes mariée ?",
+  "v": "f"
+ },
+ {
+  "t": "Bonjour madame ! Comment allez-vous ? Comment vous appelez-vous ?",
+  "v": "f"
+ },
+ {
+  "t": "Vous êtes infirmière.",
+  "v": "f"
+ },
+ {
+  "t": "Bonjour madame, comment allez-vous ? Comment vous appelez-vous ?",
+  "v": "f"
+ },
+ {
+  "t": "Vous venez d'où ? … Vous êtes brésilienne ?",
+  "v": "f"
+ },
+ {
+  "t": "— Vous venez d'où ? — Je viens du Brésil. — Vous êtes brésilienne ? — Oui, je suis brésilienne.",
+  "v": "f"
+ },
+ {
+  "t": "Je m'appelle Ana.",
+  "v": "f"
+ },
+ {
+  "t": "Bonjour madame ! Comment vous appelez-vous ?",
+  "v": "f"
+ },
+ {
+  "t": "Je viens du Brésil.",
+  "v": "f"
+ },
+ {
+  "t": "Oui, je suis étudiante.",
+  "v": "f"
+ },
+ {
   "t": "Bravo ! On continue.",
   "v": "f"
  }
