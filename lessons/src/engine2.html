@@ -23,6 +23,9 @@ function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){
    One course, two exams. Content can give any value as {tcf:..., tef:...}; a block or stage
    with exam:"tcf" or exam:"tef" only shows for that exam; HTML with data-exam="tcf|tef" is hidden for the other. */
 var EXAM_KEY = "linguasolo:exam";
+// Personal teacher corrections are not part of the self-study course. The host page can turn the
+// "send to the teacher" buttons back on for a package that includes them: window.LS_TEACHER = true.
+function teacherOn(){ var v=hostVar("LS_TEACHER"); return v===true || v==="1" || v===1; }
 function hostVar(n){ var v=null; try{ v=window[n]; }catch(e){} if(!v){ try{ if(window.parent!==window) v=window.parent[n]; }catch(e){} } return v||null; }
 var EXAM = hostVar("LS_EXAM");
 try { if(EXAM!=="tcf" && EXAM!=="tef") EXAM = localStorage.getItem(EXAM_KEY); } catch(e){}
@@ -193,7 +196,7 @@ function judge(user, cand, allowExtra){
   var mu={}, mc={}, notes={acc:[],typo:[],apo:[]};
   pairs.forEach(function(p){ mu[p[0]]=1; mc[p[1]]=p[2];
     var w=CT.disp[C[p[1]].d].replace(/[.,!?;:…»«]+$/,"").replace(/^[«"]+/,"");
-    if(p[2]===1) notes.acc.push(w); else if(p[2]===2) notes.typo.push(w); else if(p[2]===3) notes.apo.push(w); });
+    if(p[2]===1) notes.acc.push(w); else if(p[2]===2){ notes.typo.push(w); (notes.typoU=notes.typoU||[]).push(U[p[0]].t); } else if(p[2]===3) notes.apo.push(w); });
   var missReq=0, missOpt=0;
   C.forEach(function(c,j){ if(!(j in mc)){ if(OPTIONAL[noAcc(c.t)]) missOpt++; else missReq++; } });
   var extraIn=0, extraPre=0, extraPost=0;
@@ -212,13 +215,24 @@ function grade(user, acc, alt, allowExtra){
     if(r.ok){ var pen=r.notes.acc.length+r.notes.typo.length*2+r.notes.apo.length+r.extra*0.5+r.missOpt*0.3+(c.alt?0.1:0); r.pen=pen; if(!bestOk||pen<bestOk.pen) bestOk=r; }
     if(!best||r.score>best.score) best=r;
   });
-  return bestOk || (best && (best.ok=false, best));
+  var r = bestOk || (best && (best.ok=false, best));
+  // An accent or apostrophe mistake is a real mistake (marie/marié, a/à, j'ai). A likely typo is not counted:
+  // the student is asked to check the word and type it again.
+  if(r && r.ok && (r.notes.acc.length || r.notes.apo.length)){ r.ok=false; r.spell=true; }
+  else if(r && r.ok && r.notes.typo.length){ r.ok=false; r.near=true; }
+  return r;
+}
+function nearHtml(words, typed){
+  return '<div class="fb near"><div class="h">Faute de frappe ?</div>'+words.map(function(w,i){ return '<div class="line">Vous avez écrit <b>'+esc(typed&&typed[i]||"")+'</b>. Vouliez-vous écrire <b>'+esc(w)+'</b> ?</div>'; }).join("")+
+    '<div class="small">Corrigez le mot, puis appuyez sur Vérifier. Une faute de frappe ne compte pas comme une erreur.</div></div>';
+}
+function spellWhat(r){
+  var w=[]; if(r.notes.acc.length) w.push('accents : <b>'+esc(uniq(r.notes.acc).join(", "))+'</b> (an accent changes the sound and sometimes the meaning)');
+  if(r.notes.apo.length) w.push('apostrophe : <b>'+esc(uniq(r.notes.apo).join(", "))+'</b>');
+  return w.join(" · ");
 }
 function noteHtml(r){
   var h="";
-  if(r.notes.acc.length) h+='<div class="note">Accepted, but watch the accents: <b>'+esc(uniq(r.notes.acc).join(", "))+'</b>. Accents change the sound, so learn them with the word.</div>';
-  if(r.notes.typo.length) h+='<div class="note">Petite faute acceptée. Orthographe correcte : <b>'+esc(uniq(r.notes.typo).join(", "))+'</b>.</div>';
-  if(r.notes.apo.length) h+='<div class="note">Don\'t forget the apostrophe: <b>'+esc(uniq(r.notes.apo).join(", "))+'</b>.</div>';
   if(r.extra) h+='<div class="note">Détails en plus : accepté ! (In the exam, more correct French = more points.)</div>';
   if(r.missOpt && !r.extra) h+='<div class="note">A shorter answer is fine here. The full version is: <span class="fr">'+esc(r.cand)+'</span></div>';
   return h;
@@ -287,8 +301,10 @@ function renderItem(b, practice){
   function submit(){
     var val=api.value(); if(api.empty(val)){ toast("Répondez d'abord"); return; }
     var res=api.check(val);
+    if(res.near){ fb.innerHTML=res.html; if(!practice){ S.ty=S.ty||{}; S.ty[b.key]=(S.ty[b.key]||0)+1; save(); } return; }
     var st=store(practice);
-    if(!st[b.key]) st[b.key]={ok:res.ok, v:val, t:Date.now()};
+    if(!st[b.key]) st[b.key]={ok:res.ok, v:val, t:Date.now(), h:(!practice&&S.hint&&S.hint[b.key])?1:0, n:1};
+    else { st[b.key].n=(st[b.key].n||1)+1; if(res.ok && !st[b.key].ok) st[b.key].fix=1; }
     st[b.key].last=res.ok; st[b.key].lv=val;
     save(); show(res, val); status(); updateProgress();
   }
@@ -305,12 +321,12 @@ function renderItem(b, practice){
   function drawCtl(){
     ctl.innerHTML="";
     if(b.t!=="mc"){ var c=el("button","btn","Vérifier"); c.type="button"; c.onclick=submit; ctl.appendChild(c); }
-    if(b.hint){ var h=el("button","btn ghost sm","Indice"); h.type="button"; h.onclick=function(){ if(!$(".hint",box)){ var d=el("div","hint","<b>Indice :</b> "+b.hint); body.appendChild(d);} h.disabled=true; }; ctl.appendChild(h); }
+    if(b.hint){ var h=el("button","btn ghost sm","Indice"); h.type="button"; h.onclick=function(){ if(!practice && !store(false)[b.key]){ S.hint=S.hint||{}; S.hint[b.key]=1; save(); } if(!$(".hint",box)){ var d=el("div","hint","<b>Indice :</b> "+b.hint); body.appendChild(d);} h.disabled=true; }; ctl.appendChild(h); }
     if(b.t==="order"){ var rs=el("button","btn ghost sm","Effacer"); rs.type="button"; rs.onclick=function(){ api.reset(); }; ctl.appendChild(rs); }
   }
   api.onPick = submit;
   drawCtl();
-  if(rec && rec.lv!==undefined){ api.set(rec.lv); show(api.check(rec.lv), rec.lv); }
+  if(rec && rec.lv!==undefined){ api.set(rec.lv); var rr=api.check(rec.lv); if(rr.near) rr={ok:false, detail:rr.html}; show(rr, rec.lv); }
   status();
   box.addEventListener("keydown",function(e){ if(e.key==="Enter" && e.target.matches("input")){ e.preventDefault(); if(!e.target.disabled) submit(); } });
   return box;
@@ -359,13 +375,14 @@ function typeItem(b, body){
     set:function(v){inp.value=v;},
     check:function(v){
       var r=grade(v,b.a,b.alt,true);
+      if(r.near) return {near:true, html:nearHtml(r.notes.typo, r.notes.typoU)};
       if(r.ok) return {ok:true, notes:noteHtml(r)+(r.isAlt||r.cand!==b.a[0]?'<div class="line"><span class="lab">Réponse principale</span><span class="fr">'+esc(b.a[0])+'</span></div>':"")};
       var d=diffHtml(r,v);
       var det='<div class="line"><span class="lab">Votre réponse</span>'+d.yours+'</div>'+
         '<div class="line"><span class="lab">Bonne réponse</span><span class="fr">'+esc(b.a[0])+'</span></div>';
       if(r.cand!==b.a[0]) det+='<div class="line"><span class="lab">Réponse acceptée la plus proche</span>'+d.corr+'</div>';
       else det+='<div class="line"><span class="lab">Compare</span>'+d.corr+'</div>';
-      det+='<div class="line"><span class="lab">À corriger</span>'+d.what+'</div>';
+      det+='<div class="line"><span class="lab">À corriger</span>'+(r.spell?spellWhat(r):d.what)+'</div>';
       return {ok:false, detail:det};
     },
     lock:function(){ inp.disabled=true; },
@@ -393,13 +410,15 @@ function gapsItem(b, body){
     empty:function(v){return v.every(function(x){return !x.trim();});},
     set:function(v){ inputs.forEach(function(g,i){g.value=v[i]||"";}); },
     check:function(v){
-      var ok=true, notes="", rows=[], per=[];
+      var ok=true, notes="", rows=[], per=[], nw=[], nu=[], wrong=0;
       inputs.forEach(function(g,i){
         var r=grade(v[i]||"", b.a[i], b.alt&&b.alt[i], false);
         per.push(r.ok);
-        if(!r.ok){ ok=false; rows.push('<div class="line"><span class="lab">Gap '+(i+1)+'</span><span class="w-bad">'+(esc(v[i])||"(empty)")+'</span> → <span class="w-miss">'+esc(b.a[i][0])+'</span>'+(b.a[i].length>1?' <span class="small">(also: '+esc(b.a[i].slice(1).join(", "))+')</span>':'')+'</div>'); }
-        else { notes+=noteHtml(r); if(r.isAlt) notes+='<div class="note">Gap '+(i+1)+': accepted, but the best answer is <b>'+esc(b.a[i][0])+'</b>.</div>'; }
+        if(r.near){ nw=nw.concat(r.notes.typo); nu=nu.concat(r.notes.typoU||[]); ok=false; return; }
+        if(!r.ok){ ok=false; wrong++; rows.push('<div class="line"><span class="lab">Trou '+(i+1)+'</span><span class="w-bad">'+(esc(v[i])||"(vide)")+'</span> → <span class="w-miss">'+esc(b.a[i][0])+'</span>'+(b.a[i].length>1?' <span class="small">(also: '+esc(b.a[i].slice(1).join(", "))+')</span>':'')+(r.spell?' <span class="small">('+spellWhat(r)+')</span>':'')+'</div>'); }
+        else { notes+=noteHtml(r); if(r.isAlt) notes+='<div class="note">Trou '+(i+1)+' : accepted, but the best answer is <b>'+esc(b.a[i][0])+'</b>.</div>'; }
       });
+      if(nw.length && !wrong) return {near:true, html:nearHtml(nw, nu)};
       var full=fullWith(b.a.map(function(x){return x[0];}));
       return {ok:ok, per:per, notes:notes+'<div class="line"><span class="lab">Phrase complète</span><span class="fr">'+esc(full)+'</span></div>',
         detail:rows.join("")+'<div class="line"><span class="lab">Version correcte</span><span class="fr">'+esc(full)+'</span></div>'};
@@ -511,6 +530,40 @@ function renderListen(b){
 
 /* ---------- writing task ---------- */
 function words(t){ return (t.trim().match(/[A-Za-zÀ-ÿœŒ'’-]+/g)||[]).length; }
+/* Rule-based writing check. It only reports what it can really detect: the checklist points the lesson
+   defines (b.checks, parallel to b.checklist), the word count, and a short list of frequent beginner
+   mistakes. It never says a text is correct. */
+function wnorm(t){ return " "+lower(t).replace(/[.,!?;:«»"()\[\]…—–]/g," ").replace(/\s+/g," ").trim()+" "; }
+var WRITE_MISTAKES=[
+  [/ je suis (\d+|un|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|treize|quatorze|quinze|seize|vingt|trente|quarante|cinquante|soixante)[a-zé-]* ans /, "Age uses avoir: <b>j'ai … ans</b>, not je suis … ans."],
+  [/ je (ai|habite|aime|adore|étudie|etudie|écoute|ecoute|appelle|arrive) /, "Before a vowel or a silent h, je becomes <b>j'</b>: j'ai, j'habite, j'aime, j'étudie."],
+  [/ je suis (travaille|habite|parle|étudie|etudie|aime|adore) /, "No <i>suis</i> before another verb: <b>je travaille</b> = I work / I am working."],
+  [/ de le /, "de + le becomes <b>du</b>: je viens du Maroc."],
+  [/ de les /, "de + les becomes <b>des</b>: je viens des Philippines."],
+  [/ à le /, "à + le becomes <b>au</b>: j'habite au Canada."],
+  [/ à les /, "à + les becomes <b>aux</b>: j'habite aux États-Unis."],
+  [/ en (canada|québec|quebec|maroc|sénégal|senegal|cameroun|brésil|bresil|nigeria|pakistan|liban|mexique|manitoba) /, "Masculine countries and provinces take <b>au</b>: au Canada, au Maroc, au Québec."],
+  [/ dans (toronto|montréal|montreal|paris|ottawa|québec|quebec|laval|calgary|vancouver|gatineau) /, "Before a city, use <b>à</b>: j'habite à Toronto."],
+  [/ (je|tu|il|elle|on|nous|vous|ils|elles) (?!ne |n')[a-zéèêàç']+ pas /, "In written French, a negative needs <b>ne</b> (or n') before the verb: je <b>ne</b> parle <b>pas</b>."],
+  [/ (n'ai|n'a|n'avons|n'avez|n'ont|n'as) pas (un|une|des) /, "After a negative, un / une / des become <b>de</b> (d'): je n'ai pas <b>d'</b>enfants."],
+  [/ je suis (un|une) (étudiant|étudiante|etudiant|etudiante|ingénieur|ingénieure|ingenieur|médecin|medecin|infirmier|infirmière|infirmiere|professeur|professeure|avocat|avocate|informaticien|informaticienne|comptable) /, "No article before a job after être: <b>je suis étudiant</b>."]
+];
+var LANG_CAP=/(^|\s)(parle|parles|parlons|parlez|parlent|étudie|étudies|étudions|étudiez|étudient) (pas )?(Français|Anglais|Arabe|Espagnol|Russe|Chinois|Hindi|Ourdou|Persan|Portugais|Turc|Tagalog|Pendjabi|Allemand|Italien)(?=[\s.,!?]|$)/;
+function writeCheckHtml(b, text){
+  var t=wnorm(text), n=words(text), h='<div class="wcheck"><b>Vérification automatique</b><ul>';
+  (b.checklist||[]).forEach(function(lab,i){
+    var c=b.checks&&b.checks[i]; if(!c) return;
+    var found=false; try{ found = typeof c==="function" ? !!c(t, text) : c.some(function(re){ return new RegExp(re).test(t); }); }catch(e){}
+    h+='<li class="'+(found?"y":"n")+'">'+(found?"Trouvé : ":"Pas trouvé : ")+'<span style="color:var(--ink)">'+lab+'</span></li>';
+  });
+  h+='<li class="'+(n>=b.min&&n<=b.max+20?"y":"n")+'"><span style="color:var(--ink)">Longueur : '+n+' mots (objectif : '+b.min+' à '+b.max+')</span></li></ul>';
+  var hits=WRITE_MISTAKES.filter(function(m){ return m[0].test(t); }).map(function(m){ return m[1]; });
+  if(LANG_CAP.test(text)) hits.push("Languages have no capital letter in French: je parle <b>anglais</b>.");
+  if(/(^|[.!?]\s+)[a-zéèàç]/.test(text.trim())) hits.push("Start each sentence with a capital letter.");
+  h+= hits.length ? '<b>À vérifier dans votre texte :</b><ul>'+hits.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul>' : '<p class="small">No frequent beginner mistake found.</p>';
+  h+='<p class="small">This check only looks for the points above and for some frequent mistakes. It cannot see every grammar or spelling mistake, so it does not mean your text is correct. Correct what it found, check again, then compare your text with the model.</p></div>';
+  return h;
+}
 function renderWrite(b){
   var W=S.write[b.id]||(S.write[b.id]={text:"",sent:0});
   var c=el("div","card");
@@ -519,16 +572,27 @@ function renderWrite(b){
   var cnt=el("div","small"); c.appendChild(cnt);
   function upd(){ var n=words(ta.value); cnt.innerHTML=n+" words"+(n<b.min?" · aim for at least "+b.min:n>b.max+20?" · a bit long: aim for "+b.min+" to "+b.max:" · good length"); }
   ta.oninput=function(){ W.text=ta.value; save(); upd(); updateProgress(); }; upd();
-  var bt=el("div","btns"), snd=el("button","btn red","Envoyer au professeur pour correction"), mb=el("button","btn ghost","Voir un texte modèle"), stt=el("span","small");
-  snd.type=mb.type="button"; bt.appendChild(snd); bt.appendChild(mb); bt.appendChild(stt); c.appendChild(bt);
+  var bt=el("div","btns"), chk=el("button","btn red","Vérifier mon texte"), mb=el("button","btn ghost","Voir un texte modèle"), stt=el("span","small");
+  chk.type=mb.type="button"; bt.appendChild(chk); bt.appendChild(mb);
+  var snd=null;
+  if(teacherOn()){ snd=el("button","btn ghost","Envoyer au professeur pour correction"); snd.type="button"; bt.appendChild(snd); }
+  bt.appendChild(stt); c.appendChild(bt);
+  var res=el("div"); c.appendChild(res);
   var model=el("div"); c.appendChild(model);
   mb.onclick=function(){ if(words(ta.value)<b.min && !mb.dataset.sure){ mb.dataset.sure=1; mb.textContent="Écrivez d'abord votre texte. Touchez encore pour voir le modèle"; return; } model.innerHTML='<div class="model"><span class="fr">'+esc(b.model)+'</span></div>'+(b.compare?'<p class="small">'+b.compare+'</p>':'')+''; mb.disabled=true; };
-  if(W.sent) stt.textContent="Sent. You can send a corrected version again.";
-  snd.onclick=function(){
-    var n=words(ta.value); if(n<Math.round(b.min*0.6)){ stt.textContent="Écrivez au moins "+b.min+" mots."; return; }
-    var text="EXTRA WORK, writing task: "+b.title+"\nLesson "+L.number+": "+L.title+"\nWords: "+n+"\n\n"+ta.value.trim();
-    sendToTeacher(text, "Extra work: lesson "+L.number+" writing", stt, function(){ W.sent=Date.now(); save(); updateProgress(); snd.textContent="Envoyé"; });
+  chk.onclick=function(){
+    var n=words(ta.value); if(n<Math.round(b.min*0.5)){ res.innerHTML='<div class="wcheck">Écrivez au moins '+b.min+' mots, puis vérifiez.</div>'; return; }
+    res.innerHTML=writeCheckHtml(b, ta.value); W.checked=Date.now(); save(); updateProgress();
   };
+  if(W.checked && W.text) res.innerHTML=writeCheckHtml(b, W.text);
+  if(snd){
+    if(W.sent) stt.textContent="Envoyé. Vous pouvez renvoyer une version corrigée.";
+    snd.onclick=function(){
+      var n=words(ta.value); if(n<Math.round(b.min*0.6)){ stt.textContent="Écrivez au moins "+b.min+" mots."; return; }
+      var text="EXTRA WORK, writing task: "+b.title+"\nLesson "+L.number+": "+L.title+"\nWords: "+n+"\n\n"+ta.value.trim();
+      sendToTeacher(text, "Extra work: lesson "+L.number+" writing", stt, function(){ W.sent=Date.now(); save(); updateProgress(); snd.textContent="Envoyé"; });
+    };
+  }
   return c;
 }
 function whoFields(box){
@@ -650,7 +714,7 @@ function renderRecorder(key){
 function recDone(key){ var r=S.rec[key]||{}; return Object.keys(r).filter(function(k){return r[k]&&r[k].done;}).length; }
 function stageDone(st){ if(st.isBreak) return !!S.breakDone; var ok=st.items.every(function(b){return S.ans[b.key];});
   if(st.tcf) ok=ok&&recDone("main")>0;
-  if(st.homework){ ok=ok&&recDone("hw")>0; st.blocks.forEach(function(b){ if(b.t==="write") ok=ok&&!!(S.write[b.id]&&S.write[b.id].sent); }); }
+  if(st.homework){ ok=ok&&recDone("hw")>0; st.blocks.forEach(function(b){ if(b.t==="write") ok=ok&&!!(S.write[b.id]&&(S.write[b.id].checked||S.write[b.id].sent)); }); }
   return ok; }
 function stageScore(st){ var ok=0; st.items.forEach(function(b){ if(S.ans[b.key]&&S.ans[b.key].ok) ok++; }); return [ok, st.items.length]; }
 function answered(list){ return (list||ITEMS).filter(function(b){return S.ans[b.key];}).length; }
@@ -774,6 +838,13 @@ function viewBreak(m, st){
   s.onclick=function(){ if(t) return; s.disabled=true; t=setInterval(function(){ left--; var e=$("#bt"); if(!e){clearInterval(t);return;} e.textContent=fmt(left); if(left<=0){ clearInterval(t); e.textContent="Terminé !"; speak("Bravo ! On continue."); } },1000); };
   n.onclick=function(){ clearInterval(t); S.breakDone=true; save(); go(nextOf(st.id)); };
 }
+function attempts(list){
+  var a={first:0, hint:0, fixed:0, todo:0, typo:0};
+  (list||ITEMS).forEach(function(b){ var r=S.ans[b.key]; if(!r) return;
+    if(r.ok){ if(r.h) a.hint++; else a.first++; } else if(r.fix||r.last) a.fixed++; else a.todo++;
+    if(S.ty&&S.ty[b.key]) a.typo++; });
+  return a;
+}
 function mistakes(){ return ITEMS.filter(function(b){ return S.ans[b.key] && !S.ans[b.key].ok; }); }
 function answerText(b, v){
   if(v==null) return "";
@@ -796,9 +867,9 @@ function viewResults(m){
   var nl=L.nextLesson||("la leçon "+(L.number+1));
   var msg = !S.finished ? "To finish this lesson and open "+nl+", answer at least "+Math.ceil(CORE.length*0.8)+" of the "+CORE.length+" lesson questions. You have answered "+coreDone+". Use the menu at the top to go back to any stage." :
     pct>=85?"Excellent ! "+nl+" est ouverte.":pct>=65?"Bon travail ! "+nl+" est ouverte. Practise your mistakes once before you start it.":"Bravo, c'est fini ! "+nl+" est ouverte, but first practise your mistakes and redo the stages with the lowest score.";
-  var hwN=answered(HWI), wr=Object.keys(S.write).filter(function(k){return S.write[k].sent;}).length;
-  msg+='<br><span class="small"><b>Travail supplémentaire :</b> '+hwN+' / '+HWI.length+' exercices · écrit : '+(wr?"envoyé":"pas encore envoyé")+' · oral : '+(recDone("hw")?"fait":"pas encore fait")+'.</span>';
-  var c=el("div","card",'<div class="kicker">Résultats de la leçon '+L.number+'</div><div class="score">'+ok+' / '+TOTAL+' <span style="font-size:22px;color:var(--mute)">('+pct+'%)</span></div><p>'+msg+'</p><p class="small">Temps : '+fmt(S.elapsed).replace(":"," min ")+' s · Premières réponses seulement.</p>');
+  var hwN=answered(HWI), wr=Object.keys(S.write).filter(function(k){return S.write[k].checked||S.write[k].sent;}).length;
+  msg+='<br><span class="small"><b>Travail supplémentaire :</b> '+hwN+' / '+HWI.length+' exercices · écrit : '+(wr?"vérifié":"pas encore vérifié")+' · oral : '+(recDone("hw")?"fait":"pas encore fait")+'.</span>';
+  var c=el("div","card",'<div class="kicker">Résultats de la leçon '+L.number+'</div><div class="score">'+ok+' / '+TOTAL+' <span style="font-size:22px;color:var(--mute)">('+pct+'%)</span></div><p>'+msg+'</p><p class="small">Temps : '+fmt(S.elapsed).replace(":"," min ")+' s · Premières réponses seulement.</p>'+attemptsHtml());
   m.appendChild(c);
   var bars='<h3>Score par étape</h3><div class="bars">';
   STAGES.forEach(function(st){ if(st.isBreak) return; var sc=stageScore(st); var p=sc[1]?sc[0]/sc[1]*100:0;
@@ -813,6 +884,16 @@ function viewResults(m){
   });
   if(ms.length){ var pb=el("div","btns"); var p=el("button","btn red","Revoir mes erreurs"); p.type="button"; p.onclick=function(){ S.prac={}; save(); go("practice"); }; pb.appendChild(p); ml.appendChild(pb); }
   m.appendChild(ml);
+  var sum=summary();
+  if(!teacherOn()){
+    var cc=el("div","card",'<h3>Votre bilan</h3><div class="info">This summary shows your score and exactly where you made mistakes. Copy it to keep it, or to share it with your own teacher or tutor.</div>');
+    var ta0=el("textarea","sum"); ta0.value=sum; ta0.readOnly=true; cc.appendChild(ta0);
+    var cb0=el("div","btns"), cp0=el("button","btn red","Copier le bilan"); cp0.type="button"; cp0.onclick=function(){ copy(ta0.value); }; cb0.appendChild(cp0);
+    var rs0=el("button","btn ghost sm","Recommencer la leçon à zéro"); rs0.type="button";
+    rs0.onclick=function(){ if(rs0.dataset.sure){ S=blank(); save(); buildChrome(); go("intro"); } else { rs0.dataset.sure=1; rs0.textContent="Cela efface vos réponses. Touchez encore pour confirmer"; } };
+    cb0.appendChild(rs0); cc.appendChild(cb0); m.appendChild(cc);
+    return;
+  }
   var sum=summary();
   var sc=el("div","card",'<h3>Envoyer le bilan au professeur</h3><div class="info">This summary shows me your score and exactly where you made mistakes, so I can help you before the next lesson. Add any question you have in the box below, then press <b>Envoyer au professeur</b>.</div>');
   var ta=el("textarea","sum"); ta.value=sum; ta.readOnly=true; sc.appendChild(ta);
@@ -846,11 +927,17 @@ function viewResults(m){
   cb.appendChild(rs); sc.appendChild(cb);
   m.appendChild(sc);
 }
+function attemptsHtml(){
+  var a=attempts();
+  return '<div class="attempts"><div><b>'+a.first+'</b><span>Correct au 1er essai, sans indice</span></div><div><b>'+a.hint+'</b><span>Correct au 1er essai, avec indice</span></div><div><b>'+a.fixed+'</b><span>Corrigé au 2e essai ou plus</span></div><div><b>'+a.todo+'</b><span>À revoir</span></div></div>'+
+    (a.typo?'<p class="small">Fautes de frappe repérées (non comptées comme erreurs) : '+a.typo+'.</p>':'');
+}
 function summary(){
   var ok=ITEMS.filter(function(b){return S.ans[b.key]&&S.ans[b.key].ok;}).length;
   var lines=["LinguaSolo · "+L.course+" · Lesson "+L.number+" summary",
     "Date: "+new Date().toISOString().slice(0,10)+" · Time spent: "+Math.round(S.elapsed/60)+" min",
-    "Score (first attempts): "+ok+"/"+TOTAL+" ("+Math.round(ok/TOTAL*100)+"%) · Answered: "+answered()+"/"+TOTAL, "", "Per stage:"];
+    "Score (first attempts): "+ok+"/"+TOTAL+" ("+Math.round(ok/TOTAL*100)+"%) · Answered: "+answered()+"/"+TOTAL,
+    (function(){ var a=attempts(); return "First try without hint: "+a.first+" · first try with hint: "+a.hint+" · corrected later: "+a.fixed+" · still to review: "+a.todo+" · typos caught: "+a.typo; })(), "", "Per stage:"];
   STAGES.forEach(function(st){ if(st.isBreak) return; var sc=stageScore(st); lines.push("  "+(st.homework?"Extra work":STAGE_NUM[st.id]+". "+st.title)+": "+sc[0]+"/"+sc[1]); });
   var ms=mistakes(); lines.push("", "Mistakes ("+ms.length+"):");
   ms.forEach(function(b){ lines.push("  - Q"+b.n+" ["+b.t+"] "+strip(b.q)); lines.push("      I wrote: "+answerText(b,S.ans[b.key].v)); lines.push("      Correct: "+correctText(b)); });
@@ -858,7 +945,7 @@ function summary(){
   lines.push("Speaking simulation: "+recDone("main")+"/"+L.recorders.main.questions.length+" questions recorded or answered out loud");
   lines.push("Extra work: "+answered(HWI)+"/"+HWI.length+" exercises, speaking "+(recDone("hw")?"done":"not done"));
   Object.keys(S.write).forEach(function(k){ var w=S.write[k]; if(w.text&&w.text.trim()) lines.push("", "My writing ("+words(w.text)+" words):", w.text.trim()); });
-  lines.push("", "My questions for the teacher: ");
+  if(teacherOn()) lines.push("", "My questions for the teacher: ");
   return lines.join("\n");
 }
 function viewPractice(m){

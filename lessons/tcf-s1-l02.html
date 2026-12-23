@@ -129,6 +129,16 @@ input.gap.bad{border-color:var(--bad);background:var(--badbg)}
 .fb .h{font-weight:800;margin-bottom:4px}
 .fb.ok .h{color:var(--ok)}
 .fb.bad .h{color:var(--bad)}
+.fb.near{background:#fff6dd;border:1px solid #f0d58a}
+.fb.near .h{color:#8a6100}
+.attempts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 4px}
+.attempts div{background:#f5f7fb;border-radius:10px;padding:8px;text-align:center}
+.attempts b{display:block;font-size:22px}
+.attempts span{font-size:12.5px;color:var(--mute);line-height:1.25;display:block}
+@media(max-width:520px){.attempts{grid-template-columns:repeat(2,1fr)}}
+.wcheck{margin-top:12px;border-radius:10px;padding:12px 14px;background:#f5f7fb;border:1px solid #dfe5f0}
+.wcheck .y{color:var(--ok)} .wcheck .n{color:var(--bad)}
+.wcheck ul{margin:6px 0 8px;padding-left:20px}
 .fb .note{background:var(--warnbg);border-radius:6px;padding:4px 10px;margin:6px 0;font-size:15px}
 .fb .why{margin-top:6px}
 .fb .why::before{content:"Pourquoi : ";font-weight:700}
@@ -341,16 +351,16 @@ So <span class="fr">le</span> <span class="ipa">/lə/</span> and <span class="fr
 <div class="rule">French has only one present tense: <span class="fr">je travaille</span> = I work AND I am working. Never put <span class="fr">je suis</span> in front of another verb: <i>je suis travaille</i> is wrong.</div>
 `},
       { t: "video", key: "er" },
-      { t: "mc", q: "je ___ (parler)", o: ["parle", "parles", "parlez"], a: 0, exp: "je → -e: <span class='fr'>je parle</span>." },
+      { t: "mc", q: "je ___ (parler)", o: ["parle", "parles", "parlez"], a: 0, exp: "With je, an -er verb ends in -e: parl + e = <span class='fr'>je parle</span>." },
       { t: "mc", q: "nous ___ (habiter) à Ottawa.", o: ["habitez", "habitons", "habitent"], a: 1, exp: "nous → -ons: <span class='fr'>nous habitons</span> (with the liaison z)." },
-      { t: "mc", q: "Vous ___ français ?", o: ["parles", "parlent", "parlez"], a: 2, exp: "vous → -ez: <span class='fr'>Vous parlez français ?</span>" },
+      { t: "mc", q: "Vous ___ français ?", o: ["parles", "parlent", "parlez"], a: 2, exp: "With vous, an -er verb ends in -ez: parl + ez = <span class='fr'>vous parlez</span>." },
       { t: "mc", q: "Ils ___ (aimer) le café.", o: ["aime", "aiment", "aimons"], a: 1, exp: "ils → -ent (silent): <span class='fr'>Ils aiment le café.</span>" },
       { t: "mc", q: "How do you say <b>I am working in Toronto</b>?", o: ["Je suis travaille à Toronto.", "Je travaille à Toronto.", "Je travailler à Toronto."], a: 1, exp: "French has one present tense: <span class='fr'>je travaille</span> = I work / I am working. No <i>suis</i> before another verb." },
       { t: "mc", q: "<span class='fr'>On parle français.</span> means…", o: ["We speak French. (everyday French)", "They speak French.", "One speaks French. (only in books)"], a: 0, exp: "In everyday French, <b>on</b> = we. Same verb form as il/elle." },
-      { t: "gaps", q: "Complétez avec habiter et travailler :", text: "J'___ à Lyon et je ___ dans une banque.", a: [["habite"], ["travaille"]], hint: "je → -e", exp: "<span class='fr'>J'habite à Lyon et je travaille dans une banque.</span>" },
-      { t: "gaps", q: "Complétez avec parler et étudier :", text: "— Tu ___ anglais ?\n— Oui, et j'___ le français.", a: [["parles"], ["étudie"]], hint: "tu → -es / j' → -e", exp: "<span class='fr'>Tu parles anglais ? Oui, et j'étudie le français.</span>" },
-      { t: "gaps", q: "Complétez avec habiter :", text: "Nous ___ à Ottawa et vous ___ à Québec.", a: [["habitons"], ["habitez"]], hint: "nous → -ons / vous → -ez", exp: "<span class='fr'>Nous habitons à Ottawa et vous habitez à Québec.</span>" },
-      { t: "gaps", q: "Complétez avec étudier et adorer :", text: "Elle ___ le français et elle ___ la musique.", a: [["étudie"], ["adore"]], hint: "elle → -e", exp: "<span class='fr'>Elle étudie le français et elle adore la musique.</span>" },
+      { t: "gaps", q: "Complétez avec habiter et travailler :", text: "J'___ à Lyon et je ___ dans une banque.", a: [["habite"], ["travaille"]], hint: "je → -e", exp: "Gap 1: je becomes j' before the silent h, and je → -e: <span class='fr'>j'habite</span>. Gap 2: je → -e: <span class='fr'>je travaille</span>." },
+      { t: "gaps", q: "Complétez avec parler et étudier :", text: "— Tu ___ anglais ?\n— Oui, et j'___ le français.", a: [["parles"], ["étudie"]], hint: "tu → -es / j' → -e", exp: "Gap 1: with tu, -er verbs end in -es: <span class='fr'>tu parles</span>. Gap 2: j' before the vowel, and je → -e: <span class='fr'>j'étudie</span>." },
+      { t: "gaps", q: "Complétez avec habiter :", text: "Nous ___ à Ottawa et vous ___ à Québec.", a: [["habitons"], ["habitez"]], hint: "nous → -ons / vous → -ez", exp: "Gap 1: nous → -ons: <span class='fr'>nous habitons</span>. Gap 2: vous → -ez: <span class='fr'>vous habitez</span>." },
+      { t: "gaps", q: "Complétez avec étudier et adorer :", text: "Elle ___ le français et elle ___ la musique.", a: [["étudie"], ["adore"]], hint: "elle → -e", exp: "Both verbs follow elle, and elle → -e: <span class='fr'>elle étudie</span>, <span class='fr'>elle adore</span>." },
       { t: "type", q: "Traduisez : <b>I live in Montréal.</b>", a: ["J'habite à Montréal."], alt: ["Moi, j'habite à Montréal."], hint: "j'… à …", exp: "<span class='fr'>J'habite à Montréal.</span> Remember: j' before the silent h, and <b>à</b> before a city." },
       { t: "type", q: "Traduisez : <b>We speak French.</b>", a: ["Nous parlons français."], alt: ["On parle français."], hint: "nous … -ons", exp: "<span class='fr'>Nous parlons français.</span> or, in everyday French, <span class='fr'>On parle français.</span>" },
       { t: "type", q: "Traduisez : <b>They (men) work in Paris.</b>", a: ["Ils travaillent à Paris."], hint: "ils … -ent", exp: "<span class='fr'>Ils travaillent à Paris.</span> The -ent is written but not pronounced." },
@@ -386,12 +396,12 @@ So <span class="fr">le</span> <span class="ipa">/lə/</span> and <span class="fr
 Compare with être: <span class="fr">ils sont</span> <span class="ipa">/il sɔ̃/</span> (they are) and <span class="fr">ils ont</span> <span class="ipa">/il.zɔ̃/</span> (they have).</div>
 `},
       { t: "video", key: "avoir" },
-      { t: "mc", q: "nous ___ une maison.", o: ["avez", "avons", "ont"], a: 1, exp: "<span class='fr'>nous avons</span> <span class='ipa'>/nu.za.vɔ̃/</span>." },
-      { t: "mc", q: "Tu ___ une voiture ?", o: ["as", "a", "es"], a: 0, exp: "<span class='fr'>tu as</span>. Careful: <span class='fr'>tu es</span> = you are." },
-      { t: "mc", q: "<b>They have two children.</b>", o: ["Ils sont deux enfants.", "Ils ont deux enfants.", "Ils a deux enfants."], a: 1, exp: "have = avoir: <span class='fr'>Ils ont deux enfants.</span> <span class='ipa'>/il.zɔ̃ dø.zɑ̃.fɑ̃/</span>" },
-      { t: "gaps", q: "Complétez avec avoir :", text: "J'___ un frère et il ___ deux enfants.", a: [["ai"], ["a"]], hint: "j'… / il …", exp: "<span class='fr'>J'ai un frère et il a deux enfants.</span>" },
-      { t: "gaps", q: "Complétez avec avoir :", text: "— Vous ___ des enfants ?\n— Oui, nous ___ une fille.", a: [["avez"], ["avons"]], hint: "vous … / nous …", exp: "<span class='fr'>Vous avez des enfants ? Oui, nous avons une fille.</span>" },
-      { t: "gaps", q: "Complétez avec être ou avoir :", text: "Ils ___ mariés et ils ___ une maison à Laval.", a: [["sont"], ["ont"]], hint: "they are … / they have …", exp: "<span class='fr'>Ils sont mariés et ils ont une maison à Laval.</span> The pair of the day: sont (s) / ont (z)." },
+      { t: "mc", q: "nous ___ une maison.", o: ["avez", "avons", "ont"], a: 1, exp: "avoir with nous is <span class='fr'>nous avons</span> <span class='ipa'>/nu.za.vɔ̃/</span>. avez is for vous, ont for ils." },
+      { t: "mc", q: "Tu ___ une voiture ?", o: ["as", "a", "es"], a: 0, exp: "avoir with tu is <span class='fr'>tu as</span>. Careful: <span class='fr'>tu es</span> is être (you are)." },
+      { t: "mc", q: "<b>They have two children.</b>", o: ["Ils sont deux enfants.", "Ils ont deux enfants.", "Ils a deux enfants."], a: 1, exp: "have = avoir, and avoir with ils is <span class='fr'>ils ont</span> <span class='ipa'>/il.zɔ̃/</span>. <span class='fr'>Ils sont</span> means they are." },
+      { t: "gaps", q: "Complétez avec avoir :", text: "J'___ un frère et il ___ deux enfants.", a: [["ai"], ["a"]], hint: "j'… / il …", exp: "Gap 1: avoir with je is <span class='fr'>j'ai</span>. Gap 2: avoir with il is <span class='fr'>il a</span>." },
+      { t: "gaps", q: "Complétez avec avoir :", text: "— Vous ___ des enfants ?\n— Oui, nous ___ une fille.", a: [["avez"], ["avons"]], hint: "vous … / nous …", exp: "Gap 1: avoir with vous: <span class='fr'>vous avez</span>. Gap 2: the answer is about us, so avoir with nous: <span class='fr'>nous avons</span>." },
+      { t: "gaps", q: "Complétez avec être ou avoir :", text: "Ils ___ mariés et ils ___ une maison à Laval.", a: [["sont"], ["ont"]], hint: "they are … / they have …", exp: "Gap 1: married is a situation, so être: <span class='fr'>ils sont</span> (s sound). Gap 2: a house is something they have, so avoir: <span class='fr'>ils ont</span> (z sound)." },
       { t: "teach", html: `
 <h4>Un, une, des : masculin, féminin, pluriel</h4>
 <div class="rule">In French, every noun has a gender, even things. The small word in front tells you which one:
@@ -409,7 +419,7 @@ Compare with être: <span class="fr">ils sont</span> <span class="ipa">/il sɔ̃
       { t: "mc", q: "___ appartement", o: ["un", "une"], a: 0, exp: "<span class='fr'>un appartement</span> is masculine with a liaison: <span class='ipa'>/œ̃.na.paʁ.tə.mɑ̃/</span>." },
       { t: "mc", q: "<span class='fr'>J'ai des amis à Toronto.</span> means…", o: ["I have friends in Toronto.", "I have the friends in Toronto.", "I have two friends in Toronto."], a: 0, exp: "des = some, often not translated in English." },
       { t: "mc", q: "Which transcription is <span class='fr'>des enfants</span>?", o: ["/de.zɑ̃.fɑ̃/", "/de ɑ̃.fɑ̃/", "/dɛs ɑ̃.fɑ̃/"], a: 0, exp: "Liaison: the s of des is pronounced <span class='ipa'>/z/</span> before the vowel." },
-      { t: "gaps", q: "Complétez avec un, une ou des :", text: "Elle a ___ chat et ___ chiens.", a: [["un"], ["des"]], hint: "chat is masculine; chiens is plural", exp: "<span class='fr'>Elle a un chat et des chiens.</span>" },
+      { t: "gaps", q: "Complétez avec un, une ou des :", text: "Elle a ___ chat et ___ chiens.", a: [["un"], ["des"]], hint: "chat is masculine; chiens is plural", exp: "Gap 1: <span class='fr'>chat</span> is masculine and there is one, so <span class='fr'>un</span>. Gap 2: <span class='fr'>chiens</span> is plural (-s), so <span class='fr'>des</span>." },
       { t: "type", q: "Traduisez : <b>I have a sister.</b>", a: ["J'ai une sœur."], alt: ["J'ai une soeur."], hint: "sœur is feminine", exp: "<span class='fr'>J'ai une sœur.</span> On a keyboard without œ, \"soeur\" is accepted." },
       { t: "type", q: "Traduisez : <b>She has two brothers.</b>", a: ["Elle a deux frères."], hint: "elle a … + plural -s", exp: "<span class='fr'>Elle a deux frères.</span> The plural s is silent." },
       { t: "type", q: "Traduisez (question avec vous) : <b>Do you have children?</b>", a: ["Vous avez des enfants ?"], alt: ["Avez-vous des enfants ?", "Est-ce que vous avez des enfants ?"], hint: "vous avez + des …", exp: "<span class='fr'>Vous avez des enfants ?</span> One of the most common Task 1 questions." },
@@ -453,12 +463,12 @@ Your situation: <span class="fr">marié / mariée</span> (married), <span class=
 <b>The key rule:</b> the possessive agrees with the <b>person or thing you talk about</b>, not with the owner. <span class="fr">son mari</span> = her husband (mari is masculine). <span class="fr">sa femme</span> = his wife (femme is feminine). So <b>son</b> can mean his or her.<br><br><b>Before a vowel</b>, use mon / ton / son even for a feminine word, because it is easier to say: <span class="fr">mon amie</span>, <span class="fr">ton école</span>.</div>
 `},
       { t: "mc", q: "___ mère (my mother)", o: ["mon", "ma", "mes"], a: 1, exp: "mère is feminine: <span class='fr'>ma mère</span>." },
-      { t: "mc", q: "___ parents (my parents)", o: ["mon", "ma", "mes"], a: 2, exp: "Plural: <span class='fr'>mes parents</span>." },
+      { t: "mc", q: "___ parents (my parents)", o: ["mon", "ma", "mes"], a: 2, exp: "<span class='fr'>parents</span> is plural, so my = <span class='fr'>mes</span>, for masculine and feminine words alike." },
       { t: "mc", q: "Amara talks about her brother. She says: \"Kofi, c'est ___ frère.\" Then you say about Amara: \"Kofi est ___ frère.\"", o: ["mon … sa", "mon … son", "ma … son"], a: 1, exp: "frère is masculine, so <span class='fr'>mon frère</span> and <span class='fr'>son frère</span>, even when the owner is a woman." },
       { t: "mc", q: "___ amie Sophie (my friend Sophie)", o: ["ma", "mon", "mes"], a: 1, exp: "Before a vowel, mon is used even for a feminine word: <span class='fr'>mon amie</span>." },
       { t: "mc", q: "The examiner says <span class='fr'>Parlez-moi de votre famille.</span> This means…", o: ["Tell me about your family.", "Is your family here?", "Where does your family live?"], a: 0, exp: "<span class='fr'>Parlez-moi de…</span> = Tell me about… / Talk to me about…" },
-      { t: "gaps", q: "Complétez avec mon, ma ou mes :", text: "___ père s'appelle Ali et ___ mère s'appelle Samira.", a: [["Mon", "mon"], ["ma"]], hint: "père is masculine, mère is feminine", exp: "<span class='fr'>Mon père s'appelle Ravi et ma mère s'appelle Anjali.</span>" },
-      { t: "gaps", q: "Complétez avec ton, ta ou tes :", text: "Ton frère et ___ sœurs habitent à Toronto ?", a: [["tes"]], hint: "sœurs is plural", exp: "<span class='fr'>Ton frère et tes sœurs habitent à Toronto ?</span>" },
+      { t: "gaps", q: "Complétez avec mon, ma ou mes :", text: "___ père s'appelle Ali et ___ mère s'appelle Samira.", a: [["Mon", "mon"], ["ma"]], hint: "père is masculine, mère is feminine", exp: "Gap 1: <span class='fr'>père</span> is masculine, so <span class='fr'>Mon</span>. Gap 2: <span class='fr'>mère</span> is feminine, so <span class='fr'>ma</span>." },
+      { t: "gaps", q: "Complétez avec ton, ta ou tes :", text: "Ton frère et ___ sœurs habitent à Toronto ?", a: [["tes"]], hint: "sœurs is plural", exp: "<span class='fr'>sœurs</span> is plural (-s), so your (tu) = <span class='fr'>tes</span>, like mes for my." },
       { t: "type", q: "Traduisez : <b>Her husband is Canadian.</b>", a: ["Son mari est canadien."], hint: "mari is masculine", exp: "<span class='fr'>Son mari est canadien.</span> son, because mari is masculine. Nationalities have no capital letter." },
       { t: "order", q: "Construisez : <b>My parents live in Manila.</b>", w: ["Mes", "parents", "habitent", "à", "Manille."], exp: "<span class='fr'>Mes parents habitent à Manille.</span> habitent: -ent is silent." },
       { t: "teach", html: `
@@ -472,11 +482,11 @@ Your situation: <span class="fr">marié / mariée</span> (married), <span class=
 `},
       { t: "mc", q: "Je n'ai pas ___ enfants.", o: ["des", "d'", "les"], a: 1, exp: "After a negative, des becomes de, and d' before a vowel: <span class='fr'>Je n'ai pas d'enfants.</span>" },
       { t: "mc", q: "What is the negative of <span class='fr'>Je parle chinois</span>?", o: ["Je ne parle pas chinois.", "Je parle ne pas chinois.", "Je pas parle chinois."], a: 0, exp: "ne before the verb, pas after it: <span class='fr'>Je ne parle pas chinois.</span>" },
-      { t: "gaps", q: "Mettez à la forme négative :", text: "Je ___ suis ___ marié.", a: [["ne"], ["pas"]], hint: "ne … pas around the verb", exp: "<span class='fr'>Je ne suis pas marié.</span> suis starts with a consonant, so ne stays ne." },
-      { t: "gaps", q: "Complétez :", text: "Elle n'a pas ___ voiture.", a: [["de"]], hint: "une becomes … after a negative", exp: "<span class='fr'>Elle n'a pas de voiture.</span>" },
+      { t: "gaps", q: "Mettez à la forme négative :", text: "Je ___ suis ___ marié.", a: [["ne"], ["pas"]], hint: "ne … pas around the verb", exp: "The negative goes around the verb: <span class='fr'>ne</span> before suis, <span class='fr'>pas</span> after it. suis starts with a consonant, so ne stays ne." },
+      { t: "gaps", q: "Complétez :", text: "Elle n'a pas ___ voiture.", a: [["de"]], hint: "une becomes … after a negative", exp: "After a negative, un, une and des become <span class='fr'>de</span>: une voiture → <span class='fr'>pas de voiture</span>." },
       { t: "type", q: "Traduisez : <b>I don't have children.</b>", a: ["Je n'ai pas d'enfants."], alt: ["Je n'ai pas d'enfant.", "Moi, je n'ai pas d'enfants."], hint: "je n'ai pas d'…", exp: "<span class='fr'>Je n'ai pas d'enfants.</span> n' before ai, d' before enfants." },
-      { t: "type", q: "Traduisez : <b>My wife doesn't speak English.</b>", a: ["Ma femme ne parle pas anglais."], hint: "ma femme ne … pas …", exp: "<span class='fr'>Ma femme ne parle pas anglais.</span>" },
-      { t: "order", q: "Construisez : <b>I am not married and I don't have children.</b>", w: ["Je", "ne", "suis", "pas", "marié", "et", "je", "n'ai", "pas", "d'enfants."], exp: "<span class='fr'>Je ne suis pas marié et je n'ai pas d'enfants.</span>" }
+      { t: "type", q: "Traduisez : <b>My wife doesn't speak English.</b>", a: ["Ma femme ne parle pas anglais."], hint: "ma femme ne … pas …", exp: "<span class='fr'>ma femme</span> (femme is feminine), then ne … pas around the verb: <span class='fr'>ne parle pas</span>. Languages have no capital letter: anglais." },
+      { t: "order", q: "Construisez : <b>I am not married and I don't have children.</b>", w: ["Je", "ne", "suis", "pas", "marié", "et", "je", "n'ai", "pas", "d'enfants."], exp: "ne … pas around each verb. After the negative, des becomes <span class='fr'>d'</span> before a vowel: <span class='fr'>pas d'enfants</span>." }
     ]
   },
   /* ===================== STAGE 5: PLACES AND LANGUAGES ===================== */
@@ -497,15 +507,15 @@ Your situation: <span class="fr">marié / mariée</span> (married), <span class=
 Canadian provinces work the same way: <span class="fr">au Québec</span>, <span class="fr">au Manitoba</span>, <span class="fr">en Ontario</span>, <span class="fr">en Alberta</span>, <span class="fr">en Colombie-Britannique</span>, <span class="fr">en Nouvelle-Écosse</span>.</div>
 `},
       { t: "video", key: "places" },
-      { t: "mc", q: "J'habite ___ Toronto.", o: ["à", "en", "au"], a: 0, exp: "City → <b>à</b>: <span class='fr'>J'habite à Toronto.</span>" },
+      { t: "mc", q: "J'habite ___ Toronto.", o: ["à", "en", "au"], a: 0, exp: "Toronto is a city, and before a city French always uses <span class='fr'>à</span>." },
       { t: "mc", q: "J'habite ___ Canada.", o: ["en", "au", "à"], a: 1, exp: "le Canada is masculine → <span class='fr'>au Canada</span>." },
       { t: "mc", q: "Elle travaille ___ France.", o: ["en", "au", "aux"], a: 0, exp: "la France is feminine → <span class='fr'>en France</span>." },
       { t: "mc", q: "Ils habitent ___ États-Unis.", o: ["en", "au", "aux"], a: 2, exp: "les États-Unis is plural → <span class='fr'>aux États-Unis</span> (with a liaison z)." },
       { t: "mc", q: "Mes parents habitent ___ Iran.", o: ["au", "en", "à"], a: 1, exp: "l'Iran is masculine, but it starts with a vowel → <span class='fr'>en Iran</span>." },
       { t: "mc", q: "Nous habitons ___ Ontario.", o: ["au", "en", "à"], a: 1, exp: "Ontario starts with a vowel → <span class='fr'>en Ontario</span>." },
       { t: "mc", q: "J'habite à Montréal, ___ Québec. (the province)", o: ["au", "en", "à"], a: 0, exp: "The province le Québec is masculine → <span class='fr'>au Québec</span>. For Québec City, use à: <span class='fr'>à Québec</span>." },
-      { t: "type", q: "Traduisez : <b>I live in Montréal, in Québec.</b>", a: ["J'habite à Montréal, au Québec."], hint: "à + city, au + le Québec", exp: "<span class='fr'>J'habite à Montréal, au Québec.</span>" },
-      { t: "type", q: "Traduisez : <b>We live in the United States.</b>", a: ["Nous habitons aux États-Unis."], alt: ["On habite aux États-Unis.", "Nous habitons aux Etats-Unis."], hint: "les États-Unis → aux", exp: "<span class='fr'>Nous habitons aux États-Unis.</span>" },
+      { t: "type", q: "Traduisez : <b>I live in Montréal, in Québec.</b>", a: ["J'habite à Montréal, au Québec."], hint: "à + city, au + le Québec", exp: "Montréal is a city, so <span class='fr'>à Montréal</span>. The province <span class='fr'>le Québec</span> is masculine, so <span class='fr'>au Québec</span>." },
+      { t: "type", q: "Traduisez : <b>We live in the United States.</b>", a: ["Nous habitons aux États-Unis."], alt: ["On habite aux États-Unis.", "Nous habitons aux Etats-Unis."], hint: "les États-Unis → aux", exp: "<span class='fr'>les États-Unis</span> is plural, so <span class='fr'>aux</span>, and nous → -ons: <span class='fr'>nous habitons</span>." },
       { t: "teach", html: `
 <h4>Venir de… et habiter à / en / au…</h4>
 <div class="rule">You learned <b>venir de</b> in Lesson 1. Here are both together:
@@ -516,16 +526,16 @@ Canadian provinces work the same way: <span class="fr">au Québec</span>, <span 
 <tr><td>les États-Unis</td><td><span class="fr">Je viens des États-Unis.</span></td><td><span class="fr">J'habite aux États-Unis.</span></td></tr></table>
 To give both city and country: <span class="fr">J'habite à Calgary, en Alberta.</span> <span class="fr">J'habite à Lagos, au Nigeria.</span></div>
 `},
-      { t: "gaps", q: "Complétez avec du, de, au, en ou à :", text: "Je viens ___ Sénégal, mais j'habite ___ Canada, ___ Montréal.", a: [["du"], ["au"], ["à"]], hint: "come from le Sénégal / live in le Canada / city", exp: "<span class='fr'>Je viens du Sénégal, mais j'habite au Canada, à Montréal.</span>" },
-      { t: "gaps", q: "Complétez :", text: "Elle vient ___ Inde et elle habite ___ Alberta.", a: [["d'"], ["en"]], hint: "l'Inde starts with a vowel / Alberta starts with a vowel", exp: "<span class='fr'>Elle vient d'Inde et elle habite en Alberta.</span>" },
+      { t: "gaps", q: "Complétez avec du, de, au, en ou à :", text: "Je viens ___ Sénégal, mais j'habite ___ Canada, ___ Montréal.", a: [["du"], ["au"], ["à"]], hint: "come from le Sénégal / live in le Canada / city", exp: "Gap 1: venir de + <span class='fr'>le Sénégal</span> (masculine) = <span class='fr'>du</span>. Gap 2: habiter + <span class='fr'>le Canada</span> (masculine) = <span class='fr'>au</span>. Gap 3: Montréal is a city, so <span class='fr'>à</span>." },
+      { t: "gaps", q: "Complétez :", text: "Elle vient ___ Inde et elle habite ___ Alberta.", a: [["d'"], ["en"]], hint: "l'Inde starts with a vowel / Alberta starts with a vowel", exp: "Gap 1: <span class='fr'>l'Inde</span> starts with a vowel, so de becomes <span class='fr'>d'</span>. Gap 2: Alberta starts with a vowel, so <span class='fr'>en Alberta</span>." },
       { t: "teach", html: `
 <h4>Les langues</h4>
 <div class="rule">Languages are masculine and have <b>no capital letter</b>: <span class="fr">le français</span>, <span class="fr">l'anglais</span>, <span class="fr">l'arabe</span>, <span class="fr">l'espagnol</span>, <span class="fr">le russe</span>, <span class="fr">le chinois</span>, <span class="fr">le persan</span>, <span class="fr">l'ourdou</span>, <span class="fr">le portugais</span>, <span class="fr">le turc</span>.<br><br>After <b>parler</b>, we usually drop the article: <span class="fr">Je parle anglais.</span> With other verbs, keep it: <span class="fr">J'étudie le français.</span> <span class="fr">J'aime l'espagnol.</span><br><br>How well? <span class="fr">Je parle bien anglais.</span> (well) <span class="fr">Je parle un peu français.</span> (a little) <span class="fr">Ma langue maternelle est l'arabe.</span> (My mother tongue is Arabic.)</div>
 <div class="mistake">✗ <i>J'habite en Canada</i> → ✓ <span class="fr">J'habite au Canada.</span><br>✗ <i>J'habite dans Toronto</i> → ✓ <span class="fr">J'habite à Toronto.</span><br>✗ <i>Je parle Anglais</i> (capital) → ✓ <span class="fr">Je parle anglais.</span></div>
 `},
       { t: "mc", q: "Which sentence is written correctly?", o: ["Je parle Anglais et Arabe.", "Je parle anglais et arabe.", "Je parle l'Anglais et l'Arabe."], a: 1, exp: "No capital letters for languages, and usually no article after parler." },
-      { t: "type", q: "Traduisez : <b>They speak Spanish and a little French.</b>", a: ["Ils parlent espagnol et un peu français."], alt: ["Elles parlent espagnol et un peu français.", "Ils parlent espagnol et un peu le français."], hint: "un peu = a little", exp: "<span class='fr'>Ils parlent espagnol et un peu français.</span>" },
-      { t: "order", q: "Construisez : <b>My mother tongue is Russian, but I speak English well.</b>", w: ["Ma", "langue", "maternelle", "est", "le", "russe,", "mais", "je", "parle", "bien", "anglais."], exp: "<span class='fr'>Ma langue maternelle est le russe, mais je parle bien anglais.</span>" }
+      { t: "type", q: "Traduisez : <b>They speak Spanish and a little French.</b>", a: ["Ils parlent espagnol et un peu français."], alt: ["Elles parlent espagnol et un peu français.", "Ils parlent espagnol et un peu le français."], hint: "un peu = a little", exp: "ils → -ent (silent): <span class='fr'>ils parlent</span>. After parler, no article and no capital letter: <span class='fr'>espagnol</span>. <span class='fr'>un peu</span> = a little." },
+      { t: "order", q: "Construisez : <b>My mother tongue is Russian, but I speak English well.</b>", w: ["Ma", "langue", "maternelle", "est", "le", "russe,", "mais", "je", "parle", "bien", "anglais."], exp: "After être, the language keeps its article: <span class='fr'>est le russe</span>. After parler, no article: <span class='fr'>je parle bien anglais</span>. <span class='fr'>bien</span> goes right after the verb." }
     ]
   },
   /* ===================== STAGE 6: LISTENING ===================== */
@@ -551,12 +561,12 @@ To give both city and country: <span class="fr">J'habite à Calgary, en Alberta.
           { who: "Omar", v: "m", fr: { tcf: "Non, je ne travaille pas. J'étudie le français pour le TCF.", tef: "Non, je ne travaille pas. J'étudie le français pour le TEF." } },
           { who: "La secrétaire", v: "f", fr: "Très bien. Bienvenue, monsieur Benali !" }
         ] },
-      { t: "mc", q: "Omar vient d'où ?", o: ["d'Algérie", "du Maroc", "du Canada"], a: 0, exp: "<span class='fr'>Je viens d'Algérie.</span>" },
+      { t: "mc", q: "Omar vient d'où ?", o: ["d'Algérie", "du Maroc", "du Canada"], a: 0, exp: "Omar says <span class='fr'>Je viens d'Algérie</span>. l'Algérie starts with a vowel, so d'." },
       { t: "mc", q: "Omar habite où ?", o: ["à Montréal", "à Laval, au Canada", "en Algérie"], a: 1, exp: "<span class='fr'>J'habite au Canada, à Laval.</span> The school is in Montréal, but he lives in Laval." },
-      { t: "mc", q: "Quelle est la langue maternelle d'Omar ?", o: ["le français", "l'anglais", "l'arabe"], a: 2, exp: "<span class='fr'>Ma langue maternelle est l'arabe.</span>" },
-      { t: "mc", q: "Omar parle anglais…", o: ["bien", "un peu", "Il ne parle pas anglais."], a: 1, exp: "<span class='fr'>… et un peu anglais.</span> un peu = a little." },
-      { t: "mc", q: "Lina, qu'est-ce qu'elle fait dans la vie ?", o: ["Elle est infirmière dans un hôpital.", "Elle est professeur.", "Elle étudie le français."], a: 0, exp: "<span class='fr'>Elle est infirmière, elle travaille dans un hôpital.</span>" },
-      { t: "mc", q: "Les enfants d'Omar : …", o: ["deux fils", "un fils et une fille", "une fille"], a: 1, exp: "<span class='fr'>Nous avons deux enfants, un fils et une fille.</span>" },
+      { t: "mc", q: "Quelle est la langue maternelle d'Omar ?", o: ["le français", "l'anglais", "l'arabe"], a: 2, exp: "Omar says <span class='fr'>Ma langue maternelle est l'arabe.</span> langue maternelle = mother tongue." },
+      { t: "mc", q: "Omar parle anglais…", o: ["bien", "un peu", "Il ne parle pas anglais."], a: 1, exp: "Omar says <span class='fr'>… et un peu anglais.</span> un peu = a little." },
+      { t: "mc", q: "Lina, qu'est-ce qu'elle fait dans la vie ?", o: ["Elle est infirmière dans un hôpital.", "Elle est professeur.", "Elle étudie le français."], a: 0, exp: "Omar says <span class='fr'>Elle est infirmière, elle travaille dans un hôpital.</span> The question dans la vie asks about a job." },
+      { t: "mc", q: "Les enfants d'Omar : …", o: ["deux fils", "un fils et une fille", "une fille"], a: 1, exp: "Omar says <span class='fr'>Nous avons deux enfants, un fils et une fille.</span> fils = son, fille = daughter." },
       { t: "mc", q: "Le fils d'Omar a quel âge ?", o: ["trois ans", "six ans", "seize ans"], a: 1, exp: "<span class='fr'>Mon fils a six ans</span>, and his daughter is 3: <span class='fr'>ma fille a trois ans</span>." },
       { t: "mc", q: "Omar étudie le français pour…", o: ["son travail", { tcf: "le TCF", tef: "le TEF" }, "sa femme"], a: 1, exp: { tcf: "<span class='fr'>J'étudie le français pour le TCF.</span> Like you.", tef: "<span class='fr'>J'étudie le français pour le TEF.</span> Like you." } },
       { t: "type", q: "Dictée. Écoutez et écrivez : <button class='play' data-say='Je ne travaille pas.'>Écouter</button>", a: ["Je ne travaille pas."], hint: "A negative sentence with travailler", exp: "<span class='fr'>Je ne travaille pas.</span> Listen for the small word <b>ne</b>: in fast speech it is short, but it is there." },
@@ -587,8 +597,8 @@ To give both city and country: <span class="fr">J'habite à Calgary, en Alberta.
       { t: "mc", q: "<span class='fr'>Vous avez des enfants ?</span> You have none. The best answer:", o: ["Non.", "Non, je n'ai pas des enfants.", "Non, je n'ai pas d'enfants, mais j'ai une sœur et un frère."], a: 2, exp: "Correct negative (<b>d'</b>enfants) plus an extra detail with <b>mais</b>." },
       { t: "mc", q: "<span class='fr'>Vous parlez quelles langues ?</span> The best answer:", o: ["Arabe, anglais.", "Je parle arabe et anglais, et j'étudie le français.", "Je suis arabe et anglais."], a: 1, exp: "A full sentence with parler, and a link to your French studies, which examiners like to hear." },
       { t: "mc", q: "A woman answers <span class='fr'>Vous êtes mariée ?</span>:", o: ["Oui, je suis mariée. Mon mari s'appelle Sami.", "Oui, j'ai mariée. Ma mari s'appelle Sami.", "Oui, je suis marié. Sa mari s'appelle Sami."], a: 0, exp: "être + mariée (feminine), and <span class='fr'>mon mari</span> (mari is masculine)." },
-      { t: "type", q: "Répondez comme Omar : <span class='fr'>Vous habitez où ?</span>", a: ["J'habite à Laval, au Canada."], alt: ["J'habite au Canada, à Laval.", "J'habite à Laval.", "J'habite à Laval, au Québec."], hint: "j'habite à … , au …", exp: "<span class='fr'>J'habite à Laval, au Canada.</span>" },
-      { t: "type", q: "Répondez comme Omar : <span class='fr'>Vous avez des enfants ?</span>", a: ["Oui, nous avons deux enfants."], alt: ["Oui, j'ai deux enfants.", "Oui, nous avons deux enfants, un fils et une fille.", "Oui, j'ai deux enfants, un fils et une fille."], hint: "oui, nous avons …", exp: "<span class='fr'>Oui, nous avons deux enfants, un fils et une fille.</span>" },
+      { t: "type", q: "Imaginez que vous êtes Omar (réécoutez le dialogue). Répondez à sa place, avec je : <span class='fr'>Vous habitez où ?</span>", a: ["J'habite à Laval, au Canada."], alt: ["J'habite au Canada, à Laval.", "J'habite à Laval.", "J'habite à Laval, au Québec."], hint: "j'habite à … , au …", exp: "Omar told the secretary <span class='fr'>j'habite au Canada, à Laval</span>. As Omar, you answer with je: <span class='fr'>J'habite à Laval, au Canada.</span> à before the city, au before le Canada." },
+      { t: "type", q: "Imaginez que vous êtes Omar (réécoutez le dialogue). Répondez à sa place : <span class='fr'>Vous avez des enfants ?</span>", a: ["Oui, nous avons deux enfants."], alt: ["Oui, j'ai deux enfants.", "Oui, nous avons deux enfants, un fils et une fille.", "Oui, j'ai deux enfants, un fils et une fille."], hint: "oui, nous avons …", exp: "Omar said <span class='fr'>nous avons deux enfants</span>. As Omar, you use avoir: <span class='fr'>Oui, nous avons deux enfants</span> (or j'ai deux enfants)." },
       { t: "order", q: "Construisez une réponse d'examen : <b>I live in Laval, but I work in Montréal.</b>", w: ["J'habite", "à", "Laval,", "mais", "je", "travaille", "à", "Montréal."], exp: "<span class='fr'>mais</span> (but) links two ideas: a longer, more natural answer." },
       { t: "order", q: "Construisez une réponse d'examen : <b>My parents don't live in Canada, they live in India.</b>", w: ["Mes", "parents", "n'habitent", "pas", "au", "Canada,", "ils", "habitent", "en", "Inde."], exp: "<span class='fr'>Mes parents n'habitent pas au Canada, ils habitent en Inde.</span> A negative and a positive sentence together." },
       { t: "builder" },
@@ -618,10 +628,10 @@ To give both city and country: <span class="fr">J'habite à Calgary, en Alberta.
       { t: "mc", q: "You want to know where she works. You ask:", o: ["Vous travaillez où ?", "Tu travailles où ?", "Je travaille où ?"], a: 0, exp: "Polite, with vous: <span class='fr'>Vous travaillez où ?</span>" },
       { t: "mc", q: "You want to know which languages he speaks. You ask:", o: ["Vous parlez quelles langues ?", "Vous êtes quelles langues ?", "Vous parlez langues ?"], a: 0, exp: "<span class='fr'>Vous parlez quelles langues ?</span> = Which languages do you speak?" },
       { t: "type", q: "Demandez (avec vous) : <b>Do you have children?</b>", a: ["Vous avez des enfants ?"], alt: ["Avez-vous des enfants ?", "Est-ce que vous avez des enfants ?"], hint: "vous avez + des …", exp: "<span class='fr'>Vous avez des enfants ?</span> with avoir, never être." },
-      { t: "type", q: "Demandez (avec vous) : <b>Where do you live?</b>", a: ["Vous habitez où ?"], alt: ["Où habitez-vous ?", "Où est-ce que vous habitez ?", "Où vous habitez ?"], hint: "vous habitez + où", exp: "<span class='fr'>Vous habitez où ?</span>" },
-      { t: "type", q: "Demandez à une femme (avec vous) : <b>Are you married?</b>", a: ["Vous êtes mariée ?"], alt: ["Êtes-vous mariée ?", "Est-ce que vous êtes mariée ?"], hint: "feminine: mariée", exp: "<span class='fr'>Vous êtes mariée ?</span>" },
+      { t: "type", q: "Demandez (avec vous) : <b>Where do you live?</b>", a: ["Vous habitez où ?"], alt: ["Où habitez-vous ?", "Où est-ce que vous habitez ?", "Où vous habitez ?"], hint: "vous habitez + où", exp: "habiter with vous ends in -ez: <span class='fr'>vous habitez</span>, then <span class='fr'>où</span> (where) at the end, with your voice going up." },
+      { t: "type", q: "Demandez à une femme (avec vous) : <b>Are you married?</b>", a: ["Vous êtes mariée ?"], alt: ["Êtes-vous mariée ?", "Est-ce que vous êtes mariée ?"], hint: "feminine: mariée", exp: "vous + être = <span class='fr'>vous êtes</span>, and to a woman the feminine <span class='fr'>mariée</span>." },
       { t: "order", q: "Construisez : <b>Do you work? Where do you work?</b>", w: ["Vous", "travaillez ?", "Vous", "travaillez", "où ?"], exp: "First the yes/no question, then a question for the detail." },
-      { t: "gaps", q: "Complétez vos questions :", text: "— Vous ___ où ?\n— J'habite à Gatineau.\n— Vous ___ des enfants ?\n— Oui, une fille.\n— Elle ___ quel âge ?\n— Elle a cinq ans.", a: [["habitez"], ["avez"], ["a"]], hint: "habiter with vous / avoir with vous / avoir with elle", exp: "<span class='fr'>Vous habitez où ? … Vous avez des enfants ? … Elle a quel âge ?</span>" },
+      { t: "gaps", q: "Complétez vos questions :", text: "— Vous ___ où ?\n— J'habite à Gatineau.\n— Vous ___ des enfants ?\n— Oui, une fille.\n— Elle ___ quel âge ?\n— Elle a cinq ans.", a: [["habitez"], ["avez"], ["a"]], hint: "habiter with vous / avoir with vous / avoir with elle", exp: "Gap 1: habiter with vous: <span class='fr'>vous habitez</span>. Gap 2: avoir with vous: <span class='fr'>vous avez</span> des enfants. Gap 3: age uses avoir, and elle + avoir = <span class='fr'>a</span>: <span class='fr'>Elle a quel âge ?</span>" },
       { t: "builder" },
       { t: "recorder", key: "main" }
     ]
@@ -642,12 +652,12 @@ To give both city and country: <span class="fr">J'habite à Calgary, en Alberta.
 <p><span class="fr">Et vous ? Vous êtes aussi nouveaux à Montréal ?</span></p>
 </div>`},
       { t: "mc", q: "Daniela vient d'où ?", o: ["d'Espagne", "de Colombie", "du Mexique"], a: 1, exp: "<span class='fr'>Je suis colombienne.</span> Her parents live in Colombia." },
-      { t: "mc", q: "Andrés, qu'est-ce qu'il fait dans la vie ?", o: ["Il est professeur.", "Il est ingénieur dans une grande entreprise.", "Il étudie le français."], a: 1, exp: "<span class='fr'>Mon mari, Andrés, est ingénieur. Il travaille dans une grande entreprise.</span>" },
-      { t: "mc", q: "Sofia, c'est…", o: ["la sœur de Daniela", "la mère de Daniela", "la fille de Daniela"], a: 2, exp: "<span class='fr'>Nous avons une fille, Sofia.</span>" },
-      { t: "mc", q: "Vrai ou faux : Daniela travaille à Montréal.", o: ["Vrai", "Faux"], a: 1, exp: "<span class='fr'>Je ne travaille pas pour le moment : j'étudie le français.</span>" },
-      { t: "mc", q: "Vrai ou faux : Les parents de Daniela parlent français.", o: ["Vrai", "Faux"], a: 1, exp: "<span class='fr'>Ils ne parlent pas français.</span>" },
-      { t: "mc", q: "Daniela parle bien…", o: ["espagnol et anglais", "espagnol et français", "anglais et français"], a: 0, exp: "<span class='fr'>Je parle espagnol et anglais, mais le français, c'est difficile !</span>" },
-      { t: "type", q: "Répondez comme Daniela : <span class='fr'>Vous avez des enfants ?</span>", a: ["Oui, nous avons une fille."], alt: ["Oui, j'ai une fille.", "Oui, nous avons une fille, Sofia.", "Oui, j'ai une fille, Sofia.", "Oui, une fille."], hint: "oui, nous avons …", exp: "<span class='fr'>Oui, nous avons une fille, Sofia. Elle a huit ans.</span>" }
+      { t: "mc", q: "Andrés, qu'est-ce qu'il fait dans la vie ?", o: ["Il est professeur.", "Il est ingénieur dans une grande entreprise.", "Il étudie le français."], a: 1, exp: "Daniela writes <span class='fr'>Mon mari, Andrés, est ingénieur. Il travaille dans une grande entreprise.</span>" },
+      { t: "mc", q: "Sofia, c'est…", o: ["la sœur de Daniela", "la mère de Daniela", "la fille de Daniela"], a: 2, exp: "Daniela writes <span class='fr'>Nous avons une fille, Sofia.</span> So Sofia is her daughter (fille)." },
+      { t: "mc", q: "Vrai ou faux : Daniela travaille à Montréal.", o: ["Vrai", "Faux"], a: 1, exp: "Faux: Daniela writes <span class='fr'>Je ne travaille pas pour le moment</span>. ne … pas: she does not work, she studies French." },
+      { t: "mc", q: "Vrai ou faux : Les parents de Daniela parlent français.", o: ["Vrai", "Faux"], a: 1, exp: "Faux: Daniela writes <span class='fr'>Ils ne parlent pas français.</span> The negative ne … pas is the key." },
+      { t: "mc", q: "Daniela parle bien…", o: ["espagnol et anglais", "espagnol et français", "anglais et français"], a: 0, exp: "Daniela writes <span class='fr'>Je parle espagnol et anglais, mais le français, c'est difficile !</span> mais (but) shows that French is the hard one." },
+      { t: "type", q: "Imaginez que vous êtes Daniela (relisez son message plus haut). Répondez à sa place : <span class='fr'>Vous avez des enfants ?</span>", a: ["Oui, nous avons une fille."], alt: ["Oui, j'ai une fille.", "Oui, nous avons une fille, Sofia.", "Oui, j'ai une fille, Sofia.", "Oui, une fille."], hint: "oui, nous avons …", exp: "Daniela wrote <span class='fr'>Nous avons une fille, Sofia.</span> As Daniela, you use avoir: <span class='fr'>Oui, nous avons une fille.</span>" }
     ]
   },
   /* ===================== STAGE 9: FINAL CHALLENGE ===================== */
@@ -655,12 +665,12 @@ To give both city and country: <span class="fr">J'habite à Calgary, en Alberta.
     id: "s9", part: 2, minutes: 10, title: "Défi final",
     blocks: [
       { t: "teach", html: `<p>Everything from today, mixed, plus a little from Lesson 1. No new rules: if you hesitate, use the hint. Your first answer counts for the score.</p>` },
-      { t: "mc", q: "<span class='fr'>Elles ___ deux enfants.</span>", o: ["sont", "ont", "a"], a: 1, exp: "have = avoir: <span class='fr'>Elles ont deux enfants.</span>" },
+      { t: "mc", q: "<span class='fr'>Elles ___ deux enfants.</span>", o: ["sont", "ont", "a"], a: 1, exp: "have = avoir, and avoir with elles is <span class='fr'>ont</span>. <span class='fr'>sont</span> is être, <span class='fr'>a</span> is for one person." },
       { t: "mc", q: "J'habite ___ Philippines.", o: ["en", "au", "aux"], a: 2, exp: "les Philippines is plural → <span class='fr'>aux Philippines</span>." },
       { t: "mc", q: "Arjun talks about Priya's mother: \"C'est ___ mère.\"", o: ["son", "sa", "ses"], a: 1, exp: "mère is feminine → <span class='fr'>sa mère</span> (his or her mother)." },
-      { t: "gaps", q: "Complétez :", text: "Je ___ (parler) français, mais mon mari ne ___ (parler) pas français.", a: [["parle"], ["parle"]], hint: "je … / il …", exp: "<span class='fr'>Je parle français, mais mon mari ne parle pas français.</span>" },
-      { t: "gaps", q: "Complétez avec être ou avoir :", text: "Je ___ ingénieur et j'___ trente ans.", a: [["suis"], ["ai"]], hint: "job → être / age → avoir", exp: "<span class='fr'>Je suis ingénieur et j'ai trente ans.</span>" },
-      { t: "type", q: "Traduisez : <b>My sister lives in France.</b>", a: ["Ma sœur habite en France."], alt: ["Ma soeur habite en France."], hint: "ma … habite en …", exp: "<span class='fr'>Ma sœur habite en France.</span>" },
+      { t: "gaps", q: "Complétez :", text: "Je ___ (parler) français, mais mon mari ne ___ (parler) pas français.", a: [["parle"], ["parle"]], hint: "je … / il …", exp: "Gap 1: je → -e: <span class='fr'>je parle</span>. Gap 2: <span class='fr'>mon mari</span> is one person, like il, so il → -e: <span class='fr'>ne parle pas</span>. Same spelling, same sound." },
+      { t: "gaps", q: "Complétez avec être ou avoir :", text: "Je ___ ingénieur et j'___ trente ans.", a: [["suis"], ["ai"]], hint: "job → être / age → avoir", exp: "Gap 1: a job uses être: <span class='fr'>je suis</span>. Gap 2: age uses avoir: <span class='fr'>j'ai</span> trente ans." },
+      { t: "type", q: "Traduisez : <b>My sister lives in France.</b>", a: ["Ma sœur habite en France."], alt: ["Ma soeur habite en France."], hint: "ma … habite en …", exp: "<span class='fr'>sœur</span> is feminine: <span class='fr'>ma sœur</span>. One person, so habiter → -e. <span class='fr'>la France</span> is feminine: <span class='fr'>en France</span>." },
       { t: "type", q: "Traduisez : <b>We don't have a car.</b>", a: ["Nous n'avons pas de voiture."], alt: ["On n'a pas de voiture."], hint: "nous n'avons pas de …", exp: "<span class='fr'>Nous n'avons pas de voiture.</span> une becomes de after a negative." },
       { t: "type", q: "Traduisez : <b>Do you (friend) like sport?</b>", a: ["Tu aimes le sport ?"], alt: ["Est-ce que tu aimes le sport ?", "Aimes-tu le sport ?"], hint: "tu aimes + le …", exp: "<span class='fr'>Tu aimes le sport ?</span> Don't forget le after aimer." },
       { t: "order", q: "Construisez : <b>I come from Lebanon and I live in Canada.</b>", w: ["Je", "viens", "du", "Liban", "et", "j'habite", "au", "Canada."], exp: "<span class='fr'>du Liban</span> (come from), <span class='fr'>au Canada</span> (live in)." },
@@ -677,39 +687,46 @@ To give both city and country: <span class="fr">J'habite à Calgary, en Alberta.
       { t: "teach", html: `
 <p>Your extra work has four parts. It takes about 40 minutes and you can do it in several sessions: your progress is saved.</p>
 <ol><li><b>Extra exercises</b> on today's grammar (15 questions).</li>
-<li><b>Writing:</b> a short text about your own family, sent to me for correction.</li>
+<li><b>Writing:</b> a short text about your own family, with an automatic check.</li>
 <li><b>Speaking:</b> record yourself answering two exam questions.</li>
 <li><b>Review of Lesson 1:</b> 5 questions, so you don't forget.</li></ol>
 <h4>Part 1: extra exercises</h4>`},
-      { t: "gaps", q: "Complétez avec la bonne forme du verbe :", text: "Mes parents ___ (habiter) à Tunis et ils ___ (parler) arabe et français.", a: [["habitent"], ["parlent"]], hint: "ils → -ent", exp: "<span class='fr'>Mes parents habitent à Tunis et ils parlent arabe et français.</span>" },
-      { t: "gaps", q: "Complétez avec la bonne forme du verbe :", text: "Vous ___ (travailler) où ? Nous ___ (travailler) à Gatineau.", a: [["travaillez"], ["travaillons"]], hint: "vous → -ez / nous → -ons", exp: "<span class='fr'>Vous travaillez où ? Nous travaillons à Gatineau.</span>" },
-      { t: "gaps", q: "Complétez avec avoir :", text: "Tu ___ des frères ? Moi, j'___ une sœur.", a: [["as"], ["ai"]], hint: "tu … / j'…", exp: "<span class='fr'>Tu as des frères ? Moi, j'ai une sœur.</span>" },
+      { t: "gaps", q: "Complétez avec la bonne forme du verbe :", text: "Mes parents ___ (habiter) à Tunis et ils ___ (parler) arabe et français.", a: [["habitent"], ["parlent"]], hint: "ils → -ent", exp: "Both verbs follow ils (mes parents), and ils → -ent, which is silent: <span class='fr'>habitent</span>, <span class='fr'>parlent</span>." },
+      { t: "gaps", q: "Complétez avec la bonne forme du verbe :", text: "Vous ___ (travailler) où ? Nous ___ (travailler) à Gatineau.", a: [["travaillez"], ["travaillons"]], hint: "vous → -ez / nous → -ons", exp: "Gap 1: vous → -ez: <span class='fr'>vous travaillez</span>. Gap 2: nous → -ons: <span class='fr'>nous travaillons</span>." },
+      { t: "gaps", q: "Complétez avec avoir :", text: "Tu ___ des frères ? Moi, j'___ une sœur.", a: [["as"], ["ai"]], hint: "tu … / j'…", exp: "Gap 1: avoir with tu: <span class='fr'>tu as</span>. Gap 2: avoir with je: <span class='fr'>j'ai</span>." },
       { t: "mc", q: "___ grand-mère (my grandmother)", o: ["mon", "ma", "mes"], a: 1, exp: "grand-mère is feminine: <span class='fr'>ma grand-mère</span>." },
-      { t: "mc", q: "___ école (my school, feminine)", o: ["ma", "mon"], a: 1, exp: "Before a vowel: <span class='fr'>mon école</span>." },
+      { t: "mc", q: "___ école (my school, feminine)", o: ["ma", "mon"], a: 1, exp: "école is feminine, but it starts with a vowel, so French uses <span class='fr'>mon</span> to make it easier to say: <span class='fr'>mon école</span>." },
       { t: "mc", q: "Mes cousins habitent ___ Sénégal.", o: ["en", "au", "aux"], a: 1, exp: "le Sénégal is masculine: <span class='fr'>au Sénégal</span>." },
       { t: "mc", q: "Ma tante habite ___ Tunisie.", o: ["en", "au", "à"], a: 0, exp: "la Tunisie is feminine: <span class='fr'>en Tunisie</span>." },
       { t: "mc", q: "Mettez à la forme négative : <span class='fr'>Il a un chien.</span>", o: ["Il n'a pas un chien.", "Il n'a pas de chien.", "Il ne a pas de chien."], a: 1, exp: "n' before a, and un → de: <span class='fr'>Il n'a pas de chien.</span>" },
-      { t: "type", q: "Traduisez : <b>My brother is single.</b>", a: ["Mon frère est célibataire."], hint: "célibataire", exp: "<span class='fr'>Mon frère est célibataire.</span>" },
+      { t: "type", q: "Traduisez : <b>My brother is single.</b>", a: ["Mon frère est célibataire."], hint: "célibataire", exp: "<span class='fr'>frère</span> is masculine: <span class='fr'>mon frère</span>. il + être = <span class='fr'>est</span>, and <span class='fr'>célibataire</span> is the same for men and women." },
       { t: "type", q: "Traduisez : <b>Her parents live in China.</b>", a: ["Ses parents habitent en Chine."], hint: "ses … habitent en …", exp: "<span class='fr'>Ses parents habitent en Chine.</span> ses, because parents is plural." },
-      { t: "type", q: "Traduisez : <b>I don't speak Russian.</b>", a: ["Je ne parle pas russe."], alt: ["Je ne parle pas le russe."], hint: "ne … pas, no capital", exp: "<span class='fr'>Je ne parle pas russe.</span>" },
-      { t: "type", q: "Traduisez : <b>They (women) love music.</b>", a: ["Elles adorent la musique."], alt: ["Elles aiment la musique.", "Elles aiment beaucoup la musique."], hint: "elles + -ent + la …", exp: "<span class='fr'>Elles adorent la musique.</span> (or <span class='fr'>Elles aiment la musique.</span>)" },
-      { t: "order", q: "Construisez : <b>My husband works in a school and I work in a hospital.</b>", w: ["Mon", "mari", "travaille", "dans", "une", "école", "et", "je", "travaille", "dans", "un", "hôpital."], exp: "<span class='fr'>Mon mari travaille dans une école et je travaille dans un hôpital.</span>" },
+      { t: "type", q: "Traduisez : <b>I don't speak Russian.</b>", a: ["Je ne parle pas russe."], alt: ["Je ne parle pas le russe."], hint: "ne … pas, no capital", exp: "ne … pas around the verb: <span class='fr'>je ne parle pas</span>. After parler, no article and no capital letter: <span class='fr'>russe</span>." },
+      { t: "type", q: "Traduisez : <b>They (women) love music.</b>", a: ["Elles adorent la musique."], alt: ["Elles aiment la musique.", "Elles aiment beaucoup la musique."], hint: "elles + -ent + la …", exp: "elles → -ent (silent): <span class='fr'>elles adorent</span> or <span class='fr'>elles aiment</span>. After aimer and adorer, French needs the article: <span class='fr'>la musique</span>." },
+      { t: "order", q: "Construisez : <b>My husband works in a school and I work in a hospital.</b>", w: ["Mon", "mari", "travaille", "dans", "une", "école", "et", "je", "travaille", "dans", "un", "hôpital."], exp: "<span class='fr'>mon mari travaille</span> (one person, -e). école is feminine (<span class='fr'>une école</span>), hôpital is masculine (<span class='fr'>un hôpital</span>). <span class='fr'>dans</span> = in." },
       { t: "order", q: "Construisez : <b>Do you (vous) have brothers and sisters?</b>", w: ["Vous", "avez", "des", "frères", "et", "sœurs ?"], exp: "<span class='fr'>Vous avez des frères et sœurs ?</span> A very common Task 1 question." },
       { t: "mc", q: "Vous entendez : <button class='play' data-say='Elles ont une maison.'>Écouter</button>", o: ["Elles sont une maison.", "Elles ont une maison."], a: 1, exp: "A z sound: <span class='fr'>Elles ont une maison.</span> = They have a house." },
       { t: "teach", html: `<h4>Part 2: writing</h4>` },
       { t: "write", id: "w1", title: "Write about your family and where you live",
         prompt: "Write <b>50 to 80 words</b> in French about yourself and your family. Use only French you know from Lessons 1 and 2.",
         checklist: ["Where you live (city and country, with à and au / en / aux)", "The languages you speak", "Your situation (married, single…) and your children, or a negative sentence", "Two or three family members: names, where they live, what they do", "At least one sentence with <b>mais</b> and one with <b>ne … pas</b>"],
+        checks: [
+          function(t){ return / (j'habite|nous habitons|on habite) à [a-zà-ÿ-]+/.test(t) && / (au|en|aux) [a-zà-ÿ-]+/.test(t); },
+          function(t){ return / (je parle|nous parlons|on parle) [a-zà-ÿ]+/.test(t); },
+          function(t){ return / (marié|mariée|célibataire|divorcé|divorcée|enfant|enfants|fils|fille) /.test(t); },
+          function(t){ var m=t.match(/ (mon|ma|mes|son|sa|ses|notre|nos) (père|mère|frère|frères|sœur|sœurs|soeur|soeurs|mari|femme|fils|fille|filles|parents|enfants|grand-père|grand-mère|oncle|tante|cousin|cousine|cousins) /g); return !!m && m.length>=2; },
+          function(t){ return / mais /.test(t) && / (ne |n')[a-zà-ÿ']+ pas /.test(t); }
+        ],
         min: 50, max: 80,
         model: "Je m'appelle Maria. J'habite à Ottawa, en Ontario, mais je viens des Philippines. Je parle tagalog, anglais et un peu français. Je suis mariée. Mon mari s'appelle José, il est informaticien. Nous n'avons pas d'enfants. Mes parents habitent aux Philippines, à Manille. Mon père est professeur et ma mère ne travaille pas. J'ai un frère, il étudie à Montréal. J'aime ma famille !" },
       { t: "teach", html: `<h4>Part 3: speaking</h4>` },
       { t: "recorder", key: "hw" },
       { t: "teach", html: `<h4>Part 4: review of Lesson 1</h4>` },
-      { t: "mc", q: "<b>I am 25 years old.</b>", o: ["Je suis vingt-cinq ans.", "J'ai vingt-cinq ans."], a: 1, exp: "Age = avoir: <span class='fr'>J'ai vingt-cinq ans.</span>" },
+      { t: "mc", q: "<b>I am 25 years old.</b>", o: ["Je suis vingt-cinq ans.", "J'ai vingt-cinq ans."], a: 1, exp: "Age uses avoir, not être: <span class='fr'>J'ai vingt-cinq ans.</span> Je suis vingt-cinq ans is a very common mistake." },
       { t: "mc", q: "<span class='fr'>Je viens ___ Tunisie.</span>", o: ["de", "du", "d'"], a: 0, exp: "la Tunisie is feminine: <span class='fr'>de Tunisie</span>." },
       { t: "mc", q: "A woman from Algeria says:", o: ["Je suis algérien.", "Je suis algérienne."], a: 1, exp: "Feminine: <span class='fr'>algérienne</span>, and you hear the n." },
-      { t: "gaps", q: "Complétez :", text: "Bonjour madame, je m'___ Sami et je ___ étudiant.", a: [["appelle"], ["suis"]], hint: "s'appeler / être", exp: "<span class='fr'>Bonjour madame, je m'appelle Sami et je suis étudiant.</span>" },
-      { t: "type", q: "Traduisez (avec vous) : <b>How are you?</b>", a: ["Comment allez-vous ?"], alt: ["Vous allez bien ?"], hint: "comment … -vous ?", exp: "<span class='fr'>Comment allez-vous ?</span>" }
+      { t: "gaps", q: "Complétez :", text: "Bonjour madame, je m'___ Sami et je ___ étudiant.", a: [["appelle"], ["suis"]], hint: "s'appeler / être", exp: "Gap 1: your name with s'appeler: <span class='fr'>je m'appelle</span>. Gap 2: a job or studies uses être: <span class='fr'>je suis</span> étudiant." },
+      { t: "type", q: "Traduisez (avec vous) : <b>How are you?</b>", a: ["Comment allez-vous ?"], alt: ["Vous allez bien ?"], hint: "comment … -vous ?", exp: "The polite question uses aller with vous: <span class='fr'>Comment allez-vous ?</span>" }
     ]
   }
   ],
@@ -853,6 +870,9 @@ function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){
    One course, two exams. Content can give any value as {tcf:..., tef:...}; a block or stage
    with exam:"tcf" or exam:"tef" only shows for that exam; HTML with data-exam="tcf|tef" is hidden for the other. */
 var EXAM_KEY = "linguasolo:exam";
+// Personal teacher corrections are not part of the self-study course. The host page can turn the
+// "send to the teacher" buttons back on for a package that includes them: window.LS_TEACHER = true.
+function teacherOn(){ var v=hostVar("LS_TEACHER"); return v===true || v==="1" || v===1; }
 function hostVar(n){ var v=null; try{ v=window[n]; }catch(e){} if(!v){ try{ if(window.parent!==window) v=window.parent[n]; }catch(e){} } return v||null; }
 var EXAM = hostVar("LS_EXAM");
 try { if(EXAM!=="tcf" && EXAM!=="tef") EXAM = localStorage.getItem(EXAM_KEY); } catch(e){}
@@ -1023,7 +1043,7 @@ function judge(user, cand, allowExtra){
   var mu={}, mc={}, notes={acc:[],typo:[],apo:[]};
   pairs.forEach(function(p){ mu[p[0]]=1; mc[p[1]]=p[2];
     var w=CT.disp[C[p[1]].d].replace(/[.,!?;:…»«]+$/,"").replace(/^[«"]+/,"");
-    if(p[2]===1) notes.acc.push(w); else if(p[2]===2) notes.typo.push(w); else if(p[2]===3) notes.apo.push(w); });
+    if(p[2]===1) notes.acc.push(w); else if(p[2]===2){ notes.typo.push(w); (notes.typoU=notes.typoU||[]).push(U[p[0]].t); } else if(p[2]===3) notes.apo.push(w); });
   var missReq=0, missOpt=0;
   C.forEach(function(c,j){ if(!(j in mc)){ if(OPTIONAL[noAcc(c.t)]) missOpt++; else missReq++; } });
   var extraIn=0, extraPre=0, extraPost=0;
@@ -1042,13 +1062,24 @@ function grade(user, acc, alt, allowExtra){
     if(r.ok){ var pen=r.notes.acc.length+r.notes.typo.length*2+r.notes.apo.length+r.extra*0.5+r.missOpt*0.3+(c.alt?0.1:0); r.pen=pen; if(!bestOk||pen<bestOk.pen) bestOk=r; }
     if(!best||r.score>best.score) best=r;
   });
-  return bestOk || (best && (best.ok=false, best));
+  var r = bestOk || (best && (best.ok=false, best));
+  // An accent or apostrophe mistake is a real mistake (marie/marié, a/à, j'ai). A likely typo is not counted:
+  // the student is asked to check the word and type it again.
+  if(r && r.ok && (r.notes.acc.length || r.notes.apo.length)){ r.ok=false; r.spell=true; }
+  else if(r && r.ok && r.notes.typo.length){ r.ok=false; r.near=true; }
+  return r;
+}
+function nearHtml(words, typed){
+  return '<div class="fb near"><div class="h">Faute de frappe ?</div>'+words.map(function(w,i){ return '<div class="line">Vous avez écrit <b>'+esc(typed&&typed[i]||"")+'</b>. Vouliez-vous écrire <b>'+esc(w)+'</b> ?</div>'; }).join("")+
+    '<div class="small">Corrigez le mot, puis appuyez sur Vérifier. Une faute de frappe ne compte pas comme une erreur.</div></div>';
+}
+function spellWhat(r){
+  var w=[]; if(r.notes.acc.length) w.push('accents : <b>'+esc(uniq(r.notes.acc).join(", "))+'</b> (an accent changes the sound and sometimes the meaning)');
+  if(r.notes.apo.length) w.push('apostrophe : <b>'+esc(uniq(r.notes.apo).join(", "))+'</b>');
+  return w.join(" · ");
 }
 function noteHtml(r){
   var h="";
-  if(r.notes.acc.length) h+='<div class="note">Accepted, but watch the accents: <b>'+esc(uniq(r.notes.acc).join(", "))+'</b>. Accents change the sound, so learn them with the word.</div>';
-  if(r.notes.typo.length) h+='<div class="note">Petite faute acceptée. Orthographe correcte : <b>'+esc(uniq(r.notes.typo).join(", "))+'</b>.</div>';
-  if(r.notes.apo.length) h+='<div class="note">Don\'t forget the apostrophe: <b>'+esc(uniq(r.notes.apo).join(", "))+'</b>.</div>';
   if(r.extra) h+='<div class="note">Détails en plus : accepté ! (In the exam, more correct French = more points.)</div>';
   if(r.missOpt && !r.extra) h+='<div class="note">A shorter answer is fine here. The full version is: <span class="fr">'+esc(r.cand)+'</span></div>';
   return h;
@@ -1117,8 +1148,10 @@ function renderItem(b, practice){
   function submit(){
     var val=api.value(); if(api.empty(val)){ toast("Répondez d'abord"); return; }
     var res=api.check(val);
+    if(res.near){ fb.innerHTML=res.html; if(!practice){ S.ty=S.ty||{}; S.ty[b.key]=(S.ty[b.key]||0)+1; save(); } return; }
     var st=store(practice);
-    if(!st[b.key]) st[b.key]={ok:res.ok, v:val, t:Date.now()};
+    if(!st[b.key]) st[b.key]={ok:res.ok, v:val, t:Date.now(), h:(!practice&&S.hint&&S.hint[b.key])?1:0, n:1};
+    else { st[b.key].n=(st[b.key].n||1)+1; if(res.ok && !st[b.key].ok) st[b.key].fix=1; }
     st[b.key].last=res.ok; st[b.key].lv=val;
     save(); show(res, val); status(); updateProgress();
   }
@@ -1135,12 +1168,12 @@ function renderItem(b, practice){
   function drawCtl(){
     ctl.innerHTML="";
     if(b.t!=="mc"){ var c=el("button","btn","Vérifier"); c.type="button"; c.onclick=submit; ctl.appendChild(c); }
-    if(b.hint){ var h=el("button","btn ghost sm","Indice"); h.type="button"; h.onclick=function(){ if(!$(".hint",box)){ var d=el("div","hint","<b>Indice :</b> "+b.hint); body.appendChild(d);} h.disabled=true; }; ctl.appendChild(h); }
+    if(b.hint){ var h=el("button","btn ghost sm","Indice"); h.type="button"; h.onclick=function(){ if(!practice && !store(false)[b.key]){ S.hint=S.hint||{}; S.hint[b.key]=1; save(); } if(!$(".hint",box)){ var d=el("div","hint","<b>Indice :</b> "+b.hint); body.appendChild(d);} h.disabled=true; }; ctl.appendChild(h); }
     if(b.t==="order"){ var rs=el("button","btn ghost sm","Effacer"); rs.type="button"; rs.onclick=function(){ api.reset(); }; ctl.appendChild(rs); }
   }
   api.onPick = submit;
   drawCtl();
-  if(rec && rec.lv!==undefined){ api.set(rec.lv); show(api.check(rec.lv), rec.lv); }
+  if(rec && rec.lv!==undefined){ api.set(rec.lv); var rr=api.check(rec.lv); if(rr.near) rr={ok:false, detail:rr.html}; show(rr, rec.lv); }
   status();
   box.addEventListener("keydown",function(e){ if(e.key==="Enter" && e.target.matches("input")){ e.preventDefault(); if(!e.target.disabled) submit(); } });
   return box;
@@ -1189,13 +1222,14 @@ function typeItem(b, body){
     set:function(v){inp.value=v;},
     check:function(v){
       var r=grade(v,b.a,b.alt,true);
+      if(r.near) return {near:true, html:nearHtml(r.notes.typo, r.notes.typoU)};
       if(r.ok) return {ok:true, notes:noteHtml(r)+(r.isAlt||r.cand!==b.a[0]?'<div class="line"><span class="lab">Réponse principale</span><span class="fr">'+esc(b.a[0])+'</span></div>':"")};
       var d=diffHtml(r,v);
       var det='<div class="line"><span class="lab">Votre réponse</span>'+d.yours+'</div>'+
         '<div class="line"><span class="lab">Bonne réponse</span><span class="fr">'+esc(b.a[0])+'</span></div>';
       if(r.cand!==b.a[0]) det+='<div class="line"><span class="lab">Réponse acceptée la plus proche</span>'+d.corr+'</div>';
       else det+='<div class="line"><span class="lab">Compare</span>'+d.corr+'</div>';
-      det+='<div class="line"><span class="lab">À corriger</span>'+d.what+'</div>';
+      det+='<div class="line"><span class="lab">À corriger</span>'+(r.spell?spellWhat(r):d.what)+'</div>';
       return {ok:false, detail:det};
     },
     lock:function(){ inp.disabled=true; },
@@ -1223,13 +1257,15 @@ function gapsItem(b, body){
     empty:function(v){return v.every(function(x){return !x.trim();});},
     set:function(v){ inputs.forEach(function(g,i){g.value=v[i]||"";}); },
     check:function(v){
-      var ok=true, notes="", rows=[], per=[];
+      var ok=true, notes="", rows=[], per=[], nw=[], nu=[], wrong=0;
       inputs.forEach(function(g,i){
         var r=grade(v[i]||"", b.a[i], b.alt&&b.alt[i], false);
         per.push(r.ok);
-        if(!r.ok){ ok=false; rows.push('<div class="line"><span class="lab">Gap '+(i+1)+'</span><span class="w-bad">'+(esc(v[i])||"(empty)")+'</span> → <span class="w-miss">'+esc(b.a[i][0])+'</span>'+(b.a[i].length>1?' <span class="small">(also: '+esc(b.a[i].slice(1).join(", "))+')</span>':'')+'</div>'); }
-        else { notes+=noteHtml(r); if(r.isAlt) notes+='<div class="note">Gap '+(i+1)+': accepted, but the best answer is <b>'+esc(b.a[i][0])+'</b>.</div>'; }
+        if(r.near){ nw=nw.concat(r.notes.typo); nu=nu.concat(r.notes.typoU||[]); ok=false; return; }
+        if(!r.ok){ ok=false; wrong++; rows.push('<div class="line"><span class="lab">Trou '+(i+1)+'</span><span class="w-bad">'+(esc(v[i])||"(vide)")+'</span> → <span class="w-miss">'+esc(b.a[i][0])+'</span>'+(b.a[i].length>1?' <span class="small">(also: '+esc(b.a[i].slice(1).join(", "))+')</span>':'')+(r.spell?' <span class="small">('+spellWhat(r)+')</span>':'')+'</div>'); }
+        else { notes+=noteHtml(r); if(r.isAlt) notes+='<div class="note">Trou '+(i+1)+' : accepted, but the best answer is <b>'+esc(b.a[i][0])+'</b>.</div>'; }
       });
+      if(nw.length && !wrong) return {near:true, html:nearHtml(nw, nu)};
       var full=fullWith(b.a.map(function(x){return x[0];}));
       return {ok:ok, per:per, notes:notes+'<div class="line"><span class="lab">Phrase complète</span><span class="fr">'+esc(full)+'</span></div>',
         detail:rows.join("")+'<div class="line"><span class="lab">Version correcte</span><span class="fr">'+esc(full)+'</span></div>'};
@@ -1341,6 +1377,40 @@ function renderListen(b){
 
 /* ---------- writing task ---------- */
 function words(t){ return (t.trim().match(/[A-Za-zÀ-ÿœŒ'’-]+/g)||[]).length; }
+/* Rule-based writing check. It only reports what it can really detect: the checklist points the lesson
+   defines (b.checks, parallel to b.checklist), the word count, and a short list of frequent beginner
+   mistakes. It never says a text is correct. */
+function wnorm(t){ return " "+lower(t).replace(/[.,!?;:«»"()\[\]…—–]/g," ").replace(/\s+/g," ").trim()+" "; }
+var WRITE_MISTAKES=[
+  [/ je suis (\d+|un|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|treize|quatorze|quinze|seize|vingt|trente|quarante|cinquante|soixante)[a-zé-]* ans /, "Age uses avoir: <b>j'ai … ans</b>, not je suis … ans."],
+  [/ je (ai|habite|aime|adore|étudie|etudie|écoute|ecoute|appelle|arrive) /, "Before a vowel or a silent h, je becomes <b>j'</b>: j'ai, j'habite, j'aime, j'étudie."],
+  [/ je suis (travaille|habite|parle|étudie|etudie|aime|adore) /, "No <i>suis</i> before another verb: <b>je travaille</b> = I work / I am working."],
+  [/ de le /, "de + le becomes <b>du</b>: je viens du Maroc."],
+  [/ de les /, "de + les becomes <b>des</b>: je viens des Philippines."],
+  [/ à le /, "à + le becomes <b>au</b>: j'habite au Canada."],
+  [/ à les /, "à + les becomes <b>aux</b>: j'habite aux États-Unis."],
+  [/ en (canada|québec|quebec|maroc|sénégal|senegal|cameroun|brésil|bresil|nigeria|pakistan|liban|mexique|manitoba) /, "Masculine countries and provinces take <b>au</b>: au Canada, au Maroc, au Québec."],
+  [/ dans (toronto|montréal|montreal|paris|ottawa|québec|quebec|laval|calgary|vancouver|gatineau) /, "Before a city, use <b>à</b>: j'habite à Toronto."],
+  [/ (je|tu|il|elle|on|nous|vous|ils|elles) (?!ne |n')[a-zéèêàç']+ pas /, "In written French, a negative needs <b>ne</b> (or n') before the verb: je <b>ne</b> parle <b>pas</b>."],
+  [/ (n'ai|n'a|n'avons|n'avez|n'ont|n'as) pas (un|une|des) /, "After a negative, un / une / des become <b>de</b> (d'): je n'ai pas <b>d'</b>enfants."],
+  [/ je suis (un|une) (étudiant|étudiante|etudiant|etudiante|ingénieur|ingénieure|ingenieur|médecin|medecin|infirmier|infirmière|infirmiere|professeur|professeure|avocat|avocate|informaticien|informaticienne|comptable) /, "No article before a job after être: <b>je suis étudiant</b>."]
+];
+var LANG_CAP=/(^|\s)(parle|parles|parlons|parlez|parlent|étudie|étudies|étudions|étudiez|étudient) (pas )?(Français|Anglais|Arabe|Espagnol|Russe|Chinois|Hindi|Ourdou|Persan|Portugais|Turc|Tagalog|Pendjabi|Allemand|Italien)(?=[\s.,!?]|$)/;
+function writeCheckHtml(b, text){
+  var t=wnorm(text), n=words(text), h='<div class="wcheck"><b>Vérification automatique</b><ul>';
+  (b.checklist||[]).forEach(function(lab,i){
+    var c=b.checks&&b.checks[i]; if(!c) return;
+    var found=false; try{ found = typeof c==="function" ? !!c(t, text) : c.some(function(re){ return new RegExp(re).test(t); }); }catch(e){}
+    h+='<li class="'+(found?"y":"n")+'">'+(found?"Trouvé : ":"Pas trouvé : ")+'<span style="color:var(--ink)">'+lab+'</span></li>';
+  });
+  h+='<li class="'+(n>=b.min&&n<=b.max+20?"y":"n")+'"><span style="color:var(--ink)">Longueur : '+n+' mots (objectif : '+b.min+' à '+b.max+')</span></li></ul>';
+  var hits=WRITE_MISTAKES.filter(function(m){ return m[0].test(t); }).map(function(m){ return m[1]; });
+  if(LANG_CAP.test(text)) hits.push("Languages have no capital letter in French: je parle <b>anglais</b>.");
+  if(/(^|[.!?]\s+)[a-zéèàç]/.test(text.trim())) hits.push("Start each sentence with a capital letter.");
+  h+= hits.length ? '<b>À vérifier dans votre texte :</b><ul>'+hits.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul>' : '<p class="small">No frequent beginner mistake found.</p>';
+  h+='<p class="small">This check only looks for the points above and for some frequent mistakes. It cannot see every grammar or spelling mistake, so it does not mean your text is correct. Correct what it found, check again, then compare your text with the model.</p></div>';
+  return h;
+}
 function renderWrite(b){
   var W=S.write[b.id]||(S.write[b.id]={text:"",sent:0});
   var c=el("div","card");
@@ -1349,16 +1419,27 @@ function renderWrite(b){
   var cnt=el("div","small"); c.appendChild(cnt);
   function upd(){ var n=words(ta.value); cnt.innerHTML=n+" words"+(n<b.min?" · aim for at least "+b.min:n>b.max+20?" · a bit long: aim for "+b.min+" to "+b.max:" · good length"); }
   ta.oninput=function(){ W.text=ta.value; save(); upd(); updateProgress(); }; upd();
-  var bt=el("div","btns"), snd=el("button","btn red","Envoyer au professeur pour correction"), mb=el("button","btn ghost","Voir un texte modèle"), stt=el("span","small");
-  snd.type=mb.type="button"; bt.appendChild(snd); bt.appendChild(mb); bt.appendChild(stt); c.appendChild(bt);
+  var bt=el("div","btns"), chk=el("button","btn red","Vérifier mon texte"), mb=el("button","btn ghost","Voir un texte modèle"), stt=el("span","small");
+  chk.type=mb.type="button"; bt.appendChild(chk); bt.appendChild(mb);
+  var snd=null;
+  if(teacherOn()){ snd=el("button","btn ghost","Envoyer au professeur pour correction"); snd.type="button"; bt.appendChild(snd); }
+  bt.appendChild(stt); c.appendChild(bt);
+  var res=el("div"); c.appendChild(res);
   var model=el("div"); c.appendChild(model);
   mb.onclick=function(){ if(words(ta.value)<b.min && !mb.dataset.sure){ mb.dataset.sure=1; mb.textContent="Écrivez d'abord votre texte. Touchez encore pour voir le modèle"; return; } model.innerHTML='<div class="model"><span class="fr">'+esc(b.model)+'</span></div>'+(b.compare?'<p class="small">'+b.compare+'</p>':'')+''; mb.disabled=true; };
-  if(W.sent) stt.textContent="Sent. You can send a corrected version again.";
-  snd.onclick=function(){
-    var n=words(ta.value); if(n<Math.round(b.min*0.6)){ stt.textContent="Écrivez au moins "+b.min+" mots."; return; }
-    var text="EXTRA WORK, writing task: "+b.title+"\nLesson "+L.number+": "+L.title+"\nWords: "+n+"\n\n"+ta.value.trim();
-    sendToTeacher(text, "Extra work: lesson "+L.number+" writing", stt, function(){ W.sent=Date.now(); save(); updateProgress(); snd.textContent="Envoyé"; });
+  chk.onclick=function(){
+    var n=words(ta.value); if(n<Math.round(b.min*0.5)){ res.innerHTML='<div class="wcheck">Écrivez au moins '+b.min+' mots, puis vérifiez.</div>'; return; }
+    res.innerHTML=writeCheckHtml(b, ta.value); W.checked=Date.now(); save(); updateProgress();
   };
+  if(W.checked && W.text) res.innerHTML=writeCheckHtml(b, W.text);
+  if(snd){
+    if(W.sent) stt.textContent="Envoyé. Vous pouvez renvoyer une version corrigée.";
+    snd.onclick=function(){
+      var n=words(ta.value); if(n<Math.round(b.min*0.6)){ stt.textContent="Écrivez au moins "+b.min+" mots."; return; }
+      var text="EXTRA WORK, writing task: "+b.title+"\nLesson "+L.number+": "+L.title+"\nWords: "+n+"\n\n"+ta.value.trim();
+      sendToTeacher(text, "Extra work: lesson "+L.number+" writing", stt, function(){ W.sent=Date.now(); save(); updateProgress(); snd.textContent="Envoyé"; });
+    };
+  }
   return c;
 }
 function whoFields(box){
@@ -1480,7 +1561,7 @@ function renderRecorder(key){
 function recDone(key){ var r=S.rec[key]||{}; return Object.keys(r).filter(function(k){return r[k]&&r[k].done;}).length; }
 function stageDone(st){ if(st.isBreak) return !!S.breakDone; var ok=st.items.every(function(b){return S.ans[b.key];});
   if(st.tcf) ok=ok&&recDone("main")>0;
-  if(st.homework){ ok=ok&&recDone("hw")>0; st.blocks.forEach(function(b){ if(b.t==="write") ok=ok&&!!(S.write[b.id]&&S.write[b.id].sent); }); }
+  if(st.homework){ ok=ok&&recDone("hw")>0; st.blocks.forEach(function(b){ if(b.t==="write") ok=ok&&!!(S.write[b.id]&&(S.write[b.id].checked||S.write[b.id].sent)); }); }
   return ok; }
 function stageScore(st){ var ok=0; st.items.forEach(function(b){ if(S.ans[b.key]&&S.ans[b.key].ok) ok++; }); return [ok, st.items.length]; }
 function answered(list){ return (list||ITEMS).filter(function(b){return S.ans[b.key];}).length; }
@@ -1604,6 +1685,13 @@ function viewBreak(m, st){
   s.onclick=function(){ if(t) return; s.disabled=true; t=setInterval(function(){ left--; var e=$("#bt"); if(!e){clearInterval(t);return;} e.textContent=fmt(left); if(left<=0){ clearInterval(t); e.textContent="Terminé !"; speak("Bravo ! On continue."); } },1000); };
   n.onclick=function(){ clearInterval(t); S.breakDone=true; save(); go(nextOf(st.id)); };
 }
+function attempts(list){
+  var a={first:0, hint:0, fixed:0, todo:0, typo:0};
+  (list||ITEMS).forEach(function(b){ var r=S.ans[b.key]; if(!r) return;
+    if(r.ok){ if(r.h) a.hint++; else a.first++; } else if(r.fix||r.last) a.fixed++; else a.todo++;
+    if(S.ty&&S.ty[b.key]) a.typo++; });
+  return a;
+}
 function mistakes(){ return ITEMS.filter(function(b){ return S.ans[b.key] && !S.ans[b.key].ok; }); }
 function answerText(b, v){
   if(v==null) return "";
@@ -1626,9 +1714,9 @@ function viewResults(m){
   var nl=L.nextLesson||("la leçon "+(L.number+1));
   var msg = !S.finished ? "To finish this lesson and open "+nl+", answer at least "+Math.ceil(CORE.length*0.8)+" of the "+CORE.length+" lesson questions. You have answered "+coreDone+". Use the menu at the top to go back to any stage." :
     pct>=85?"Excellent ! "+nl+" est ouverte.":pct>=65?"Bon travail ! "+nl+" est ouverte. Practise your mistakes once before you start it.":"Bravo, c'est fini ! "+nl+" est ouverte, but first practise your mistakes and redo the stages with the lowest score.";
-  var hwN=answered(HWI), wr=Object.keys(S.write).filter(function(k){return S.write[k].sent;}).length;
-  msg+='<br><span class="small"><b>Travail supplémentaire :</b> '+hwN+' / '+HWI.length+' exercices · écrit : '+(wr?"envoyé":"pas encore envoyé")+' · oral : '+(recDone("hw")?"fait":"pas encore fait")+'.</span>';
-  var c=el("div","card",'<div class="kicker">Résultats de la leçon '+L.number+'</div><div class="score">'+ok+' / '+TOTAL+' <span style="font-size:22px;color:var(--mute)">('+pct+'%)</span></div><p>'+msg+'</p><p class="small">Temps : '+fmt(S.elapsed).replace(":"," min ")+' s · Premières réponses seulement.</p>');
+  var hwN=answered(HWI), wr=Object.keys(S.write).filter(function(k){return S.write[k].checked||S.write[k].sent;}).length;
+  msg+='<br><span class="small"><b>Travail supplémentaire :</b> '+hwN+' / '+HWI.length+' exercices · écrit : '+(wr?"vérifié":"pas encore vérifié")+' · oral : '+(recDone("hw")?"fait":"pas encore fait")+'.</span>';
+  var c=el("div","card",'<div class="kicker">Résultats de la leçon '+L.number+'</div><div class="score">'+ok+' / '+TOTAL+' <span style="font-size:22px;color:var(--mute)">('+pct+'%)</span></div><p>'+msg+'</p><p class="small">Temps : '+fmt(S.elapsed).replace(":"," min ")+' s · Premières réponses seulement.</p>'+attemptsHtml());
   m.appendChild(c);
   var bars='<h3>Score par étape</h3><div class="bars">';
   STAGES.forEach(function(st){ if(st.isBreak) return; var sc=stageScore(st); var p=sc[1]?sc[0]/sc[1]*100:0;
@@ -1643,6 +1731,16 @@ function viewResults(m){
   });
   if(ms.length){ var pb=el("div","btns"); var p=el("button","btn red","Revoir mes erreurs"); p.type="button"; p.onclick=function(){ S.prac={}; save(); go("practice"); }; pb.appendChild(p); ml.appendChild(pb); }
   m.appendChild(ml);
+  var sum=summary();
+  if(!teacherOn()){
+    var cc=el("div","card",'<h3>Votre bilan</h3><div class="info">This summary shows your score and exactly where you made mistakes. Copy it to keep it, or to share it with your own teacher or tutor.</div>');
+    var ta0=el("textarea","sum"); ta0.value=sum; ta0.readOnly=true; cc.appendChild(ta0);
+    var cb0=el("div","btns"), cp0=el("button","btn red","Copier le bilan"); cp0.type="button"; cp0.onclick=function(){ copy(ta0.value); }; cb0.appendChild(cp0);
+    var rs0=el("button","btn ghost sm","Recommencer la leçon à zéro"); rs0.type="button";
+    rs0.onclick=function(){ if(rs0.dataset.sure){ S=blank(); save(); buildChrome(); go("intro"); } else { rs0.dataset.sure=1; rs0.textContent="Cela efface vos réponses. Touchez encore pour confirmer"; } };
+    cb0.appendChild(rs0); cc.appendChild(cb0); m.appendChild(cc);
+    return;
+  }
   var sum=summary();
   var sc=el("div","card",'<h3>Envoyer le bilan au professeur</h3><div class="info">This summary shows me your score and exactly where you made mistakes, so I can help you before the next lesson. Add any question you have in the box below, then press <b>Envoyer au professeur</b>.</div>');
   var ta=el("textarea","sum"); ta.value=sum; ta.readOnly=true; sc.appendChild(ta);
@@ -1676,11 +1774,17 @@ function viewResults(m){
   cb.appendChild(rs); sc.appendChild(cb);
   m.appendChild(sc);
 }
+function attemptsHtml(){
+  var a=attempts();
+  return '<div class="attempts"><div><b>'+a.first+'</b><span>Correct au 1er essai, sans indice</span></div><div><b>'+a.hint+'</b><span>Correct au 1er essai, avec indice</span></div><div><b>'+a.fixed+'</b><span>Corrigé au 2e essai ou plus</span></div><div><b>'+a.todo+'</b><span>À revoir</span></div></div>'+
+    (a.typo?'<p class="small">Fautes de frappe repérées (non comptées comme erreurs) : '+a.typo+'.</p>':'');
+}
 function summary(){
   var ok=ITEMS.filter(function(b){return S.ans[b.key]&&S.ans[b.key].ok;}).length;
   var lines=["LinguaSolo · "+L.course+" · Lesson "+L.number+" summary",
     "Date: "+new Date().toISOString().slice(0,10)+" · Time spent: "+Math.round(S.elapsed/60)+" min",
-    "Score (first attempts): "+ok+"/"+TOTAL+" ("+Math.round(ok/TOTAL*100)+"%) · Answered: "+answered()+"/"+TOTAL, "", "Per stage:"];
+    "Score (first attempts): "+ok+"/"+TOTAL+" ("+Math.round(ok/TOTAL*100)+"%) · Answered: "+answered()+"/"+TOTAL,
+    (function(){ var a=attempts(); return "First try without hint: "+a.first+" · first try with hint: "+a.hint+" · corrected later: "+a.fixed+" · still to review: "+a.todo+" · typos caught: "+a.typo; })(), "", "Per stage:"];
   STAGES.forEach(function(st){ if(st.isBreak) return; var sc=stageScore(st); lines.push("  "+(st.homework?"Extra work":STAGE_NUM[st.id]+". "+st.title)+": "+sc[0]+"/"+sc[1]); });
   var ms=mistakes(); lines.push("", "Mistakes ("+ms.length+"):");
   ms.forEach(function(b){ lines.push("  - Q"+b.n+" ["+b.t+"] "+strip(b.q)); lines.push("      I wrote: "+answerText(b,S.ans[b.key].v)); lines.push("      Correct: "+correctText(b)); });
@@ -1688,7 +1792,7 @@ function summary(){
   lines.push("Speaking simulation: "+recDone("main")+"/"+L.recorders.main.questions.length+" questions recorded or answered out loud");
   lines.push("Extra work: "+answered(HWI)+"/"+HWI.length+" exercises, speaking "+(recDone("hw")?"done":"not done"));
   Object.keys(S.write).forEach(function(k){ var w=S.write[k]; if(w.text&&w.text.trim()) lines.push("", "My writing ("+words(w.text)+" words):", w.text.trim()); });
-  lines.push("", "My questions for the teacher: ");
+  if(teacherOn()) lines.push("", "My questions for the teacher: ");
   return lines.join("\n");
 }
 function viewPractice(m){
