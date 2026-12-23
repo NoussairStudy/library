@@ -110,6 +110,7 @@ add_action( 'wp_footer', function () {
 		'nonce'  => $uid ? wp_create_nonce( 'wp_rest' ) : '',
 		'logged' => (bool) $uid,
 		'lang'   => $uid ? ( get_user_meta( $uid, 'ls_lang', true ) ?: 'en' ) : 'en',
+		'langSet' => $uid ? ( '' !== (string) get_user_meta( $uid, 'ls_lang', true ) ) : false,
 		'langs'  => ls_wt_langs(),
 		'live'   => ls_wt_live_on(),
 	);
