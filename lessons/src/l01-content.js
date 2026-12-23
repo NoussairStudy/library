@@ -26,7 +26,7 @@ const LESSON = {
     "<div class='tcf'>A <b>TCF fact</b> (sky blue): where students win or lose points in the exam.</div>" +
     "<div class='tip'>A <b>tip</b> (astuce, purple): a trick that makes learning faster or easier.</div>" +
     "<div class='info'>Information about the lesson, in English. Everything else is in French, so you get used to it from day one.</div>" +
-    "<p>Pronunciation is written in <b>phonetic symbols</b> between slashes, like <span class='ipa'>/bɔ̃.ʒuʁ/</span>. Stage 1 shows you how to read them, and you can always tap the French word to hear it.</p>" +
+    "<p>Pronunciation is written in <b>phonetic symbols</b> between slashes, like <span class='ipa'>/bɔ̃.ʒuʁ/</span>. You don't need to learn the symbols: tap the French word to hear it.</p>" +
     "<h3>About the TCF Canada speaking test</h3><p>The speaking test (<i>expression orale</i>) is a face-to-face conversation with an examiner. It lasts 12 minutes and has three tasks:</p>" +
     "<table class='plan'><tr><td><b>Task 1: entretien dirigé</b> (guided interview). The examiner asks questions about you: your name, where you come from, your family, your work.</td><td>2 min, no preparation</td></tr>" +
     "<tr><td><b>Task 2: exercice en interaction.</b> You ask the examiner questions to get information in an everyday situation.</td><td>5 min 30 (2 min preparation)</td></tr>" +
@@ -38,7 +38,7 @@ const LESSON = {
     "<div class='tcf'>A <b>TEF fact</b> (sky blue): where students win or lose points in the exam.</div>" +
     "<div class='tip'>A <b>tip</b> (astuce, purple): a trick that makes learning faster or easier.</div>" +
     "<div class='info'>Information about the lesson, in English. Everything else is in French, so you get used to it from day one.</div>" +
-    "<p>Pronunciation is written in <b>phonetic symbols</b> between slashes, like <span class='ipa'>/bɔ̃.ʒuʁ/</span>. Stage 1 shows you how to read them, and you can always tap the French word to hear it.</p>" +
+    "<p>Pronunciation is written in <b>phonetic symbols</b> between slashes, like <span class='ipa'>/bɔ̃.ʒuʁ/</span>. You don't need to learn the symbols: tap the French word to hear it.</p>" +
     "<h3>About TEF Canada</h3><p>TEF Canada for immigration has four tests:</p>" +
     "<table class='plan'><tr><td><b>Reading</b> (compréhension écrite): 40 multiple-choice questions.</td><td>60 min</td></tr>" +
     "<tr><td><b>Listening</b> (compréhension orale): 40 multiple-choice questions.</td><td>40 min</td></tr>" +
@@ -71,23 +71,24 @@ const LESSON = {
     exam: "Pronunciation is part of your speaking score. One of the most common ways to lose points is pronouncing letters that should be silent, above all the final <b>s</b>: saying \"vou<b>s</b>\", \"Pari<b>s</b>\" or \"je sui<b>s</b>\". The examiner hears it in your very first sentence. Master Secret 1 today and you avoid this from the start.",
     blocks: [
       { t: "teach", html: `
-<h4>How to read pronunciation in this course</h4>
-<p>French spelling does not tell you exactly how a word sounds. So, under the French, this course writes the <b>sounds</b> with phonetic symbols between slashes: <span class="fr">bonjour</span> <span class="ipa">/bɔ̃.ʒuʁ/</span>. The dot separates syllables. Most symbols are normal letters. Here are the special ones you will meet today. Tap each example to hear it.</p>
-<table><tr><th>Symbol</th><th>Sound</th><th>Example</th></tr>
-<tr><td class="ipa">/ʁ/</td><td>the French R, from the throat</td><td><span class="fr">merci</span> <span class="ipa">/mɛʁ.si/</span></td></tr>
-<tr><td class="ipa">/ʒ/</td><td>like the s in English "pleasure"</td><td><span class="fr">je</span> <span class="ipa">/ʒə/</span></td></tr>
-<tr><td class="ipa">/ʃ/</td><td>like English "sh"</td><td><span class="fr">enchanté</span> <span class="ipa">/ɑ̃.ʃɑ̃.te/</span></td></tr>
-<tr><td class="ipa">/ə/</td><td>a short, soft "uh"</td><td><span class="fr">le</span> <span class="ipa">/lə/</span></td></tr>
-<tr><td class="ipa">/e/</td><td>closed "é", smile a little</td><td><span class="fr">et</span> <span class="ipa">/e/</span></td></tr>
-<tr><td class="ipa">/ɛ/</td><td>open "è", mouth more open</td><td><span class="fr">elle</span> <span class="ipa">/ɛl/</span></td></tr>
-<tr><td class="ipa">/y/</td><td>say "ee" with round lips</td><td><span class="fr">tu</span> <span class="ipa">/ty/</span></td></tr>
-<tr><td class="ipa">/u/</td><td>like "oo" in "food"</td><td><span class="fr">vous</span> <span class="ipa">/vu/</span></td></tr>
-<tr><td class="ipa">/ø/</td><td>say "é" with round lips</td><td><span class="fr">deux</span> <span class="ipa">/dø/</span></td></tr>
-<tr><td class="ipa">/œ/</td><td>say "è" with round lips</td><td><span class="fr">neuf</span> <span class="ipa">/nœf/</span></td></tr>
-<tr><td class="ipa">/ɥ/</td><td>a quick "u" sliding into the next vowel</td><td><span class="fr">suis</span> <span class="ipa">/sɥi/</span></td></tr>
-<tr><td class="ipa">/j/</td><td>the "y" sound of English "yes". Careful: in phonetics <b>j</b> is NOT the English j. In <span class="fr">fille</span>, the letters <b>ill</b> make this sound and the l is silent: "fee-y".</td><td><span class="fr">fille</span> <span class="ipa">/fij/</span>, <span class="fr">bien</span> <span class="ipa">/bjɛ̃/</span></td></tr>
-<tr><td class="ipa">/ɑ̃/ /ɔ̃/ /ɛ̃/</td><td>nasal vowels: the air goes through your nose (Secret 2)</td><td><span class="fr">France</span> <span class="ipa">/fʁɑ̃s/</span>, <span class="fr">non</span> <span class="ipa">/nɔ̃/</span>, <span class="fr">vingt</span> <span class="ipa">/vɛ̃/</span></td></tr></table>
-<div class="tip">You don't need to memorise this table today. Come back to it when you see a symbol you don't know, and always tap the word to hear it.</div>
+<div class="info">Next to French words you will see the pronunciation between slashes, like <span class="fr">bonjour</span> <span class="ipa">/bɔ̃.ʒuʁ/</span>. You don't need to learn the symbols: just tap the word to hear it. If a symbol confuses you, open the help below.</div>
+<details class="ipahelp"><summary>Help: what does /…/ mean?</summary><table class="ipakey"><tr><th>Mot</th><th>Transcription</th><th>The red symbol sounds like…</th></tr>
+<tr><td><span class="fr">merci</span></td><td class="ipa">/mɛ<b class="hl">ʁ</b>.si/</td><td rowspan="1">the French R, from the throat</td></tr>
+<tr><td><span class="fr">je</span></td><td class="ipa">/<b class="hl">ʒ</b>ə/</td><td rowspan="1">like the s in English "pleasure"</td></tr>
+<tr><td><span class="fr">enchanté</span></td><td class="ipa">/ɑ̃.<b class="hl">ʃ</b>ɑ̃.te/</td><td rowspan="1">like English "sh"</td></tr>
+<tr><td><span class="fr">le</span></td><td class="ipa">/l<b class="hl">ə</b>/</td><td rowspan="1">a short, soft "uh"</td></tr>
+<tr><td><span class="fr">et</span></td><td class="ipa">/<b class="hl">e</b>/</td><td rowspan="1">closed "é": smile a little</td></tr>
+<tr><td><span class="fr">elle</span></td><td class="ipa">/<b class="hl">ɛ</b>l/</td><td rowspan="1">open "è": mouth more open</td></tr>
+<tr><td><span class="fr">tu</span></td><td class="ipa">/t<b class="hl">y</b>/</td><td rowspan="1">say "ee" with round lips</td></tr>
+<tr><td><span class="fr">vous</span></td><td class="ipa">/v<b class="hl">u</b>/</td><td rowspan="1">like "oo" in "food"</td></tr>
+<tr><td><span class="fr">deux</span></td><td class="ipa">/d<b class="hl">ø</b>/</td><td rowspan="1">say "é" with round lips</td></tr>
+<tr><td><span class="fr">neuf</span></td><td class="ipa">/n<b class="hl">œ</b>f/</td><td rowspan="1">say "è" with round lips</td></tr>
+<tr><td><span class="fr">suis</span></td><td class="ipa">/s<b class="hl">ɥ</b>i/</td><td rowspan="1">a quick "u" sliding into the next vowel</td></tr>
+<tr><td><span class="fr">fille</span></td><td class="ipa">/fi<b class="hl">j</b>/</td><td rowspan="2">the "y" of English "yes". Careful: in phonetics <b>j</b> is NOT the English j. In <span class="fr">fille</span> the letters <b>ill</b> make this sound and the l is silent.</td></tr>
+<tr><td><span class="fr">bien</span></td><td class="ipa">/b<b class="hl">j</b>ɛ̃/</td></tr>
+<tr><td><span class="fr">France</span></td><td class="ipa">/fʁ<b class="hl">ɑ̃</b>s/</td><td rowspan="1">nasal "an" (Secret 2)</td></tr>
+<tr><td><span class="fr">non</span></td><td class="ipa">/n<b class="hl">ɔ̃</b>/</td><td rowspan="1">nasal "on" (Secret 2)</td></tr>
+<tr><td><span class="fr">vingt</span></td><td class="ipa">/v<b class="hl">ɛ̃</b>/</td><td rowspan="1">nasal "in" (Secret 2)</td></tr></table></details>
 <h4>Secret 1: most final letters are silent</h4>
 <div class="rule">The <b>last consonant</b> of a French word is usually <b>not pronounced</b>, and a final <b>-e</b> is silent too.
 <table><tr><th>Written</th><th>Said</th><th>Silent letters</th></tr>
