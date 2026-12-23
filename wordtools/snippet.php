@@ -120,6 +120,9 @@ add_action( 'init', function () {
 
 add_action( 'wp_footer', function () {
 	if ( is_admin() ) { return; }
+	// Only inside the course: Tutor LMS lesson pages (Noussair, 2026-12-23).
+	$lesson_type = ( function_exists( 'tutor' ) && ! empty( tutor()->lesson_post_type ) ) ? tutor()->lesson_post_type : 'lesson';
+	if ( ! is_singular( $lesson_type ) ) { return; }
 	$uid = get_current_user_id();
 	$cfg = array(
 		'api'    => esc_url_raw( rest_url( 'linguasolo/v1' ) ),
