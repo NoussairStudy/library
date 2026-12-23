@@ -21,7 +21,9 @@ function scan(h) {
 }
 [L.introHtml, L.aboutHtml, L.breakHtml].forEach(scan);
 L.canSay.forEach(scan);
-L.stages.forEach(st => {
+const PR = Object.values(L.practice || {});
+PR.forEach(t => scan(t.rule));
+L.stages.concat(PR.length ? [{ blocks: PR.flatMap(t => t.items) }] : []).forEach(st => {
   scan(st.exam);
   (st.blocks || []).forEach(b => {
     ["html", "q", "exp", "intro", "prompt"].forEach(k => scan(b[k]));
