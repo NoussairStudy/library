@@ -254,7 +254,7 @@ const LESSON = {
     "<div class='tcf'>A <b>TCF fact</b> (sky blue): where students win or lose points in the exam.</div>" +
     "<div class='tip'>A <b>tip</b> (astuce, purple): a trick that makes learning faster or easier.</div>" +
     "<div class='info'>Information about the lesson, in English. Everything else is in French, so you get used to it from day one.</div>" +
-    "<p>Pronunciation is written in <b>phonetic symbols</b> between slashes, like <span class='ipa'>/bɔ̃.ʒuʁ/</span>. You don't need to learn the symbols: tap the French word to hear it.</p>" +
+    "<p>Pronunciation is written in <b>phonetic symbols</b> between slashes, like <span class='ipa'>/bɔ̃.ʒuʁ/</span>. You don't need to learn the symbols: tap the sound icon next to a French word to hear it.</p>" +
     "<h3>About the TCF Canada speaking test</h3><p>The speaking test (<i>expression orale</i>) is a face-to-face conversation with an examiner. It lasts 12 minutes and has three tasks:</p>" +
     "<table class='plan'><tr><td><b>Task 1: entretien dirigé</b> (guided interview). The examiner asks questions about you: your name, where you come from, your family, your work.</td><td>2 min, no preparation</td></tr>" +
     "<tr><td><b>Task 2: exercice en interaction.</b> You ask the examiner questions to get information in an everyday situation.</td><td>5 min 30 (2 min preparation)</td></tr>" +
@@ -266,7 +266,7 @@ const LESSON = {
     "<div class='tcf'>A <b>TEF fact</b> (sky blue): where students win or lose points in the exam.</div>" +
     "<div class='tip'>A <b>tip</b> (astuce, purple): a trick that makes learning faster or easier.</div>" +
     "<div class='info'>Information about the lesson, in English. Everything else is in French, so you get used to it from day one.</div>" +
-    "<p>Pronunciation is written in <b>phonetic symbols</b> between slashes, like <span class='ipa'>/bɔ̃.ʒuʁ/</span>. You don't need to learn the symbols: tap the French word to hear it.</p>" +
+    "<p>Pronunciation is written in <b>phonetic symbols</b> between slashes, like <span class='ipa'>/bɔ̃.ʒuʁ/</span>. You don't need to learn the symbols: tap the sound icon next to a French word to hear it.</p>" +
     "<h3>About TEF Canada</h3><p>TEF Canada for immigration has four tests:</p>" +
     "<table class='plan'><tr><td><b>Reading</b> (compréhension écrite): 40 multiple-choice questions.</td><td>60 min</td></tr>" +
     "<tr><td><b>Listening</b> (compréhension orale): 40 multiple-choice questions.</td><td>40 min</td></tr>" +
@@ -299,7 +299,7 @@ const LESSON = {
     exam: "Pronunciation is part of your speaking score. One of the most common ways to lose points is pronouncing letters that should be silent, above all the final <b>s</b>: saying \"vou<b>s</b>\", \"Pari<b>s</b>\" or \"je sui<b>s</b>\". The examiner hears it in your very first sentence. Master Secret 1 today and you avoid this from the start.",
     blocks: [
       { t: "teach", topic: "sounds", html: `
-<div class="info">Next to French words you will see the pronunciation between slashes, like <span class="fr">bonjour</span> <span class="ipa">/bɔ̃.ʒuʁ/</span>. You don't need to learn the symbols: just tap the word to hear it. If a symbol confuses you, open the help below.</div>
+<div class="info">Next to French words you will see the pronunciation between slashes, like <span class="fr">bonjour</span> <span class="ipa">/bɔ̃.ʒuʁ/</span>. You don't need to learn the symbols: just tap the sound icon to hear the word, or tap the word itself to see its translation. If a symbol confuses you, open the help below.</div>
 <details class="ipahelp"><summary>Help: what does /…/ mean?</summary><table class="ipakey"><tr><th>Mot</th><th>Transcription</th><th>The red symbol sounds like…</th></tr>
 <tr><td><span class="fr">merci</span></td><td class="ipa">/mɛ<b class="hl">ʁ</b>.si/</td><td rowspan="1">the French R, from the throat</td></tr>
 <tr><td><span class="fr">je</span></td><td class="ipa">/<b class="hl">ʒ</b>ə/</td><td rowspan="1">like the s in English "pleasure"</td></tr>
@@ -456,7 +456,7 @@ French uses the verb <b>aller</b> (to go) here: "How do you go? I go well." <spa
 <tr><td><span class="fr">vous êtes</span></td><td class="ipa">/vu.zɛt/</td><td>you are (polite or plural)</td></tr>
 <tr><td><span class="fr">ils sont / elles sont</span></td><td class="ipa">/il sɔ̃/ /ɛl sɔ̃/</td><td>they are</td></tr></table>
 <span class="fr">es</span> and <span class="fr">est</span> sound the same: <span class="ipa">/ɛ/</span>. In <span class="fr">il est</span> and <span class="fr">elle est</span>, the l links to the next vowel: <span class="ipa">/i.lɛ/</span>, <span class="ipa">/ɛ.lɛ/</span>.</div>
-<div class="tip">être is irregular: every form is different. Say the 7 forms out loud 3 times, tapping each one. Your mouth learns faster than your eyes.</div>
+<div class="tip">être is irregular: every form is different. Say the 7 forms out loud 3 times, tapping the sound icon of each one. Your mouth learns faster than your eyes.</div>
 `},
       { t: "mc", q: "\"I am\" in French is…", o: ["je es", "je suis", "je est"], a: 1, exp: "être with je is <span class='fr'>je suis</span> <span class='ipa'>/ʒə sɥi/</span>. The final s is silent." },
       { t: "mc", q: "\"She is\" in French is…", o: ["elle es", "elle est", "elle suis"], a: 1, exp: "être with il / elle is <span class='fr'>est</span>: <span class='fr'>elle est</span> <span class='ipa'>/ɛ.lɛ/</span>. The s and t of est are silent." },
@@ -466,7 +466,7 @@ French uses the verb <b>aller</b> (to go) here: "How do you go? I go well." <spa
       { t: "teach", topic: "etre", html: `
 <h4>Who you are: jobs, situation, feelings</h4>
 <div class="rule">Use être + a word to say your job, your situation or how you feel. With a job, French does <b>not</b> use "a / an": <span class="fr">Je suis étudiant.</span> (I am a student).</div>
-<p>Words for today (tap to hear):</p>
+<p>Words for today (tap the sound icon to hear them):</p>
 <table><tr><th>Man</th><th>Woman</th><th>English</th></tr>
 <tr><td><span class="fr">étudiant</span> <span class="ipa">/e.ty.djɑ̃/</span></td><td><span class="fr">étudiante</span> <span class="ipa">/e.ty.djɑ̃t/</span></td><td>student</td></tr>
 <tr><td><span class="fr">professeur</span></td><td><span class="fr">professeure</span></td><td>teacher</td></tr>
@@ -605,7 +605,7 @@ The examiner asks: <span class="fr">Vous venez d'où ?</span> = Where do you com
     blocks: [
       { t: "teach", topic: "numbers", html: `
 <h4>Numbers 0 to 20</h4>
-<p>Tap each number to hear it.</p>
+<p>Tap the sound icon of each number to hear it.</p>
 <div class="numgrid">
 ${[["0","zéro","ze.ʁo"],["1","un","œ̃"],["2","deux","dø"],["3","trois","tʁwa"],["4","quatre","katʁ"],["5","cinq","sɛ̃k"],["6","six","sis"],["7","sept","sɛt"],["8","huit","ɥit"],["9","neuf","nœf"],["10","dix","dis"],["11","onze","ɔ̃z"],["12","douze","duz"],["13","treize","tʁɛz"],["14","quatorze","ka.tɔʁz"],["15","quinze","kɛ̃z"],["16","seize","sɛz"],["17","dix-sept","di.sɛt"],["18","dix-huit","di.zɥit"],["19","dix-neuf","diz.nœf"],["20","vingt","vɛ̃"]].map(([n,w,p])=>`<div class="num"><b>${n}</b><span class="fr">${w}</span><span class="ipa">/${p}/</span></div>`).join("")}
 </div>
@@ -719,7 +719,7 @@ The examiner asks: <span class="fr">Quel âge avez-vous ?</span> = How old are y
       tef: "The TEF reading test (40 questions in 60 minutes) starts with short everyday texts like this one. And every sentence here is one you can reuse when you talk about yourself." },
     blocks: [
       { t: "teach", html: `
-<p>Read the text. Tap any sentence to hear it.</p>
+<p>Read the text. Tap the sound icon after a sentence to hear it.</p>
 <div class="words"><b>New words in this text:</b> <span class="fr">mon ami</span> = my friend, <span class="fr">aujourd'hui</span> = today, <span class="fr">mais</span> = but, <span class="fr">fatigués</span> / <span class="fr">contents</span> = tired / happy (plural, with -s).</div>
 <div class="reading">
 <p><span class="fr">Bonjour ! Je m'appelle Sofia.</span> <span class="fr">Je suis russe, je viens de Russie.</span> <span class="fr">J'ai dix-neuf ans et je suis étudiante.</span> <span class="fr">Je ne suis pas mariée.</span></p>
@@ -1748,10 +1748,10 @@ function viewIntro(m){
   });
   m.appendChild(el("div","card",plan+'</table>'));
   m.appendChild(el("div","card",'<h3>Mode d\'emploi</h3><div class="info"><ul style="margin:0;padding-left:20px">'+
-   '<li><b>Tap any French sentence</b>, like <span class="fr">j\'habite à Montréal</span>, to hear it. Turn on <b>Slow audio</b> (top right) to hear it slowly. Repeat out loud every time.</li>'+
+   '<li><b>Tap the sound icon</b> after a French sentence, like <span class="fr">j\'habite à Montréal</span>, to hear it. <b>Tap a word</b> to see its translation. Turn on <b>Slow audio</b> (top right) to hear it slowly. Repeat out loud every time.</li>'+
    '<li>A <b>&#9654;</b> button means: listen without reading. That is how the exam works.</li>'+
    '<li>Read the explanation first, then do the exercises. Every answer comes with an explanation, right or wrong. <b>Your first answer counts</b> for the score.</li>'+
-   '<li>To type accents, use the accent buttons at the bottom of the screen. Missing accents are accepted, with a note.</li>'+
+   '<li>To type accents, use the accent buttons at the bottom of the screen. A missing or wrong accent counts as a mistake, because it can change the meaning (a / à).</li>'+
    '<li>Move with the menu at the top, the Previous and Next buttons, or by swiping on your phone. Tap <b>LinguaSolo</b> to come back here. Your progress is saved automatically.</li>'+
    '<li>When you finish the lesson, the next lesson opens. Then do your <b>extra work</b>: it is what makes the lesson stay in your memory.</li></ul></div>'));
   var b=el("div","btns"); var st=el("button","btn red",started?"Continuer &rarr;":"Commencer la leçon &rarr;"); st.type="button";

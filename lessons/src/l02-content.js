@@ -1,5 +1,5 @@
 /* LinguaSolo – Lesson 2 content
-   Markup helpers inside teach HTML: <span class="fr">…</span> = tap-to-hear French.
+   Markup helpers inside teach HTML: <span class="fr">…</span> = French with a sound icon (icon plays audio, word opens translation).
    <button class="play" data-say="…">…</button> = play a sentence without showing it (dictation, listening). */
 const LESSON = {
   id: "tcf-s1-l02",
@@ -50,7 +50,7 @@ const LESSON = {
       tef: "In the speaking test, many students pronounce the <b>-ent</b> of <span class='fr'>ils parlent</span>, saying <span class='ipa'>/il paʁ.lɑ̃t/</span> instead of <span class='ipa'>/il paʁl/</span>. In the listening test, the difference between <span class='fr'>ils sont</span> (they are) and <span class='fr'>ils ont</span> (they have) is often the key to the right answer. One sound changes the meaning of the sentence." },
     blocks: [
       { t: "teach", topic: "sounds", html: `
-<div class="info">In Lesson 1 you learned the five secrets of French pronunciation. Today we add the three sounds you need for verbs and for talking about your family. The transcription between slashes is only there to help you: tap the French word to hear it.</div>
+<div class="info">In Lesson 1 you learned the five secrets of French pronunciation. Today we add the three sounds you need for verbs and for talking about your family. The transcription between slashes is only there to help you: tap the sound icon next to a French word to hear it.</div>
 <h4>Secret 6 : les finales -e, -es, -ent des verbes sont muettes</h4>
 <div class="rule">Look at the verb <b>parler</b> (to speak). Four forms are written differently, but they sound <b>exactly the same</b>:
 <table><tr><th>Mot</th><th>Transcription</th></tr>
@@ -76,7 +76,7 @@ So <span class="fr">le</span> <span class="ipa">/lə/</span> and <span class="fr
       { t: "mc", q: "<span class='fr'>vous parlez</span> ends with the sound…", o: ["/e/, like é", "/ez/, with a z", "nothing, the ending is silent"], a: 0, exp: "-ez at the end of a verb sounds like é: <span class='fr'>vous parlez</span> <span class='ipa'>/vu paʁ.le/</span>." },
       { t: "mc", q: "In <span class='fr'>frère</span>, the è is…", o: ["/ɛ/, open", "/e/, like é", "silent"], a: 0, exp: "è and ê are the open sound <span class='ipa'>/ɛ/</span>: <span class='fr'>frère</span> <span class='ipa'>/fʁɛʁ/</span>, <span class='fr'>mère</span> <span class='ipa'>/mɛʁ/</span>, <span class='fr'>père</span> <span class='ipa'>/pɛʁ/</span>." },
       { t: "mc", q: "Which word is pronounced <span class='ipa'>/le/</span>?", o: ["le", "les", "la"], a: 1, exp: "<span class='fr'>les</span> (plural) = <span class='ipa'>/le/</span>. <span class='fr'>le</span> = <span class='ipa'>/lə/</span>. This difference tells the listener if you mean one or more." },
-      { t: "mc", q: "Tap <span class='fr'>étudier</span> and listen. How many <span class='ipa'>/e/</span> sounds do you hear?", o: ["one", "two", "three"], a: 1, exp: "<span class='ipa'>/e.ty.dje/</span>: the é at the start and the -er at the end both sound like é." },
+      { t: "mc", q: "Tap the sound icon of <span class='fr'>étudier</span> and listen. How many <span class='ipa'>/e/</span> sounds do you hear?", o: ["one", "two", "three"], a: 1, exp: "<span class='ipa'>/e.ty.dje/</span>: the é at the start and the -er at the end both sound like é." },
       { t: "teach", topic: "sounds", html: `
 <h4>Secret 8 : le son z après nous, vous, ils, elles</h4>
 <div class="rule">Before a vowel or a silent h, the s of <b>nous, vous, ils, elles</b> is pronounced <span class="ipa">/z/</span>. This is a liaison (Secret 4).
@@ -86,7 +86,7 @@ So <span class="fr">le</span> <span class="ipa">/lə/</span> and <span class="fr
 <tr><td><span class="fr">elles aiment</span></td><td><span class="ipa">/ɛl.<b class="hl">z</b>ɛm/</span></td></tr>
 <tr><td><span class="fr">ils ont</span> (they have)</td><td><span class="ipa">/il.<b class="hl">z</b>ɔ̃/</span></td></tr>
 <tr><td><span class="fr">ils sont</span> (they are)</td><td><span class="ipa">/il <b class="hl">s</b>ɔ̃/</span></td></tr></table></div>
-<div class="tip">The pair to master today: <span class="fr">ils ont</span> with a <b>z</b> = they <b>have</b>. <span class="fr">ils sont</span> with an <b>s</b> = they <b>are</b>. Tap both several times and repeat them out loud.</div>
+<div class="tip">The pair to master today: <span class="fr">ils ont</span> with a <b>z</b> = they <b>have</b>. <span class="fr">ils sont</span> with an <b>s</b> = they <b>are</b>. Tap their sound icons several times and repeat them out loud.</div>
 `},
       { t: "mc", q: "Which transcription is <span class='fr'>nous habitons</span>?", o: ["/nu a.bi.tɔ̃/", "/nu.za.bi.tɔ̃/", "/nus a.bi.tɔ̃s/"], a: 1, exp: "Liaison: the s of nous is pronounced <span class='ipa'>/z/</span> before a vowel or silent h. The h of habiter is silent, and -ons is nasal." },
       { t: "mc", q: "Which one means <b>they have</b>?", o: ["ils sont /il sɔ̃/", "ils ont /il.zɔ̃/"], a: 1, exp: "<span class='fr'>ils ont</span> = they have, with a z sound. <span class='fr'>ils sont</span> = they are, with an s sound." },
@@ -219,7 +219,7 @@ Compare with être: <span class="fr">ils sont</span> <span class="ipa">/il sɔ̃
 <tr><td><span class="fr">l'oncle</span></td><td><span class="fr">la tante</span></td><td>uncle / aunt</td></tr>
 <tr><td><span class="fr">le cousin</span></td><td><span class="fr">la cousine</span></td><td>cousin</td></tr></table>
 Your situation: <span class="fr">marié / mariée</span> (married), <span class="fr">célibataire</span> (single, same for men and women), <span class="fr">divorcé / divorcée</span> (divorced).</div>
-<div class="tip">Three words that surprise everyone: <span class="fr">fils</span> <span class="ipa">/fis/</span> (the l is silent, the s is heard), <span class="fr">femme</span> <span class="ipa">/fam/</span> (the e sounds like a), <span class="fr">fille</span> <span class="ipa">/fij/</span> (ill sounds like the y of "yes"). Tap them and repeat.</div>
+<div class="tip">Three words that surprise everyone: <span class="fr">fils</span> <span class="ipa">/fis/</span> (the l is silent, the s is heard), <span class="fr">femme</span> <span class="ipa">/fam/</span> (the e sounds like a), <span class="fr">fille</span> <span class="ipa">/fij/</span> (ill sounds like the y of "yes"). Tap their sound icons and repeat.</div>
 `},
       { t: "video", key: "family" },
       { t: "mc", q: "Which transcription is <span class='fr'>fils</span> (son)?", o: ["/fis/", "/fil/", "/fils/"], a: 0, exp: "The l is silent and the s is pronounced: <span class='ipa'>/fis/</span>." },
@@ -415,7 +415,7 @@ To give both city and country: <span class="fr">J'habite à Calgary, en Alberta.
       tef: "There is no reading in the speaking test, but the TEF reading test (40 questions in 60 minutes) starts with short real-life texts like this one: messages, posts and notices. And every sentence in this message is one you can reuse to talk about yourself." },
     blocks: [
       { t: "teach", html: `
-<p>Lisez le message de Daniela sur un forum pour les nouveaux arrivants à Montréal. Touchez une phrase pour l'écouter.</p><div class="tip">Nouveaux mots : <span class="fr">à tous</span> = everyone, <span class="fr">une grande entreprise</span> = a big company, <span class="fr">pour le moment</span> = for now, <span class="fr">difficile</span> = difficult, <span class="fr">nouveaux</span> = new (plural), <span class="fr">aussi</span> = too, also.</div>
+<p>Lisez le message de Daniela sur un forum pour les nouveaux arrivants à Montréal. Touchez l'icône du son après une phrase pour l'écouter, ou un mot pour le traduire.</p><div class="tip">Nouveaux mots : <span class="fr">à tous</span> = everyone, <span class="fr">une grande entreprise</span> = a big company, <span class="fr">pour le moment</span> = for now, <span class="fr">difficile</span> = difficult, <span class="fr">nouveaux</span> = new (plural), <span class="fr">aussi</span> = too, also.</div>
 <div class="reading">
 <p><span class="fr">Bonjour à tous !</span> <span class="fr">Je m'appelle Daniela, je suis colombienne.</span> <span class="fr">J'habite à Montréal avec ma famille.</span></p>
 <p><span class="fr">Mon mari, Andrés, est ingénieur.</span> <span class="fr">Il travaille dans une grande entreprise.</span> <span class="fr">Nous avons une fille, Sofia.</span> <span class="fr">Elle a huit ans et elle adore l'école.</span></p>
