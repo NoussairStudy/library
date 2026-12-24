@@ -129,5 +129,6 @@ header.wp-block-template-part .wp-block-navigation .current-menu-item>a,header.w
 
 /* no "Sign up" for students who are already logged in */
 body.logged-in header .wp-block-navigation-item:has(a[href*="student-registration"]){display:none}
+@media(max-width:700px){footer.wp-block-template-part .wp-block-group.alignwide{flex-wrap:wrap!important;flex-direction:column;align-items:flex-start!important;gap:18px!important}footer.wp-block-template-part .wp-block-group.alignwide>*{flex-wrap:wrap}}
 ' . '</style>';
 }, 99);
