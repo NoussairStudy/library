@@ -95,7 +95,7 @@ add_action( 'rest_api_init', function () {
 		if ( $used + $len > (int) $s['monthly_chars'] ) { return new WP_Error( 'limit', 'La traduction automatique est en pause jusqu\'au mois prochain.', array( 'status' => 429 ) ); }
 		if ( 'google' === $s['provider'] ) {
 			$body = array( 'q' => $q, 'target' => $to, 'format' => 'text' ); if ( $from && 'auto' !== $from ) { $body['source'] = $from; }
-			$r = wp_remote_post( 'https://translation.googleapis.com/language/translate/v2?key=' . rawurlencode( $s['key'] ), array( 'timeout' => 8, 'body' => $body ) );
+			$r = wp_remote_post( 'https://translation.googleapis.com/language/translate/v2', array( 'timeout' => 8, 'headers' => array( 'X-goog-api-key' => $s['key'] ), 'body' => $body ) );
 			$j = is_wp_error( $r ) ? null : json_decode( wp_remote_retrieve_body( $r ), true );
 			$text = isset( $j['data']['translations'][0]['translatedText'] ) ? $j['data']['translations'][0]['translatedText'] : null;
 		} else {
@@ -113,6 +113,53 @@ add_action( 'rest_api_init', function () {
 		return array( 'text' => $text );
 	} ) );
 } );
+
+/* Admin page: Settings > LinguaSolo translation. The key is typed here, never in chat. */
+add_action( 'admin_menu', function () {
+	add_options_page( 'LinguaSolo translation', 'LinguaSolo translation', 'manage_options', 'ls-wt-translation', 'ls_wt_admin_page' );
+} );
+add_action( 'admin_post_ls_wt_save', function () {
+	if ( ! current_user_can( 'manage_options' ) ) { wp_die( 'No permission' ); }
+	check_admin_referer( 'ls_wt_save' );
+	$s = ls_wt_settings();
+	$p = isset( $_POST['provider'] ) ? sanitize_key( wp_unslash( $_POST['provider'] ) ) : 'none';
+	$s['provider'] = in_array( $p, array( 'google', 'deepl', 'none' ), true ) ? $p : 'none';
+	$k = isset( $_POST['key'] ) ? trim( sanitize_text_field( wp_unslash( $_POST['key'] ) ) ) : '';
+	if ( $k !== '' ) { $s['key'] = $k; }
+	if ( ! empty( $_POST['clear_key'] ) ) { $s['key'] = ''; }
+	$s['monthly_chars'] = max( 0, min( 490000, (int) ( $_POST['monthly_chars'] ?? 400000 ) ) );
+	$s['daily_per_user'] = max( 0, (int) ( $_POST['daily_per_user'] ?? 150 ) );
+	update_option( 'ls_wt_settings', $s, false );
+	$msg = 'saved';
+	if ( ! empty( $_POST['test'] ) && ls_wt_live_on() && 'google' === $s['provider'] ) {
+		$r = wp_remote_post( 'https://translation.googleapis.com/language/translate/v2', array( 'timeout' => 8, 'headers' => array( 'X-goog-api-key' => $s['key'] ), 'body' => array( 'q' => 'ingénieur', 'source' => 'fr', 'target' => 'en', 'format' => 'text' ) ) );
+		$j = is_wp_error( $r ) ? null : json_decode( wp_remote_retrieve_body( $r ), true );
+		if ( isset( $j['data']['translations'][0]['translatedText'] ) ) { $msg = 'test_ok'; update_option( 'ls_wt_test', $j['data']['translations'][0]['translatedText'], false ); }
+		else { $msg = 'test_fail'; update_option( 'ls_wt_test', is_wp_error( $r ) ? $r->get_error_message() : (string) ( $j['error']['message'] ?? wp_remote_retrieve_response_code( $r ) ), false ); }
+	}
+	wp_safe_redirect( admin_url( 'options-general.php?page=ls-wt-translation&m=' . $msg ) ); exit;
+} );
+function ls_wt_admin_page() {
+	$s = ls_wt_settings(); $used = (int) get_option( 'ls_wt_used_' . gmdate( 'Ym' ), 0 ); $m = isset( $_GET['m'] ) ? sanitize_key( $_GET['m'] ) : '';
+	echo '<div class="wrap"><h1>LinguaSolo translation</h1>';
+	if ( 'saved' === $m ) { echo '<div class="notice notice-success"><p>Saved.</p></div>'; }
+	if ( 'test_ok' === $m ) { echo '<div class="notice notice-success"><p>Saved. Test worked: "ingénieur" = "' . esc_html( get_option( 'ls_wt_test' ) ) . '". Live translation is on.</p></div>'; }
+	if ( 'test_fail' === $m ) { echo '<div class="notice notice-error"><p>Saved, but the test failed: ' . esc_html( get_option( 'ls_wt_test' ) ) . '</p></div>'; }
+	echo '<p>Live translation is used only when a word is not in the course dictionary and the student presses "Traduction automatique". Only the word or phrase is sent to the provider, never the student\'s name or email. Results are kept for 30 days, so the same word is never paid for twice.</p>';
+	echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="ls_wt_save">';
+	wp_nonce_field( 'ls_wt_save' );
+	echo '<table class="form-table"><tr><th>Provider</th><td><select name="provider">';
+	foreach ( array( 'none' => 'Off', 'google' => 'Google Cloud Translation', 'deepl' => 'DeepL' ) as $v => $l ) { echo '<option value="' . esc_attr( $v ) . '"' . selected( $s['provider'], $v, false ) . '>' . esc_html( $l ) . '</option>'; }
+	echo '</select></td></tr>';
+	$has = $s['key'] !== '';
+	echo '<tr><th>API key</th><td><input type="password" name="key" autocomplete="off" class="regular-text" placeholder="' . ( $has ? 'Saved (ends in ' . esc_attr( substr( $s['key'], -4 ) ) . '). Leave empty to keep it.' : 'Paste the key here' ) . '">';
+	if ( $has ) { echo '<br><label><input type="checkbox" name="clear_key" value="1"> Delete the saved key</label>'; }
+	echo '</td></tr>';
+	echo '<tr><th>Monthly limit (characters)</th><td><input type="number" name="monthly_chars" min="0" max="490000" value="' . (int) $s['monthly_chars'] . '"> <p class="description">Google gives 500,000 free characters a month. Keep this below that and you pay nothing. When the limit is reached, live translation pauses until the 1st of next month; the course dictionary keeps working.</p></td></tr>';
+	echo '<tr><th>Per student per day (lookups)</th><td><input type="number" name="daily_per_user" min="0" value="' . (int) $s['daily_per_user'] . '"></td></tr>';
+	echo '<tr><th>Used this month</th><td>' . number_format( $used ) . ' characters of ' . number_format( (int) $s['monthly_chars'] ) . '</td></tr></table>';
+	echo '<p><button class="button button-primary" name="test" value="1">Save and test</button> <button class="button">Save</button></p></form></div>';
+}
 
 add_action( 'init', function () {
 	if ( empty( $_GET['ls_conj'] ) || is_admin() ) { return; }
