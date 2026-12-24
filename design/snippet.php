@@ -15,6 +15,11 @@ h1,h2{font-weight:800}
 a{color:var(--ls-navy)}
 a:hover{color:var(--ls-red)}
 
+/* keep footer at the bottom on short pages */
+.wp-site-blocks{display:flex;flex-direction:column;min-height:100vh}
+.wp-site-blocks>main{flex:1 0 auto;padding-bottom:clamp(32px,5vw,64px)}
+.wp-site-blocks>footer{margin-top:0}
+
 /* header */
 header.wp-block-template-part>.wp-block-group{background:#fff;border-bottom:1px solid #e3e8f1;padding-top:12px;padding-bottom:12px}
 header.wp-block-template-part .wp-block-navigation a{color:var(--ls-ink);font-weight:500;font-size:15px;text-decoration:none}
@@ -48,6 +53,8 @@ footer.wp-block-template-part .wp-social-link,footer.wp-block-template-part .wp-
 .wp-block-details>*:not(summary){padding:0 20px;color:var(--ls-soft)}
 .wp-block-details>*:last-child:not(summary){padding-bottom:18px}
 .wp-block-details summary:hover{color:var(--ls-red)}
+.wp-block-details summary,.wp-block-details summary *{text-decoration:none!important}
+.wp-block-group.has-tertiary-background-color+.entry-content,main>.wp-block-group.has-tertiary-background-color~*{margin-top:clamp(28px,4vw,48px)}
 
 /* shop */
 .woocommerce-product-gallery img,.wp-block-woocommerce-product-image-gallery img,.wc-block-components-product-image img{border-radius:22px}
