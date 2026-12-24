@@ -898,7 +898,7 @@ function readingLayout(m, rd){
   sheet.appendChild(rd.cloneNode(true)); m.appendChild(btn); m.appendChild(sheet);
   btn.onclick=function(){ sheet.classList.add("open"); btn.classList.remove("show"); };
   $("button",sheet).onclick=function(){ sheet.classList.remove("open"); vis(); };
-  function narrow(){ return window.innerWidth<960; }
+  function narrow(){ return window.innerWidth<860; }
   var seen=true;
   function vis(){ btn.classList.toggle("show", narrow() && !seen && !sheet.classList.contains("open")); }
   if(window.IntersectionObserver){ new IntersectionObserver(function(en){ seen=en[0].isIntersecting; vis(); }).observe(rd); }
