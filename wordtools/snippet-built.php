@@ -21,6 +21,7 @@ function ls_wt_clean_word( $w ) {
 		$o[ $k ] = isset( $w[ $k ] ) ? mb_substr( sanitize_text_field( (string) $w[ $k ] ), 0, $max ) : '';
 	}
 	$o['t'] = isset( $w['t'] ) ? (int) $w['t'] : time() * 1000; $o['k'] = isset( $w['k'] ) ? max( 0, min( 5, (int) $w['k'] ) ) : 0;
+	foreach ( array( 'b', 'due', 'ok', 'ko' ) as $k ) { if ( isset( $w[ $k ] ) ) { $o[ $k ] = max( 0, (int) $w[ $k ] ); } }
 	return $o;
 }
 function ls_wt_key( $s ) { return mb_strtolower( trim( str_replace( '’', "'", $s ) ) ); }
@@ -47,6 +48,7 @@ add_action( 'rest_api_init', function () {
 	} ) );
 	register_rest_route( $ns, '/settings', array( 'methods' => 'POST', 'permission_callback' => function () { return current_user_can( 'manage_options' ); }, 'callback' => function ( $req ) {
 		$s = ls_wt_settings();
+		if ( null !== $req->get_param( 'audio_url' ) ) { update_option( 'ls_wt_audio_url', esc_url_raw( $req->get_param( 'audio_url' ) ), false ); }
 		foreach ( array( 'provider', 'key' ) as $k ) { if ( null !== $req->get_param( $k ) ) { $s[ $k ] = sanitize_text_field( $req->get_param( $k ) ); } }
 		foreach ( array( 'monthly_chars', 'daily_per_user' ) as $k ) { if ( null !== $req->get_param( $k ) ) { $s[ $k ] = max( 0, (int) $req->get_param( $k ) ); } }
 		update_option( 'ls_wt_settings', $s, false );
@@ -64,6 +66,9 @@ add_action( 'rest_api_init', function () {
 			foreach ( array_reverse( $list ) as $x ) { $x = ls_wt_clean_word( $x ); if ( $x['fr'] !== '' && $index( $x['fr'] ) < 0 ) { array_unshift( $w, $x ); } }
 		} elseif ( 'remove' === $a ) {
 			$i = $index( (string) $req->get_param( 'fr' ) ); if ( $i >= 0 ) { array_splice( $w, $i, 1 ); }
+		} elseif ( 'srs' === $a ) {
+			$i = $index( (string) $req->get_param( 'fr' ) );
+			if ( $i >= 0 ) { foreach ( array( 'b', 'due', 'ok', 'ko' ) as $k ) { $w[ $i ][ $k ] = max( 0, (int) $req->get_param( $k ) ); } $w[ $i ]['b'] = min( 5, $w[ $i ]['b'] ); $w[ $i ]['k'] = $w[ $i ]['b']; }
 		} elseif ( 'mark' === $a ) {
 			$i = $index( (string) $req->get_param( 'fr' ) ); if ( $i >= 0 ) { $w[ $i ]['k'] = $req->get_param( 'known' ) ? min( 5, (int) $w[ $i ]['k'] + 1 ) : 0; }
 		} else { return new WP_Error( 'bad', 'unknown action', array( 'status' => 400 ) ); }
@@ -133,6 +138,7 @@ add_action( 'wp_footer', function () {
 		'langs'  => ls_wt_langs(),
 		'live'   => ls_wt_live_on(),
 		'dictV'  => (string) get_option( 'ls_wt_dict_v', '1' ),
+		'audioUrl' => (string) get_option( 'ls_wt_audio_url', '' ),
 		'conjUrl' => add_query_arg( array( 'ls_conj' => get_option( 'ls_wt_conj_v', '1' ) ), home_url( '/' ) ),
 	);
 	echo "\n<script id=\"ls-wt-cfg\">window.LS_WT=" . wp_json_encode( $cfg ) . ";</script>\n";
@@ -236,7 +242,7 @@ function lessonName(){
 }
 window.LinguaSolo = window.LinguaSolo || {};
 window.LinguaSolo.addWord = addWord;
-window.LinguaSolo.review = function(onlyLesson){ revOnlyLesson = onlyLesson !== false; rev = null; open("rev"); }; window.LinguaSolo.hasWord = has;
+window.LinguaSolo.review = function(onlyLesson){ revOnlyLesson = onlyLesson !== false; learn.set = null; learn.act = null; open("rev"); }; window.LinguaSolo.hasWord = has;
 
 /* ---------- styles ---------- */
 var CSS = ""
@@ -260,6 +266,13 @@ var CSS = ""
 + ".lswt-ct{width:100%;border-collapse:collapse;font-size:17px}.lswt-ct td{padding:8px 4px;border-bottom:1px solid #eef1f6;color:#0c2048}"
 + ".lswt-tip{position:fixed;right:118px;top:50%;transform:translateY(-50%);width:300px;z-index:99992;background:#fff;border:2px solid #0c2048;border-radius:14px;box-shadow:0 12px 36px rgba(12,32,72,.25);padding:14px;font:14px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#1d2433}.lswt-tip b{color:#0c2048}"
 + "@media (max-width:900px){.lswt-tip{right:12px;left:12px;top:auto;bottom:76px;transform:none;width:auto}}"
++ ".lswt-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.lswt-acts button{text-align:left;border:1px solid #dfe4ee;background:#f7f9fc;border-radius:12px;padding:10px;font:14px/1.3 inherit;font-family:inherit;cursor:pointer;color:#0c2048;display:flex;flex-direction:column;gap:2px}.lswt-acts button span{font-size:12px;color:#5a6478}.lswt-acts button:hover{border-color:#0c2048}.lswt-acts button[disabled]{opacity:.45;cursor:default}"
++ ".lswt-acth{display:flex;align-items:center;gap:8px;margin-bottom:8px}.lswt-acth b{flex:1;color:#0c2048}.lswt-back{border:0;background:none;color:#0c2048;font:600 13px/1 inherit;font-family:inherit;cursor:pointer;padding:4px 0}"
++ ".lswt-kb{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.lswt-kb button{min-width:32px;border:1px solid #cfd6e4;background:#fff;border-radius:7px;padding:5px 6px;font:600 15px/1 inherit;font-family:inherit;cursor:pointer}"
++ ".lswt-good{color:#1f7a45;font-weight:600}.lswt-bad{color:#b3261e;font-weight:600}.lswt-cmp{width:100%;border-collapse:collapse;font-size:15px}.lswt-cmp td{padding:4px 6px;border-bottom:1px solid #eef1f6}.lswt-cmp td:first-child{color:#5a6478;font-size:13px;width:40%}.lswt-cmp mark,.lswt-gaps mark{background:#ffd7d4;color:#b3261e;border-radius:3px;padding:0 1px}"
++ ".lswt-gaps{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px;font-size:24px;font-weight:700;color:#0c2048;margin:12px 0}.lswt-gaps input{width:30px;height:38px;text-align:center;font:700 22px/1 inherit;font-family:inherit;border:2px solid #cfd6e4;border-radius:7px}.lswt-gaps input.ok{border-color:#2a9d5c;color:#1f7a45}.lswt-gaps input.ko{border-color:#e63946;color:#b3261e;background:#fff1f0}"
++ ".lswt-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.lswt-opts button,.lswt-match button{border:1px solid #cfd6e4;background:#fff;border-radius:10px;padding:10px 6px;font:600 15px/1.25 inherit;font-family:inherit;cursor:pointer;color:#1d2433}.lswt-opts button.ok,.lswt-match button.ok{background:#e6f6ec;border-color:#2a9d5c;color:#1f7a45}.lswt-opts button.ko,.lswt-match button.ko{background:#fff1f0;border-color:#e63946;color:#b3261e}.lswt-match button.sel{border-color:#0c2048;box-shadow:0 0 0 2px #0c2048 inset}"
++ ".lswt-match{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lswt-match>div{display:flex;flex-direction:column;gap:8px}"
 + ".lswt-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0c2048;color:#fff;padding:10px 16px;border-radius:10px;z-index:99999;font:14px/1.3 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif}"
 + "@media (max-width:900px){.lswt-dock{top:auto;bottom:16px;right:12px;transform:none;flex-direction:row;gap:8px}.lswt-btn{flex-direction:row;padding:10px 12px;border-radius:24px}.lswt-btn svg{width:22px;height:22px}"
 + ".lswt-panel{top:auto;bottom:0;right:0;left:0;transform:none;width:auto;max-width:none;height:min(78vh,620px);border-radius:16px 16px 0 0}}";
@@ -279,7 +292,7 @@ function build(){
   panel = el("div", "lswt-panel"); panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", "Traduire");
   var opts = Object.keys(LANGS).map(function(k){ return "<option value='" + esc(k) + "'" + (k===LANG?" selected":"") + ">" + esc(LANGS[k]) + "</option>"; }).join("");
   panel.innerHTML = "<div class='lswt-hd'>" + ICON.replace("<svg", "<svg width='22' height='22'") + "<b>Traduire</b><button class='lswt-x' type='button' aria-label='Fermer'>&times;</button></div>"
-    + "<div class='lswt-tabs'><button type='button' data-t='find' class='on'>Chercher</button><button type='button' data-t='list'>Mes mots (0)</button><button type='button' data-t='rev'>Réviser</button></div>"
+    + "<div class='lswt-tabs'><button type='button' data-t='find' class='on'>Chercher</button><button type='button' data-t='list'>Mes mots (0)</button><button type='button' data-t='rev'>Apprendre</button></div>"
     + "<div class='lswt-body'></div>"
     + "<div class='lswt-ft'>Ma langue : <select aria-label='Ma langue'>" + opts + "</select>" + (C.logged ? "" : "<span style='margin-left:auto'>Connectez-vous pour garder vos mots</span>") + "</div>";
   dock = el("div", "lswt-dock"); dock.appendChild(btn); document.body.appendChild(dock); document.body.appendChild(panel);
@@ -371,36 +384,230 @@ function renderList(){
     d.appendChild(x); body.appendChild(d);
   });
 }
+/* ---------- Apprendre mes mots: spaced review + practice activities ---------- */
+var DAY = 864e5, IVL = [10 * 6e4, DAY, 3 * DAY, 7 * DAY, 14 * DAY, 30 * DAY];
+var AUD = null, audP = null, learn = {set:null, act:null};
+function loadAudio(){
+  if (audP) return audP;
+  audP = C.audioUrl ? fetch(C.audioUrl).then(function(r){ return r.text(); }).then(function(t){ AUD = JSON.parse(t.trim()); return AUD; }).catch(function(){ AUD = {}; return AUD; }) : Promise.resolve(AUD = {});
+  return audP;
+}
+function hasAudio(w){ return !!(AUD && AUD[w.fr]); }
+var curA = null;
+function playWord(w){ if (!AUD || !AUD[w.fr]) return false; if (curA) curA.pause(); curA = new Audio("data:audio/mpeg;base64," + AUD[w.fr]); curA.play().catch(function(){}); return true; }
+function isDue(w){ return (w.b || 0) < 5 && (!w.due || w.due <= Date.now()); }
+function isHard(w){ return (w.ko || 0) > (w.ok || 0) || ((w.ko || 0) >= 2 && (w.b || 0) < 2); }
+function isMastered(w){ return (w.b || 0) >= 5; }
+function grade(w, right){
+  w.b = w.b || 0; w.ok = w.ok || 0; w.ko = w.ko || 0;
+  if (right){ w.ok++; w.b = Math.min(5, w.b + 1); w.due = Date.now() + IVL[Math.min(w.b, 5)]; }
+  else { w.ko++; w.b = 0; w.due = Date.now() + IVL[0]; }
+  w.k = w.b;
+  if (!C.logged){ localSet(); return; }
+  req("POST", "/words", {action:"srs", fr:w.fr, b:w.b, due:w.due, ok:w.ok, ko:w.ko}).catch(function(){});
+}
+function meaning(w){ return w.nat || w.en || ""; }
+function sets(){
+  var here = lessonName();
+  return [
+    ["due", "À réviser aujourd'hui", words.filter(isDue)],
+    ["lesson", "Cette leçon", words.filter(function(w){ return w.src && w.src === here; })],
+    ["hard", "Mots difficiles", words.filter(isHard)],
+    ["all", "Tous mes mots", words.slice()],
+    ["done", "Maîtrisés", words.filter(isMastered)]
+  ];
+}
+var ACTS = [
+  ["cards", "Cartes", "Flashcards, both directions", 1],
+  ["match", "Associer", "Match the pairs", 3],
+  ["write", "Écrire le mot", "Type the French word", 1],
+  ["gaps", "Lettres manquantes", "Fill in the missing letters", 1],
+  ["listen", "Écouter et choisir", "Listen and choose the word", 2],
+  ["repeat", "Écouter et répéter", "Listen and say it out loud", 1]
+];
 function renderRev(){
   body.innerHTML = "";
-  if (!words.length){ body.appendChild(el("p", "lswt-s", "Ajoutez d'abord des mots à votre liste, puis revenez ici pour les réviser.")); return; }
-  var here = lessonName(), mine = words.filter(function(w){ return w.src && w.src === here; });
-  if (!rev || !rev.list.length){
-    var only = revOnlyLesson && mine.length;
-    var list = (only ? mine : words).slice().sort(function(a, b){ return (a.k||0) - (b.k||0) || Math.random() - .5; }).slice(0, 15);
-    rev = {list:list, i:0, ok:0, only:!!only};
-  }
-  if (mine.length && mine.length < words.length){
-    var sw = el("div", "lswt-dir");
-    sw.innerHTML = "<button type='button' data-o='1'>Cette leçon (" + mine.length + ")</button><button type='button' data-o='0'>Tous mes mots (" + words.length + ")</button>";
-    sw.querySelectorAll("button").forEach(function(b){ var o = b.getAttribute("data-o") === "1"; b.classList.toggle("on", o === !!rev.only);
-      b.onclick = function(){ revOnlyLesson = o; rev = null; renderRev(); }; });
-    body.appendChild(sw);
-  }
-  if (rev.i >= rev.list.length){
-    body.appendChild(el("p", null, "<b>Bravo !</b> " + rev.ok + " / " + rev.list.length + " mots connus."));
-    var again = el("button", "lswt-add", "Recommencer"); again.type = "button"; again.onclick = function(){ rev = null; renderRev(); }; body.appendChild(again); return;
-  }
-  var w = rev.list[rev.i];
-  body.appendChild(el("div", "lswt-s", "Mot " + (rev.i+1) + " sur " + rev.list.length + " · Comment dit-on en français ?"));
-  var card = el("div", "lswt-card", "<div class='q'>" + esc(w.nat || w.en) + "</div><div class='a' style='visibility:hidden'>" + esc(w.fr) + "</div><div class='lswt-s'>Touchez pour voir la réponse</div>");
+  if (!words.length){ body.appendChild(el("p", "lswt-s", "Ajoutez d'abord des mots à votre liste (cliquez sur un mot dans une leçon, puis « + Ajouter »), puis revenez ici pour les apprendre.")); return; }
+  if (learn.act) return runAct();
+  var S = sets(); if (!learn.set) learn.set = revOnlyLesson && S[1][2].length ? "lesson" : (S[0][2].length ? "due" : "all");
+  body.appendChild(el("div", "lswt-h", "Apprendre mes mots"));
+  var chips = el("div", "lswt-sug");
+  S.forEach(function(s){ if (s[0] === "lesson" && !s[2].length) return;
+    var b = el("button", s[0] === learn.set ? "on" : "", esc(s[1]) + " (" + s[2].length + ")"); b.type = "button";
+    b.onclick = function(){ learn.set = s[0]; renderRev(); }; chips.appendChild(b); });
+  body.appendChild(chips);
+  var list = S.filter(function(s){ return s[0] === learn.set; })[0][2];
+  if (learn.set === "due" && !list.length) body.appendChild(el("p", "lswt-s", "Rien à réviser pour le moment. Bravo ! Choisissez « Tous mes mots » pour vous entraîner quand même."));
+  if (learn.set === "done") body.appendChild(el("p", "lswt-s", "Un mot est maîtrisé après 5 bonnes réponses espacées dans le temps (10 min, 1 jour, 3 jours, 1 semaine, 2 semaines)."));
+  var grid = el("div", "lswt-acts");
+  ACTS.forEach(function(a){
+    var need = a[3], ok = list.length >= need;
+    var b = el("button", "", "<b>" + esc(a[1]) + "</b><span>" + esc(a[2]) + "</span>"); b.type = "button"; b.disabled = !ok;
+    b.onclick = function(){ startAct(a[0], list); }; grid.appendChild(b);
+  });
+  body.appendChild(grid);
+  body.appendChild(el("p", "lswt-s", "Les mots difficiles reviennent plus souvent. Chaque mot revient après 10 min, 1 jour, 3 jours, 1 semaine… (Hard words come back more often.)"));
+}
+function pickWords(list, n){
+  return list.slice().sort(function(a, b){ return (isDue(b) - isDue(a)) || ((a.b||0) - (b.b||0)) || ((b.ko||0) - (a.ko||0)) || Math.random() - .5; }).slice(0, n);
+}
+function startAct(kind, list){
+  var need = kind === "listen" || kind === "repeat";
+  var go = function(){
+    var pool = need ? list.filter(hasAudio) : list;
+    if (!pool.length){ toast("Pas encore d'audio pour ces mots."); return; }
+    learn.act = {kind:kind, items:pickWords(pool, kind === "match" ? 5 : 10), i:0, ok:0, all:list, dir:"nf"}; renderRev();
+  };
+  if (need) { body.innerHTML = "<p class='lswt-s'>Chargement de l'audio…</p>"; loadAudio().then(go); } else go();
+}
+function actHead(title){
+  var A = learn.act, h = el("div", "lswt-acth");
+  h.innerHTML = "<button type='button' class='lswt-back'>← Retour</button><b>" + esc(title) + "</b><span class='lswt-s' style='margin:0'>" + Math.min(A.i + 1, A.items.length) + " / " + A.items.length + "</span>";
+  h.querySelector("button").onclick = function(){ learn.act = null; renderRev(); };
+  body.appendChild(h);
+}
+function nextItem(right, w){ var A = learn.act; if (w) grade(w, right); if (right) A.ok++; A.i++; runAct(); }
+function finish(){
+  var A = learn.act; body.innerHTML = "";
+  body.appendChild(el("div", "lswt-card", "<div class='q'>" + A.ok + " / " + A.items.length + "</div><div class='lswt-s'>" + (A.ok === A.items.length ? "Parfait !" : "Les mots à revoir reviendront bientôt.") + "</div>"));
+  var row = el("div", "lswt-row"); row.innerHTML = "<button type='button' class='lswt-no'>Retour</button><button type='button' class='lswt-ok'>Encore</button>"; body.appendChild(row);
+  row.querySelector(".lswt-no").onclick = function(){ learn.act = null; renderRev(); };
+  row.querySelector(".lswt-ok").onclick = function(){ var k = A.kind, l = A.all; learn.act = null; startAct(k, l); };
+}
+function runAct(){
+  var A = learn.act; body.innerHTML = "";
+  if (A.kind === "match") return actMatch();
+  if (A.i >= A.items.length) return finish();
+  var w = A.items[A.i];
+  ({cards:actCards, write:actWrite, gaps:actGaps, listen:actListen, repeat:actRepeat})[A.kind](w);
+}
+function audioBtn(w){ var b = el("button", "lswt-no", "Écouter"); b.type = "button"; b.style.flex = "none"; if (!hasAudio(w)) b.style.display = "none"; b.onclick = function(){ playWord(w); }; return b; }
+function actCards(w){
+  var A = learn.act; actHead("Cartes");
+  var dr = el("div", "lswt-dir"); dr.innerHTML = "<button type='button' data-d='nf'>Ma langue → français</button><button type='button' data-d='fn'>Français → ma langue</button>";
+  dr.querySelectorAll("button").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-d") === A.dir); b.onclick = function(){ A.dir = b.getAttribute("data-d"); runAct(); }; });
+  body.appendChild(dr);
+  var q = A.dir === "nf" ? meaning(w) : w.fr, a = A.dir === "nf" ? w.fr : meaning(w);
+  var card = el("div", "lswt-card", "<div class='q' dir='auto'>" + esc(q) + "</div><div class='a' dir='auto' style='visibility:hidden'>" + esc(a) + "</div><div class='lswt-s'>Touchez pour voir la réponse</div>");
   body.appendChild(card);
   var row = el("div", "lswt-row"); row.style.visibility = "hidden";
-  row.innerHTML = "<button type='button' class='lswt-no'>À revoir</button><button type='button' class='lswt-ok'>Je sais</button>";
-  body.appendChild(row);
-  card.onclick = function(){ card.querySelector(".a").style.visibility = ""; card.querySelector(".lswt-s").style.display = "none"; row.style.visibility = ""; };
-  row.querySelector(".lswt-ok").onclick = function(){ markWord(w.fr, true); rev.ok++; rev.i++; renderRev(); };
-  row.querySelector(".lswt-no").onclick = function(){ markWord(w.fr, false); rev.i++; renderRev(); };
+  row.innerHTML = "<button type='button' class='lswt-no'>À revoir</button><button type='button' class='lswt-ok'>Je sais</button>"; body.appendChild(row);
+  loadAudio();
+  card.onclick = function(){ card.querySelector(".a").style.visibility = ""; card.querySelector(".lswt-s").style.display = "none"; row.style.visibility = ""; playWord(w); };
+  row.querySelector(".lswt-ok").onclick = function(){ nextItem(true, w); };
+  row.querySelector(".lswt-no").onclick = function(){ nextItem(false, w); };
+}
+function stripAcc(s){ return plain(s).replace(/[^a-z' -]/g, ""); }
+function diffHtml(yours, right){
+  var a = norm(yours).split(""), b = right.split(""), n = a.length, m = b.length, L = [];
+  for (var i = 0; i <= n; i++){ L[i] = []; for (var j = 0; j <= m; j++) L[i][j] = 0; }
+  for (i = n - 1; i >= 0; i--) for (j = m - 1; j >= 0; j--) L[i][j] = a[i] === b[j].toLowerCase() ? L[i+1][j+1] + 1 : Math.max(L[i+1][j], L[i][j+1]);
+  var out = "", x = 0, y = 0;
+  while (y < m){ if (x < n && a[x] === b[y].toLowerCase()){ out += esc(b[y]); x++; y++; } else if (x < n && L[x+1][y] >= L[x][y+1]) x++; else { out += "<mark>" + esc(b[y]) + "</mark>"; y++; } }
+  return out;
+}
+var ACC = ["é","è","ê","à","â","ç","î","ï","ô","û","ù","ë","œ","'"];
+function accentBar(inp){
+  var bar = el("div", "lswt-kb");
+  ACC.forEach(function(c){ var b = el("button", "", c); b.type = "button";
+    b.onmousedown = function(e){ e.preventDefault(); };
+    b.onclick = function(){ var s = inp.selectionStart != null ? inp.selectionStart : inp.value.length, e2 = inp.selectionEnd != null ? inp.selectionEnd : s;
+      inp.value = inp.value.slice(0, s) + c + inp.value.slice(e2); inp.focus(); try { inp.setSelectionRange(s + 1, s + 1); } catch(_){} inp.dispatchEvent(new Event("input")); };
+    bar.appendChild(b); });
+  return bar;
+}
+function actWrite(w){
+  actHead("Écrire le mot");
+  body.appendChild(el("div", "lswt-card", "<div class='q' dir='auto'>" + esc(meaning(w)) + "</div>" + (w.type ? "<div class='lswt-s'>" + esc(w.type) + "</div>" : "")));
+  var inp = el("input", "lswt-in"); inp.placeholder = "En français…"; inp.setAttribute("autocomplete", "off"); inp.setAttribute("autocapitalize", "off"); inp.setAttribute("spellcheck", "false");
+  body.appendChild(inp); body.appendChild(accentBar(inp));
+  var fb = el("div"), row = el("div", "lswt-row"); row.innerHTML = "<button type='button' class='lswt-no'>Je ne sais pas</button><button type='button' class='lswt-ok'>Vérifier</button>";
+  body.appendChild(row); body.appendChild(fb);
+  setTimeout(function(){ inp.focus(); }, 30); loadAudio();
+  var done = false;
+  function check(giveUp){
+    if (done) return; var v = inp.value.trim(); if (!v && !giveUp) return; done = true;
+    var right = norm(v) === norm(w.fr), almost = !right && stripAcc(v) === stripAcc(w.fr);
+    fb.innerHTML = right ? "<p class='lswt-good'>Bravo ! <b>" + esc(w.fr) + "</b></p>"
+      : "<p class='lswt-bad'>" + (almost ? "Presque : attention aux accents." : giveUp ? "La réponse :" : "Pas tout à fait.") + "</p><table class='lswt-cmp'><tr><td>Votre réponse</td><td>" + esc(v || "—") + "</td></tr><tr><td>Bonne réponse</td><td><b>" + diffHtml(v, w.fr) + "</b></td></tr></table><p class='lswt-s'>Les lettres en couleur sont à corriger. (Highlighted letters are the ones to fix.)</p>";
+    playWord(w);
+    row.innerHTML = "<button type='button' class='lswt-ok'>Suivant</button>"; row.querySelector("button").onclick = function(){ nextItem(right, w); };
+  }
+  row.querySelector(".lswt-ok").onclick = function(){ check(false); };
+  row.querySelector(".lswt-no").onclick = function(){ check(true); };
+  inp.onkeydown = function(e){ if (e.key === "Enter"){ if (done) row.querySelector("button").click(); else check(false); } };
+}
+function actGaps(w){
+  actHead("Lettres manquantes");
+  var fr = w.fr, idx = [];
+  for (var i = 0; i < fr.length; i++) if (/[A-Za-zÀ-ÿœ]/.test(fr[i])) idx.push(i);
+  var acc = idx.filter(function(i){ return /[À-ÿœ]/.test(fr[i]); }), vow = idx.filter(function(i){ return /[aeiouy]/i.test(fr[i]); });
+  var want = Math.max(1, Math.round(idx.length * 0.4)), hide = {};
+  acc.concat(vow.sort(function(){ return Math.random() - .5; }), idx.sort(function(){ return Math.random() - .5; })).forEach(function(i){ if (Object.keys(hide).length < want && i > 0) hide[i] = 1; });
+  if (!Object.keys(hide).length && idx.length) hide[idx[idx.length - 1]] = 1;
+  body.appendChild(el("div", "lswt-card", "<div class='q' dir='auto'>" + esc(meaning(w)) + "</div>"));
+  var wrap = el("div", "lswt-gaps"), inputs = [];
+  for (i = 0; i < fr.length; i++){
+    if (hide[i]){ var x = el("input"); x.maxLength = 1; x.setAttribute("autocomplete", "off"); x.setAttribute("autocapitalize", "off"); x.dataset.i = i; inputs.push(x); wrap.appendChild(x); }
+    else wrap.appendChild(el("span", null, esc(fr[i] === " " ? "\u00a0" : fr[i])));
+  }
+  body.appendChild(wrap);
+  var last = inputs[0]; inputs.forEach(function(x, k){ x.onfocus = function(){ last = x; }; x.oninput = function(){ if (x.value && inputs[k+1]) inputs[k+1].focus(); }; x.onkeydown = function(e){ if (e.key === "Backspace" && !x.value && inputs[k-1]) inputs[k-1].focus(); if (e.key === "Enter") check(); }; });
+  var proxy = {get selectionStart(){ return 0; }, get selectionEnd(){ return 1; }, set value(v){ if (last){ last.value = v.slice(0, 1); last.dispatchEvent(new Event("input")); } }, get value(){ return ""; }, focus:function(){}, setSelectionRange:function(){}, dispatchEvent:function(){}};
+  body.appendChild(accentBar(proxy));
+  var fb = el("div"), row = el("div", "lswt-row"); row.innerHTML = "<button type='button' class='lswt-ok'>Vérifier</button>"; body.appendChild(row); body.appendChild(fb);
+  setTimeout(function(){ inputs[0] && inputs[0].focus(); }, 30); loadAudio();
+  var done = false;
+  function check(){
+    if (done) return; done = true; var right = true;
+    inputs.forEach(function(x){ var c = fr[+x.dataset.i], ok = x.value.toLowerCase() === c.toLowerCase(); if (!ok) right = false; x.className = ok ? "ok" : "ko"; if (!ok){ x.value = c; } x.disabled = true; });
+    fb.innerHTML = right ? "<p class='lswt-good'>Bravo !</p>" : "<p class='lswt-bad'>Les lettres en rouge sont corrigées : <b>" + esc(fr) + "</b></p>";
+    playWord(w); row.innerHTML = "<button type='button' class='lswt-ok'>Suivant</button>"; row.querySelector("button").onclick = function(){ nextItem(right, w); };
+  }
+  row.querySelector("button").onclick = check;
+}
+function distractors(w, n, key){
+  var pool = learn.act.all.filter(function(x){ return x.fr !== w.fr && (key !== "audio" || true); });
+  if (pool.length < n && dict) pool = pool.concat(dict.slice(0, 400).map(function(e){ return {fr:e[0], en:e[3], nat:(e[4]||{})[LANG] || ""}; }).filter(function(x){ return x.fr !== w.fr && !/'$/.test(x.fr); }));
+  return pool.sort(function(){ return Math.random() - .5; }).slice(0, n);
+}
+function actListen(w){
+  actHead("Écouter et choisir");
+  var card = el("div", "lswt-card", "<div class='q'>&#9654; Écouter</div><div class='lswt-s'>Touchez pour réécouter</div>"); body.appendChild(card);
+  card.onclick = function(){ playWord(w); }; setTimeout(function(){ playWord(w); }, 200);
+  var opts = distractors(w, 3).concat([w]).sort(function(){ return Math.random() - .5; });
+  var box = el("div", "lswt-opts"), done = false;
+  opts.forEach(function(o){ var b = el("button", "", esc(o.fr)); b.type = "button"; b.onclick = function(){
+    if (done) return; done = true; var right = o.fr === w.fr;
+    box.querySelectorAll("button").forEach(function(x){ if (x.textContent === w.fr) x.className = "ok"; else if (x === b) x.className = "ko"; });
+    var nx = el("div", "lswt-row", "<button type='button' class='lswt-ok'>Suivant</button>"); body.appendChild(el("p", "lswt-s", esc(w.fr) + " = " + esc(meaning(w)))); body.appendChild(nx);
+    nx.querySelector("button").onclick = function(){ nextItem(right, w); };
+  }; box.appendChild(b); });
+  body.appendChild(box);
+}
+function actRepeat(w){
+  actHead("Écouter et répéter");
+  body.appendChild(el("div", "lswt-card", "<div class='q'>" + esc(w.fr) + "</div><div class='a' dir='auto'>" + esc(meaning(w)) + "</div><div class='lswt-s'>Écoutez, puis répétez à voix haute 3 fois. (Listen, then say it out loud 3 times.)</div>"));
+  var row = el("div", "lswt-row"); row.innerHTML = "<button type='button' class='lswt-no'>Réécouter</button><button type='button' class='lswt-ok'>Suivant</button>"; body.appendChild(row);
+  setTimeout(function(){ playWord(w); }, 200);
+  row.querySelector(".lswt-no").onclick = function(){ playWord(w); };
+  row.querySelector(".lswt-ok").onclick = function(){ learn.act.ok++; learn.act.i++; runAct(); };
+}
+function actMatch(){
+  var A = learn.act; actHead("Associer"); A.i = 0;
+  var items = A.items, left = items.slice().sort(function(){ return Math.random() - .5; }), right = items.slice().sort(function(){ return Math.random() - .5; });
+  var grid = el("div", "lswt-match"), L = el("div"), R = el("div"); grid.appendChild(L); grid.appendChild(R);
+  var sel = null, found = 0, errors = {};
+  function mk(col, w, text, side){ var b = el("button", "", esc(text)); b.type = "button"; b.dir = "auto"; b.dataset.fr = w.fr; b.dataset.side = side;
+    b.onclick = function(){
+      if (b.classList.contains("ok")) return;
+      if (!sel || sel.dataset.side === side){ if (sel) sel.classList.remove("sel"); sel = b; b.classList.add("sel"); if (side === "l") playWord(w); return; }
+      if (sel.dataset.fr === b.dataset.fr){ sel.className = "ok"; b.className = "ok"; found++; grade(w, !errors[w.fr]); if (!errors[w.fr]) A.ok++; sel = null; if (found === items.length) setTimeout(function(){ A.i = items.length; finish(); }, 600); }
+      else { var s2 = sel; errors[s2.dataset.fr] = errors[b.dataset.fr] = 1; s2.classList.add("ko"); b.classList.add("ko"); setTimeout(function(){ s2.classList.remove("ko", "sel"); b.classList.remove("ko"); }, 600); sel = null; }
+    }; col.appendChild(b); }
+  left.forEach(function(w){ mk(L, w, w.fr, "l"); }); right.forEach(function(w){ mk(R, w, meaning(w), "r"); });
+  body.appendChild(el("p", "lswt-s", "Touchez un mot français, puis sa traduction."));
+  body.appendChild(grid); loadAudio();
 }
 
 
@@ -591,11 +798,12 @@ function popup(doc, info){
       html = "<div><span class='f'>" + esc(res.word) + "</span></div><div class='l nt'>" + (C.live && C.logged ? "Traduction automatique…" : "Ce mot n'est pas encore dans le dictionnaire du cours.") + "</div>";
     }
     var fr = e ? e.fr : res.word, added = has(fr);
-    html += "<div class='row'><button type='button' class='a'" + (added ? " disabled" : "") + ">" + (added ? "Dans mes mots" : "+ Ajouter à mes mots") + "</button>" + (info.el ? "<button type='button' class='c l'>Écouter</button>" : "") + "<button type='button' class='c x'>Fermer</button></div>";
+    html += "<div class='row'><button type='button' class='a'" + (added ? " disabled" : "") + ">" + (added ? "Dans mes mots" : "+ Ajouter à mes mots") + "</button>" + "<button type='button' class='c l'>Écouter</button>" + "<button type='button' class='c x'>Fermer</button></div>";
     p.innerHTML = html; place();
     var data = e ? {fr:e.fr, type:e.type, en:e.en, nat:nativeOf(e), ex:info.ctx} : {fr:res.word, type:"", en:"", ex:info.ctx};
     p.querySelector(".c.x").onclick = function(ev){ ev.stopPropagation(); closePop(doc); };
-    var lb = p.querySelector(".c.l"); if (lb) lb.onclick = function(ev){ ev.stopPropagation(); var t = info.el; closePop(doc); t.dispatchEvent(new doc.defaultView.MouseEvent("click", {bubbles:true, cancelable:true})); };
+    var lb = p.querySelector(".c.l"); if (lb) lb.onclick = function(ev){ ev.stopPropagation();
+      loadAudio().then(function(){ if (playWord({fr:fr})) return; var t = info.el; if (t){ closePop(doc); t.dispatchEvent(new doc.defaultView.MouseEvent("click", {bubbles:true, cancelable:true})); } else lb.style.display = "none"; }); };
     p.querySelector(".a").onclick = function(ev){ ev.stopPropagation(); var b = this; addWord(data).then(function(){ b.textContent = "Dans mes mots"; b.disabled = true; }); };
     if (!e && C.live && C.logged){
       live(res.word, "fr", LANG).then(function(t){ var nt = p.querySelector(".nt"); if (!nt) return; nt.className = ""; nt.textContent = (t && norm(t) !== norm(res.word)) ? t : "Pas de traduction trouvée."; data.en = LANG === "en" ? t : ""; data.nat = LANG === "en" ? "" : t; place(); })
