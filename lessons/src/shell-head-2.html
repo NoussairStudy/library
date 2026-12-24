@@ -79,6 +79,13 @@ details.ipahelp summary{cursor:pointer;font-weight:700;color:var(--navy2)}
 .words{background:#f4f6fb;border:1px dashed #c7cfe2;border-radius:8px;padding:8px 12px;margin:10px 0;font-size:15px}
 .num .ipa{display:block;font-size:13px}
 .model{background:#eef2fb;border-left:4px solid var(--navy);padding:12px 16px;border-radius:8px;margin:12px 0;font-size:18px}
+main.wide{max-width:1240px}
+@media(min-width:960px){.readwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}.readside{position:sticky;overflow:auto}.readside .card{margin-bottom:0;padding:12px}.readside .reading{font-size:17px;line-height:1.7}}
+@media(max-width:959px){main.wide{max-width:880px}}
+.readbtn{position:fixed;left:12px;bottom:14px;z-index:25;display:none;background:var(--navy);color:#fff;border:0;border-radius:22px;padding:11px 18px;font-size:16px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.readbtn.show{display:block}
+.readsheet{position:fixed;left:0;right:0;bottom:0;z-index:26;max-height:55vh;overflow:auto;background:#fff;border-radius:16px 16px 0 0;box-shadow:0 -4px 20px rgba(0,0,0,.25);padding:10px 14px 16px;display:none}
+.readsheet.open{display:block}.readsheet-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
 .reading{background:#fbfaf5;border:1px solid #ece6cf;padding:12px 18px;border-radius:10px;font-size:18px;line-height:1.8}
 .numgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin:10px 0}
 .num{background:#eef2fb;border-radius:10px;padding:8px;text-align:center}
@@ -129,6 +136,7 @@ input.gap.bad{border-color:var(--bad);background:var(--badbg)}
 .fb .h{font-weight:800;margin-bottom:4px}
 .fb.ok .h{color:var(--ok)}
 .fb.bad .h{color:var(--bad)}
+.typo{background:#fff;border:1px solid #e2d6a8;border-radius:10px;padding:8px 10px;margin:8px 0}.typo .tyr{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:2px 0}.typo .lab{min-width:140px;font-size:13px;color:#6b5a1e}.typo .ty-u,.typo .ty-c{font-size:20px;font-weight:600;letter-spacing:.5px}.typo .tyhow{margin-top:4px;font-weight:600}.typo mark{background:#bde5c8;color:#0a6b2c;border-radius:3px;padding:0 2px}.typo del{background:#f8c9c9;color:#9b1c1c;text-decoration:line-through;border-radius:3px;padding:0 2px}
 .fb.near{background:#fff6dd;border:1px solid #f0d58a}
 .fb.near .h{color:#8a6100}
 .attempts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 4px}
@@ -156,9 +164,9 @@ input.gap.bad{border-color:var(--bad);background:var(--badbg)}
 .vmeta{padding:8px 12px;font-size:14px}
 .vmeta b{display:block;font-size:15px;line-height:1.35}
 /* accent bar */
-.accents{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--navy);padding:8px;display:none;justify-content:center;gap:6px;flex-wrap:wrap;box-shadow:0 -2px 10px rgba(0,0,0,.2)}
+.accents{position:static;margin:8px 0;border-radius:10px;background:var(--navy);padding:6px;display:none;justify-content:center;gap:5px;flex-wrap:wrap}
 .accents.show{display:flex}
-.accents button{min-width:42px;height:42px;border:0;border-radius:9px;background:#fff;color:var(--navy);font-size:20px;font-weight:700}
+.accents button{min-width:40px;height:40px;border:0;border-radius:9px;background:#fff;color:var(--navy);font-size:20px;font-weight:700}
 .accents .cap{color:#fff;font-size:12px;align-self:center;opacity:.8;margin-right:4px}
 /* misc */
 .cansay li{margin:4px 0}
@@ -189,7 +197,7 @@ textarea.sum{width:100%;min-height:220px;font:13px/1.5 ui-monospace,Menlo,Consol
 .cd{font-variant-numeric:tabular-nums;font-weight:800;color:var(--red)}
 audio{width:100%;margin-top:8px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(max-width:600px){.accents{flex-wrap:nowrap;gap:4px;padding:6px 4px}.accents button{min-width:0;flex:1;height:40px;font-size:18px}.accents .cap{display:none} .grid2{grid-template-columns:1fr} body{font-size:16px} .card{padding:15px 14px} h1{font-size:22px} .ctitle{display:none} .fb .lab{display:block}}
+@media(max-width:600px){.accents{gap:4px;padding:5px 4px}.accents button{min-width:0;flex:1 0 11%;height:38px;font-size:18px}.accents .cap{display:none} .grid2{grid-template-columns:1fr} body{font-size:16px} .card{padding:15px 14px} h1{font-size:22px} .ctitle{display:none} .fb .lab{display:block}}
 select,input.f{font:inherit;padding:8px 10px;border:2px solid var(--line);border-radius:10px;width:100%;background:#fff}
 label.fl{display:block;font-weight:600;font-size:14px;color:var(--mute);margin:10px 0 3px}
 .toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 16px;border-radius:20px;font-size:14px;z-index:40;opacity:0;transition:opacity .3s;pointer-events:none}

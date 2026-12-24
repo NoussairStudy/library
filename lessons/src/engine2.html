@@ -209,12 +209,12 @@ function align(U, C){
   return pairs;
 }
 function judge(user, cand, allowExtra){
-  var U=toks(user).cmp, CT=toks(cand), C=CT.cmp;
+  var UT=toks(user), U=UT.cmp, CT=toks(cand), C=CT.cmp;
   var pairs=align(U,C);
   var mu={}, mc={}, notes={acc:[],typo:[],apo:[]};
   pairs.forEach(function(p){ mu[p[0]]=1; mc[p[1]]=p[2];
     var w=CT.disp[C[p[1]].d].replace(/[.,!?;:…»«]+$/,"").replace(/^[«"]+/,"");
-    if(p[2]===1) notes.acc.push(w); else if(p[2]===2){ notes.typo.push(w); (notes.typoU=notes.typoU||[]).push(U[p[0]].t); } else if(p[2]===3) notes.apo.push(w); });
+    if(p[2]===1) notes.acc.push(w); else if(p[2]===2){ notes.typo.push(w); var dw=UT.disp[U[p[0]].d].replace(/[.,!?;:…»«"()]+/g,"").replace(/^'+|'+$/g,""); (notes.typoU=notes.typoU||[]).push(dw.indexOf("-")<0 && lower(dw)===U[p[0]].t ? dw : U[p[0]].t); } else if(p[2]===3) notes.apo.push(w); });
   var missReq=0, missOpt=0;
   C.forEach(function(c,j){ if(!(j in mc)){ if(OPTIONAL[noAcc(c.t)]) missOpt++; else missReq++; } });
   var extraIn=0, extraPre=0, extraPost=0;
@@ -240,9 +240,32 @@ function grade(user, acc, alt, allowExtra){
   else if(r && r.ok && r.notes.typo.length){ r.ok=false; r.near=true; }
   return r;
 }
-function nearHtml(words, typed){
-  return '<div class="fb near"><div class="h">Faute de frappe ?</div>'+words.map(function(w,i){ return '<div class="line">Vous avez écrit <b>'+esc(typed&&typed[i]||"")+'</b>. Vouliez-vous écrire <b>'+esc(w)+'</b> ?</div>'; }).join("")+
-    '<div class="small">Corrigez le mot, puis appuyez sur Vérifier. Une faute de frappe ne compte pas comme une erreur.</div></div>';
+/* Typo feedback: both words side by side, the letters to change highlighted, and one short instruction. */
+function typoDiff(a, b){
+  var A=a.toLowerCase(), B=b.toLowerCase(), k=0, q=function(c){ return "« "+esc(c)+" »"; };
+  while(k<A.length && k<B.length && A[k]===B[k]) k++;
+  var pre=esc(b.slice(0,k)), preA=esc(a.slice(0,k));
+  if(A.length+1===B.length){ var c=b[k], dbl=(B[k-1]===B[k]||B[k+1]===B[k]);
+    return {yours:esc(a), right:pre+'<mark>'+esc(c)+'</mark>'+esc(b.slice(k+1)), how:(dbl?"Ajoutez un deuxième "+q(c)+" (add a second "+esc(c)+").":"Ajoutez la lettre "+q(c)+" (add the letter "+esc(c)+").")}; }
+  if(A.length===B.length+1){ var x=a[k];
+    return {yours:preA+'<del>'+esc(x)+'</del>'+esc(a.slice(k+1)), right:esc(b), how:"Enlevez le "+q(x)+" en trop (remove the extra "+esc(x)+")."}; }
+  if(A.length===B.length){
+    if(A[k+1]===B[k] && A[k]===B[k+1] && A.slice(k+2)===B.slice(k+2))
+      return {yours:preA+'<del>'+esc(a.substr(k,2))+'</del>'+esc(a.slice(k+2)), right:pre+'<mark>'+esc(b.substr(k,2))+'</mark>'+esc(b.slice(k+2)), how:"Inversez les lettres : "+q(a.substr(k,2))+" devient "+q(b.substr(k,2))+" (swap the two letters)."};
+    return {yours:preA+'<del>'+esc(a[k])+'</del>'+esc(a.slice(k+1)), right:pre+'<mark>'+esc(b[k])+'</mark>'+esc(b.slice(k+1)), how:"Remplacez "+q(a[k])+" par "+q(b[k])+" (change "+esc(a[k])+" to "+esc(b[k])+")."};
+  }
+  return {yours:esc(a), right:esc(b), how:"Vérifiez l'orthographe (check the spelling)."};
+}
+function nearHtml(words, typed, gapNo){
+  var rows=words.map(function(w,i){ var d=typoDiff(typed&&typed[i]||"", w);
+    return '<div class="typo">'+(gapNo&&gapNo[i]?'<div class="small"><b>Trou '+gapNo[i]+'</b></div>':'')+
+      '<div class="tyr"><span class="lab">Votre réponse</span><span class="ty-u">'+d.yours+'</span></div>'+
+      '<div class="tyr"><span class="lab">Bonne orthographe</span><span class="ty-c">'+d.right+'</span></div>'+
+      '<div class="tyhow">'+d.how+'</div></div>'; }).join("");
+  return '<div class="fb near"><div class="h">Faute de frappe ? (typo)</div>'+
+    '<div class="small">Your answer is right, except for the spelling of one word. This is not a grammar mistake and it does not count as an error.</div>'+rows+
+    '<div class="btns"><button type="button" class="btn sm fixtypo">Corriger pour moi</button></div>'+
+    '<div class="small">Corrigez le mot vous-même (c\'est mieux pour la mémoire), puis appuyez sur Vérifier. Ou touchez « Corriger pour moi ».</div></div>';
 }
 function spellWhat(r){
   var w=[]; if(r.notes.acc.length) w.push('accents : <b>'+esc(uniq(r.notes.acc).join(", "))+'</b> (an accent changes the sound and sometimes the meaning)');
@@ -273,21 +296,31 @@ function diffHtml(r, userRaw){
 }
 
 /* ---------- accent keyboard ---------- */
-var lastInput=null;
-["é","è","ê","à","ç","ô","î","ù","'"].forEach(function(ch){
+var lastInput=null, ACC=$("#accents");
+["é","è","ê","à","â","ç","ô","î","û","ù","ë","ï","œ","'","É"].forEach(function(ch){
   var b=el("button",null,ch==="'"?"’":ch); b.type="button";
   b.addEventListener("mousedown",function(e){e.preventDefault();});
+  b.addEventListener("touchstart",function(e){e.preventDefault(); insertCh(ch);},{passive:false});
   b.addEventListener("click",function(){ insertCh(ch); });
-  $("#accents").appendChild(b);
+  ACC.appendChild(b);
 });
 function insertCh(ch){
-  var i=lastInput; if(!i||i.disabled) return;
+  var i=lastInput; if(!i||i.disabled||i.readOnly) return;
   var s=i.selectionStart==null?i.value.length:i.selectionStart, e=i.selectionEnd==null?s:i.selectionEnd;
   i.value=i.value.slice(0,s)+ch+i.value.slice(e); i.focus(); i.setSelectionRange(s+1,s+1);
-  i.dispatchEvent(new Event("input"));
+  i.dispatchEvent(new Event("input",{bubbles:true}));
 }
-document.addEventListener("focusin",function(e){ if(e.target.matches && e.target.matches("input.tx,input.gap,input.f")){ lastInput=e.target; $("#accents").classList.add("show"); } });
-document.addEventListener("focusout",function(){ setTimeout(function(){ var a=document.activeElement; if(!(a&&a.matches&&a.matches("input.tx,input.gap,input.f"))) $("#accents").classList.remove("show"); },150); });
+/* The accent bar opens right under the field being typed in (every text field: single words, gaps,
+   translations, the builder, writing tasks), so it is never hidden behind the phone keyboard or below the page. */
+var ACC_SEL='input[type=text]:not([readonly]),input:not([type]):not([readonly]),textarea:not([readonly])';
+function accAnchor(t){ var a=t; while(a.parentElement && a.parentElement!==document.body && getComputedStyle(a).display.indexOf("inline")===0) a=a.parentElement; return a; }
+document.addEventListener("focusin",function(e){
+  var t=e.target; if(!(t.matches && t.matches(ACC_SEL)) || t.type==="email" || t.id==="whoMail") return;
+  lastInput=t; var bar=ACC, an=accAnchor(t);
+  if(an.nextSibling!==bar) an.parentNode.insertBefore(bar, an.nextSibling);
+  bar.classList.add("show");
+});
+document.addEventListener("focusout",function(){ setTimeout(function(){ var a=document.activeElement; if(!(a&&a.matches&&a.matches(ACC_SEL))) ACC.classList.remove("show"); },150); });
 
 /* ---------- seeded shuffle ---------- */
 function shuffle(arr, seedStr){
@@ -319,7 +352,9 @@ function renderItem(b, practice){
   function submit(){
     var val=api.value(); if(api.empty(val)){ toast("Répondez d'abord"); return; }
     var res=api.check(val);
-    if(res.near){ fb.innerHTML=res.html; if(!practice){ S.ty=S.ty||{}; S.ty[b.key]=(S.ty[b.key]||0)+1; save(); } return; }
+    if(res.near){ fb.innerHTML=res.html; fb.className="";
+      var fxb=$(".fixtypo",fb); if(fxb) fxb.onclick=function(){ applyTypoFix(api, res); fb.innerHTML=""; submit(); };
+      if(!practice){ S.ty=S.ty||{}; S.ty[b.key]=(S.ty[b.key]||0)+1; save(); } return; }
     var st=store(practice);
     if(!st[b.key]) st[b.key]={ok:res.ok, v:val, t:Date.now(), h:(!practice&&S.hint&&S.hint[b.key])?1:0, n:1};
     else { st[b.key].n=(st[b.key].n||1)+1; if(res.ok && !st[b.key].ok) st[b.key].fix=1; }
@@ -385,6 +420,17 @@ function mcItem(b, body){
   };
   return api;
 }
+function replaceWord(str, from, to){
+  var low=str.toLowerCase(), f=from.toLowerCase(), i=-1, k=0;
+  while((k=low.indexOf(f,k))>=0){ var bef=k?low[k-1]:" ", aft=low[k+f.length]||" "; if(!/[a-zà-ÿœ]/.test(bef) && !/[a-zà-ÿœ]/.test(aft)){ i=k; break; } k++; }
+  return i<0?str:str.slice(0,i)+to+str.slice(i+from.length);
+}
+function applyTypoFix(api, res){
+  var v=api.value();
+  if(res.fixGaps){ v=v.slice(); res.fixGaps.forEach(function(f){ v[f[0]]=replaceWord(v[f[0]]||"", f[1], f[2]); }); }
+  else if(res.fix){ res.fix.forEach(function(f){ v=replaceWord(v, f[0], f[1]); }); }
+  api.set(v);
+}
 function typeItem(b, body){
   var inp=el("input","tx"); inp.type="text"; inp.autocomplete="off"; inp.setAttribute("autocapitalize","off"); inp.setAttribute("autocorrect","off"); inp.spellcheck=false; inp.placeholder="Écrivez votre réponse en français…";
   body.appendChild(inp);
@@ -393,7 +439,7 @@ function typeItem(b, body){
     set:function(v){inp.value=v;},
     check:function(v){
       var r=grade(v,b.a,b.alt,true);
-      if(r.near) return {near:true, html:nearHtml(r.notes.typo, r.notes.typoU)};
+      if(r.near) return {near:true, html:nearHtml(r.notes.typo, r.notes.typoU), fix:r.notes.typoU.map(function(u,i){return [u, r.notes.typo[i]];})};
       if(r.ok) return {ok:true, notes:noteHtml(r)+(r.isAlt||r.cand!==b.a[0]?'<div class="line"><span class="lab">Réponse principale</span><span class="fr">'+esc(b.a[0])+'</span></div>':"")};
       var d=diffHtml(r,v);
       var det='<div class="line"><span class="lab">Votre réponse</span>'+d.yours+'</div>'+
@@ -428,15 +474,15 @@ function gapsItem(b, body){
     empty:function(v){return v.every(function(x){return !x.trim();});},
     set:function(v){ inputs.forEach(function(g,i){g.value=v[i]||"";}); },
     check:function(v){
-      var ok=true, notes="", rows=[], per=[], nw=[], nu=[], wrong=0;
+      var ok=true, notes="", rows=[], per=[], nw=[], nu=[], gn=[], fx=[], wrong=0;
       inputs.forEach(function(g,i){
         var r=grade(v[i]||"", b.a[i], b.alt&&b.alt[i], false);
         per.push(r.ok);
-        if(r.near){ nw=nw.concat(r.notes.typo); nu=nu.concat(r.notes.typoU||[]); ok=false; return; }
+        if(r.near){ nw=nw.concat(r.notes.typo); nu=nu.concat(r.notes.typoU||[]); r.notes.typo.forEach(function(w,k){ gn.push(inputs.length>1?i+1:0); fx.push([i, (r.notes.typoU||[])[k], w]); }); ok=false; return; }
         if(!r.ok){ ok=false; wrong++; rows.push('<div class="line"><span class="lab">Trou '+(i+1)+'</span><span class="w-bad">'+(esc(v[i])||"(vide)")+'</span> → <span class="w-miss">'+esc(b.a[i][0])+'</span>'+(b.a[i].length>1?' <span class="small">(also: '+esc(b.a[i].slice(1).join(", "))+')</span>':'')+(r.spell?' <span class="small">('+spellWhat(r)+')</span>':'')+'</div>'); }
         else { notes+=noteHtml(r); if(r.isAlt) notes+='<div class="note">Trou '+(i+1)+' : accepted, but the best answer is <b>'+esc(b.a[i][0])+'</b>.</div>'; }
       });
-      if(nw.length && !wrong) return {near:true, html:nearHtml(nw, nu)};
+      if(nw.length && !wrong) return {near:true, html:nearHtml(nw, nu, inputs.length>1?gn:null), fixGaps:fx};
       var full=fullWith(b.a.map(function(x){return x[0];}));
       return {ok:ok, per:per, notes:notes+'<div class="line"><span class="lab">Phrase complète</span><span class="fr">'+esc(full)+'</span></div>',
         detail:rows.join("")+'<div class="line"><span class="lab">Version correcte</span><span class="fr">'+esc(full)+'</span></div>'};
@@ -763,7 +809,7 @@ function go(v){
   S.view=v; save();
   if(changed && (v==="results" || Date.now()-lastPush>20000)) pushProgress(v==="results");
   $$(".pill").forEach(function(p){ p.classList.toggle("on",p.dataset.v===v); if(p.dataset.v===v) p.scrollIntoView({inline:"center",block:"nearest"}); });
-  var m=$("#main"); m.innerHTML="";
+  var m=$("#main"); m.innerHTML=""; m.classList.remove("wide");
   if(v==="intro") viewIntro(m);
   else if(v==="results") viewResults(m);
   else if(v==="practice") viewPractice(m);
@@ -835,6 +881,28 @@ function viewStage(m, st){
   };
   b.appendChild(n); m.appendChild(b);
   m.appendChild(stageNav(st.id,true));
+  var rd=$(".reading",m); if(rd) readingLayout(m, rd);
+}
+/* Reading stages: the text stays visible while the student answers.
+   Wide screens: text on the left (sticky), questions on the right.
+   Phones and narrow screens: a "Voir le texte" button opens the text over the page, without losing the place. */
+function readingLayout(m, rd){
+  var rc=rd.closest(".card"); if(!rc) return;
+  var wrap=el("div","readwrap"), side=el("div","readside"), qs=el("div","readqs");
+  rc.parentNode.insertBefore(wrap, rc.nextSibling); var rcard=el("div","card"); rcard.appendChild(rd); side.appendChild(rcard); wrap.appendChild(side); wrap.appendChild(qs);
+  while(wrap.nextSibling && !(wrap.nextSibling.classList && wrap.nextSibling.classList.contains("btns"))) qs.appendChild(wrap.nextSibling);
+  m.classList.add("wide");
+  var top=($(".top")||{offsetHeight:0}).offsetHeight+10; side.style.top=top+"px"; side.style.maxHeight="calc(100vh - "+(top+10)+"px)";
+  var btn=el("button","readbtn","Voir le texte"); btn.type="button";
+  var sheet=el("div","readsheet"); sheet.innerHTML='<div class="readsheet-h"><b>Le texte</b><button type="button" class="btn ghost sm">Fermer</button></div>';
+  sheet.appendChild(rd.cloneNode(true)); m.appendChild(btn); m.appendChild(sheet);
+  btn.onclick=function(){ sheet.classList.add("open"); btn.classList.remove("show"); };
+  $("button",sheet).onclick=function(){ sheet.classList.remove("open"); vis(); };
+  function narrow(){ return window.innerWidth<960; }
+  var seen=true;
+  function vis(){ btn.classList.toggle("show", narrow() && !seen && !sheet.classList.contains("open")); }
+  if(window.IntersectionObserver){ new IntersectionObserver(function(en){ seen=en[0].isIntersecting; vis(); }).observe(rd); }
+  window.addEventListener("resize", vis);
 }
 function confirmInline(btn,left){
   if(btn.dataset.sure) return true;

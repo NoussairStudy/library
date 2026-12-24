@@ -117,6 +117,15 @@ So <span class="fr">le</span> <span class="ipa">/lə/</span> and <span class="fr
 <div class="rule"><span class="fr">parler</span> (to speak), <span class="fr">habiter</span> (to live), <span class="fr">travailler</span> (to work), <span class="fr">étudier</span> (to study), <span class="fr">aimer</span> (to like, to love), <span class="fr">adorer</span> (to love, to adore), <span class="fr">détester</span> (to hate), <span class="fr">regarder</span> (to watch), <span class="fr">écouter</span> (to listen to), <span class="fr">chercher</span> (to look for).</div>
 <h4>je devient j'</h4>
 <div class="rule">Before a vowel or a silent h, <b>je</b> becomes <b>j'</b> (elision, Lesson 1): <span class="fr">j'habite</span>, <span class="fr">j'aime</span>, <span class="fr">j'étudie</span>, <span class="fr">j'écoute</span>, <span class="fr">j'adore</span>.</div>
+<h4>à + une ville</h4>
+<div class="rule">To say <b>in</b> or <b>at</b> a city, French uses <b>à</b>. You will need it in the exercises below. (Countries come in Part 5.)
+<table class="tbl"><tr><th>Français</th><th>English</th></tr>
+<tr><td><span class="fr">à Paris</span></td><td>in Paris</td></tr>
+<tr><td><span class="fr">à Montréal</span></td><td>in Montreal</td></tr>
+<tr><td><span class="fr">à Lagos</span></td><td>in Lagos</td></tr>
+<tr><td><span class="fr">J'habite à Manille.</span></td><td>I live in Manila.</td></tr>
+<tr><td><span class="fr">Il travaille à Ottawa.</span></td><td>He works in Ottawa.</td></tr></table>
+Never <i>dans Paris</i> or <i>en Paris</i> for "in Paris".<br><br>For a <b>building or a company</b>, use <b>dans</b> + un / une: <span class="fr">Je travaille dans une banque.</span> (I work in a bank.) <span class="fr">Elle travaille dans un hôpital.</span> (She works in a hospital.)</div>
 <h4>on = nous (en français courant)</h4>
 <div class="rule">French people often say <b>on</b> instead of nous. It uses the same form as il: <span class="fr">on habite à Montréal</span> = <span class="fr">nous habitons à Montréal</span>. Both are correct in the exam.</div>
 <h4>Un seul présent</h4>
@@ -302,7 +311,16 @@ To give both city and country: <span class="fr">J'habite à Calgary, en Alberta.
       { t: "gaps", q: "Complétez :", text: "Elle vient ___ Inde et elle habite ___ Alberta.", a: [["d'"], ["en"]], hint: "l'Inde starts with a vowel / Alberta starts with a vowel", exp: "Gap 1: <span class='fr'>l'Inde</span> starts with a vowel, so de becomes <span class='fr'>d'</span>. Gap 2: Alberta starts with a vowel, so <span class='fr'>en Alberta</span>." },
       { t: "teach", topic: "languages", html: `
 <h4>Les langues</h4>
-<div class="rule">Languages are masculine and have <b>no capital letter</b>: <span class="fr">le français</span>, <span class="fr">l'anglais</span>, <span class="fr">l'arabe</span>, <span class="fr">l'espagnol</span>, <span class="fr">le russe</span>, <span class="fr">le chinois</span>, <span class="fr">le persan</span>, <span class="fr">l'ourdou</span>, <span class="fr">le portugais</span>, <span class="fr">le turc</span>.<br><br>After <b>parler</b>, we usually drop the article: <span class="fr">Je parle anglais.</span> With other verbs, keep it: <span class="fr">J'étudie le français.</span> <span class="fr">J'aime l'espagnol.</span><br><br>How well? <span class="fr">Je parle bien anglais.</span> (well) <span class="fr">Je parle un peu français.</span> (a little) <span class="fr">Ma langue maternelle est l'arabe.</span> (My mother tongue is Arabic.)</div>
+<div class="rule">Languages are masculine and have <b>no capital letter</b>: <span class="fr">le français</span>, <span class="fr">l'anglais</span>, <span class="fr">l'arabe</span>, <span class="fr">l'espagnol</span>, <span class="fr">le russe</span>, <span class="fr">le chinois</span>, <span class="fr">le persan</span>, <span class="fr">l'ourdou</span>, <span class="fr">le portugais</span>, <span class="fr">le turc</span>.</div>
+<h4>Le russe or russe? It depends on the verb</h4>
+<div class="rule">The language name is the same, but the little word in front (<b>le / l'</b>) depends on what comes before it.
+<table class="tbl"><tr><th>Français</th><th>English</th><th>Why</th></tr>
+<tr><td><span class="fr">Je parle russe.</span></td><td>I speak Russian.</td><td>after <b>parler</b>: usually no article</td></tr>
+<tr><td><span class="fr">Je parle bien anglais.</span></td><td>I speak English well.</td><td>after <b>parler</b>: no article</td></tr>
+<tr><td><span class="fr">J'apprends le français.</span></td><td>I am learning French.</td><td>other verbs (apprendre, étudier, aimer): <b>le / l'</b></td></tr>
+<tr><td><span class="fr">J'aime l'espagnol.</span></td><td>I like Spanish.</td><td>other verbs: <b>l'</b> before a vowel</td></tr>
+<tr><td><span class="fr">Ma langue maternelle est le russe.</span></td><td>My mother tongue is Russian.</td><td>after <b>est</b> (is): <b>le / l'</b></td></tr></table>
+So one sentence can have both: <span class="fr">Ma langue maternelle est le russe, mais je parle bien anglais.</span><br><br>How well? <span class="fr">Je parle bien anglais.</span> (well) <span class="fr">Je parle un peu français.</span> (a little)</div>
 <div class="mistake">✗ <i>J'habite en Canada</i> → ✓ <span class="fr">J'habite au Canada.</span><br>✗ <i>J'habite dans Toronto</i> → ✓ <span class="fr">J'habite à Toronto.</span><br>✗ <i>Je parle Anglais</i> (capital) → ✓ <span class="fr">Je parle anglais.</span></div>
 `},
       { t: "mc", q: "Which sentence is written correctly?", o: ["Je parle Anglais et Arabe.", "Je parle anglais et arabe.", "Je parle l'Anglais et l'Arabe."], a: 1, exp: "No capital letters for languages, and usually no article after parler." },
@@ -429,7 +447,7 @@ To give both city and country: <span class="fr">J'habite à Calgary, en Alberta.
       { t: "mc", topic: "reading", q: "Vrai ou faux : Daniela travaille à Montréal.", o: ["Vrai", "Faux"], a: 1, exp: "Faux: Daniela writes <span class='fr'>Je ne travaille pas pour le moment</span>. ne … pas: she does not work, she studies French." },
       { t: "mc", topic: "reading", q: "Vrai ou faux : Les parents de Daniela parlent français.", o: ["Vrai", "Faux"], a: 1, exp: "Faux: Daniela writes <span class='fr'>Ils ne parlent pas français.</span> The negative ne … pas is the key." },
       { t: "mc", topic: "reading", q: "Daniela parle bien…", o: ["espagnol et anglais", "espagnol et français", "anglais et français"], a: 0, exp: "Daniela writes <span class='fr'>Je parle espagnol et anglais, mais le français, c'est difficile !</span> mais (but) shows that French is the hard one." },
-      { t: "type", topic: "reading", q: "Imaginez que vous êtes Daniela (relisez son message plus haut). Répondez à sa place : <span class='fr'>Vous avez des enfants ?</span>", a: ["Oui, nous avons une fille."], alt: ["Oui, j'ai une fille.", "Oui, nous avons une fille, Sofia.", "Oui, j'ai une fille, Sofia.", "Oui, une fille."], hint: "oui, nous avons …", exp: "Daniela wrote <span class='fr'>Nous avons une fille, Sofia.</span> As Daniela, you use avoir: <span class='fr'>Oui, nous avons une fille.</span>" }
+      { t: "type", topic: "reading", q: "Imaginez que vous êtes Daniela (relisez son message). Répondez à sa place : <span class='fr'>Vous avez des enfants ?</span>", a: ["Oui, nous avons une fille."], alt: ["Oui, j'ai une fille.", "Oui, nous avons une fille, Sofia.", "Oui, j'ai une fille, Sofia.", "Oui, une fille."], hint: "oui, nous avons …", exp: "Daniela wrote <span class='fr'>Nous avons une fille, Sofia.</span> As Daniela, you use avoir: <span class='fr'>Oui, nous avons une fille.</span>" }
     ]
   },
   /* ===================== STAGE 9: FINAL CHALLENGE ===================== */
