@@ -278,17 +278,21 @@ add_action( 'woocommerce_before_variations_form', function () {
 	</style>
 	<script>
 	(function(){
-		var box=document.currentScript.previousElementSibling.previousElementSibling.previousElementSibling;
-		var form=box.closest('form'); var sel=form&&form.querySelector('select[name="attribute_package"]');
-		if(!sel) return;
-		function pick(btn){
-			box.querySelectorAll('.ls-pack').forEach(function(b){b.setAttribute('aria-checked',b===btn?'true':'false')});
-			sel.value=btn.dataset.opt;
-			if(window.jQuery){jQuery(sel).trigger('change')}else{sel.dispatchEvent(new Event('change',{bubbles:true}))}
+		function init(){
+			var box=document.querySelector('.ls-packs'); if(!box||box.dataset.ready) return; box.dataset.ready='1';
+			var form=box.closest('form'); var sel=form&&form.querySelector('select[name="attribute_package"]');
+			if(!sel) return;
+			function pick(btn){
+				box.querySelectorAll('.ls-pack').forEach(function(b){b.setAttribute('aria-checked',b===btn?'true':'false')});
+				sel.value=btn.dataset.opt;
+				if(window.jQuery){jQuery(sel).trigger('change')}else{sel.dispatchEvent(new Event('change',{bubbles:true}))}
+			}
+			box.addEventListener('click',function(e){var b=e.target.closest('.ls-pack'); if(b){e.preventDefault(); pick(b)}});
+			var cur=box.querySelector('.ls-pack[data-opt="'+(sel.value||'')+'"]')||box.querySelector('.ls-pack');
+			if(cur) setTimeout(function(){pick(cur)},300);
 		}
-		box.querySelectorAll('.ls-pack').forEach(function(b){b.addEventListener('click',function(){pick(b)})});
-		var cur=box.querySelector('.ls-pack[data-opt="'+(sel.value||'')+'"]')||box.querySelector('.ls-pack');
-		if(cur) setTimeout(function(){pick(cur)},50);
+		if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init)}else{init()}
+		window.addEventListener('load',init);
 	})();
 	</script>
 	<?php
