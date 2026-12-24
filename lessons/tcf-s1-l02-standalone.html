@@ -20,6 +20,7 @@ a{color:var(--navy2)}
 .timer{font-variant-numeric:tabular-nums;background:rgba(255,255,255,.12);padding:3px 10px;border-radius:20px;font-size:14px;white-space:nowrap}
 .tbtn{background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:20px;padding:3px 10px;font-size:14px;white-space:nowrap}
 .tbtn[aria-pressed=true]{background:var(--red)}
+.rsov{position:fixed;inset:0;z-index:60;background:rgba(10,20,40,.55);display:flex;align-items:center;justify-content:center;padding:16px}.rsbox{background:#fff;border-radius:14px;max-width:440px;padding:18px 20px;box-shadow:0 10px 30px rgba(0,0,0,.3)}.rsbox h3{margin:0 0 6px}
 .course{max-width:880px;margin:0 auto;padding:0 14px 8px;display:flex;align-items:center;gap:10px}
 .course .lbl{font-size:12px;opacity:.85;white-space:nowrap}
 .segs{display:flex;gap:3px;flex:1}
@@ -2102,6 +2103,26 @@ function pullProgress(){
         else if(needMeta) pushProgress(true);
       }, function(){});
   } catch(e){}
+}
+/* Owner only: "Recommencer la leçon" in the top bar. The site gives PAPI.restart only to administrators. */
+if(PAPI && PAPI.restart){
+  var rb=el("button","tbtn","Recommencer"); rb.type="button"; rb.title="Recommencer la leçon (visible pour vous seulement)";
+  $("#slowBtn").parentNode.insertBefore(rb, $("#slowBtn"));
+  rb.onclick=function(){
+    var ov=el("div","rsov",'<div class="rsbox"><h3>Êtes-vous sûr ?</h3><p>Toutes vos réponses de cette leçon seront effacées, et vous recommencerez au début. (Only you see this button. Your old answers stay in Tools &gt; LinguaSolo stats and can be restored.)</p><div class="btns"><button type="button" class="btn red" data-y>Oui, recommencer</button><button type="button" class="btn ghost" data-n>Annuler</button></div></div>');
+    document.body.appendChild(ov);
+    $("[data-n]",ov).onclick=function(){ ov.remove(); };
+    $("[data-y]",ov).onclick=function(){
+      this.disabled=true;
+      fetch(PAPI.restart,{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json","X-WP-Nonce":PAPI.nonce||""},body:JSON.stringify({lesson:L.id})})
+        .then(function(r){ return r.ok?r.json():null; }).then(function(d){
+          ov.remove(); if(!d||!d.state){ toast("Impossible de recommencer. Réessayez."); return; }
+          S=d.state; S.write={}; S.rec={}; S.prac={}; S.builder={}; S.ans={}; S.resetMsg="";
+          try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){}
+          dirty=false; buildChrome(); go("intro"); toast("Leçon recommencée", 3000);
+        }, function(){ ov.remove(); toast("Impossible de recommencer. Réessayez."); });
+    };
+  };
 }
 setInterval(function(){ if(dirty && Date.now()-lastPush>PUSH_EVERY) pushProgress(); }, 15000);
 window.addEventListener("pagehide", function(){ if(dirty) pushProgress(true, true); });

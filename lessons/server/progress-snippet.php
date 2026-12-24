@@ -17,6 +17,20 @@ function ls_prog_lesson_id( $id ) { return preg_replace( '/[^a-z0-9\-]/', '', st
 function ls_prog_is_state_key( $k ) { return 0 === strpos( $k, 'ls_prog_' ) && ! preg_match( '/^ls_prog_(time|arch|reset)_/', $k ); }
 
 add_action( 'rest_api_init', function () {
+	// The site owner's "Restart this lesson" button (only admins see it): clears their own answers in that lesson.
+	register_rest_route( 'linguasolo/v1', '/progress/restart', array(
+		'methods'             => 'POST',
+		'permission_callback' => function () { return current_user_can( 'manage_options' ); },
+		'callback'            => function ( WP_REST_Request $r ) {
+			$id = ls_prog_lesson_id( $r->get_param( 'lesson' ) );
+			if ( ! $id ) { return new WP_Error( 'ls_bad', 'lesson missing', array( 'status' => 400 ) ); }
+			$uid = get_current_user_id();
+			$raw = get_user_meta( $uid, 'ls_prog_' . $id, true );
+			$st = $raw ? json_decode( $raw, true ) : array();
+			$new = ls_prog_reset_all( $uid, $id, is_array( $st ) ? $st : array(), 'restart by owner', 'Leçon recommencée.' );
+			return array( 'ok' => true, 'state' => $new, 'resetAt' => $new['rv'] );
+		},
+	) );
 	register_rest_route( 'linguasolo/v1', '/progress', array(
 		array(
 			'methods'             => 'GET',
@@ -59,6 +73,7 @@ add_action( 'rest_api_init', function () {
 add_action( 'wp_head', function () {
 	if ( ! is_user_logged_in() ) { return; }
 	$api = array( 'url' => esc_url_raw( rest_url( 'linguasolo/v1/progress' ) ), 'nonce' => wp_create_nonce( 'wp_rest' ) );
+	if ( current_user_can( 'manage_options' ) ) { $api['restart'] = esc_url_raw( rest_url( 'linguasolo/v1/progress/restart' ) ); }
 	echo '<script>window.LS_PROG_API=' . wp_json_encode( $api ) . ';</script>' . "\n";
 }, 6 );
 
@@ -234,6 +249,16 @@ function ls_prog_back( $uid, $lesson, $msg ) {
 	wp_safe_redirect( add_query_arg( array( 'page' => 'ls-stats', 'student' => $uid, 'lesson' => $lesson, 'ls_msg' => rawurlencode( $msg ) ), admin_url( 'tools.php' ) ) );
 	exit;
 }
+/* Clear a whole lesson for one user: archive the old state, save a fresh one that wins on every device. */
+function ls_prog_reset_all( $uid, $lesson, $st, $what, $note ) {
+	$now = time();
+	ls_prog_archive( $uid, $lesson, $st, $what );
+	$new = array( 'v' => 2, 'started' => $now * 1000, 'elapsed' => 0, 'view' => 'intro', 'ans' => new stdClass(), 'prac' => new stdClass(), 'builder' => new stdClass(), 'rec' => new stdClass(), 'write' => new stdClass(), 'finished' => false, 'completedSent' => ! empty( $st['completedSent'] ), 'rv' => $now, 'resetNote' => 'toute la leçon', 'resetMsg' => $note );
+	update_user_meta( $uid, 'ls_prog_' . $lesson, wp_slash( wp_json_encode( $new ) ) );
+	update_user_meta( $uid, 'ls_prog_time_' . $lesson, $now );
+	update_user_meta( $uid, 'ls_prog_reset_' . $lesson, $now );
+	return $new;
+}
 add_action( 'admin_post_ls_prog_reset', function () {
 	$uid = (int) ( isset( $_POST['uid'] ) ? $_POST['uid'] : 0 ); $lesson = ls_prog_lesson_id( isset( $_POST['lesson'] ) ? $_POST['lesson'] : '' );
 	if ( ! current_user_can( 'manage_options' ) || ! $uid || ! $lesson ) { wp_die( 'Not allowed' ); }
@@ -248,9 +273,10 @@ add_action( 'admin_post_ls_prog_reset', function () {
 	$all = ( isset( $_POST['what'] ) ? $_POST['what'] : 'all' ) !== 'parts';
 	$sel = $all ? array() : array_map( 'ls_prog_lesson_id', (array) ( isset( $_POST['stages'] ) ? $_POST['stages'] : array() ) );
 	if ( ! $all && ! $sel ) { ls_prog_back( $uid, $lesson, 'Choose at least one part.' ); }
-	ls_prog_archive( $uid, $lesson, $st, $all ? 'whole lesson reset' : 'reset: ' . implode( ', ', $sel ) );
+	if ( ! $all ) { ls_prog_archive( $uid, $lesson, $st, 'reset: ' . implode( ', ', $sel ) ); }
 	if ( $all ) {
-		$new = array( 'v' => 2, 'started' => $now * 1000, 'elapsed' => 0, 'view' => 'intro', 'ans' => new stdClass(), 'prac' => new stdClass(), 'builder' => new stdClass(), 'rec' => new stdClass(), 'write' => new stdClass(), 'finished' => false, 'completedSent' => ! empty( $st['completedSent'] ), 'rv' => $now, 'resetNote' => 'toute la leçon', 'resetMsg' => '' );
+		ls_prog_reset_all( $uid, $lesson, $st, 'whole lesson reset', '' );
+		ls_prog_back( $uid, $lesson, 'Done. The student will be asked to redo it next time they open the lesson. The old answers are kept below.' );
 	} else {
 		$new = $st; $names = array();
 		foreach ( $sel as $sid ) { $names[] = isset( $stages[ $sid ] ) ? $stages[ $sid ] : $sid; }

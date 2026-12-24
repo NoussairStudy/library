@@ -1155,6 +1155,26 @@ function pullProgress(){
       }, function(){});
   } catch(e){}
 }
+/* Owner only: "Recommencer la leçon" in the top bar. The site gives PAPI.restart only to administrators. */
+if(PAPI && PAPI.restart){
+  var rb=el("button","tbtn","Recommencer"); rb.type="button"; rb.title="Recommencer la leçon (visible pour vous seulement)";
+  $("#slowBtn").parentNode.insertBefore(rb, $("#slowBtn"));
+  rb.onclick=function(){
+    var ov=el("div","rsov",'<div class="rsbox"><h3>Êtes-vous sûr ?</h3><p>Toutes vos réponses de cette leçon seront effacées, et vous recommencerez au début. (Only you see this button. Your old answers stay in Tools &gt; LinguaSolo stats and can be restored.)</p><div class="btns"><button type="button" class="btn red" data-y>Oui, recommencer</button><button type="button" class="btn ghost" data-n>Annuler</button></div></div>');
+    document.body.appendChild(ov);
+    $("[data-n]",ov).onclick=function(){ ov.remove(); };
+    $("[data-y]",ov).onclick=function(){
+      this.disabled=true;
+      fetch(PAPI.restart,{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json","X-WP-Nonce":PAPI.nonce||""},body:JSON.stringify({lesson:L.id})})
+        .then(function(r){ return r.ok?r.json():null; }).then(function(d){
+          ov.remove(); if(!d||!d.state){ toast("Impossible de recommencer. Réessayez."); return; }
+          S=d.state; S.write={}; S.rec={}; S.prac={}; S.builder={}; S.ans={}; S.resetMsg="";
+          try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){}
+          dirty=false; buildChrome(); go("intro"); toast("Leçon recommencée", 3000);
+        }, function(){ ov.remove(); toast("Impossible de recommencer. Réessayez."); });
+    };
+  };
+}
 setInterval(function(){ if(dirty && Date.now()-lastPush>PUSH_EVERY) pushProgress(); }, 15000);
 window.addEventListener("pagehide", function(){ if(dirty) pushProgress(true, true); });
 var startView = S.view && (S.view==="intro"||S.view==="results"||S.view==="practice"||STAGES.some(function(s){return s.id===S.view;})) ? S.view : "intro";
