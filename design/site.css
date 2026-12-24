@@ -28,8 +28,27 @@ footer.wp-block-template-part .wp-block-site-logo img{background:#fff;border-rad
 footer.wp-block-template-part svg{fill:#e6ebf7;color:#e6ebf7}
 footer.wp-block-template-part .wp-social-link,footer.wp-block-template-part .wp-social-link a{color:#e6ebf7!important;opacity:1}
 
-/* page title band (About, FAQ, shop pages) */
-.wp-block-group.has-background:where(:not(.ls-home)) h1{color:var(--ls-ink)}
+/* page title band (About, FAQ, policy pages) */
+:root{--wp--preset--color--tertiary:#eef3fa}
+.wp-block-group.alignfull.has-tertiary-background-color{background:linear-gradient(180deg,#e9f0fa,#f4f7fc)!important;padding-top:clamp(40px,6vw,80px)!important;padding-bottom:clamp(32px,5vw,64px)!important;border-bottom:1px solid var(--ls-line)}
+.wp-block-group.has-tertiary-background-color h1{font-size:clamp(34px,4.6vw,52px)!important;line-height:1.08;color:var(--ls-ink)}
+.entry-content>h2{font-size:clamp(26px,3vw,34px);margin-top:2.2em}
+.entry-content{line-height:1.7}
+
+/* FAQ accordions */
+.wp-block-details{background:#fff;border:1px solid var(--ls-line);border-radius:14px;padding:0;margin-top:12px!important;transition:box-shadow .15s}
+.wp-block-details summary{cursor:pointer;list-style:none;padding:16px 52px 16px 20px;font-weight:600;color:var(--ls-ink);position:relative}
+.wp-block-details summary::-webkit-details-marker{display:none}
+.wp-block-details summary::after{content:"";position:absolute;right:20px;top:50%;width:10px;height:10px;border-right:2.5px solid var(--ls-red);border-bottom:2.5px solid var(--ls-red);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+.wp-block-details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.wp-block-details[open]{box-shadow:0 18px 36px -30px rgba(27,42,85,.5)}
+.wp-block-details>*:not(summary){padding:0 20px;color:var(--ls-soft)}
+.wp-block-details>*:last-child:not(summary){padding-bottom:18px}
+.wp-block-details summary:hover{color:var(--ls-red)}
+
+/* shop */
+.woocommerce-product-gallery img,.wp-block-woocommerce-product-image-gallery img,.wc-block-components-product-image img{border-radius:22px}
+.woocommerce div.product .price,.wp-block-woocommerce-product-price{color:var(--ls-ink)!important;font-weight:700;font-size:22px}
 
 /* buttons */
 .wp-element-button,.wp-block-button__link,.woocommerce a.button,.woocommerce button.button,.woocommerce input.button,.wc-block-components-button:not(.is-link),.single_add_to_cart_button{background:var(--ls-red)!important;color:#fff!important;border:0!important;border-radius:12px!important;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-weight:700!important;text-decoration:none!important;box-shadow:0 8px 18px -12px rgba(217,84,90,.8)}
@@ -47,3 +66,5 @@ input:focus,textarea:focus,select:focus,.tutor-form-control:focus{outline:3px so
 .tutor-card,.tutor-course-card{border:1px solid var(--ls-line)!important;box-shadow:0 18px 40px -32px rgba(27,42,85,.45)}
 .tutor-dashboard .tutor-dashboard-left-menu .tutor-dashboard-menu-item.active a,.tutor-dashboard-menu-item.active a{background:var(--ls-sky)!important;color:var(--ls-navy)!important}
 .tutor-progress-bar-fill{background:var(--ls-red)!important}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
