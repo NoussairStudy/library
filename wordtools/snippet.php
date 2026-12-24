@@ -13,8 +13,9 @@ function ls_wt_settings() {
 	return wp_parse_args( (array) get_option( 'ls_wt_settings', array() ), array( 'provider' => 'none', 'key' => '', 'monthly_chars' => 400000, 'daily_per_user' => 150 ) );
 }
 function ls_wt_live_on() { $s = ls_wt_settings(); return in_array( $s['provider'], array( 'google', 'deepl' ), true ) && $s['key'] !== ''; }
-function ls_wt_words( $uid ) { $w = get_user_meta( $uid, 'ls_words', true ); $w = is_string( $w ) ? json_decode( $w, true ) : $w; return is_array( $w ) ? array_values( $w ) : array(); }
-function ls_wt_save_words( $uid, $w ) { update_user_meta( $uid, 'ls_words', wp_json_encode( array_slice( array_values( $w ), 0, 3000 ) ) ); }
+function ls_wt_unmangle( $v ) { if ( is_array( $v ) ) { return array_map( 'ls_wt_unmangle', $v ); } if ( ! is_string( $v ) || false === strpos( $v, 'u' ) ) { return $v; } return preg_replace_callback( '/(?<![\\\\])u([0-9a-fA-F]{4})/', function ( $m ) { $c = hexdec( $m[1] ); return $c >= 0x80 ? mb_chr( $c, 'UTF-8' ) : $m[0]; }, $v ); }
+function ls_wt_words( $uid ) { $w = get_user_meta( $uid, 'ls_words', true ); $w = is_string( $w ) ? json_decode( $w, true ) : $w; return is_array( $w ) ? array_values( ls_wt_unmangle( $w ) ) : array(); }
+function ls_wt_save_words( $uid, $w ) { update_user_meta( $uid, 'ls_words', wp_slash( wp_json_encode( array_slice( array_values( $w ), 0, 3000 ), JSON_UNESCAPED_UNICODE ) ) ); }
 function ls_wt_clean_word( $w ) {
 	$w = (array) $w; $o = array();
 	foreach ( array( 'fr' => 120, 'type' => 40, 'en' => 200, 'nat' => 200, 'lang' => 8, 'ex' => 200, 'src' => 80 ) as $k => $max ) {
