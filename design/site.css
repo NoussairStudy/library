@@ -105,3 +105,7 @@ header.wp-block-template-part .wp-block-navigation .current-menu-item>a,header.w
 .tutor-course-card .tutor-btn .tutor-icon-cart-line{display:none}
 .lsc .tutor-course-list,.lsc .tutor-wrap{margin:0!important;padding:0!important}
 .lsc .tutor-course-list{row-gap:24px}
+.ls-home>.lsc{margin-block:0!important}
+.lsc .tutor-course-filter,.lsc .tutor-course-sorting{display:none!important}
+.tutor-course-card .tutor-meta,.tutor-course-card .tutor-course-listing-item-meta{display:none!important}
+.tutor-course-card .tutor-course-name{margin-bottom:6px}
