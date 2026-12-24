@@ -19,6 +19,14 @@
 .lsa .btns a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;font:700 16px "Plus Jakarta Sans",sans-serif;text-decoration:none}
 .lsa .b1{background:var(--red);color:#fff!important}.lsa .b1:hover{background:#c4454b}
 .lsa .b2{background:#fff;color:var(--ink)!important;border:2px solid #c3cee3}.lsa .b2:hover{border-color:var(--navy)}
+.lsa .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 48px}
+.lsa .st{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 22px;box-shadow:0 22px 44px -38px rgba(27,42,85,.5)}
+.lsa .st b{display:block;font:800 clamp(40px,5vw,54px)/1 "Plus Jakarta Sans",sans-serif;color:var(--red);letter-spacing:-.03em}
+.lsa .st span{display:block;margin-top:10px;color:var(--ink);font-weight:600;font-size:15px;line-height:1.4}
+.lsa .langs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.lsa .langs i{font-style:normal;font-size:13px;font-weight:600;color:var(--navy);background:var(--sky);border-radius:999px;padding:3px 10px}
+.lsa .intro{margin-bottom:32px}
+@media(max-width:760px){.lsa .stats{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.lsa .intro{grid-template-columns:minmax(0,1fr);gap:24px}.lsa .intro img{max-width:340px}}
 </style>
 <div class="lsa">
@@ -26,13 +34,14 @@
     <img src="https://linguasolo.com/wp-content/uploads/2026/12/noussair-teacher.jpg" alt="Noussair Bettioui, your teacher">
     <div>
       <h2>Hi, I'm Noussair</h2>
-      <p class="lead">My name is Noussair Bettioui. I am a language teacher with more than 10 years of experience, I speak five languages, and I live in Montreal as a Canadian permanent resident.</p>
-      <div class="facts">
-        <div><b>10+ years</b><span>of teaching experience</span></div>
-        <div><b>5</b><span>languages I speak</span></div>
-        <div><b>400+</b><span>students taught</span></div>
-      </div>
+      <p class="lead">My name is Noussair Bettioui. I am a language teacher with more than 10 years of experience. I speak five languages and I live in Canada.</p>
     </div>
+  </div>
+
+  <div class="stats">
+    <div class="st"><b>10+</b><span>years of teaching experience</span></div>
+    <div class="st"><b>400+</b><span>students taught</span></div>
+    <div class="st"><b>5</b><span>languages I speak</span><div class="langs"><i>Arabic</i><i>French</i><i>English</i><i>Russian</i><i>Spanish</i></div></div>
   </div>
 
   <div class="sec">
