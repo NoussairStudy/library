@@ -79,5 +79,17 @@ input:focus,textarea:focus,select:focus,.tutor-form-control:focus{outline:3px so
 .tutor-progress-bar-fill{background:var(--ls-red)!important}
 
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* account login / register boxes */
+html{background:var(--ls-paper)}
+.woocommerce form.login,.woocommerce form.register,.woocommerce-form-login,.woocommerce-form-register{background:#fff!important;border:1px solid var(--ls-line)!important;border-radius:18px!important;box-shadow:0 22px 44px -36px rgba(27,42,85,.5)}
+.tutor-form-control,.tutor-registration-form input{background:#fff!important}
+
+/* cookie banner in brand colours */
+.cookieadmin_btn{border-radius:10px!important;font-weight:600!important}
+.cookieadmin_accept_btn{background:var(--ls-navy)!important;border-color:var(--ls-navy)!important;color:#fff!important}
+.cookieadmin_accept_btn:hover{background:#26386c!important}
+.cookieadmin_customize_btn,.cookieadmin_reject_btn{border-color:#cfd8e8!important;color:var(--ls-ink)!important}
+[id*="cookieadmin"][id*="re_consent"],[class*="cookieadmin_re_consent"]{background:var(--ls-navy)!important}
 ' . '</style>';
 }, 99);
