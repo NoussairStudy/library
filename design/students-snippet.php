@@ -186,3 +186,46 @@ function ls_st_page() {
 	</div>
 	<?php
 }
+
+/* My account: quick links to the student's course and lessons (the Tutor dashboard is no longer in the menu) */
+add_action( 'woocommerce_account_dashboard', function () {
+	$uid    = get_current_user_id();
+	$tu     = function_exists( 'tutor_utils' ) ? tutor_utils() : null;
+	$in     = $tu && $tu->is_enrolled( LS_ST_COURSE, $uid );
+	$course = get_permalink( LS_ST_COURSE );
+	$pct    = $in ? (int) $tu->get_course_completed_percent( LS_ST_COURSE, $uid ) : 0;
+	?>
+	<div class="ls-acct">
+		<div class="ls-acct-card">
+			<h3><?php echo esc_html( get_the_title( LS_ST_COURSE ) ); ?></h3>
+			<?php if ( $in ) : ?>
+				<div class="ls-acct-bar"><i style="width:<?php echo (int) $pct; ?>%"></i></div>
+				<p><?php echo (int) $pct; ?>% done</p>
+				<a class="wp-element-button" href="<?php echo esc_url( $course ); ?>">Continue my course</a>
+			<?php else : ?>
+				<p>You are not enrolled yet. One payment gives you 12 months of full access.</p>
+				<a class="wp-element-button" href="<?php echo esc_url( home_url( '/self-study-courses/' ) ); ?>">See the course</a>
+			<?php endif; ?>
+		</div>
+		<div class="ls-acct-card">
+			<h3>Book a lesson</h3>
+			<p>A 60-minute online class, one to one with me.</p>
+			<a class="wp-element-button" href="<?php echo esc_url( home_url( '/product/private-class/' ) ); ?>">Book a lesson</a>
+		</div>
+	</div>
+	<style>
+		.ls-acct{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 24px}
+		.ls-acct-card{background:#fff;border:1px solid #dde4ef;border-radius:18px;padding:22px}
+		.ls-acct-card h3{margin:0 0 10px;font-size:19px}
+		.ls-acct-card p{color:#56617f;margin:0 0 14px;font-size:15px}
+		.ls-acct-bar{height:8px;border-radius:9px;background:#e7ebf6;overflow:hidden;margin-bottom:8px}
+		.ls-acct-bar i{display:block;height:100%;background:#d9545a}
+		@media(max-width:700px){.ls-acct{grid-template-columns:minmax(0,1fr)}}
+	</style>
+	<?php
+}, 5 );
+
+add_filter( 'woocommerce_account_menu_items', function ( $items ) {
+	unset( $items['downloads'] );
+	return $items;
+} );
