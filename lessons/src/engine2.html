@@ -8,7 +8,7 @@ var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySe
 function el(tag, cls, html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
 function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];}); }
 function strip(h){ var d=document.createElement("div"); d.innerHTML=h; return (d.textContent||"").replace(/\s+/g," ").trim(); }
-function toast(m){ var t=$("#toast"); t.textContent=m; t.classList.add("show"); clearTimeout(toast._t); toast._t=setTimeout(function(){t.classList.remove("show");},1800); }
+function toast(m, ms){ var t=$("#toast"); t.textContent=m; t.classList.add("show"); clearTimeout(toast._t); toast._t=setTimeout(function(){t.classList.remove("show");},ms||1800); }
 
 /* ---------- state ---------- */
 var S;
@@ -1108,13 +1108,15 @@ buildChrome();
    so the lesson continues on another device. Batched: when a stage changes (at most every 20 s), every
    4 minutes while active, and when the page is hidden. Never one request per answer. */
 var PAPI=hostVar("LS_PROG_API"), lastPush=0, pushing=false, needMeta=false, PUSH_EVERY=240000;
-var META_V=(function(){ var h=0, t=ITEMS.map(function(b){return b.key+(b.q||"");}).join("|")+Object.keys(PRACTICE).join(","); for(var i=0;i<t.length;i++) h=(h*31+t.charCodeAt(i))|0; return L.id+"-"+(h>>>0).toString(36); })();
+var META_V=(function(){ var h=0, t=ITEMS.map(function(b){return b.key+(b.q||"");}).join("|")+Object.keys(PRACTICE).join(","); for(var i=0;i<t.length;i++) h=(h*31+t.charCodeAt(i))|0; return L.id+"-m2-"+(h>>>0).toString(36); })();
 function metaPayload(){
   var items={}; ITEMS.forEach(function(b){ var it={n:b.n, q:strip(b.q).slice(0,140), topic:b.topic||"", stage:b.stage.id}; if(b.t==="mc") it.o=b.o.map(function(o){return strip(String(o)).slice(0,80);}); items[b.key]=it; });
   var stages={}; STAGES.forEach(function(st){ stages[st.id]=(st.homework?"Travail supplémentaire":st.isBreak?"Pause":(STAGE_NUM[st.id]+". "+st.title)); });
   stages.intro="Début"; stages.results="Résultats"; stages.practice="Entraînement";
   var topics={}; Object.keys(PRACTICE).forEach(function(t){ topics[t]=PRACTICE[t].label; });
-  return {v:META_V, title:"Leçon "+L.number+" : "+L.title, items:items, stages:stages, topics:topics};
+  // which stage each writing task and recorder belongs to (used by the owner's "reset a part" tool)
+  var parts={write:{}, rec:{}}; STAGES.forEach(function(st){ (st.blocks||[]).forEach(function(b){ if(b.t==="write") parts.write[b.id]=st.id; if(b.t==="recorder") parts.rec[b.key||"main"]=st.id; }); if(st.isBreak) parts.rec["break"]=st.id; });
+  return {v:META_V, title:"Leçon "+L.number+" : "+L.title, items:items, stages:stages, topics:topics, parts:parts};
 }
 function pushProgress(force, keep){
   if(!PAPI || !PAPI.url || pushing || (!dirty && !force)) return;
@@ -1122,7 +1124,7 @@ function pushProgress(force, keep){
   var body={lesson:L.id, state:S}; if(needMeta && !keep) body.meta=metaPayload();
   try {
     fetch(PAPI.url, {method:"POST", credentials:"same-origin", keepalive:!!keep, headers:{"Content-Type":"application/json","X-WP-Nonce":PAPI.nonce||""}, body:JSON.stringify(body)})
-      .then(function(r){ pushing=false; if(r.ok){ if(body.meta) needMeta=false; } else dirty=dirty||wasDirty; }, function(){ pushing=false; dirty=dirty||wasDirty; });
+      .then(function(r){ pushing=false; if(r.ok){ if(body.meta) needMeta=false; } else if(r.status===409){ pullProgress(); } else dirty=dirty||wasDirty; }, function(){ pushing=false; dirty=dirty||wasDirty; });
   } catch(e){ pushing=false; dirty=dirty||wasDirty; }
 }
 function answeredN(x){ return x && x.ans ? Object.keys(x.ans).length : 0; }
@@ -1134,6 +1136,14 @@ function pullProgress(){
         if(!d) return;
         needMeta = d.metaV!==META_V;
         var R=d.state;
+        // The teacher reset this lesson (or part of it) for the student: the account copy wins on every device.
+        if(R && R.ans && d.resetAt && (S.rv||0) < d.resetAt){
+          S=R; S.rv=d.resetAt; if(!S.write) S.write={}; if(!S.rec) S.rec={}; if(!S.prac) S.prac={}; if(!S.builder) S.builder={};
+          try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){}
+          dirty=false; buildChrome(); go(S.view && (S.view==="intro"||STAGES.some(function(s){return s.id===S.view;})) ? S.view : "intro");
+          toast(S.resetMsg ? S.resetMsg : S.resetNote ? "Votre professeur vous demande de refaire : "+S.resetNote : "Votre professeur vous demande de refaire cette leçon", 7000);
+          return;
+        }
         var better = R && R.ans && (answeredN(R)>answeredN(S) || (answeredN(R)===answeredN(S) && (R.elapsed||0)>(S.elapsed||0)+30));
         if(better){
           S=R; if(!S.write) S.write={}; if(!S.rec) S.rec={}; if(!S.prac) S.prac={};
