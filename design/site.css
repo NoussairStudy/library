@@ -109,3 +109,20 @@ header.wp-block-template-part .wp-block-navigation .current-menu-item>a,header.w
 .lsc .tutor-course-filter,.lsc .tutor-course-sorting{display:none!important}
 .tutor-course-card .tutor-meta,.tutor-course-card .tutor-course-listing-item-meta{display:none!important}
 .tutor-course-card .tutor-course-name{margin-bottom:6px}
+
+/* contact form */
+.wpcf7{background:#fff;border:1px solid var(--ls-line);border-radius:20px;padding:clamp(20px,3vw,32px);box-shadow:0 22px 44px -38px rgba(27,42,85,.5);margin-top:24px}
+.wpcf7 form p{margin:0 0 16px}
+.wpcf7 label{font-weight:600;color:var(--ls-ink);display:block}
+.wpcf7 input:not([type=submit]):not([type=checkbox]):not([type=radio]),.wpcf7 textarea,.wpcf7 select{width:100%;margin-top:6px;padding:12px 14px;font-size:16px}
+.wpcf7 input[type=submit]{background:var(--ls-red);color:#fff;border:0;border-radius:12px;padding:14px 28px;font:700 16px "Plus Jakarta Sans",Inter,sans-serif;cursor:pointer}
+.wpcf7 input[type=submit]:hover{background:var(--ls-red2)}
+
+/* course page */
+.tutor-course-details-title{font-size:clamp(30px,4vw,44px)!important;font-weight:800!important;line-height:1.1!important}
+.tutor-ratings,.tutor-course-details-ratings{display:none!important}
+.tutor-course-details-page .tutor-course-thumbnail img,.tutor-course-thumbnail img{border-radius:22px}
+.tutor-course-details-tab .tutor-nav-link.is-active{color:var(--ls-red)!important;border-color:var(--ls-red)!important}
+
+/* no "Sign up" for students who are already logged in */
+body.logged-in header .wp-block-navigation-item:has(a[href*="student-registration"]){display:none}
