@@ -18,9 +18,9 @@ const LESSON = {
     "Say what you like: <span class='fr'>J'aime le sport et la musique.</span>"
   ],
   introHtml: { tcf: "<div class='info'>In Lesson 1 you learned to say who you are. Today you learn to talk about your <b>life</b>: where you live, which languages you speak, what you do and who is in your family. These are exactly the next questions the examiner asks in Task 1, right after your name and your country.<br><br>You also meet the two tools you will use in every French sentence from now on: <b>regular -er verbs</b> (about 9 out of 10 French verbs) and the verb <b>avoir</b>. And for the first time, you train your ear with a real <b>listening</b> dialogue, like in the TCF listening test. The lesson takes about <b>90 minutes</b>, in two halves with a short speaking break, followed by your <b>extra work</b>.</div>",
-    tef: "<div class='info'>In Lesson 1 you learned to say who you are. Today you learn to talk about your <b>life</b>: where you live, which languages you speak, what you do and who is in your family. These are exactly the questions you ask in TEF Speaking Section A, and the ones you answer about yourself.<br><br>You also meet the two tools you will use in every French sentence from now on: <b>regular -er verbs</b> (about 9 out of 10 French verbs) and the verb <b>avoir</b>. And for the first time, you train your ear with a real <b>listening</b> dialogue, like in the TEF listening test. The lesson takes about <b>90 minutes</b>, in two halves with a short speaking break, followed by your <b>extra work</b>.</div>" },
+    tef: "<div class='info'>In Lesson 1 you learned to say who you are. Today you learn to talk about your <b>life</b>: where you live, which languages you speak, what you do and who is in your family. In TEF Speaking Section A you phone about an advertisement and ask questions, and these are among the first ones you need. You also answer them about yourself.<br><br>You also meet the two tools you will use in every French sentence from now on: <b>regular -er verbs</b> (about 9 out of 10 French verbs) and the verb <b>avoir</b>. And for the first time, you train your ear with a real <b>listening</b> dialogue, like in the TEF listening test. The lesson takes about <b>90 minutes</b>, in two halves with a short speaking break, followed by your <b>extra work</b>.</div>" },
   aboutHtml: { tcf: "<h3>Where this lesson fits in the TCF</h3><p>In <b>Speaking Task 1</b> (about 2 minutes, no preparation), the examiner asks about your life. After your name and origin, the next questions are very often: <span class='fr'>Vous habitez où ?</span> <span class='fr'>Vous parlez quelles langues ?</span> <span class='fr'>Vous êtes marié ?</span> <span class='fr'>Vous avez des enfants ?</span> After today you can answer all of them in full sentences.</p><p>In the <b>Listening test</b> (39 questions, 35 minutes), the first questions are short everyday dialogues. You hear them only once. Today's listening stage trains this from the start: listen first, answer, and only then read the transcript.</p>",
-    tef: "<h3>Where this lesson fits in TEF Canada</h3><p>In <b>Speaking Section A</b> (5 minutes), you ask the examiner questions to obtain information. Today you learn the questions about life and family: <span class='fr'>Vous habitez où ?</span> <span class='fr'>Vous parlez quelles langues ?</span> <span class='fr'>Vous êtes marié ?</span> <span class='fr'>Vous avez des enfants ?</span> You also learn to answer them, which you need in Section B and in the writing test.</p><p>In the <b>Listening test</b> (40 questions, 40 minutes), the first documents are short everyday dialogues. Today's listening stage trains this from the start: listen first, answer, and only then read the transcript.</p>" },
+    tef: "<h3>Where this lesson fits in TEF Canada</h3><p>In <b>Speaking Section A</b> (5 minutes), you read a short advertisement and phone the person (played by the examiner) to obtain information. Today you learn questions for a family advert, such as a family looking for a babysitter: <span class='fr'>Vous habitez où ?</span> <span class='fr'>Vous avez des enfants ?</span> <span class='fr'>Ils ont quel âge ?</span> <span class='fr'>Ils parlent français ?</span> You also learn to answer them, which you need in Section B and in the writing test.</p><p>In the <b>Listening test</b> (40 questions, 40 minutes), the first documents are short everyday dialogues. Today's listening stage trains this from the start: listen first, answer, and only then read the transcript.</p>" },
   breakHtml: "<div class='info'>Half-time check. Everything from Part 1 (where you live, your languages, -er verbs and avoir) is what people ask you in the first minutes of any conversation in French, and in the exam. Answer 4 real questions about <b>you</b>: record, listen to yourself, compare with the model, then <b>record a second time</b>. The second try is where you improve.</div>",
   nextLesson: "Leçon 3 (les nombres, la date et l'heure)",
   videos: {
@@ -99,8 +99,8 @@ So <span class="fr">le</span> <span class="ipa">/lə/</span> and <span class="fr
   /* ===================== STAGE 2: -ER VERBS ===================== */
   {
     id: "s2", part: 1, minutes: 15, title: "Les verbes en -er : j'habite, je parle, je travaille",
-    exam: { tcf: "To talk about your life in Task 1, you need verbs: where you live, what you speak, where you work. English speakers often translate \"I am working\" word for word and say <i>je suis travaille</i>. In French there is only one present tense: <span class='fr'>je travaille</span> = I work AND I am working. Never put <span class='fr'>je suis</span> in front of another verb.",
-      tef: "To talk about your life in the speaking test, and to ask about other people in Section A, you need verbs: where you live, what you speak, where you work. English speakers often translate \"I am working\" word for word and say <i>je suis travaille</i>. In French there is only one present tense: <span class='fr'>je travaille</span> = I work AND I am working. Never put <span class='fr'>je suis</span> in front of another verb." },
+    exam: { tcf: "To talk about your life in Task 1, you need verbs: where you live, what you speak, where you work. If you think in English, you may translate \"I am working\" word for word and say <i>je suis travaille</i>. In French there is only one present tense: <span class='fr'>je travaille</span> = I work AND I am working. Never put <span class='fr'>je suis</span> in front of another verb.",
+      tef: "To talk about your life in the speaking test, and to ask about other people in Section A, you need verbs: where you live, what you speak, where you work. If you think in English, you may translate \"I am working\" word for word and say <i>je suis travaille</i>. In French there is only one present tense: <span class='fr'>je travaille</span> = I work AND I am working. Never put <span class='fr'>je suis</span> in front of another verb." },
     blocks: [
       { t: "teach", topic: "erverbs", html: `
 <div class="info">About 9 out of 10 French verbs end in <b>-er</b>, and they all follow the same pattern. Learn one, and you know thousands.</div>
@@ -114,7 +114,7 @@ So <span class="fr">le</span> <span class="ipa">/lə/</span> and <span class="fr
 <tr><td>vous</td><td>-ez</td><td><span class="fr">vous parlez</span></td><td><span class="fr">vous habitez</span></td></tr>
 <tr><td>ils / elles</td><td>-ent</td><td><span class="fr">ils parlent</span></td><td><span class="fr">elles habitent</span></td></tr></table></div>
 <h4>Vos verbes du jour</h4>
-<div class="rule"><span class="fr">parler</span> (to speak), <span class="fr">habiter</span> (to live), <span class="fr">travailler</span> (to work), <span class="fr">étudier</span> (to study), <span class="fr">aimer</span> (to like, to love), <span class="fr">adorer</span> (to love, to adore), <span class="fr">détester</span> (to hate), <span class="fr">regarder</span> (to watch), <span class="fr">écouter</span> (to listen to), <span class="fr">chercher</span> (to look for).</div>
+<div class="rule"><span class="fr">parler</span> (to speak), <span class="fr">habiter</span> (to live), <span class="fr">travailler</span> (to work), <span class="fr">étudier</span> (to study), <span class="fr">aimer</span> (to like, to love), <span class="fr">adorer</span> (to love, to adore), <span class="fr">détester</span> (to hate).</div>
 <h4>je devient j'</h4>
 <div class="rule">Before a vowel or a silent h, <b>je</b> becomes <b>j'</b> (elision, Lesson 1): <span class="fr">j'habite</span>, <span class="fr">j'aime</span>, <span class="fr">j'étudie</span>, <span class="fr">j'écoute</span>, <span class="fr">j'adore</span>.</div>
 <h4>à + une ville</h4>
@@ -191,13 +191,13 @@ Compare with être: <span class="fr">ils sont</span> <span class="ipa">/il sɔ̃
 <tr><td>the</td><td><span class="fr">le frère</span></td><td><span class="fr">la sœur</span></td><td><span class="fr">les enfants</span></td></tr></table>
 <b>des</b> = "some", but English often says nothing: <span class="fr">J'ai des amis à Paris.</span> = I have friends in Paris. In French you cannot drop it.<br><br><b>Plural:</b> add a silent <b>-s</b>: <span class="fr">un frère, deux frères</span>. Before a vowel, des links with a z: <span class="fr">des enfants</span> <span class="ipa">/de.<b class="hl">z</b>ɑ̃.fɑ̃/</span>.</div>
 <h4>Les noms utiles du jour</h4>
-<div class="rule"><span class="fr">un enfant</span> (a child), <span class="fr">un ami / une amie</span> (a friend), <span class="fr">un appartement</span> (a flat), <span class="fr">une maison</span> (a house), <span class="fr">une voiture</span> (a car), <span class="fr">un chat</span> (a cat), <span class="fr">un chien</span> (a dog), <span class="fr">un travail</span> (a job), <span class="fr">une entreprise</span> (a company), <span class="fr">un hôpital</span> (a hospital), <span class="fr">une école</span> (a school).</div>
+<div class="rule"><span class="fr">un enfant</span> (a child), <span class="fr">un ami / une amie</span> (a friend), <span class="fr">un appartement</span> (an apartment), <span class="fr">une maison</span> (a house), <span class="fr">une voiture</span> (a car), <span class="fr">un chat</span> (a cat), <span class="fr">un chien</span> (a dog), <span class="fr">un travail</span> (a job), <span class="fr">une entreprise</span> (a company), <span class="fr">un hôpital</span> (a hospital), <span class="fr">une école</span> (a school).</div>
 <div class="tip">Always learn a new noun <b>with</b> un or une: not "voiture" but <span class="fr">une voiture</span>. That way you learn its gender at the same time.</div>
-<div class="mistake">✗ <i>Ils sont deux enfants</i> → ✓ <span class="fr">Ils ont deux enfants.</span><br>✗ <i>J'ai frère</i> → ✓ <span class="fr">J'ai un frère.</span><br>✗ <i>J'ai amis</i> → ✓ <span class="fr">J'ai des amis.</span><br>✗ <i>Je suis trente ans</i> → ✓ <span class="fr">J'ai trente ans.</span></div>
+<div class="mistake">✗ <i>Ils sont deux enfants</i> → ✓ <span class="fr">Ils ont deux enfants.</span> (But <span class="fr">Nous sommes quatre.</span> = There are four of us, is correct.)<br>✗ <i>J'ai frère</i> → ✓ <span class="fr">J'ai un frère.</span><br>✗ <i>J'ai amis</i> → ✓ <span class="fr">J'ai des amis.</span><br>✗ <i>Je suis trente ans</i> → ✓ <span class="fr">J'ai trente ans.</span></div>
 `},
       { t: "mc", q: "___ sœur", o: ["un", "une", "des"], a: 1, exp: "sœur (sister) is feminine: <span class='fr'>une sœur</span>." },
       { t: "mc", q: "___ enfants", o: ["un", "une", "des"], a: 2, exp: "Plural: <span class='fr'>des enfants</span>, with the liaison z." },
-      { t: "mc", q: "___ appartement", o: ["un", "une"], a: 0, exp: "<span class='fr'>un appartement</span> is masculine with a liaison: <span class='ipa'>/œ̃.na.paʁ.tə.mɑ̃/</span>." },
+      { t: "mc", q: "___ appartement", o: ["un", "une"], a: 0, exp: "<span class='fr'>un appartement</span> is masculine with a liaison: <span class='ipa'>/ɛ̃.na.paʁ.tə.mɑ̃/</span>." },
       { t: "mc", q: "<span class='fr'>J'ai des amis à Toronto.</span> means…", o: ["I have friends in Toronto.", "I have the friends in Toronto.", "I have two friends in Toronto."], a: 0, exp: "des = some, often not translated in English." },
       { t: "mc", q: "Which transcription is <span class='fr'>des enfants</span>?", o: ["/de.zɑ̃.fɑ̃/", "/de ɑ̃.fɑ̃/", "/dɛs ɑ̃.fɑ̃/"], a: 0, exp: "Liaison: the s of des is pronounced <span class='ipa'>/z/</span> before the vowel." },
       { t: "gaps", q: "Complétez avec un, une ou des :", text: "Elle a ___ chat et ___ chiens.", a: [["un"], ["des"]], hint: "chat is masculine; chiens is plural", exp: "Gap 1: <span class='fr'>chat</span> is masculine and there is one, so <span class='fr'>un</span>. Gap 2: <span class='fr'>chiens</span> is plural (-s), so <span class='fr'>des</span>." },
@@ -214,7 +214,7 @@ Compare with être: <span class="fr">ils sont</span> <span class="ipa">/il sɔ̃
   {
     id: "s4", part: 2, minutes: 15, title: "La famille : mon, ma, mes et la négation ne… pas",
     exam: { tcf: "<span class='fr'>Parlez-moi de votre famille.</span> (Tell me about your family.) is one of the classic Task 1 requests. Two details show the examiner your level: the right possessive (<span class='fr'>ma femme</span>, <span class='fr'>mes parents</span>) and a correct negative. If you have no children, say <span class='fr'>Je n'ai pas d'enfants</span>, not <i>je n'ai pas des enfants</i>. And a negative answer is still a full answer: add one more detail.",
-      tef: "Family questions come up in Section A, where you ask <span class='fr'>Vous avez des enfants ?</span>, and whenever you talk about your own life. Two details show the examiner your level: the right possessive (<span class='fr'>ma femme</span>, <span class='fr'>mes parents</span>) and a correct negative. If you have no children, say <span class='fr'>Je n'ai pas d'enfants</span>, not <i>je n'ai pas des enfants</i>. And a negative answer is still a full answer: add one more detail." },
+      tef: "Family questions come up in Section A, for example when you call a family about a babysitting advert (<span class='fr'>Vous avez des enfants ?</span>), and whenever you talk about your own life. Two details show the examiner your level: the right possessive (<span class='fr'>ma femme</span>, <span class='fr'>mes parents</span>) and a correct negative. If you have no children, say <span class='fr'>Je n'ai pas d'enfants</span>, not <i>je n'ai pas des enfants</i>. And a negative answer is still a full answer: add one more detail." },
     blocks: [
       { t: "teach", topic: "family", html: `
 <h4>La famille</h4>
@@ -228,6 +228,10 @@ Compare with être: <span class="fr">ils sont</span> <span class="ipa">/il sɔ̃
 <tr><td><span class="fr">l'oncle</span></td><td><span class="fr">la tante</span></td><td>uncle / aunt</td></tr>
 <tr><td><span class="fr">le cousin</span></td><td><span class="fr">la cousine</span></td><td>cousin</td></tr></table>
 Your situation: <span class="fr">marié / mariée</span> (married), <span class="fr">célibataire</span> (single, same for men and women), <span class="fr">divorcé / divorcée</span> (divorced).</div>
+<h4>c'est and il y a</h4>
+<div class="rule"><b>c'est</b> + a person = this is / he is / she is: <span class="fr">C'est mon frère.</span> (This is my brother.) <span class="fr">Kofi, c'est mon cousin.</span> (Kofi is my cousin.)<br>
+<b>il y a</b> = there is / there are. It never changes: <span class="fr">Dans ma famille, il y a quatre personnes.</span> (In my family there are four people.) <span class="fr">Il y a mon père, ma mère, ma sœur et moi.</span><br>
+Another correct way: <span class="fr">Nous sommes quatre.</span> (There are four of us.)</div>
 <div class="tip">Three words that surprise everyone: <span class="fr">fils</span> <span class="ipa">/fis/</span> (the l is silent, the s is heard), <span class="fr">femme</span> <span class="ipa">/fam/</span> (the e sounds like a), <span class="fr">fille</span> <span class="ipa">/fij/</span> (ill sounds like the y of "yes"). Tap their sound icons and repeat.</div>
 `},
       { t: "video", key: "family" },
@@ -299,7 +303,14 @@ Canadian provinces work the same way: <span class="fr">au Québec</span>, <span 
       { t: "type", q: "Traduisez : <b>We live in the United States.</b>", a: ["Nous habitons aux États-Unis."], alt: ["On habite aux États-Unis.", "Nous habitons aux Etats-Unis."], hint: "les États-Unis → aux", exp: "<span class='fr'>les États-Unis</span> is plural, so <span class='fr'>aux</span>, and nous → -ons: <span class='fr'>nous habitons</span>." },
       { t: "teach", topic: "places", html: `
 <h4>Venir de… et habiter à / en / au…</h4>
-<div class="rule">You learned <b>venir de</b> in Lesson 1. Here are both together:
+<div class="rule">In Lesson 1 you learned the sentence for some countries. Here is the rule behind it. Every country has <b>le, la, l'</b> or <b>les</b>, and that decides the small word:
+<table><tr><th>Country</th><th>Type</th><th>I come from…</th><th>I live in…</th></tr>
+<tr><td><span class="fr">le Canada</span>, <span class="fr">le Sénégal</span></td><td>masculine (le)</td><td><b>du</b> (de + le): <span class="fr">du Canada</span></td><td><b>au</b>: <span class="fr">au Canada</span></td></tr>
+<tr><td><span class="fr">la France</span>, <span class="fr">la Colombie</span></td><td>feminine (la)</td><td><b>de</b>: <span class="fr">de France</span></td><td><b>en</b>: <span class="fr">en France</span></td></tr>
+<tr><td><span class="fr">l'Inde</span>, <span class="fr">l'Iran</span></td><td>starts with a vowel</td><td><b>d'</b>: <span class="fr">d'Inde</span></td><td><b>en</b>: <span class="fr">en Inde</span></td></tr>
+<tr><td><span class="fr">les Philippines</span>, <span class="fr">les États-Unis</span></td><td>plural (les)</td><td><b>des</b> (de + les): <span class="fr">des Philippines</span></td><td><b>aux</b>: <span class="fr">aux Philippines</span></td></tr></table>
+Most countries ending in <b>-e</b> are feminine (<span class="fr">la Chine</span>, <span class="fr">la Colombie</span>), most others are masculine (<span class="fr">le Brésil</span>). A few exceptions exist, like <span class="fr">le Mexique</span>. ✗ <i>Je viens de le Sénégal</i> → ✓ <span class="fr">Je viens du Sénégal.</span><br><br>
+Here are both verbs together:
 <table><tr><th>Country</th><th>I come from…</th><th>I live in…</th></tr>
 <tr><td>le Brésil</td><td><span class="fr">Je viens du Brésil.</span></td><td><span class="fr">J'habite au Brésil.</span></td></tr>
 <tr><td>la France</td><td><span class="fr">Je viens de France.</span></td><td><span class="fr">J'habite en France.</span></td></tr>
@@ -317,7 +328,7 @@ To give both city and country: <span class="fr">J'habite à Calgary, en Alberta.
 <table class="tbl"><tr><th>Français</th><th>English</th><th>Why</th></tr>
 <tr><td><span class="fr">Je parle russe.</span></td><td>I speak Russian.</td><td>after <b>parler</b>: usually no article</td></tr>
 <tr><td><span class="fr">Je parle bien anglais.</span></td><td>I speak English well.</td><td>after <b>parler</b>: no article</td></tr>
-<tr><td><span class="fr">J'apprends le français.</span></td><td>I am learning French.</td><td>other verbs (apprendre, étudier, aimer): <b>le / l'</b></td></tr>
+<tr><td><span class="fr">J'étudie le français.</span></td><td>I study French. / I am learning French.</td><td>other verbs (étudier, aimer, adorer): <b>le / l'</b></td></tr>
 <tr><td><span class="fr">J'aime l'espagnol.</span></td><td>I like Spanish.</td><td>other verbs: <b>l'</b> before a vowel</td></tr>
 <tr><td><span class="fr">Ma langue maternelle est le russe.</span></td><td>My mother tongue is Russian.</td><td>after <b>est</b> (is): <b>le / l'</b></td></tr></table>
 So one sentence can have both: <span class="fr">Ma langue maternelle est le russe, mais je parle bien anglais.</span><br><br>How well? <span class="fr">Je parle bien anglais.</span> (well) <span class="fr">Je parle un peu français.</span> (a little)</div>
@@ -397,29 +408,31 @@ So one sentence can have both: <span class="fr">Ma langue maternelle est le russ
   },
   /* ===================== STAGE 7 (TEF): SECTION A ===================== */
   {
-    id: "s7e", exam_only: "tef", part: 2, minutes: 15, tcf: true, title: "TEF, section A : poser des questions sur la vie et la famille",
-    exam: "In Section A (5 minutes) you must <b>obtain information</b>: the examiner plays a person, and you ask the questions. Questions about where someone lives, works and who is in the family come up in many situations. Students lose points when they ask two or three questions and then go silent.",
+    id: "s7e", exam_only: "tef", part: 2, minutes: 15, tcf: true, title: "TEF, section A : appeler pour une annonce de baby-sitter",
+    exam: "In Section A (5 minutes) you read a short <b>advertisement</b> and phone the person who wrote it, played by the examiner. You must <b>obtain information</b>: about ten questions. Students lose points when they ask two or three questions and then go silent.",
     blocks: [
       { t: "teach", html: `
+<div class="info"><b>The real Section A.</b> You get an advertisement (a room, a course, a job, an activity) and you phone to get about ten pieces of information. From Lesson 3 you will also ask <span class="fr">C'est combien ?</span>, <span class="fr">C'est quand ?</span> and <span class="fr">C'est où ?</span>. Today: an advert from a family, where questions about the children are exactly what you need.</div>
+<div class="advert"><p><b>Annonce</b></p><p><span class="fr">Famille cherche baby-sitter, Laval.</span> <span class="fr">Deux enfants.</span> <span class="fr">Le soir et le samedi.</span> <span class="fr">Appelez Madame Diallo.</span></p></div>
+<p class="small">cherche = is looking for, le soir = in the evening, le samedi = on Saturdays, appelez = call.</p>
 <h4>Les questions pour obtenir des informations</h4>
-<div class="rule">With today's French you can ask about someone's life and family. The examiner is a stranger: always use <b>vous</b>, and let your voice go up at the end.
+<div class="rule">You phone Madame Diallo. She is a stranger: always use <b>vous</b>, and let your voice go up at the end.
 <table><tr><th>You want to know…</th><th>You ask</th></tr>
-<tr><td>where the person lives</td><td><span class="fr">Vous habitez où ?</span></td></tr>
-<tr><td>which languages she or he speaks</td><td><span class="fr">Vous parlez quelles langues ?</span></td></tr>
-<tr><td>if she or he works, and where</td><td><span class="fr">Vous travaillez ?</span> <span class="fr">Vous travaillez où ?</span></td></tr>
-<tr><td>if she or he is married</td><td><span class="fr">Vous êtes marié ?</span> / <span class="fr">Vous êtes mariée ?</span></td></tr>
-<tr><td>if she or he has children</td><td><span class="fr">Vous avez des enfants ?</span></td></tr>
+<tr><td>where the family lives</td><td><span class="fr">Vous habitez où ?</span></td></tr>
+<tr><td>how many children (the advert says two: check)</td><td><span class="fr">Vous avez des enfants ?</span> <span class="fr">Vous avez deux enfants ?</span></td></tr>
 <tr><td>the children's age</td><td><span class="fr">Ils ont quel âge ?</span></td></tr>
-<tr><td>what she or he likes</td><td><span class="fr">Vous aimez le sport ?</span></td></tr></table></div>
-<div class="mistake">✗ <i>Vous êtes des enfants ?</i> → ✓ <span class="fr">Vous avez des enfants ?</span> (to have = avoir)<br>✗ <i>Tu habites où ?</i> to the examiner → ✓ <span class="fr">Vous habitez où ?</span></div>
+<tr><td>which languages the children speak</td><td><span class="fr">Ils parlent français ?</span> <span class="fr">Ils parlent quelles langues ?</span></td></tr>
+<tr><td>what the children like</td><td><span class="fr">Ils aiment le sport ?</span></td></tr>
+<tr><td>where the parents work</td><td><span class="fr">Vous travaillez où ?</span></td></tr></table></div>
+<div class="mistake">✗ <i>Vous êtes des enfants ?</i> → ✓ <span class="fr">Vous avez des enfants ?</span> (to have = avoir)<br>✗ <i>Tu habites où ?</i> on the phone → ✓ <span class="fr">Vous habitez où ?</span></div>
 <div class="tcf">Use each answer to ask the next question: <span class="fr">Vous avez des enfants ?</span> <span class="fr">Oui, deux.</span> <span class="fr">Ils ont quel âge ?</span> A chain of short, linked questions shows the examiner that you listen and react, and that is where the points in Section A come from.</div>
 `},
-      { t: "mc", topic: "questions", q: "The examiner says <span class='fr'>J'ai deux enfants.</span> The best next question:", o: ["Ils ont quel âge ?", "Vous avez des enfants ?", "Vous êtes des enfants ?"], a: 0, exp: "She has just told you she has children, so ask for a new detail: <span class='fr'>Ils ont quel âge ?</span> = How old are they?" },
-      { t: "mc", topic: "questions", q: "You want to know where she works. You ask:", o: ["Vous travaillez où ?", "Tu travailles où ?", "Je travaille où ?"], a: 0, exp: "Polite, with vous: <span class='fr'>Vous travaillez où ?</span>" },
-      { t: "mc", topic: "questions", q: "You want to know which languages he speaks. You ask:", o: ["Vous parlez quelles langues ?", "Vous êtes quelles langues ?", "Vous parlez langues ?"], a: 0, exp: "<span class='fr'>Vous parlez quelles langues ?</span> = Which languages do you speak?" },
+      { t: "mc", topic: "questions", q: "Madame Diallo says <span class='fr'>J'ai deux enfants.</span> The best next question:", o: ["Ils ont quel âge ?", "Vous avez des enfants ?", "Vous êtes des enfants ?"], a: 0, exp: "She has just told you she has children, so ask for a new detail: <span class='fr'>Ils ont quel âge ?</span> = How old are they?" },
+      { t: "mc", topic: "questions", q: "You want to know where Madame Diallo works. You ask:", o: ["Vous travaillez où ?", "Tu travailles où ?", "Je travaille où ?"], a: 0, exp: "Polite, with vous: <span class='fr'>Vous travaillez où ?</span>" },
+      { t: "mc", topic: "questions", q: "You want to know which languages the children speak. You ask:", o: ["Ils parlent quelles langues ?", "Ils sont quelles langues ?", "Ils parlent langues ?"], a: 0, exp: "<span class='fr'>Ils parlent quelles langues ?</span> = Which languages do they speak? parler with ils ends in silent -ent, and <span class='fr'>quelles langues</span> asks which languages." },
       { t: "type", topic: "questions", q: "Demandez (avec vous) : <b>Do you have children?</b>", a: ["Vous avez des enfants ?"], alt: ["Avez-vous des enfants ?", "Est-ce que vous avez des enfants ?"], hint: "vous avez + des …", exp: "<span class='fr'>Vous avez des enfants ?</span> with avoir, never être." },
       { t: "type", topic: "questions", q: "Demandez (avec vous) : <b>Where do you live?</b>", a: ["Vous habitez où ?"], alt: ["Où habitez-vous ?", "Où est-ce que vous habitez ?", "Où vous habitez ?"], hint: "vous habitez + où", exp: "habiter with vous ends in -ez: <span class='fr'>vous habitez</span>, then <span class='fr'>où</span> (where) at the end, with your voice going up." },
-      { t: "type", topic: "questions", q: "Demandez à une femme (avec vous) : <b>Are you married?</b>", a: ["Vous êtes mariée ?"], alt: ["Êtes-vous mariée ?", "Est-ce que vous êtes mariée ?"], hint: "feminine: mariée", exp: "vous + être = <span class='fr'>vous êtes</span>, and to a woman the feminine <span class='fr'>mariée</span>." },
+      { t: "type", topic: "questions", q: "Demandez (about the children) : <b>Do they speak French?</b>", a: ["Ils parlent français ?"], alt: ["Est-ce qu'ils parlent français ?", "Parlent-ils français ?"], hint: "ils + parler + français", exp: "parler with ils: <span class='fr'>ils parlent</span> (the -ent is silent), no article after parler, and your voice goes up: <span class='fr'>Ils parlent français ?</span>" },
       { t: "order", topic: "questions", q: "Construisez : <b>Do you work? Where do you work?</b>", w: ["Vous", "travaillez ?", "Vous", "travaillez", "où ?"], exp: "First the yes/no question, then a question for the detail." },
       { t: "gaps", topic: "questions", q: "Complétez vos questions :", text: "— Vous ___ où ?\n— J'habite à Gatineau.\n— Vous ___ des enfants ?\n— Oui, une fille.\n— Elle ___ quel âge ?\n— Elle a cinq ans.", a: [["habitez"], ["avez"], ["a"]], hint: "habiter with vous / avoir with vous / avoir with elle", exp: "Gap 1: habiter with vous: <span class='fr'>vous habitez</span>. Gap 2: avoir with vous: <span class='fr'>vous avez</span> des enfants. Gap 3: age uses avoir, and elle + avoir = <span class='fr'>a</span>: <span class='fr'>Elle a quel âge ?</span>" },
       { t: "builder" },
@@ -446,7 +459,7 @@ So one sentence can have both: <span class="fr">Ma langue maternelle est le russ
       { t: "mc", topic: "reading", q: "Sofia, c'est…", o: ["la sœur de Daniela", "la mère de Daniela", "la fille de Daniela"], a: 2, exp: "Daniela writes <span class='fr'>Nous avons une fille, Sofia.</span> So Sofia is her daughter (fille)." },
       { t: "mc", topic: "reading", q: "Vrai ou faux : Daniela travaille à Montréal.", o: ["Vrai", "Faux"], a: 1, exp: "Faux: Daniela writes <span class='fr'>Je ne travaille pas pour le moment</span>. ne … pas: she does not work, she studies French." },
       { t: "mc", topic: "reading", q: "Vrai ou faux : Les parents de Daniela parlent français.", o: ["Vrai", "Faux"], a: 1, exp: "Faux: Daniela writes <span class='fr'>Ils ne parlent pas français.</span> The negative ne … pas is the key." },
-      { t: "mc", topic: "reading", q: "Daniela parle bien…", o: ["espagnol et anglais", "espagnol et français", "anglais et français"], a: 0, exp: "Daniela writes <span class='fr'>Je parle espagnol et anglais, mais le français, c'est difficile !</span> mais (but) shows that French is the hard one." },
+      { t: "mc", topic: "reading", q: "Daniela parle quelles langues ?", o: ["espagnol et anglais", "espagnol et français", "anglais et français"], a: 0, exp: "Daniela writes <span class='fr'>Je parle espagnol et anglais, mais le français, c'est difficile !</span> mais (but) shows that French is the hard one." },
       { t: "type", topic: "reading", q: "Imaginez que vous êtes Daniela (relisez son message). Répondez à sa place : <span class='fr'>Vous avez des enfants ?</span>", a: ["Oui, nous avons une fille."], alt: ["Oui, j'ai une fille.", "Oui, nous avons une fille, Sofia.", "Oui, j'ai une fille, Sofia.", "Oui, une fille."], hint: "oui, nous avons …", exp: "Daniela wrote <span class='fr'>Nous avons une fille, Sofia.</span> As Daniela, you use avoir: <span class='fr'>Oui, nous avons une fille.</span>" }
     ]
   },
@@ -508,7 +521,7 @@ So one sentence can have both: <span class="fr">Ma langue maternelle est le russ
           function(t){ return / mais /.test(t) && / (ne |n')[a-zà-ÿ']+ pas /.test(t); }
         ],
         min: 50, max: 80,
-        model: "Je m'appelle Maria. J'habite à Ottawa, en Ontario, mais je viens des Philippines. Je parle tagalog, anglais et un peu français. Je suis mariée. Mon mari s'appelle José, il est informaticien. Nous n'avons pas d'enfants. Mes parents habitent aux Philippines, à Manille. Mon père est professeur et ma mère ne travaille pas. J'ai un frère, il étudie à Montréal. J'aime ma famille !" },
+        model: "Je m'appelle Maria. J'habite à Ottawa, en Ontario, mais je viens des Philippines. Je parle tagalog, anglais et un peu français. Je suis mariée. Mon mari s'appelle José, il est ingénieur. Nous n'avons pas d'enfants. Mes parents habitent aux Philippines, à Manille. Mon père est professeur et ma mère ne travaille pas. J'ai un frère, il étudie à Montréal. J'aime ma famille !" },
       { t: "teach", html: `<h4>Part 3: speaking</h4>` },
       { t: "recorder", key: "hw" },
       { t: "teach", html: `<h4>Part 4: review of Lesson 1</h4>` },
@@ -547,8 +560,8 @@ So one sentence can have both: <span class="fr">Ma langue maternelle est le russ
       title: "Simulation d'examen : posez la bonne question",
       seconds: 20,
       questions: [
-        { q: "J'habite à Laval, au Québec.", en: "This is the answer. Ask the polite question that gets it.", model: "Vous habitez où ?" },
-        { q: "Je parle espagnol et anglais.", en: "This is the answer. Ask the question that gets it.", model: "Vous parlez quelles langues ?" },
+        { q: "J'habite à Laval, au Québec.", en: "You phone Madame Diallo about the babysitting advert. This is her answer. Ask the polite question that gets it.", model: "Bonjour madame, je vous appelle pour l'annonce. Vous habitez où ?" },
+        { q: "Ils parlent français et espagnol.", en: "This is the answer about the children. Ask the question that gets it.", model: "Ils parlent quelles langues ?" },
         { q: "Oui, j'ai deux enfants.", en: "This is the answer. Ask the yes/no question that gets it.", model: "Vous avez des enfants ?" },
         { q: "Ils ont six ans et trois ans.", en: "This is the answer. Ask the question that gets it.", model: "Ils ont quel âge ?" }
       ],
@@ -626,7 +639,7 @@ LESSON.builder.text = function(B){
 };
 LESSON.builder.explain = function(B){
   var e = [], pl = PLACES.filter(function(p){ return p[0]===B.country; })[0];
-  if(pl){ var w = pl[2].split(" ")[0]; e.push("<b>"+pl[2]+"</b>: "+({au:"masculine country or province (le) → au", en:(/^(l'|Haïti)/.test(pl[1])?"starts with a vowel → en":"feminine (la) → en"), aux:"plural (les) → aux"})[w]); }
+  if(pl){ var w = pl[2].split(" ")[0]; e.push("<b>"+pl[2]+"</b>: "+({au:"masculine country or province (le) → au", en:(/^l'/.test(pl[1])?"starts with a vowel → en":/^Haïti/.test(pl[1])?"Haïti has no le or la and starts with a vowel sound → en":"feminine (la) → en"), aux:"plural (les) → aux"})[w]); }
   if(B.city) e.push("<b>à "+B.city.trim()+"</b>: a city always takes à");
   if(B.kids==="0") e.push("<b>pas d'enfants</b>: after a negative, des → de (d')");
   return e.length ? "Why: "+e.join(" · ") : "";

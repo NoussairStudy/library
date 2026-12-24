@@ -208,15 +208,20 @@ function align(U, C){
   }
   return pairs;
 }
-function judge(user, cand, allowExtra){
+function judge(user, cand, allowExtra, strict){
   var UT=toks(user), U=UT.cmp, CT=toks(cand), C=CT.cmp;
   var pairs=align(U,C);
-  var mu={}, mc={}, notes={acc:[],typo:[],apo:[]};
+  var mu={}, mc={}, notes={acc:[],typo:[],apo:[],cap:[]};
   pairs.forEach(function(p){ mu[p[0]]=1; mc[p[1]]=p[2];
+    // A capital letter where French writes a small one (nationalities, languages: Je suis Indien, je parle Anglais) is a mistake, like an accent.
+    var ud=U[p[0]].d, uw=UT.disp[ud]||"", cw=(CT.disp[C[p[1]].d]||"").replace(/^[«"(]+/,""), uw0=uw.replace(/^[«"(—–-]+/,"");
+    var start = ud===0 || /[.!?…:—–]$/.test(UT.disp[ud-1]||"") || /^[—–-]$/.test(UT.disp[ud-1]||"");
+    if(!start && uw0 && cw && uw0[0]!==uw0[0].toLowerCase() && cw[0]===cw[0].toLowerCase() && cw[0]!==cw[0].toUpperCase() && !/^(madame|monsieur)$/i.test(normTok(cw)) && (C[p[1]].d!==(p[1]>0?C[p[1]-1].d:-1)))
+      notes.cap.push(cw.replace(/[.,!?;:…»«]+$/,""));
     var w=CT.disp[C[p[1]].d].replace(/[.,!?;:…»«]+$/,"").replace(/^[«"]+/,"");
     if(p[2]===1) notes.acc.push(w); else if(p[2]===2){ notes.typo.push(w); var dw=UT.disp[U[p[0]].d].replace(/[.,!?;:…»«"()]+/g,"").replace(/^'+|'+$/g,""); (notes.typoU=notes.typoU||[]).push(dw.indexOf("-")<0 && lower(dw)===U[p[0]].t ? dw : U[p[0]].t); } else if(p[2]===3) notes.apo.push(w); });
   var missReq=0, missOpt=0;
-  C.forEach(function(c,j){ if(!(j in mc)){ if(OPTIONAL[noAcc(c.t)]) missOpt++; else missReq++; } });
+  C.forEach(function(c,j){ if(!(j in mc)){ var w=noAcc(c.t); if(OPTIONAL[w] && !(strict && (strict.all || strict[w]))) missOpt++; else missReq++; } });
   var extraIn=0, extraPre=0, extraPost=0;
   var first = pairs.length?pairs[0][0]:U.length, last = pairs.length?pairs[pairs.length-1][0]:-1;
   U.forEach(function(u,i){ if(!mu[i]){ if(i<first) extraPre++; else if(i>last) extraPost++; else extraIn++; } });
@@ -225,18 +230,18 @@ function judge(user, cand, allowExtra){
   return {ok:ok, cand:cand, pairs:pairs, U:U, C:C, CT:CT, notes:notes, missOpt:missOpt, extra:extra,
     score: pairs.length*2 - missReq*2 - extra - notes.typo.length*0.5 - notes.acc.length*0.2};
 }
-function grade(user, acc, alt, allowExtra){
+function grade(user, acc, alt, allowExtra, strict){
   var cands = acc.map(function(a){return {s:a,alt:false};}).concat((alt||[]).map(function(a){return {s:a,alt:true};}));
   var best=null, bestOk=null;
   cands.forEach(function(c){
-    var r=judge(user,c.s,allowExtra); r.isAlt=c.alt;
+    var r=judge(user,c.s,allowExtra,strict); r.isAlt=c.alt;
     if(r.ok){ var pen=r.notes.acc.length+r.notes.typo.length*2+r.notes.apo.length+r.extra*0.5+r.missOpt*0.3+(c.alt?0.1:0); r.pen=pen; if(!bestOk||pen<bestOk.pen) bestOk=r; }
     if(!best||r.score>best.score) best=r;
   });
   var r = bestOk || (best && (best.ok=false, best));
   // An accent or apostrophe mistake is a real mistake (marie/marié, a/à, j'ai). A likely typo is not counted:
   // the student is asked to check the word and type it again.
-  if(r && r.ok && (r.notes.acc.length || r.notes.apo.length)){ r.ok=false; r.spell=true; }
+  if(r && r.ok && (r.notes.acc.length || r.notes.apo.length || r.notes.cap.length)){ r.ok=false; r.spell=true; }
   else if(r && r.ok && r.notes.typo.length){ r.ok=false; r.near=true; }
   return r;
 }
@@ -270,6 +275,7 @@ function nearHtml(words, typed, gapNo){
 function spellWhat(r){
   var w=[]; if(r.notes.acc.length) w.push('accents : <b>'+esc(uniq(r.notes.acc).join(", "))+'</b> (an accent changes the sound and sometimes the meaning)');
   if(r.notes.apo.length) w.push('apostrophe : <b>'+esc(uniq(r.notes.apo).join(", "))+'</b>');
+  if(r.notes.cap.length) w.push('small letter : <b>'+esc(uniq(r.notes.cap).join(", "))+'</b> (in French, nationalities and languages take no capital letter)');
   return w.join(" · ");
 }
 function noteHtml(r){
@@ -420,6 +426,17 @@ function mcItem(b, body){
   };
   return api;
 }
+/* Greeting words are optional in free answers, but required when the English prompt asks for them ("Hello, sir"). */
+function strictFor(b){
+  var q=strip(b.q||"").toLowerCase(), st={};
+  if(/\b(sir|mister|mr)\b/.test(q)) st.monsieur=1;
+  if(/\b(madam|ma'am|mrs|ms)\b/.test(q)) st.madame=1;
+  if(/\b(hello|good morning|good afternoon)\b/.test(q)) st.bonjour=1;
+  if(/\bgood evening\b/.test(q)) st.bonsoir=1;
+  if(/\b(hi)\b/.test(q)) st.salut=1;
+  if(/\byes\b/.test(q)) st.oui=1;
+  return st;
+}
 function replaceWord(str, from, to){
   var low=str.toLowerCase(), f=from.toLowerCase(), i=-1, k=0;
   while((k=low.indexOf(f,k))>=0){ var bef=k?low[k-1]:" ", aft=low[k+f.length]||" "; if(!/[a-zà-ÿœ]/.test(bef) && !/[a-zà-ÿœ]/.test(aft)){ i=k; break; } k++; }
@@ -438,7 +455,7 @@ function typeItem(b, body){
     value:function(){return inp.value;}, empty:function(v){return !String(v).trim();},
     set:function(v){inp.value=v;},
     check:function(v){
-      var r=grade(v,b.a,b.alt,true);
+      var r=grade(v,b.a,b.alt,true,strictFor(b));
       if(r.near) return {near:true, html:nearHtml(r.notes.typo, r.notes.typoU), fix:r.notes.typoU.map(function(u,i){return [u, r.notes.typo[i]];})};
       if(r.ok) return {ok:true, notes:noteHtml(r)+(r.isAlt||r.cand!==b.a[0]?'<div class="line"><span class="lab">Réponse principale</span><span class="fr">'+esc(b.a[0])+'</span></div>':"")};
       var d=diffHtml(r,v);
@@ -476,7 +493,7 @@ function gapsItem(b, body){
     check:function(v){
       var ok=true, notes="", rows=[], per=[], nw=[], nu=[], gn=[], fx=[], wrong=0;
       inputs.forEach(function(g,i){
-        var r=grade(v[i]||"", b.a[i], b.alt&&b.alt[i], false);
+        var r=grade(v[i]||"", b.a[i], b.alt&&b.alt[i], false, {all:true});
         per.push(r.ok);
         if(r.near){ nw=nw.concat(r.notes.typo); nu=nu.concat(r.notes.typoU||[]); r.notes.typo.forEach(function(w,k){ gn.push(inputs.length>1?i+1:0); fx.push([i, (r.notes.typoU||[])[k], w]); }); ok=false; return; }
         if(!r.ok){ ok=false; wrong++; rows.push('<div class="line"><span class="lab">Trou '+(i+1)+'</span><span class="w-bad">'+(esc(v[i])||"(vide)")+'</span> → <span class="w-miss">'+esc(b.a[i][0])+'</span>'+(b.a[i].length>1?' <span class="small">(also: '+esc(b.a[i].slice(1).join(", "))+')</span>':'')+(r.spell?' <span class="small">('+spellWhat(r)+')</span>':'')+'</div>'); }
