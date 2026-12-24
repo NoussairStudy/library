@@ -257,7 +257,7 @@ add_action( 'woocommerce_before_variations_form', function () {
 			$save > 0.5 ? '<span class="ls-save">You save ' . esc_html( $fmt( $save ) ) . ' CAD</span>' : '<span class="ls-save ls-none">Try one lesson</span>'
 		);
 	}
-	echo '</div><p class="ls-packs-note">Plus tax. Each lesson is 60 minutes, online, one to one. Packs are valid for 6 months.</p>';
+	echo '</div><p class="ls-packs-note">Tax included. Each lesson is 60 minutes, online, one to one. Packs are valid for 6 months.</p>';
 	?>
 	<style>
 		.postid-53 table.variations,.postid-53 .reset_variations{display:none!important}
