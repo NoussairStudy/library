@@ -133,7 +133,7 @@ function ls_st_page() {
 				<option value="online" <?php selected( $view, 'online' ); ?>>Online classes</option>
 				<option value="self" <?php selected( $view, 'self' ); ?>>Self-learners</option>
 			</select>
-			<span class="count"><?php echo $view === 'online' ? count( $online ) : count( $self ); ?> students</span>
+			<span class="count"><?php $c = $view === 'online' ? count( $online ) : count( $self ); echo (int) $c . ( $c === 1 ? ' student' : ' students' ); ?></span>
 		</div>
 
 		<?php if ( $view === 'online' ) : ?>
