@@ -229,3 +229,67 @@ add_filter( 'woocommerce_account_menu_items', function ( $items ) {
 	unset( $items['downloads'] );
 	return $items;
 } );
+
+/* Book a lesson page: show every class pack as a card (price per lesson + saving) instead of the dropdown */
+add_action( 'woocommerce_before_variations_form', function () {
+	global $product;
+	if ( ! $product || (int) $product->get_id() !== LS_ST_CLASS_PRODUCT ) { return; }
+	$packs = array();
+	foreach ( $product->get_available_variations( 'objects' ) as $v ) {
+		$opt = $v->get_attribute( 'Package' );
+		$n   = max( 1, (int) $opt );
+		$packs[] = array( 'opt' => $opt, 'n' => $n, 'total' => (float) $v->get_price() );
+	}
+	usort( $packs, function ( $a, $b ) { return $a['n'] <=> $b['n']; } );
+	if ( ! $packs ) { return; }
+	$single = $packs[0]['total'] / $packs[0]['n'];
+	$fmt = function ( $x ) { return ( floor( $x ) == $x ? number_format( $x, 0 ) : number_format( $x, 2 ) ); };
+	echo '<div class="ls-packs" role="radiogroup" aria-label="Choose your package">';
+	foreach ( $packs as $i => $p ) {
+		$per  = $p['total'] / $p['n'];
+		$save = $single * $p['n'] - $p['total'];
+		printf(
+			'<button type="button" class="ls-pack" role="radio" aria-checked="false" data-opt="%1$s"><span class="ls-n">%2$s</span><span class="ls-per"><b>%3$s CAD</b> per lesson</span><span class="ls-tot">%4$s CAD total</span>%5$s</button>',
+			esc_attr( $p['opt'] ),
+			esc_html( $p['n'] === 1 ? '1 lesson' : $p['n'] . ' lessons' ),
+			esc_html( $fmt( $per ) ),
+			esc_html( $fmt( $p['total'] ) ),
+			$save > 0.5 ? '<span class="ls-save">You save ' . esc_html( $fmt( $save ) ) . ' CAD</span>' : '<span class="ls-save ls-none">Try one lesson</span>'
+		);
+	}
+	echo '</div><p class="ls-packs-note">Plus tax. Each lesson is 60 minutes, online, one to one. Packs are valid for 6 months.</p>';
+	?>
+	<style>
+		.postid-53 table.variations,.postid-53 .reset_variations{display:none!important}
+		.postid-53 .wp-block-woocommerce-product-price:not(.woocommerce-variation-price *){display:none}
+		.ls-packs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:6px 0 10px}
+		.ls-pack{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:4px;background:#fff;border:2px solid #dde4ef;border-radius:16px;padding:16px;font-family:Inter,sans-serif;color:#1f2a48;transition:border-color .15s,box-shadow .15s}
+		.ls-pack:hover{border-color:#b9c6ea}
+		.ls-pack:focus-visible{outline:3px solid #c9d8f5;outline-offset:2px}
+		.ls-pack[aria-checked="true"]{border-color:#d9545a;box-shadow:0 14px 30px -22px rgba(217,84,90,.9)}
+		.ls-n{font:700 15px "Plus Jakarta Sans",sans-serif;color:#56617f}
+		.ls-per{font-size:14px;color:#56617f}
+		.ls-per b{display:block;font:800 30px/1.1 "Plus Jakarta Sans",sans-serif;color:#1f2a48;letter-spacing:-.02em}
+		.ls-pack[aria-checked="true"] .ls-per b{color:#d9545a}
+		.ls-tot{font-size:14px;color:#1f2a48;font-weight:600}
+		.ls-save{margin-top:6px;align-self:flex-start;font-size:13px;font-weight:700;color:#1c7a4f;background:#e3f5ec;border-radius:999px;padding:3px 10px}
+		.ls-save.ls-none{color:#56617f;background:#eef3fa}
+		.ls-packs-note{font-size:14px;color:#56617f;margin:0 0 14px}
+	</style>
+	<script>
+	(function(){
+		var box=document.currentScript.previousElementSibling.previousElementSibling.previousElementSibling;
+		var form=box.closest('form'); var sel=form&&form.querySelector('select[name="attribute_package"]');
+		if(!sel) return;
+		function pick(btn){
+			box.querySelectorAll('.ls-pack').forEach(function(b){b.setAttribute('aria-checked',b===btn?'true':'false')});
+			sel.value=btn.dataset.opt;
+			if(window.jQuery){jQuery(sel).trigger('change')}else{sel.dispatchEvent(new Event('change',{bubbles:true}))}
+		}
+		box.querySelectorAll('.ls-pack').forEach(function(b){b.addEventListener('click',function(){pick(b)})});
+		var cur=box.querySelector('.ls-pack[data-opt="'+(sel.value||'')+'"]')||box.querySelector('.ls-pack');
+		if(cur) setTimeout(function(){pick(cur)},50);
+	})();
+	</script>
+	<?php
+} );
