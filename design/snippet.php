@@ -4,6 +4,11 @@ add_action('wp_head', function () {
   echo '<style id="ls-design">' . '/* LinguaSolo site-wide design (calm navy, soft blue, muted red) */
 :root{--ls-navy:#1b2a55;--ls-ink:#1f2a48;--ls-soft:#56617f;--ls-red:#d9545a;--ls-red2:#c4454b;--ls-sky:#eef3fa;--ls-line:#dde4ef;--ls-paper:#fbfcfe;
   --tutor-color-primary:#d9545a;--tutor-color-primary-rgb:217,84,90;--tutor-color-primary-hover:#c4454b}
+
+/* theme + Tutor brand colours */
+:root,[data-tutor-theme]{--wp--preset--color--primary:#1b2a55;
+  --tutor-brand-100:#f4f7fc;--tutor-brand-200:#e9eff9;--tutor-brand-300:#dbe6f7;--tutor-brand-400:#b3c5e6;--tutor-brand-500:#6f88bf;--tutor-brand-600:#2f4a8a;--tutor-brand-700:#253c73;--tutor-brand-800:#1f3263;--tutor-brand-900:#1b2a55;--tutor-brand-950:#141f40;
+  --tutor-button-primary:#d9545a;--tutor-button-primary-hover:#c4454b;--tutor-button-primary-focused:#d9545a;--tutor-button-primary-disabled:#ecb3b6;--tutor-text-primary:#1f2a48}
 body{background:var(--ls-paper);color:var(--ls-ink);font-family:Inter,system-ui,sans-serif}
 h1,h2,h3,h4,.wp-block-post-title,.tutor-course-details-title,.tutor-fs-4,.tutor-fs-5{font-family:"Plus Jakarta Sans",Inter,sans-serif;color:var(--ls-ink);letter-spacing:-.015em}
 h1,h2{font-weight:800}
@@ -23,7 +28,8 @@ footer.wp-block-template-part>.wp-block-group{background:var(--ls-navy);color:#c
 footer.wp-block-template-part a{color:#e6ebf7;text-decoration:none}
 footer.wp-block-template-part a:hover{color:#fff;text-decoration:underline}
 footer.wp-block-template-part .wp-block-site-logo img{background:#fff;border-radius:8px;padding:4px 8px}
-footer.wp-block-template-part svg{fill:#e6ebf7}
+footer.wp-block-template-part svg{fill:#e6ebf7;color:#e6ebf7}
+footer.wp-block-template-part .wp-social-link,footer.wp-block-template-part .wp-social-link a{color:#e6ebf7!important;opacity:1}
 
 /* page title band (About, FAQ, shop pages) */
 .wp-block-group.has-background:where(:not(.ls-home)) h1{color:var(--ls-ink)}
