@@ -220,7 +220,7 @@ function renderFind(){
 }
 function renderList(){
   body.innerHTML = "";
-  if (!words.length){ body.appendChild(el("p", "lswt-s", "Vous n'avez pas encore de mots. Dans une leçon, double-cliquez sur un mot français (sur téléphone : appuyez longtemps dessus), puis touchez « + Ajouter ». (No words yet: double-click a French word in a lesson, or press and hold it on a phone, then tap + Ajouter.)")); return; }
+  if (!words.length){ body.appendChild(el("p", "lswt-s", "Vous n'avez pas encore de mots. Dans une leçon, cliquez ou touchez un mot français, puis « + Ajouter ». (No words yet: click or tap a French word in a lesson, then + Ajouter.)")); return; }
   words.forEach(function(w){
     var d = el("div", "lswt-r");
     d.innerHTML = "<div class='w'><span class='lswt-fr'>" + esc(w.fr) + "</span><span class='lswt-ty'>" + esc(w.type) + "</span>"
@@ -374,7 +374,7 @@ var IFR_CSS = ".lswt-pop{position:absolute;z-index:9999;max-width:300px;min-widt
 + ".lswt-pop .f{font-weight:700;color:#0c2048;font-size:17px}.lswt-pop .t{font-size:12px;color:#7a8396;margin-left:6px}.lswt-pop .l{font-size:13px;color:#5a6478}.lswt-pop .n{font-weight:600}.lswt-pop .row{display:flex;gap:6px;margin-top:8px}"
 + ".lswt-pop button{white-space:nowrap;border:0;border-radius:8px;padding:6px 10px;font:700 13px/1 inherit;font-family:inherit;cursor:pointer}.lswt-pop .a{background:#e63946;color:#fff}.lswt-pop .a[disabled]{background:#c9d0dd}.lswt-pop .c{background:#f1f3f8;color:#1d2433}"
 + ".lswt-pop .lswt-langs{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.lswt-pop .lswt-s{font-size:12px;color:#7a8396}"
-+ "@media (pointer:coarse){.fr,.tl,button.opt,.model{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}}";
++ "@media (pointer:coarse){.fr,.tl,button.opt,.model{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}} .fr{cursor:help}";
 var WORD_RE = /[A-Za-zÀ-ÖØ-öø-ÿœŒæÆ'’-]/;
 var SKIP = "span.ipa, button.play, textarea, input, select, .lswt-pop";
 var FR_ZONES = ".fr, .tl, .model, button.opt, [lang=fr]";
@@ -436,8 +436,10 @@ function popup(doc, info){
   }
   place();
   if (!LANG_SET){ chooser(doc, p, function(){ popup(doc, info); }); p.querySelectorAll(".lswt-langs button").forEach(function(b){ b.className = "c"; }); place(); return; }
-  lookupWord(info.tok, info.rel).then(function(res){
+  (info.phrase ? lookupPhrase(info.tok) : lookupWord(info.tok, info.rel)).then(function(res){
     if (!p.parentNode) return;
+    if (!res.hits.length && info.quiet && !(C.live && C.logged)){ closePop(doc); return; }
+    if (res.parts){ renderParts(doc, p, res, info); place(); return; }
     var e = res.hits[0], html;
     if (e){
       var nat = nativeOf(e);
@@ -461,6 +463,27 @@ function popup(doc, info){
     }
   });
 }
+function lookupPhrase(t){
+  return loadDict().then(function(){
+    var h = findFr(t); if (h.length) return {word:t, hits:h};
+    var parts = [];
+    (norm(t).match(/[a-zà-ÿœ'-]+/g) || []).forEach(function(w){
+      var c = candidates(w, 99), e = null;
+      for (var i = 0; i < c.length && !e; i++){ var x = findFr(c[i]); if (x.length) e = x[0]; }
+      parts.push({w:w, e:e});
+    });
+    return {word:t, hits:[], parts:parts};
+  });
+}
+function renderParts(doc, p, res, info){
+  var rows = res.parts.map(function(x){ var e = x.e; return "<div><span class='f' style='font-size:15px'>" + esc(x.w) + "</span> " + (e ? (nativeOf(e) ? "<span class='n' dir='auto'>" + esc(nativeOf(e)) + "</span> · " : "") + "<span class='l'>" + esc(e.en) + "</span>" : "<span class='l'>?</span>") + "</div>"; }).join("");
+  p.innerHTML = "<div class='l'>« " + esc(res.word) + " »</div>" + rows + (C.live && C.logged ? "<div class='nt l'>Traduction automatique…</div>" : "")
+    + "<div class='row'><button type='button' class='a'>+ Ajouter à mes mots</button><button type='button' class='c x'>Fermer</button></div>";
+  var data = {fr:res.word, type:"expression", en:"", ex:info.ctx};
+  p.querySelector(".c.x").onclick = function(ev){ ev.stopPropagation(); closePop(doc); };
+  p.querySelector(".a").onclick = function(ev){ ev.stopPropagation(); var b = this; addWord(data).then(function(){ b.textContent = "Dans mes mots"; b.disabled = true; }); };
+  if (C.live && C.logged) live(res.word, "fr", LANG).then(function(t){ var nt = p.querySelector(".nt"); if (nt){ nt.className = "n"; nt.textContent = t; } if (LANG === "en") data.en = t; else data.nat = t; }).catch(function(){ var nt = p.querySelector(".nt"); if (nt) nt.remove(); });
+}
 function closePop(doc){ var o = doc.querySelector(".lswt-pop"); if (o) o.remove(); }
 
 function hookFrame(f){
@@ -472,37 +495,56 @@ function hookFrame(f){
     var win = doc.defaultView, coarse = win.matchMedia && win.matchMedia("(pointer:coarse)").matches;
     function allowed(t){ return t && t.closest && !t.closest(SKIP) && !!t.closest(FR_ZONES); }
     function at(x, y, target){ if (!allowed(target)) return null; return wordAt(doc, x, y, target); }
-    // Desktop: double-click. The lesson plays the sentence on a single click, so the click is held back
-    // a moment and only passed on if no second click follows.
-    var held = null;
+    // A click (or tap) on a French word shows its translation. The sound icon after the word
+    // (and buttons such as Écouter) still play the audio, as Noussair asked.
+    function onIcon(fr, x, y){
+      var rs = fr.getClientRects(); if (!rs.length) return false; var r = rs[rs.length - 1];
+      var fs = parseFloat(win.getComputedStyle(fr).fontSize) || 16;
+      return x >= r.right - fs * 1.25 && x <= r.right + 4 && y >= r.top - 3 && y <= r.bottom + 3;
+    }
     doc.addEventListener("click", function(e){
       if (e.target.closest && e.target.closest(".lswt-pop")) return;
       closePop(doc);
-      if (coarse || e.__lswtReplay || !e.isTrusted) return;
+      if (!e.isTrusted || fired) return;
+      var sel = ""; try { sel = String(win.getSelection() || "").trim(); } catch(_){}
+      if (sel && !coarse) return; // a text selection is handled on mouseup
       var fr = e.target.closest && e.target.closest(".fr");
-      if (!fr || e.target.closest("button")) return;
+      if (!fr || e.target.closest("button, a, label")) return;
+      if (onIcon(fr, e.clientX, e.clientY)) return; // let the lesson play the audio
       e.stopImmediatePropagation(); e.preventDefault();
-      if (e.detail > 1){ clearTimeout(held); held = null; return; }
-      var tgt = e.target, cx = e.clientX, cy = e.clientY;
-      held = setTimeout(function(){ held = null; var ev = new win.MouseEvent("click", {bubbles:true, cancelable:true, clientX:cx, clientY:cy}); ev.__lswtReplay = 1; tgt.dispatchEvent(ev); }, 260);
+      var w = wordAt(doc, e.clientX, e.clientY, e.target); if (w) popup(doc, w);
     }, true);
+    // Double-click anywhere in the lesson (also titles and instructions): shown when the word is in the dictionary.
     doc.addEventListener("dblclick", function(e){
-      clearTimeout(held); held = null;
-      var w = at(e.clientX, e.clientY, e.target); if (!w) return;
+      if (!e.target.closest || e.target.closest(SKIP)) return;
+      var w = wordAt(doc, e.clientX, e.clientY, e.target); if (!w) return;
       e.preventDefault(); try { win.getSelection().removeAllRanges(); } catch(_){}
-      popup(doc, w);
+      w.quiet = !allowed(e.target); popup(doc, w);
     }, true);
-    // Phone: press and hold a word.
+    // Select one or more words with the mouse: translation of the selection.
+    doc.addEventListener("mouseup", function(e){
+      if (coarse || e.button !== 0 || (e.target.closest && e.target.closest(".lswt-pop, " + SKIP))) return;
+      setTimeout(function(){
+        var s = win.getSelection(); if (!s || s.isCollapsed) return;
+        var t = String(s).replace(/\s+/g, " ").trim(); if (!t || t.length > 80 || !/[A-Za-zÀ-ÿœ]/.test(t)) return;
+        var r = s.getRangeAt(0), box = r.getBoundingClientRect();
+        var anc = r.commonAncestorContainer; anc = anc.nodeType === 1 ? anc : anc.parentNode;
+        if (anc.closest && anc.closest(SKIP)) return;
+        var info = {tok:t.replace(/[.,;:!?«»"()]+$/g, "").replace(/^[«"(]+/, ""), rel:0, rect:box, ctx:(anc.textContent || "").trim().slice(0, 160), el:anc.closest ? anc.closest(".fr") : null, quiet:!allowed(anc), sel:true};
+        if (/\s/.test(info.tok)) info.phrase = true;
+        popup(doc, info);
+      }, 10);
+    }, true);
+    // Phone: press and hold a word works too.
     var tt = null, sx = 0, sy = 0, fired = false;
     doc.addEventListener("touchstart", function(e){
       if (e.touches.length !== 1) return; var t = e.touches[0]; sx = t.clientX; sy = t.clientY; fired = false;
       var target = e.target; clearTimeout(tt);
-      tt = setTimeout(function(){ var w = at(sx, sy, target); if (w){ fired = true; popup(doc, w); if (navigator.vibrate) try { navigator.vibrate(15); } catch(_){} } }, 480);
+      tt = setTimeout(function(){ if (!target.closest || target.closest(SKIP)) return; var w = wordAt(doc, sx, sy, target); if (w){ fired = true; w.quiet = !allowed(target); popup(doc, w); if (navigator.vibrate) try { navigator.vibrate(15); } catch(_){} } }, 480);
     }, {passive:true, capture:true});
     doc.addEventListener("touchmove", function(e){ var t = e.touches[0]; if (Math.abs(t.clientX - sx) > 10 || Math.abs(t.clientY - sy) > 10) clearTimeout(tt); }, {passive:true, capture:true});
-    doc.addEventListener("touchend", function(e){ clearTimeout(tt); if (fired){ e.preventDefault(); } }, {passive:false, capture:true});
+    doc.addEventListener("touchend", function(e){ clearTimeout(tt); if (fired){ e.preventDefault(); setTimeout(function(){ fired = false; }, 400); } }, {passive:false, capture:true});
     doc.addEventListener("contextmenu", function(e){ if (fired || (coarse && allowed(e.target) && e.target.closest(".fr,.tl,button.opt,.model"))) e.preventDefault(); }, true);
-    doc.addEventListener("click", function(e){ if (fired && coarse){ fired = false; e.stopImmediatePropagation(); e.preventDefault(); } }, true);
     doc.addEventListener("scroll", function(){ closePop(doc); }, true);
   }
   f.addEventListener("load", attach);
@@ -520,13 +562,13 @@ function bubble(html, actions){
 function firstHint(){
   var k = "linguasolo:wt-hint"; try { if (localStorage.getItem(k)) return; } catch(e){ return; }
   var touch = window.matchMedia("(pointer:coarse)").matches;
-  bubble("<b>Astuce : traduisez n'importe quel mot</b><div>" + (touch ? "Appuyez longtemps" : "Double-cliquez") + " sur un mot français de la leçon pour voir sa traduction, puis touchez « + Ajouter » pour le garder dans <b>Mes mots</b>. <span class='lswt-s'>(" + (touch ? "Press and hold" : "Double-click") + " any French word to translate it and save it.)</span></div><div style='margin-top:4px'><b>Conjuguer</b> : tous les temps d'un verbe.</div>",
+  bubble("<b>Astuce : traduisez n'importe quel mot</b><div>" + (touch ? "Touchez" : "Cliquez sur") + " un mot français pour voir sa traduction" + (touch ? "" : " (ou sélectionnez plusieurs mots)") + ", puis « + Ajouter » pour le garder dans <b>Mes mots</b>. L'icône du son fait écouter la phrase. <span class='lswt-s'>(" + (touch ? "Tap" : "Click or select") + " a French word to translate it; the sound icon plays the audio.)</span></div><div style='margin-top:4px'><b>Conjuguer</b> : tous les temps d'un verbe.</div>",
     [["Compris", function(){ try { localStorage.setItem(k, "1"); } catch(e){} }, "lswt-ok"]]);
 }
 function lessonDone(){
   var here = lessonName(), n = words.filter(function(w){ return w.src === here; }).length;
   if (n) bubble("<b>Leçon terminée !</b><div>Vous avez gardé " + n + " mot" + (n > 1 ? "s" : "") + " dans cette leçon. Révisez-les maintenant pour bien les retenir.</div>", [["Plus tard"], ["Réviser mes mots", function(){ window.LinguaSolo.review(true); }, "lswt-ok"]]);
-  else bubble("<b>Leçon terminée !</b><div>La prochaine fois, " + (window.matchMedia("(pointer:coarse)").matches ? "appuyez longtemps" : "double-cliquez") + " sur les mots que vous ne connaissez pas pour les garder et les réviser.</div>", [["Compris"]]);
+  else bubble("<b>Leçon terminée !</b><div>La prochaine fois, " + (window.matchMedia("(pointer:coarse)").matches ? "touchez" : "cliquez sur") + " les mots que vous ne connaissez pas pour les garder et les réviser.</div>", [["Compris"]]);
 }
 function start(){
   build(); loadWords().then(refreshCount);
