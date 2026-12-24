@@ -24,7 +24,7 @@ function req(method, path, body){
 /* ---------- dictionary ---------- */
 function loadDict(){
   if (dictP) return dictP;
-  dictP = fetch(API + "/dict", {credentials:"same-origin"}).then(function(r){ return r.json(); }).then(function(d){
+  dictP = fetch(API + "/dict?v=" + encodeURIComponent(C.dictV || "1"), {credentials:"same-origin"}).then(function(r){ return r.json(); }).then(function(d){
     dict = d.entries || []; dictIdx = {};
     dict.forEach(function(e, i){ var k = norm(e[0]); (dictIdx[k] = dictIdx[k] || []).push(i); var p = plain(e[0]); if (p!==k) (dictIdx[p] = dictIdx[p] || []).push(i); });
     return dict;

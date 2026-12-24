@@ -132,6 +132,7 @@ add_action( 'wp_footer', function () {
 		'langSet' => $uid ? ( '' !== (string) get_user_meta( $uid, 'ls_lang', true ) ) : false,
 		'langs'  => ls_wt_langs(),
 		'live'   => ls_wt_live_on(),
+		'dictV'  => (string) get_option( 'ls_wt_dict_v', '1' ),
 		'conjUrl' => add_query_arg( array( 'ls_conj' => get_option( 'ls_wt_conj_v', '1' ) ), home_url( '/' ) ),
 	);
 	echo "\n<script id=\"ls-wt-cfg\">window.LS_WT=" . wp_json_encode( $cfg ) . ";</script>\n";
@@ -163,7 +164,7 @@ function req(method, path, body){
 /* ---------- dictionary ---------- */
 function loadDict(){
   if (dictP) return dictP;
-  dictP = fetch(API + "/dict", {credentials:"same-origin"}).then(function(r){ return r.json(); }).then(function(d){
+  dictP = fetch(API + "/dict?v=" + encodeURIComponent(C.dictV || "1"), {credentials:"same-origin"}).then(function(r){ return r.json(); }).then(function(d){
     dict = d.entries || []; dictIdx = {};
     dict.forEach(function(e, i){ var k = norm(e[0]); (dictIdx[k] = dictIdx[k] || []).push(i); var p = plain(e[0]); if (p!==k) (dictIdx[p] = dictIdx[p] || []).push(i); });
     return dict;
