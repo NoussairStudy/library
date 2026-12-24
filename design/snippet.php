@@ -91,5 +91,22 @@ html{background:var(--ls-paper)}
 .cookieadmin_accept_btn:hover{background:#26386c!important}
 .cookieadmin_customize_btn,.cookieadmin_reject_btn{border-color:#cfd8e8!important;color:var(--ls-ink)!important}
 [id*="cookieadmin"][id*="re_consent"],[class*="cookieadmin_re_consent"]{background:var(--ls-navy)!important}
+
+/* header font */
+header.wp-block-template-part .wp-block-navigation{font-family:"Plus Jakarta Sans",Inter,sans-serif}
+header.wp-block-template-part .wp-block-navigation a{font-weight:600!important;font-size:15.5px!important;letter-spacing:-.005em}
+header.wp-block-template-part .wp-block-navigation .current-menu-item>a,header.wp-block-template-part .wp-block-navigation a[aria-current="page"]{color:var(--ls-red)}
+
+/* Tutor course cards */
+.tutor-course-card,.tutor-card.tutor-course-card{border-radius:20px!important;overflow:hidden;background:#fff}
+.tutor-course-card .tutor-course-name a,.tutor-course-card .tutor-course-name{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-weight:700;font-size:20px;line-height:1.3;color:var(--ls-ink)!important;text-decoration:none!important}
+.tutor-course-card .tutor-course-name a:hover{color:var(--ls-red)!important}
+.tutor-course-card .tutor-ratings{display:none}
+.tutor-course-card .tutor-card-footer .tutor-btn{width:100%;justify-content:center;border-radius:10px!important}
+.tutor-course-card .tutor-btn-outline-primary{background:var(--ls-red)!important;border-color:var(--ls-red)!important;color:#fff!important}
+.tutor-course-card .tutor-btn-outline-primary:hover{background:var(--ls-red2)!important}
+.tutor-course-card .tutor-btn .tutor-icon-cart-line{display:none}
+.lsc .tutor-course-list,.lsc .tutor-wrap{margin:0!important;padding:0!important}
+.lsc .tutor-course-list{row-gap:24px}
 ' . '</style>';
 }, 99);
