@@ -54,7 +54,7 @@ var LT_ITEMS={"A1": [{"t": "gap", "q": "Je ___ étudiante.", "o": ["suis", "es",
   if (lang === 'ar' || lang === 'fa') root.classList.add('lslt-rtl');
   var audio = null, audioP = null;
   function loadAudio() {
-    if (!audioP) audioP = fetch(C.audioUrl, {credentials: 'omit'}).then(function (r) { return r.json(); }).then(function (j) { audio = j; return j; });
+    if (!audioP) audioP = fetch(C.audioUrl, {credentials: 'omit'}).then(function (r) { return r.text(); }).then(function (t) { var j = {}; t.split('\n').forEach(function (l) { var i = l.indexOf(' '); if (i > 0 && l.indexOf('LinguaSolo') !== 0) j[l.slice(0, i)] = 'data:audio/mpeg;base64,' + l.slice(i + 1).trim(); }); audio = j; return j; });
     return audioP;
   }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }

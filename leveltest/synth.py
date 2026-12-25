@@ -25,5 +25,6 @@ with tempfile.TemporaryDirectory() as td:
             mp3 = f"{td}/{b}{i}.mp3"
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-ar", "22050", "-ac", "1", "-b:a", "40k", mp3], check=True)
             res[f"{b}-{i}"] = "data:audio/mpeg;base64," + base64.b64encode(open(mp3, "rb").read()).decode()
-json.dump(res, open(out, "w"))
+# text lines "key base64", so WordPress accepts it as a .txt upload (a JSON body is refused)
+open(out, "w").write("LinguaSolo level test audio v1\n" + "".join(f"{k} {v.split(',', 1)[1]}\n" for k, v in res.items()))
 print(len(res), "clips", os.path.getsize(out), "bytes")
