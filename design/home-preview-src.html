@@ -152,7 +152,7 @@ body{margin:0;background:#fff}
 .pv-f a{color:#dbe3fb;text-decoration:none;margin-left:18px}
 .pv-f img{height:34px;background:#fff;border-radius:8px;padding:4px 8px}
 @media(max-width:820px){.pv-h nav a:not(.su){display:none}}
- .lsh .buy{background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 30px 60px -28px rgba(27,42,85,.45);max-width:520px;margin-left:auto} .lsh .buyimg img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover} .lsh .buybody{padding:22px 26px 26px} .lsh .buybody small{color:var(--soft);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em} .lsh .buybody strong{display:block;font:800 20px/1.25 "Plus Jakarta Sans",sans-serif;margin:4px 0 14px} .lsh .buyprice{color:var(--soft);font-size:15px;margin-bottom:18px} .lsh .buyprice b{font:800 34px "Plus Jakarta Sans",sans-serif;color:var(--ink);margin-right:4px} .lsh .buyprice span{display:block;font-size:14px;margin-top:2px} .lsh .buybody .btn{width:100%;justify-content:center} .lsh .buytest{display:block;margin-top:14px;text-align:center;color:var(--navy);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px} .lsh .hero .stage{padding:0} .lsh .hero .chip{top:-14px;right:12px} .lsh .lesson{background:#fff} .lsh .lesson .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between;background:var(--sky);border-radius:28px;padding:clamp(28px,4vw,48px)} .lsh .lesson .lead{margin-top:12px;max-width:56ch} @media(max-width:980px){.lsh .buy{margin:0 auto}} </style>
+ .lsh .buy{background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 30px 60px -28px rgba(27,42,85,.45);max-width:520px;margin-left:auto} .lsh .buyimg img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover} .lsh .buybody{padding:22px 26px 26px} .lsh .buybody small{color:var(--soft);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em} .lsh .buybody strong{display:block;font:800 20px/1.25 "Plus Jakarta Sans",sans-serif;margin:4px 0 14px} .lsh .buyprice{color:var(--soft);font-size:15px;margin-bottom:18px} .lsh .buyprice b{font:800 34px "Plus Jakarta Sans",sans-serif;color:var(--ink);margin-right:4px} .lsh .buyprice span{display:block;font-size:14px;margin-top:2px} .lsh .buybody .btn{width:100%;justify-content:center} .lsh .buytest{display:block;margin-top:14px;text-align:center;color:var(--navy);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px} .lsh .hero .stage{padding:0} .lsh .hero .chip{top:-14px;right:12px} .lsh .lesson{background:#fff} .lsh .lesson .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between;background:var(--sky);border-radius:28px;padding:clamp(28px,4vw,48px)} .lsh .lesson .lead{margin-top:12px;max-width:56ch} @media(max-width:980px){.lsh .buy{margin:0 auto}}  .lsh .hero .buy img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover} .lsh .hero .stage{padding:0 0 48px 28px} .lsh .hero .card{left:0;bottom:0} .lsh .trial{background:#fff} .lsh .lvls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px} .lsh .lvl{display:flex;flex-direction:column;gap:6px;background:var(--sky);border:1px solid #d3def0;border-radius:20px;padding:22px 20px;text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s,border-color .15s} .lsh a.lvl[href]:hover{transform:translateY(-2px);border-color:#b9c6ea;box-shadow:0 18px 40px -22px rgba(11,26,69,.45)} .lsh .lvl b{font:800 34px/1 "Plus Jakarta Sans",sans-serif;color:var(--navy)} .lsh .lvl span{color:var(--soft);font-size:14px} .lsh .lvl em{font-style:normal;margin-top:10px;display:inline-flex;justify-content:center;align-items:center;min-height:42px;border-radius:10px;background:var(--red);color:#fff;font:700 14px "Plus Jakarta Sans",sans-serif} .lsh .lvl.soon{opacity:.7;cursor:default} .lsh .lvl.soon em{background:#dfe5f0;color:var(--soft)} .lsh .trial .note{text-align:center;margin-top:24px} .lsh .trial .note a{color:var(--navy);font-weight:700} @media(max-width:980px){.lsh .lvls{grid-template-columns:repeat(3,minmax(0,1fr))}} @media(max-width:600px){.lsh .lvls{grid-template-columns:repeat(2,minmax(0,1fr))}.lsh .hero .stage{padding:0 0 40px 0}} </style>
 </head>
 <body>
 <header class="pv-h">
@@ -167,28 +167,40 @@ body{margin:0;background:#fff}
         <h1>Learn French on your own, <span>from your first word to exam day</span></h1>
         <p class="lead">A complete self-study French course with preparation for the TEF Canada and TCF Canada. Five levels, all four skills, and NCLC 7–9 as the goal.</p>
         <div class="ctas">
-          <a class="btn red" href="/product/french-exam-tcf-canada-tef-canada/">Get the French course</a>
-          <a class="btn ghost" href="/test-de-niveau/">Take the free level test</a>
+          <a class="btn red" href="/test-de-niveau/">Take the free level test</a>
+          <a class="btn ghost" href="#free-lesson">Try a free lesson</a>
         </div>
         <div class="trust">
           <div><b>5 levels</b>A1 to C1</div>
           <div><b>4 skills</b>listen, read, write, speak</div>
-          <div><b>12 months</b>full access</div>
+          <div><b>TCF &amp; TEF</b>exam practice in every lesson</div>
         </div>
       </div>
       <div class="stage">
-        <div class="buy">
-          <a class="buyimg" href="/product/french-exam-tcf-canada-tef-canada/"><img src="/wp-content/uploads/2026/12/linguasolo-french-and-tcf-tef-wide.png" alt="French &amp; TCF/TEF course" width="1600" height="900"></a>
-          <div class="buybody">
-            <small>Self-study course</small>
-            <strong>French &amp; Exam TCF Canada / TEF Canada</strong>
-            <div class="buyprice"><b>8.40 CAD</b> / month<span>Billed once as 100 CAD for 12 months</span></div>
-            <a class="btn red" href="/product/french-exam-tcf-canada-tef-canada/">Start now</a>
-            <a class="buytest" href="/test-de-niveau/">Not a beginner? Take the free level test and start at your level</a>
-          </div>
-        </div>
+        <div class="buy"><img src="/wp-content/uploads/2026/12/linguasolo-french-and-tcf-tef-wide.png" alt="French &amp; TCF/TEF course" width="1600" height="900"></div>
         <div class="chip">Corrected instantly</div>
+        <div class="card">
+          <small>Niveau 1 · Débutant</small>
+          <strong>Leçon 2 : Parler de sa famille</strong>
+          <div class="bar"><i></i></div>
+          <div class="row"><span>Étape 5 sur 7</span><span>72 %</span></div>
+        </div>
       </div>
+    </div>
+  </section>
+
+  <section class="band trial" id="free-lesson">
+    <div class="wrap">
+      <div class="head"><h2>Try a free lesson at your level</h2><p class="lead">Choose the level you have now. You get Lesson 1 of that level for free, with TCF and TEF exam practice inside. Create a free account to start, so your answers are saved.</p></div>
+      <div class="lvls">
+        <a class="lvl" data-level="1" href="/?ls_trial=1"><b>A1</b><span>Level 1 · Beginner</span><em>Start free lesson</em></a>
+        <a class="lvl" data-level="2" href="/?ls_trial=2"><b>A2</b><span>Level 2 · Pre-intermediate</span><em>Start free lesson</em></a>
+        <a class="lvl" data-level="3" href="/?ls_trial=3"><b>B1</b><span>Level 3 · Intermediate</span><em>Start free lesson</em></a>
+        <a class="lvl" data-level="4" href="/?ls_trial=4"><b>B2</b><span>Level 4 · Upper-intermediate</span><em>Start free lesson</em></a>
+        <a class="lvl" data-level="5" href="/?ls_trial=5"><b>C1</b><span>Level 5 · Advanced</span><em>Start free lesson</em></a>
+      </div>
+      <p class="note">Not sure of your level? <a href="/test-de-niveau/">Take the free level test</a> and it tells you where to start.</p>
+      <script>(function(){var L=(window.LS_TRIAL&&LS_TRIAL.live)||[1];document.querySelectorAll('.lsh .lvl').forEach(function(a){var n=+a.dataset.level;if(L.indexOf(n)<0){a.classList.add('soon');a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.querySelector('em').textContent='Coming soon'}})})();</script>
     </div>
   </section>
 
@@ -271,24 +283,6 @@ body{margin:0;background:#fff}
         <div class="feat">
           <svg viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="18" fill="#dbe6f7"/><circle cx="34" cy="36" r="16" fill="#fff" stroke="#1b2a55" stroke-width="3"/><path d="M34 36V27" stroke="#1b2a55" stroke-width="3" stroke-linecap="round"/><path d="M34 36l7 5" stroke="#d9545a" stroke-width="3" stroke-linecap="round"/><rect x="29" y="12" width="10" height="5" rx="2" fill="#1b2a55"/><path d="M48 20l3-3" stroke="#1b2a55" stroke-width="3" stroke-linecap="round"/><circle cx="34" cy="36" r="2.5" fill="#1b2a55"/></svg>
           <h3>Exam preparation</h3><p>Practice for the TEF Canada and TCF Canada in the real exam format, so there are no surprises on exam day.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band price">
-    <div class="wrap">
-      <div class="pcard">
-        <h2>Simple pricing</h2>
-        <div class="amount">8.40 CAD <small>/ month</small></div>
-        <p class="fine">Billed once as <b>100 CAD</b> for 12 months of full access</p>
-        <ul>
-          <li>Every lesson and exercise in your course for 12 months</li>
-          <li>Instant correction, with your progress saved to your account</li>
-          <li>Practice in the TCF Canada or TEF Canada format</li>
-          <li>Full refund within 7 days if you have not started Lesson 2</li>
-        </ul>
-        <a class="btn red" href="/product/french-exam-tcf-canada-tef-canada/">Start now</a>
-        <p class="fine">Secure card payment by Stripe</p>
       </div>
     </div>
   </section>
