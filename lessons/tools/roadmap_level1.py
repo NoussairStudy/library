@@ -17,11 +17,11 @@ H2 = ParagraphStyle('h2', parent=P, fontName='DVB', fontSize=11.5, leading=15, s
 
 # L = lesson, topic, grammar (book chapters), vocabulary, TCF part, TEF part
 R = [
-("1", "Se présenter", "Ch 1, 4, 5: être (all persons), nationality and job (masculine and feminine forms as vocabulary), simple questions (intonation), ne … pas. Fixed phrases taught explicitly in this lesson: je m'appelle, je viens de, j'ai … ans (avoir in full: Lesson 2). Numbers 0-20.",
+("1", "Se présenter", "Ch 1, 4, 5: être (all persons), nationality and job (masculine and feminine forms as vocabulary), simple questions (intonation), ne … pas. Fixed phrases taught explicitly in this lesson: je m'appelle, j'ai … ans, and je viens de / du / d' as ten whole country sentences learned by heart (the rule comes in Lesson 2) (avoir in full: Lesson 2). Numbers 0-20.",
  "Greetings, survival phrases, countries, nationalities, common jobs, numbers 0-20. Fixed questions: comment, où, quel âge.",
  "Listening: short dialogue at a school reception. Reading: very simple message. Speaking: Task 1, introduce yourself (the examiner's questions in changing order). Writing: guided message with a word bank, then 30-50 words (practice, not yet the exam format).",
  "Listening: short dialogue. Reading: everyday flyer. Speaking: preparation for Section A: read a tiny ad and ask 3 memorised questions with prompts (not a simulation). Writing: guided sentences with a word bank, then 30-50 words."),
-("2", "Ma famille et mon lieu de vie", "Ch 6, 7, 19: -er verbs in the present, avoir, un/une/des (first view), mon/ma/mes, à + city, en/au + country.",
+("2", "Ma famille et mon lieu de vie", "Ch 6, 7, and ch 19 brought forward (avoir is needed early): -er verbs in the present, avoir, un/une/des (first view), mon/ma/mes, à + city, en/au + country.",
  "Family members, languages, cities and countries, marital status.",
  "Listening: dialogue + answering-machine message. Reading: short email. Speaking: Task 1, family and home. Writing: 50-80 words, family.",
  "Listening: phone message. Reading: gap-fill text (verb forms). Speaking: Section A, babysitter ad. Writing: 50-80 words."),
@@ -53,7 +53,7 @@ R = [
  "Body (face, hair, eyes), physical description, personality.",
  "Listening: someone describes a person (choose who). Reading: message describing a friend. Speaking: Task 1, describe a family member. Writing: describe a friend, 60 words.",
  "Listening: pictures (people). Reading: notice. Speaking: Section A, language partner ad. Writing: 60-80 words."),
-("10", "J'ai faim, j'ai mal", "Ch 18, 19, 20: avoir faim/soif/froid/mal à, avoir (review), pas de / pas le after a negative.",
+("10", "J'ai faim, j'ai mal", "Ch 18, 20: avoir faim/soif/froid/mal à, pas de / pas le after a negative. Ch 19 (avoir) was taught early in Lesson 2; here it is only reviewed.",
  "Body parts, health, feelings and needs, pharmacy.",
  "Listening: at the pharmacy. Reading: pharmacy notice. Speaking: Task 1, health and habits. Writing: message to excuse an absence (I am sick).",
  "Listening: doctor's answering-machine message. Reading: pharmacy flyer. Speaking: Section A, fitness class ad. Writing: 60-80 words."),
@@ -275,16 +275,42 @@ for i, name in ((48, 'Simulation 1'), (49, 'Simulation 2'), (50, 'Simulation 3')
     row(i)[1] = name + ' (A1–A2 level)'
 row(48)[4] = row(48)[4].replace('Full simulation in real conditions', 'A1–A2 level simulation in real conditions (not an official-level mock exam)')
 add(50, 4, 'Separate results for reading, listening, writing and speaking')
+
+add(2, 3, 'Active words: close family only; other family words are for recognition. Telephone: leaving a short message')
+add(2, 2, 'Active production in small steps: one structure per exercise set, then mixed')
+add(3, 2, 'One verb pattern at a time, with cumulative exercises')
+add(3, 3, 'Connectors mais, et, alors, parce que; frequency: souvent, parfois')
+add(6, 3, 'Small housing problems (ça ne marche pas)')
+add(7, 3, 'Directions: Où est… ? C\'est à gauche, à droite, tout droit (taught before use). Everyday administration: bank, post office, town hall')
+add(15, 3, 'Connectors donc, puis')
+add(17, 4, 'Numbers in real contexts: phone numbers, prices, addresses, dates in listening and speaking drills')
+add(18, 3, 'Taught before use: à quelle heure, de … à, à partir de, jusqu\'à. Changing a reservation')
+add(25, 3, 'Telephone: phoning, leaving and understanding a message')
+add(26, 2, 'savoir vs connaître (vs pouvoir in Lesson 27) practised in real situations, not only conjugation')
+row(27)[5] = row(27)[5].replace('Section A gets longer: 6 to 8 questions with fewer prompts', 'Section A gets longer, with follow-up questions and reactions to unexpected answers (Est-ce qu\'il est possible de… ? Et si je veux… ?, now that vouloir and pouvoir are taught); prompts are reduced step by step')
+add(29, 2, 'Imperative for everyday instructions too (écoutez, regardez, attendez)')
+add(34, 2, 'Students choose between the two tenses, not only conjugate them')
+add(36, 4, 'The review includes real production (speaking and writing), not only recognition')
+row(37)[5] = row(37)[5].replace('Writing: continue a news item.', 'Writing: continue a news item (Section A practice, at least 80 words).')
+row(38)[2] = row(38)[2].replace('this lesson builds the complete system', 'this lesson teaches the first group of question words (où, quand, comment, combien, pourquoi); Lesson 39 completes the system with qui, que, quel')
+row(38)[5] = row(38)[5].replace('(first full real format: about 10 questions in 5 minutes)', '(first full real format: obtain the information in 5 minutes; questions judged on relevance, clarity and naturalness, no fixed number)')
+add(38, 3, 'Telephone: calling a service, changing an appointment')
+add(39, 2, 'Completes the question system started in Lesson 38')
+add(40, 2, 'Cumulative check before the next lesson')
+add(40, 3, 'Frequency with ne … jamais, rarement')
+for i in range(42, 47):
+    add(i, 2, 'Earlier pronouns are reused in new contexts')
+add(50, 4, 'Pass criteria per skill (page 1), including one part with no word bank, model or hints')
 R = [tuple(r) for r in R]
 
 doc = SimpleDocTemplate('/mnt/project-files/linguasolo/LinguaSolo-Level-1-roadmap-50-lessons.pdf', pagesize=landscape(A4),
                         leftMargin=10*mm, rightMargin=10*mm, topMargin=10*mm, bottomMargin=10*mm, title='LinguaSolo Level 1 roadmap (50 lessons)')
 s = []
 s.append(Paragraph('LinguaSolo, Level 1 (A1–A2): roadmap of the 50 lessons', T))
-s.append(Paragraph('French course for TCF Canada and TEF Canada. Version 2, 25 December 2026 (after an external review). Lessons 1 to 6 are built; Lessons 7 to 50 are planned.', P))
+s.append(Paragraph('French course for TCF Canada and TEF Canada. Version 3, 25 December 2026 (after two external reviews). Lessons 1 to 6 are built; Lessons 7 to 50 are planned.', P))
 s.append(Paragraph('How the plan works', H2))
 for t in [
- 'Grammar follows <i>Grammaire progressive du français, niveau débutant</i> (CLE International), chapters 1 to 60, in order, no chapter skipped. Lessons 1 to 3 regroup chapters 1 to 9 so that students can speak from day one. The book is a guide only: all texts and exercises are original.',
+ 'Grammar follows <i>Grammaire progressive du français, niveau débutant</i> (CLE International), chapters 1 to 60, in order, no chapter skipped. Lessons 1 to 3 regroup chapters 1 to 9, and Lesson 2 brings chapter 19 (avoir) forward, so that students can speak from day one. The book is a guide only: all texts and exercises are original.',
  'Nothing is used before it is taught. Clock time comes in Lesson 18 (chapter 29), so no earlier lesson uses it. The same holds for every word and every grammar point.',
  'Every lesson has: a warm-up on the previous lesson, sounds with audio, grammar one rule at a time with many drills, vocabulary, listening, reading, speaking practice alone (repeat, cue cards, shadowing, the same talk 3 times with less time), writing, extra work, and a final challenge.',
  'Every lesson teaches ready-made expressions and a template for its speaking and writing, plus a 3-step strategy for each exam task it trains.',
@@ -294,8 +320,12 @@ for t in [
  'Speaking: TCF Task 1 practice uses the examiner\'s questions in changing order and follow-up questions, and the model answer is removed step by step, so students do not just memorise a text. TEF Section A starts as a short supported preparation (3 to 5 questions) and grows to the full 5-minute format by Lesson 38.',
  'Vocabulary in each lesson is split into active words (to use) and recognition words (to understand).',
  'End of Level 1, what the student must show: listening, the main information in short, clear everyday conversations and announcements; reading, simple messages, notices, ads and everyday texts; speaking, describe self, surroundings and experiences and take part in simple routine exchanges; writing, connected simple messages on familiar topics with reasonable control. The three simulations measure this skill by skill.',
+ 'Study time: each lesson is about 2 hours, plus 45 minutes of extra work, plus 20 minutes a day of word review and listening or shadowing (about 2 hours a week). Level 1 is about 50 x 2.75 h + 25 h = 160 hours. Students who want A2 faster add free listening (the media lessons of the full course).',
+ 'Writing has three stages every time: 1. guided (model, gaps, word bank), 2. independent (same task, no help), 3. automatic check with an explanation of each mistake, then a corrected version.',
+ 'Feedback for students working alone, all already on the site: instant correction of every exercise with the reason; typo detection with the letter to fix; a writing check that lists missing points and frequent mistakes (it never says a text is perfect); the model text after writing; recording with playback next to a native model audio; an optional free speech check that shows what the browser understood (Chrome, Safari); results that separate first-try answers, answers after a hint and mistakes; extra practice built from each student\'s mistakes, with review after 3 days. Personal teacher correction is not part of the 100 CAD course; paid AI speaking feedback may come later.',
+ 'Pass criteria for the final simulations (Lessons 48 to 50), each skill scored separately, with no word bank, model or hints: listening, the essential information of everyday conversations and announcements, 70% or more; reading, everyday ads, messages and notices, 70% or more; writing, a connected message of at least 60 words (TCF Task 1) or 80 words (TEF Section A) that covers every point of the task, passes the automatic check and uses the present and the passé composé correctly; speaking, Task 1 for 2 minutes without a model and Task 2 (TCF) or Section A (TEF) with the self-check list, recorded and compared with the model answer. A2 is shown by passing all four, not by finishing Lesson 50. The report names the weak skill and the lessons to redo.',
  'Lessons 4, 11, 16, 23, 30, 36, 41 and 47 are review lessons with a mini mock exam. Lessons 48 to 50 are A1–A2 level simulations with only the tasks and the French of Level 1; they are not official-level mock exams.',
- 'Real exam facts used: TCF listening plays each recording once, and the question comes after it (39 questions, 35 min). TCF reading: 39 questions, 60 min. TCF speaking Task 1: 2-minute interview without preparation. TEF listening: 40 questions, 40 min, read the questions before the recording. TEF reading: 40 questions, 60 min. TEF speaking Section A: phone about an ad to get information (5 min).']:
+ 'Real exam facts used: TCF listening plays each recording once, and the question comes after it (39 questions, 35 min). TCF reading: 39 questions, 60 min. TCF speaking Task 1: 2-minute interview without preparation. TEF listening: 40 questions, 40 min, read the questions before the recording. TEF reading: 40 questions, 60 min. TEF speaking Section A: phone about an ad to get information (5 min). TCF speaking Task 2: 5 min 30 including 2 min preparation. TCF listening rule (one play, question after) checked on the Université de Sherbrooke TCF Canada test-centre pages; to recheck against the latest official sample test before Lesson 7 is built.']:
     s.append(Paragraph('• ' + t, P))
 s.append(PageBreak())
 hdr = ['#', 'Lesson topic', 'Grammar (book chapters)', 'Vocabulary', 'TCF part', 'TEF part']
@@ -308,5 +338,39 @@ for i, r in enumerate(R, 1):
         st.append(('BACKGROUND', (0,i), (-1,i), colors.HexColor('#eef2fa')))
 tb.setStyle(TableStyle(st))
 s.append(tb)
+
+s.append(PageBreak())
+s.append(Paragraph('Appendix: how each point of the second review is handled', H2))
+AP = [
+("L1 je viens de before the country rule", "Taught in Lesson 1 as ten whole country sentences learned by heart; the rule comes in Lesson 2."),
+("Chapter 19 in Lessons 2 and 10", "Checked in the book: ch 19 is avoir in the present. It is brought forward to Lesson 2 and only reviewed in Lesson 10."),
+("L2 too much at once", "Active production in small steps; close family words active, the rest recognition only."),
+("L3 several systems at once", "One verb pattern at a time, cumulative exercises."),
+("L7 directions", "Où est… ? à gauche, à droite, tout droit taught in Lesson 7; imperative in Lesson 29."),
+("L17 numbers in real contexts", "Phone numbers, prices, addresses and dates in listening and speaking drills."),
+("L18 timetable words", "à quelle heure, de … à, à partir de, jusqu'à and transport words taught before use."),
+("L27 follow-up questions", "Follow-ups and reactions to unexpected answers, prompts reduced step by step."),
+("L29 imperative", "Directions and everyday instructions."),
+("L33 Task 2 writing as practice", "Labelled practice; the real Task 2 (120-150 words) is Level 2."),
+("L34 choosing the tense", "Students choose imparfait or passé composé, not only conjugate."),
+("L36 production in review", "Speaking and writing production included."),
+("L37 TEF word count", "Section A practice at 80 words or more."),
+("L38-39 question words", "L38 first group (où, quand, comment, combien, pourquoi); L39 completes with qui, que, quel."),
+("L38 ten questions", "No fixed number; questions judged on relevance, clarity and naturalness."),
+("L40 heavy lesson", "Staged teaching plus a cumulative check."),
+("L42-46 pronouns", "Earlier pronouns reused in new contexts."),
+("L48-50 report", "Separate result per skill and the lessons to redo."),
+("TEF reactions (Est-ce qu'il est possible de… ?)", "From Lesson 27, after vouloir and pouvoir."),
+("Missing elements", "Connectors (3, 15, throughout), directions (7, 29), telephone (2, 25, 38), appointments and reservations (17, 18, 38), administration (7, 27), complaints and returns (21, 40), housing problems (6, 40), frequency (3, 37, 40), savoir/connaître/pouvoir in situations (26-27)."),
+("Exam facts", "Word counts and timings as verified; TCF audio rule to recheck against the latest official sample before Lesson 7."),
+("Independent production", "Three stages for every writing task: guided, independent, automatic check with explanations."),
+("Feedback without a teacher", "Features already on the site, listed on page 1. No promise of personal correction."),
+("Hours for A2", "About 160 hours for Level 1 with extra work and daily review; A2 shown by the final assessment."),
+("Measurable exit", "Pass criteria per skill, with no word bank, model or hints (page 1)."),
+]
+ad = [[Paragraph('Review point', H), Paragraph('In this roadmap', H)]] + [[Paragraph(a, B), Paragraph(b, B)] for a, b in AP]
+at = Table(ad, colWidths=[80*mm, 196*mm], repeatRows=1)
+at.setStyle(TableStyle([('BACKGROUND', (0,0), (-1,0), colors.HexColor('#16244a')), ('VALIGN', (0,0), (-1,-1), 'TOP'), ('GRID', (0,0), (-1,-1), 0.3, colors.HexColor('#b8c0d0'))]))
+s.append(at)
 doc.build(s)
 print('ok')
