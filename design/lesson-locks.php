@@ -149,6 +149,21 @@ add_action( 'rest_api_init', function () {
 		},
 	) );
 } );
+/* Owner tool: which free lessons are on. POST /linguasolo/v1/trial-config {levels:[1,2], courses:{tcf:id, tef:id}} */
+add_action( 'rest_api_init', function () {
+	register_rest_route( 'linguasolo/v1', '/trial-config', array(
+		'methods'             => 'POST',
+		'permission_callback' => function () { return current_user_can( 'manage_options' ); },
+		'callback'            => function ( WP_REST_Request $r ) {
+			$lv = $r->get_param( 'levels' );
+			if ( is_array( $lv ) ) { update_option( 'ls_trial_levels', array_values( array_filter( array_map( 'intval', $lv ), function ( $x ) { return $x >= 1 && $x <= 5; } ) ) ); }
+			$c = $r->get_param( 'courses' );
+			if ( is_array( $c ) ) { $o = array(); foreach ( $c as $k => $v ) { $o[ sanitize_key( $k ) ] = (int) $v; } update_option( 'ls_trial_courses', $o ); }
+			return array( 'levels' => ls_trial_live_levels(), 'courses' => get_option( 'ls_trial_courses', array() ) );
+		},
+	) );
+} );
+
 /* Owner tool (for testing): mark a user's free lesson as passed. POST /linguasolo/v1/trial-done-for {user, lesson} */
 add_action( 'rest_api_init', function () {
 	register_rest_route( 'linguasolo/v1', '/trial-done-for', array(
