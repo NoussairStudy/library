@@ -67,7 +67,7 @@ var LT_ITEMS={"A1": [{"t": "gap", "q": "Je ___ étudiante.", "o": ["suis", "es",
   function intro() {
     clear();
     var c = el('div', 'lslt-card');
-    c.appendChild(el('h2', '', 'Test de niveau gratuit'));
+    if (!document.querySelector('h1')) c.appendChild(el('h2', '', 'Test de niveau gratuit')); // the page title already says it
     c.appendChild(tx('p', '', T.intro1));
     c.appendChild(tx('p', '', T.intro2));
     c.appendChild(tx('p', '', T.intro3));
