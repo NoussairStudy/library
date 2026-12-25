@@ -127,7 +127,7 @@ function ls_st_body( $base, $front = false ) {
 			.ls-st table{max-width:1100px}.ls-st td,.ls-st th{vertical-align:top}
 			.ls-st .tag{display:inline-block;font-size:12px;border-radius:999px;padding:1px 8px;background:#eef3fa;color:#1b2a55;margin-left:6px}
 			.ls-st .add{background:#fff;border:1px solid #dde4ef;border-radius:10px;padding:14px 16px;max-width:1068px;margin-top:22px}
-			.ls-st-front{font-size:15px}.ls-st-front .tw{overflow-x:auto;background:#fff;border:1px solid #dde4ef;border-radius:16px}
+			.ls-st-front{font-size:15px;width:min(1180px,calc(100vw - 32px));max-width:none!important;margin-left:calc(50% - min(590px, 50vw - 16px))!important}.ls-st-front .tw{overflow-x:auto;background:#fff;border:1px solid #dde4ef;border-radius:16px}
 			.ls-st-front table{width:100%;border-collapse:collapse;max-width:none}.ls-st-front th,.ls-st-front td{padding:12px 14px;text-align:left;border-bottom:1px solid #eef1f7;font-size:14px}
 			.ls-st-front th{background:#f4f7fc;color:#1b2a55;font-weight:700;white-space:nowrap}.ls-st-front tr:last-child td{border-bottom:0}
 			.ls-st-front h1{display:none}.ls-st-front select{min-height:44px;border-radius:10px}
