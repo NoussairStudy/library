@@ -123,7 +123,7 @@ main.wide{max-width:1240px}
 .opt:disabled{cursor:default;color:var(--ink)}
 input.tx{width:100%;font:inherit;font-size:18px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:#fff}
 input.tx:focus,input.gap:focus{outline:none;border-color:var(--navy2)}
-input.gap{font:inherit;font-size:17px;border:0;border-bottom:2px solid var(--navy2);background:#f2f5fc;border-radius:6px 6px 0 0;padding:2px 6px;width:7.5em;margin:2px 2px;text-align:center}
+input.gap{font:inherit;font-size:17px;border:0;border-bottom:2px solid var(--navy2);background:#f2f5fc;border-radius:6px 6px 0 0;padding:2px 6px;width:7.5em;max-width:100%;box-sizing:border-box;margin:2px 2px;text-align:center}
 input.gap.ok{border-color:var(--ok);background:var(--okbg)}
 input.gap.bad{border-color:var(--bad);background:var(--badbg)}
 .gaptext{font-size:18px;line-height:2.3}
@@ -1285,6 +1285,8 @@ var lastInput=null, ACC=$("#accents");
   b.addEventListener("click",function(){ insertCh(ch); });
   ACC.appendChild(b);
 });
+/* Gap fields grow with what the student types, so the whole answer stays visible (tester report 3, part 3). */
+function gapFit(g){ var n=Math.max(+g.dataset.minw||4, (g.value||"").length+2); g.style.width=n+"ch"; }
 function insertCh(ch){
   var i=lastInput; if(!i||i.disabled||i.readOnly) return;
   var s=i.selectionStart==null?i.value.length:i.selectionStart, e=i.selectionEnd==null?s:i.selectionEnd;
@@ -1467,7 +1469,8 @@ function gapsItem(b, body){
     if(i<parts.length-1){
       var g=el("input","gap"); g.type="text"; g.autocomplete="off"; g.setAttribute("autocapitalize","off"); g.spellcheck=false; g.setAttribute("aria-label","gap "+(i+1));
       var longest=b.a[i].reduce(function(m,s){return Math.max(m,s.length);},3);
-      g.style.width=Math.max(4,longest+2)+"ch";
+      g.dataset.minw=Math.max(4,longest+2); g.style.width=g.dataset.minw+"ch";
+      g.addEventListener("input", function(){ gapFit(this); });
       wrap.appendChild(g); inputs.push(g);
     }
   });
@@ -1475,7 +1478,7 @@ function gapsItem(b, body){
   var api={
     value:function(){return inputs.map(function(g){return g.value;});},
     empty:function(v){return v.every(function(x){return !x.trim();});},
-    set:function(v){ inputs.forEach(function(g,i){g.value=v[i]||"";}); },
+    set:function(v){ inputs.forEach(function(g,i){g.value=v[i]||""; gapFit(g);}); },
     check:function(v){
       var ok=true, notes="", rows=[], per=[], nw=[], nu=[], gn=[], fx=[], wrong=0;
       inputs.forEach(function(g,i){
