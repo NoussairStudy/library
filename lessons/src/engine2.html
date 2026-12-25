@@ -666,7 +666,7 @@ function writeCheckHtml(b, text){
     h+='<li class="'+(found?"y":"n")+'">'+(found?"Trouvé : ":"Pas trouvé : ")+'<span style="color:var(--ink)">'+lab+'</span></li>';
   });
   h+='<li class="'+(n>=b.min&&n<=b.max+20?"y":"n")+'"><span style="color:var(--ink)">Longueur : '+n+' mots (objectif : '+b.min+' à '+b.max+')</span></li></ul>';
-  var hits=WRITE_MISTAKES.filter(function(m){ return m[0].test(t); }).map(function(m){ return m[1]; });
+  var hits=WRITE_MISTAKES.concat(L.writeMistakes||[]).filter(function(m){ if((L.level||1)>=3 && /(de|à) \(?le|\(le\|les\)/.test(m[0].source)) return false; return m[0].test(t); }).map(function(m){ return m[1]; });
   if(LANG_CAP.test(text)) hits.push("Languages have no capital letter in French: je parle <b>anglais</b>.");
   if(/(^|[.!?]\s+)[a-zéèàç]/.test(text.trim())) hits.push("Start each sentence with a capital letter.");
   h+= hits.length ? '<b>À vérifier dans votre texte :</b><ul>'+hits.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul>' : '<p class="small">No frequent beginner mistake found.</p>';
