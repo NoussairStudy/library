@@ -22,8 +22,12 @@ a:hover{color:var(--ls-red)}
 header.wp-block-template-part>.wp-block-group{background:#fff;border-bottom:1px solid #e3e8f1;padding-top:12px;padding-bottom:12px}
 header.wp-block-template-part .wp-block-navigation a{color:var(--ls-ink);font-weight:500;font-size:15px;text-decoration:none}
 header.wp-block-template-part .wp-block-navigation a:hover{color:var(--ls-red)}
-header.wp-block-template-part .wp-block-navigation a[href*="student-registration"]{background:var(--ls-red);color:#fff!important;padding:9px 16px;border-radius:10px;font-weight:700}
-header.wp-block-template-part .wp-block-navigation a[href*="student-registration"]:hover{background:var(--ls-red2)}
+.wp-block-navigation a[href*="student-registration"],.wp-block-navigation a[href*="student-registration"]:hover,.wp-block-navigation a[href*="student-registration"]:focus{background:var(--ls-red)!important;color:#fff!important;padding:9px 16px!important;border-radius:10px;font-weight:700;text-decoration:none!important;display:inline-block}
+.wp-block-navigation a[href*="student-registration"]:hover{background:var(--ls-red2)!important}
+.wp-block-navigation .ls-nav-signin a,.wp-block-navigation .ls-nav-signin a:hover,.wp-block-navigation .ls-nav-signin a:focus{background:var(--ls-navy,#1b2a55)!important;color:#fff!important;padding:9px 16px!important;border-radius:10px;font-weight:700;text-decoration:none!important;display:inline-block}
+.wp-block-navigation .ls-nav-signin a:hover{background:#13265c!important}
+body.logged-in .wp-block-navigation-item.ls-nav-signin{display:none!important}
+body:not(.logged-in) .wp-block-navigation-item.ls-nav-account{display:none!important}
 header.wp-block-template-part .wp-block-site-logo img{max-height:44px;width:auto}
 
 /* footer */
