@@ -1030,6 +1030,73 @@ function bubble(html, actions){
   actions.forEach(function(a){ var x = el("button", a[2] || "lswt-no", esc(a[0])); x.type = "button"; x.onclick = function(){ b.remove(); a[1] && a[1](); }; row.appendChild(x); });
   b.appendChild(row); document.body.appendChild(b); return b;
 }
+var TOUR_TX = {
+en:{n:"Step", next:"Next", skip:"Skip", done:"Finish", s:[
+ ["Translate a word", "{clk} a French word to see its translation in your language, then press « + Ajouter » to keep it in « Mes mots »."],
+ ["Listen", "The sound icon at the end of a sentence plays the pronunciation."],
+ ["Traduire", "Look up a word in your language or in French, find your saved words, and use « Apprendre mes mots » to practise them: cards, matching, listening, writing."],
+ ["Conjuguer", "Every tense of any verb. Type aller, suis or to go."],
+ ["Avoir or être?", "Each verb shows its auxiliary: avoir or être. You will need it for the past tense (passé composé): j'ai mangé, je suis allé."],
+ ["Tenses for the TCF and TEF", "These 4 tenses are the ones you need most for the TCF and the TEF. « Autres temps + » shows the tenses of higher levels. Don't worry: the lessons teach them step by step."],
+ ["S'entraîner", "Practise the course verbs and the numbers whenever you want."]], tap:"Tap", click:"Click"},
+ar:{n:"الخطوة", next:"التالي", skip:"تخطٍّ", done:"إنهاء", s:[
+ ["ترجمة كلمة", "{clk} على كلمة فرنسية لترى ترجمتها بلغتك، ثم اضغط « + Ajouter » لحفظها في « Mes mots »."],
+ ["الاستماع", "أيقونة الصوت في آخر الجملة تُسمعك النطق."],
+ ["Traduire", "ابحث عن كلمة بلغتك أو بالفرنسية، وجد كلماتك المحفوظة، واستعمل « Apprendre mes mots » للتدرّب عليها: بطاقات، مطابقة، استماع، كتابة."],
+ ["Conjuguer", "كل أزمنة أي فعل. اكتب aller أو suis أو to go."],
+ ["Avoir أم être؟", "كل فعل يبيّن فعله المساعد: avoir أو être. ستحتاجه لزمن الماضي (passé composé): j'ai mangé، je suis allé."],
+ ["الأزمنة المطلوبة في TCF و TEF", "هذه الأزمنة الأربعة هي الأكثر حاجة في TCF و TEF. « Autres temps + » يعرض أزمنة المستويات الأعلى. لا تقلق: الدروس تعلّمها لك خطوة بخطوة."],
+ ["S'entraîner", "تدرّب على أفعال الدروس وعلى الأعداد متى شئت."]], tap:"المس", click:"انقر"},
+es:{n:"Paso", next:"Siguiente", skip:"Saltar", done:"Terminar", s:[
+ ["Traducir una palabra", "{clk} una palabra francesa para ver su traducción en tu idioma y pulsa « + Ajouter » para guardarla en « Mes mots »."],
+ ["Escuchar", "El icono de sonido al final de la frase reproduce la pronunciación."],
+ ["Traduire", "Busca una palabra en tu idioma o en francés, encuentra tus palabras guardadas y usa « Apprendre mes mots » para practicarlas: tarjetas, emparejar, escuchar, escribir."],
+ ["Conjuguer", "Todos los tiempos de cualquier verbo. Escribe aller, suis o to go."],
+ ["¿Avoir o être?", "Cada verbo indica su auxiliar: avoir o être. Lo necesitarás para el pasado (passé composé): j'ai mangé, je suis allé."],
+ ["Tiempos para el TCF y el TEF", "Estos 4 tiempos son los que más necesitas para el TCF y el TEF. « Autres temps + » muestra los tiempos de niveles más altos. Tranquilo: las lecciones te los enseñan paso a paso."],
+ ["S'entraîner", "Practica los verbos del curso y los números cuando quieras."]], tap:"Toca", click:"Haz clic en"},
+fa:{n:"مرحله", next:"بعدی", skip:"رد شدن", done:"پایان", s:[
+ ["ترجمه یک کلمه", "روی یک کلمه فرانسوی {clk} تا ترجمه‌اش را به زبان خودتان ببینید، سپس « + Ajouter » را بزنید تا در « Mes mots » ذخیره شود."],
+ ["گوش دادن", "آیکون صدا در پایان جمله تلفظ را پخش می‌کند."],
+ ["Traduire", "یک کلمه را به زبان خودتان یا به فرانسوی جستجو کنید، کلمات ذخیره‌شده را ببینید و با « Apprendre mes mots » تمرین کنید: کارت، جفت کردن، گوش دادن، نوشتن."],
+ ["Conjuguer", "همه زمان‌های هر فعل. بنویسید aller یا suis یا to go."],
+ ["Avoir یا être؟", "هر فعل فعل کمکی‌اش را نشان می‌دهد: avoir یا être. برای زمان گذشته (passé composé) به آن نیاز دارید: j'ai mangé، je suis allé."],
+ ["زمان‌های لازم برای TCF و TEF", "این ۴ زمان بیشترین کاربرد را در TCF و TEF دارند. « Autres temps + » زمان‌های سطوح بالاتر را نشان می‌دهد. نگران نباشید: درس‌ها آن‌ها را قدم به قدم آموزش می‌دهند."],
+ ["S'entraîner", "هر وقت خواستید، فعل‌های دوره و اعداد را تمرین کنید."]], tap:"ضربه بزنید", click:"کلیک کنید"},
+ru:{n:"Шаг", next:"Далее", skip:"Пропустить", done:"Готово", s:[
+ ["Перевод слова", "{clk} на французское слово, чтобы увидеть перевод на вашем языке, затем нажмите « + Ajouter », чтобы сохранить его в « Mes mots »."],
+ ["Слушать", "Значок звука в конце фразы включает произношение."],
+ ["Traduire", "Ищите слово на своём языке или по-французски, находите сохранённые слова и тренируйте их в « Apprendre mes mots »: карточки, пары, аудирование, письмо."],
+ ["Conjuguer", "Все времена любого глагола. Введите aller, suis или to go."],
+ ["Avoir или être?", "Для каждого глагола указан вспомогательный глагол: avoir или être. Он понадобится для прошедшего времени (passé composé): j'ai mangé, je suis allé."],
+ ["Времена для TCF и TEF", "Эти 4 времени нужнее всего на TCF и TEF. « Autres temps + » показывает времена более высоких уровней. Не волнуйтесь: уроки объясняют их постепенно."],
+ ["S'entraîner", "Тренируйте глаголы курса и числа, когда захотите."]], tap:"Нажмите", click:"Нажмите"},
+pt:{n:"Passo", next:"Próximo", skip:"Pular", done:"Concluir", s:[
+ ["Traduzir uma palavra", "{clk} uma palavra em francês para ver a tradução no seu idioma e toque em « + Ajouter » para guardá-la em « Mes mots »."],
+ ["Ouvir", "O ícone de som no fim da frase toca a pronúncia."],
+ ["Traduire", "Procure uma palavra no seu idioma ou em francês, encontre suas palavras salvas e use « Apprendre mes mots » para praticar: cartões, associar, ouvir, escrever."],
+ ["Conjuguer", "Todos os tempos de qualquer verbo. Digite aller, suis ou to go."],
+ ["Avoir ou être?", "Cada verbo mostra seu auxiliar: avoir ou être. Você vai precisar dele para o passado (passé composé): j'ai mangé, je suis allé."],
+ ["Tempos para o TCF e o TEF", "Estes 4 tempos são os que você mais precisa no TCF e no TEF. « Autres temps + » mostra os tempos de níveis mais avançados. Calma: as lições ensinam passo a passo."],
+ ["S'entraîner", "Pratique os verbos do curso e os números quando quiser."]], tap:"Toque em", click:"Clique em"},
+zh:{n:"第", next:"下一步", skip:"跳过", done:"完成", s:[
+ ["翻译单词", "{clk}一个法语单词，即可看到你的语言的翻译，再点 « + Ajouter » 把它保存到 « Mes mots »。"],
+ ["听发音", "句子末尾的声音图标会播放发音。"],
+ ["Traduire", "用你的语言或法语查词，查看已保存的单词，并用 « Apprendre mes mots » 练习：卡片、配对、听力、拼写。"],
+ ["Conjuguer", "任何动词的所有时态。输入 aller、suis 或 to go。"],
+ ["Avoir 还是 être？", "每个动词都会显示它的助动词：avoir 或 être。学习过去时（passé composé）时会用到：j'ai mangé，je suis allé。"],
+ ["TCF 和 TEF 需要的时态", "这 4 个时态是 TCF 和 TEF 最需要的。« Autres temps + » 显示更高级别的时态。别担心：课程会一步一步地教你。"],
+ ["S'entraîner", "随时练习课程中的动词和数字。"]], tap:"点击", click:"点击"}
+};
+var TOUR_COL = {
+en:["The colours in the lessons","Each coloured box has a meaning:",["Règle: the rule to learn","Attention: a common mistake","Examen TCF/TEF: what counts in the exam","Astuce: a tip","Info: information about the lesson"]],
+ar:["ألوان الدروس","لكل إطار ملوّن معنى:",["Règle: القاعدة التي تتعلّمها","Attention: خطأ شائع","Examen TCF/TEF: ما يهمّ في الامتحان","Astuce: نصيحة","Info: معلومات عن الدرس"]],
+es:["Los colores de las lecciones","Cada recuadro de color tiene un significado:",["Règle: la regla que aprender","Attention: un error frecuente","Examen TCF/TEF: lo que cuenta en el examen","Astuce: un consejo","Info: información sobre la lección"]],
+fa:["رنگ‌های درس‌ها","هر کادر رنگی معنایی دارد:",["Règle: قاعده‌ای که یاد می‌گیرید","Attention: یک اشتباه رایج","Examen TCF/TEF: آنچه در آزمون مهم است","Astuce: یک نکته","Info: اطلاعاتی درباره درس"]],
+ru:["Цвета в уроках","У каждой цветной рамки своё значение:",["Règle: правило","Attention: частая ошибка","Examen TCF/TEF: что важно на экзамене","Astuce: совет","Info: информация об уроке"]],
+pt:["As cores das lições","Cada caixa colorida tem um significado:",["Règle: a regra a aprender","Attention: um erro comum","Examen TCF/TEF: o que conta no exame","Astuce: uma dica","Info: informações sobre a lição"]],
+zh:["课程中的颜色","每种颜色的框都有含义：",["Règle：要学的规则","Attention：常见错误","Examen TCF/TEF：考试中的要点","Astuce：小技巧","Info：关于本课的信息"]]
+};
 var TOUR_KEY = "linguasolo:tour";
 function tourSeen(){ if (C.tourDone) return true; try { return !!localStorage.getItem(TOUR_KEY); } catch(e){ return true; } }
 function tourDone(){ try { localStorage.setItem(TOUR_KEY, "1"); } catch(e){} C.tourDone = true; if (C.logged) req("POST", "/prefs", {tour:1}).catch(function(){}); }
@@ -1043,29 +1110,38 @@ function tourWord(){
   for (i = 0; i < list.length; i++) if (list[i].getClientRects().length) return {el:list[i], frame:f};
   return null;
 }
+function colourBox(){
+  var f = lessonFrame(), d; try { d = f.contentDocument; } catch(e){ return null; }
+  var h = [].slice.call(d.querySelectorAll("h2,h3")).filter(function(x){ return /couleurs/i.test(x.textContent); })[0];
+  if (h && h.parentElement && h.parentElement.querySelector(".rule")) return h.parentElement;
+  return d.querySelector("div.rule") || null;
+}
 function firstHint(){
   if (tourSeen() || document.querySelector(".lswt-tour")) return;
   var touch = window.matchMedia("(pointer:coarse)").matches, phone = window.matchMedia("(max-width:900px)").matches;
-  var W = tourWord(), clk = touch ? "Touchez" : "Cliquez sur";
-  var steps = [];
+  var L = TOUR_TX[LANG] || TOUR_TX.en, S = L.s, LC = TOUR_COL[LANG] || TOUR_COL.en, rtl = LANG === "ar" || LANG === "fa";
+  var W = tourWord(), clk = touch ? L.tap : L.click, steps = [];
+  function txt(k){ return esc(S[k][1]).replace("{clk}", esc(clk)); }
   if (W){
-    steps.push({word:"text", t:"Traduire un mot", h:clk + " un mot français pour voir sa traduction dans votre langue, puis « + Ajouter » pour le garder dans Mes mots." + (touch ? "" : " Vous pouvez aussi sélectionner plusieurs mots.") + " <span class='lswt-s'>(" + (touch ? "Tap" : "Click") + " a French word to see its translation.)</span>"});
-    steps.push({word:"icon", t:"Écouter", h:"L'icône du son, à la fin de la phrase, fait écouter la prononciation. <span class='lswt-s'>(The sound icon plays the audio.)</span>"});
+    steps.push({word:"text", t:S[0][0], h:txt(0)});
+    steps.push({word:"icon", t:S[1][0], h:txt(1)});
+    var CB = colourBox();
+    if (CB){ var sw = [["#fff8e1","#e0a500"],["#ffe8ea","#c62f3b"],["#e3f3fd","#2b9bd8"],["#f1ecfb","#7c5cc4"],["#eaf7ee","#2e9e5b"]];
+      steps.push({box:CB, t:LC[0], h:esc(LC[1]) + "<div style='margin-top:6px'>" + LC[2].map(function(x, k){ return "<div style='display:flex;align-items:center;gap:8px;margin:3px 0'><span style='flex:none;width:22px;height:16px;border-radius:4px;background:" + sw[k][0] + ";border-left:4px solid " + sw[k][1] + "'></span><span dir='auto'>" + esc(x) + "</span></div>"; }).join("") + "</div>"}); }
   }
-  steps.push({btn:btn, t:"Traduire", h:"Cherchez un mot (" + esc(shortLang()) + " ou français), retrouvez Mes mots et <b>Apprendre mes mots</b> : cartes, associer, écouter, écrire. <span class='lswt-s'>(Look up words and practise the ones you saved.)</span>"});
-  steps.push({btn:cbtn, t:"Conjuguer", h:"Tous les temps d'un verbe : tapez aller, suis ou to go. <span class='lswt-s'>(Every tense of any verb.)</span>"});
+  steps.push({btn:btn, t:S[2][0], h:txt(2)});
+  steps.push({btn:cbtn, t:S[3][0], h:txt(3)});
   steps.push({pre:function(){ cState.q = "aller"; cState.v = null; cState.t = "pres"; cState.more = false; openConj(); return loadConj().then(function(){ return new Promise(function(r){ setTimeout(r, 120); }); }); },
-    find:function(){ return cpanel.querySelector(".lswt-aux"); }, inPanel:1, t:"Avoir ou être ?",
-    h:"Chaque verbe indique son auxiliaire : <b>avoir</b> ou <b>être</b>. Vous en aurez besoin pour le passé composé (j'<b>ai</b> mangé, je <b>suis</b> allé). <span class='lswt-s'>(Each verb shows whether it uses avoir or être: you will need it for the past tense.)</span>"});
-  steps.push({find:function(){ return cpanel.querySelector(".lswt-tch"); }, inPanel:1, t:"Les temps pour le TCF et le TEF",
-    h:"Ces 4 temps sont ceux dont vous avez le plus besoin au TCF et au TEF. « Autres temps + » montre les temps des niveaux plus avancés. Pas de panique : les leçons vous les apprennent pas à pas. <span class='lswt-s'>(These are the tenses you need most for the TCF and TEF; the lessons teach them step by step.)</span>"});
-  steps.push({pre:function(){ closeConj(); dock.style.display = ""; }, btn:tbtn, t:"S'entraîner", h:"Entraînez-vous à conjuguer les verbes du cours et à comprendre les nombres. <span class='lswt-s'>(Practise course verbs and numbers.)</span>"});
+    find:function(){ return cpanel.querySelector(".lswt-aux"); }, inPanel:1, t:S[4][0], h:txt(4)});
+  steps.push({find:function(){ return cpanel.querySelector(".lswt-tch"); }, inPanel:1, t:S[5][0], h:txt(5)});
+  steps.push({pre:function(){ closeConj(); dock.style.display = ""; }, btn:tbtn, t:S[6][0], h:txt(6)});
   var i = 0, ring = el("div", "lswt-ring"), box = el("div", "lswt-tour"), shade = el("div", "lswt-shade");
-  document.body.appendChild(shade); document.body.appendChild(ring); document.body.appendChild(box);
+  box.dir = rtl ? "rtl" : "ltr"; document.body.appendChild(shade); document.body.appendChild(ring); document.body.appendChild(box);
   function end(){ ring.remove(); box.remove(); shade.remove(); window.removeEventListener("resize", draw); if (cpanel && cpanel.classList.contains("open")){ closeConj(); dock.style.display = ""; } tourDone(); }
-  function go(k){ i = k; var s = steps[i], p = s.pre && s.pre(); if (p && p.then) p.then(draw); else draw(); }
+  function go(k){ i = k; var s = steps[i]; if (s.box){ s.box.scrollIntoView({block:"start"}); return setTimeout(draw, 350); } if (s.word){ W.el.scrollIntoView({block:"center"}); } var p = s.pre && s.pre(); if (p && p.then) p.then(draw); else draw(); }
   function rectOf(s){
     if (s.btn) return s.btn.getBoundingClientRect();
+    if (s.box){ var f0 = W.frame.getBoundingClientRect(), q = s.box.getBoundingClientRect(); return {left:f0.left + q.left, top:f0.top + q.top, right:f0.left + q.right, bottom:f0.top + Math.min(q.bottom, window.innerHeight - f0.top - 20), width:q.width, height:q.height}; }
     if (s.find){ var t = s.find(); return t ? t.getBoundingClientRect() : {left:0, top:0, right:0, bottom:0, width:0, height:0}; }
     var fr = W.frame.getBoundingClientRect(), rs = W.el.getClientRects(), r = rs[0], last = rs[rs.length - 1];
     if (s.word === "icon"){ var em = parseFloat(W.el.ownerDocument.defaultView.getComputedStyle(W.el).fontSize) || 16; return {left:fr.left + last.right - em * 1.3, top:fr.top + last.top, right:fr.left + last.right + 2, bottom:fr.top + last.bottom, width:em * 1.3, height:last.height}; }
@@ -1074,13 +1150,14 @@ function firstHint(){
   function draw(){
     var s = steps[i], r = rectOf(s), pad = 6;
     ring.style.cssText = "left:" + (r.left - pad) + "px;top:" + (r.top - pad) + "px;width:" + (r.right - r.left + pad * 2) + "px;height:" + (r.bottom - r.top + pad * 2) + "px";
-    box.innerHTML = "<div class='lswt-s' style='margin:0 0 4px'>" + (i + 1) + " / " + steps.length + "</div><div class='tt'>" + esc(s.t) + "</div><div>" + s.h + "</div>";
-    var row = el("div", "lswt-row"); row.innerHTML = "<button type='button' class='lswt-no'>Passer</button><button type='button' class='lswt-ok'>" + (i === steps.length - 1 ? "Terminer" : "Suivant") + "</button>";
+    box.innerHTML = "<div class='lswt-s' style='margin:0 0 4px'><span dir='ltr'>" + (i + 1) + " / " + steps.length + "</span></div><div class='tt'>" + esc(s.t) + "</div><div>" + s.h + "</div>";
+    var row = el("div", "lswt-row"); row.innerHTML = "<button type='button' class='lswt-no'>" + esc(L.skip) + "</button><button type='button' class='lswt-ok'>" + esc(i === steps.length - 1 ? L.done : L.next) + "</button>";
     box.appendChild(row);
     row.querySelector(".lswt-no").onclick = end;
     row.querySelector(".lswt-ok").onclick = function(){ if (i + 1 >= steps.length) end(); else go(i + 1); };
     var bw = Math.min(300, window.innerWidth - 24), bh = box.offsetHeight, vw = window.innerWidth, vh = window.innerHeight, x, y;
-    if (s.inPanel && !phone){ var pr = cpanel.getBoundingClientRect(); x = pr.left - bw - 18; y = Math.max(12, Math.min(vh - bh - 12, r.top + r.height / 2 - bh / 2)); }
+    if (s.box){ x = Math.max(12, Math.min(vw - bw - 12, r.left + (r.right - r.left) / 2 - bw / 2)); y = vh - bh - 12; if (r.bottom > y - 10) ring.style.height = Math.max(40, y - 10 - r.top + 6) + "px"; }
+    else if (s.inPanel && !phone){ var pr = cpanel.getBoundingClientRect(); x = pr.left - bw - 18; y = Math.max(12, Math.min(vh - bh - 12, r.top + r.height / 2 - bh / 2)); }
     else if (s.inPanel){ x = 12; y = r.top - bh - 14; if (y < 12) y = Math.min(vh - bh - 12, r.bottom + 14); }
     else if (s.btn && !phone){ x = r.left - bw - 18; y = Math.max(12, Math.min(vh - bh - 12, r.top + r.height / 2 - bh / 2)); }
     else if (s.btn){ x = Math.max(12, Math.min(vw - bw - 12, r.left + r.width / 2 - bw / 2)); y = r.top - bh - 16; }

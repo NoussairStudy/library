@@ -162,6 +162,48 @@ function ls_wt_admin_page() {
 	echo '<p><button class="button button-primary" name="test" value="1">Save and test</button> <button class="button">Save</button></p></form></div>';
 }
 
+/* ---------- Language the student knows, asked when the account is created ---------- */
+function ls_wt_lang_select_html( $cur ) {
+	$h = '<select name="ls_lang" id="ls_lang" required class="tutor-form-control" style="width:100%"><option value="">— Choisir / Choose —</option>';
+	foreach ( ls_wt_langs() as $k => $v ) { $h .= '<option value="' . esc_attr( $k ) . '"' . selected( $cur, $k, false ) . '>' . esc_html( $v ) . '</option>'; }
+	return $h . '</select>';
+}
+// WordPress and Tutor LMS registration forms (Tutor prints do_action('register_form') and applies 'registration_errors').
+add_action( 'register_form', function () {
+	$cur = isset( $_POST['ls_lang'] ) ? sanitize_key( wp_unslash( $_POST['ls_lang'] ) ) : '';
+	echo '<div class="tutor-form-row"><div class="tutor-form-col-12"><div class="tutor-form-group"><input type="hidden" name="ls_lang_form" value="1"><label for="ls_lang">Langue que vous connaissez le mieux / Language you know best *</label>'
+		. ls_wt_lang_select_html( $cur )
+		. '<p style="font-size:13px;color:#666;margin:4px 0 12px">Les traductions et l\'aide du cours seront dans cette langue. Vous pourrez la changer plus tard. (Translations and help in the course will use this language. You can change it later.)</p></div></div></div>';
+} );
+add_filter( 'registration_errors', function ( $errors ) {
+	if ( ! empty( $_POST['ls_lang_form'] ) ) {
+		$l = isset( $_POST['ls_lang'] ) ? sanitize_key( wp_unslash( $_POST['ls_lang'] ) ) : '';
+		if ( ! isset( ls_wt_langs()[ $l ] ) && is_wp_error( $errors ) ) { $errors->add( 'ls_lang', 'Choisissez votre langue. (Please choose your language.)' ); }
+	}
+	return $errors;
+}, 10, 1 );
+add_action( 'user_register', function ( $uid ) {
+	$l = isset( $_POST['ls_lang'] ) ? sanitize_key( wp_unslash( $_POST['ls_lang'] ) ) : '';
+	if ( isset( ls_wt_langs()[ $l ] ) ) { update_user_meta( $uid, 'ls_lang', $l ); }
+} );
+// WooCommerce block checkout (accounts are created there): required field in the contact step.
+add_action( 'woocommerce_init', function () {
+	if ( ! function_exists( 'woocommerce_register_additional_checkout_field' ) ) { return; }
+	$opts = array(); foreach ( ls_wt_langs() as $k => $v ) { $opts[] = array( 'value' => $k, 'label' => $v ); }
+	woocommerce_register_additional_checkout_field( array( 'id' => 'linguasolo/lang', 'label' => 'Language you know best / Langue que vous connaissez le mieux', 'location' => 'contact', 'type' => 'select', 'required' => true, 'options' => $opts ) );
+} );
+add_filter( 'woocommerce_get_default_value_for_linguasolo/lang', function ( $v ) { $u = get_current_user_id(); $l = $u ? (string) get_user_meta( $u, 'ls_lang', true ) : ''; return $l !== '' ? $l : $v; } );
+add_action( 'woocommerce_set_additional_field_value', function ( $key, $value, $group, $obj ) {
+	if ( 'linguasolo/lang' !== $key || ! isset( ls_wt_langs()[ $value ] ) ) { return; }
+	if ( $obj instanceof WC_Customer && $obj->get_id() ) { update_user_meta( $obj->get_id(), 'ls_lang', $value ); }
+	if ( $obj instanceof WC_Order && $obj->get_customer_id() ) { update_user_meta( $obj->get_customer_id(), 'ls_lang', $value ); }
+}, 10, 4 );
+add_action( 'woocommerce_store_api_checkout_order_processed', function ( $order ) {
+	$u = $order->get_customer_id(); if ( ! $u ) { return; }
+	$v = (string) $order->get_meta( '_wc_other/linguasolo/lang' );
+	if ( isset( ls_wt_langs()[ $v ] ) ) { update_user_meta( $u, 'ls_lang', $v ); }
+} );
+
 add_action( 'init', function () {
 	if ( empty( $_GET['ls_conj'] ) || is_admin() ) { return; }
 	$raw = (string) get_option( 'ls_wt_conj', '' );
