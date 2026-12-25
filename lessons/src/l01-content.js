@@ -25,7 +25,7 @@ const LESSON = {
     "<div class='mistake'>A <b>warning</b>: a mistake many students make. Read it twice.</div>" +
     "<div class='tcf'>A <b>TCF fact</b> (sky blue): where students win or lose points in the exam.</div>" +
     "<div class='tip'>A <b>tip</b> (astuce, purple): a trick that makes learning faster or easier.</div>" +
-    "<div class='info'>Information about the lesson, in English. Everything else is in French, so you get used to it from day one.</div>" +
+    "<div class='info'>Information about the lesson, in English. At Level 1, the rules and explanations are in English too, so you understand them fully. The buttons, instructions and stage titles are in French, so you get used to it from day one.</div>" +
     "<p>Pronunciation is written in <b>phonetic symbols</b> between slashes, like <span class='ipa'>/bɔ̃.ʒuʁ/</span>. You don't need to learn the symbols: tap the sound icon next to a French word to hear it.</p>" +
     "<h3>About the TCF Canada speaking test</h3><p>The speaking test (<i>expression orale</i>) is a face-to-face conversation with an examiner. It lasts 12 minutes and has three tasks:</p>" +
     "<table class='plan'><tr><td><b>Task 1: entretien dirigé</b> (guided interview). The examiner asks questions about you: your name, where you come from, your family, your work.</td><td>2 min, no preparation</td></tr>" +
@@ -37,7 +37,7 @@ const LESSON = {
     "<div class='mistake'>A <b>warning</b>: a mistake many students make. Read it twice.</div>" +
     "<div class='tcf'>A <b>TEF fact</b> (sky blue): where students win or lose points in the exam.</div>" +
     "<div class='tip'>A <b>tip</b> (astuce, purple): a trick that makes learning faster or easier.</div>" +
-    "<div class='info'>Information about the lesson, in English. Everything else is in French, so you get used to it from day one.</div>" +
+    "<div class='info'>Information about the lesson, in English. At Level 1, the rules and explanations are in English too, so you understand them fully. The buttons, instructions and stage titles are in French, so you get used to it from day one.</div>" +
     "<p>Pronunciation is written in <b>phonetic symbols</b> between slashes, like <span class='ipa'>/bɔ̃.ʒuʁ/</span>. You don't need to learn the symbols: tap the sound icon next to a French word to hear it.</p>" +
     "<h3>About TEF Canada</h3><p>TEF Canada for immigration has four tests:</p>" +
     "<table class='plan'><tr><td><b>Reading</b> (compréhension écrite): 40 multiple-choice questions.</td><td>60 min</td></tr>" +
@@ -114,7 +114,7 @@ The letter <b>h</b> is always silent: <span class="fr">hôtel</span> <span class
 <tr><td>an, am, en, em</td><td class="ipa">/ɑ̃/</td><td><span class="fr">France</span> <span class="ipa">/fʁɑ̃s/</span>, <span class="fr">ans</span> <span class="ipa">/ɑ̃/</span>, <span class="fr">enchanté</span> <span class="ipa">/ɑ̃.ʃɑ̃.te/</span></td></tr>
 <tr><td>on, om</td><td class="ipa">/ɔ̃/</td><td><span class="fr">bonjour</span> <span class="ipa">/bɔ̃.ʒuʁ/</span>, <span class="fr">onze</span> <span class="ipa">/ɔ̃z/</span>, <span class="fr">non</span> <span class="ipa">/nɔ̃/</span></td></tr>
 <tr><td>in, im, ain, ein, un</td><td class="ipa">/ɛ̃/</td><td><span class="fr">vingt</span> <span class="ipa">/vɛ̃/</span>, <span class="fr">cinq</span> <span class="ipa">/sɛ̃k/</span>, <span class="fr">indien</span> <span class="ipa">/ɛ̃.djɛ̃/</span></td></tr></table>
-If the n is followed by a <b>vowel</b>, it is NOT nasal: <span class="fr">indien</span> <span class="ipa">/ɛ̃.djɛ̃/</span> (Indian, man) but <span class="fr">indienne</span> <span class="ipa">/ɛ̃.djɛn/</span> (Indian, woman), where you hear the n.</div>
+If the n is followed by a <b>vowel</b>, it is NOT nasal: in <span class="fr">indienne</span> <span class="ipa">/ɛ̃.djɛn/</span> (Indian, woman) you hear the n. Compare <span class="fr">indien</span> <span class="ipa">/ɛ̃.djɛ̃/</span> (Indian, man): nothing follows the n, so it is nasal.</div>
 <div class="mistake">don't say a clear English "n" at the end, saying <span class="ipa">/bɔn.ʒuʁ/</span> with a strong n instead of <span class="ipa">/bɔ̃.ʒuʁ/</span>. Stop the sound before your tongue touches the top of your mouth.</div>
 <div class="tip">The difference between <span class="fr">indien</span> and <span class="fr">indienne</span> is exactly how masculine and feminine sound different. You will use this in Stage 4.</div>
 `},
@@ -380,7 +380,7 @@ A pattern you can already see: <b>le</b> country → <b>du</b>, <b>la</b> countr
   },
   /* ===================== STAGE 5: NUMBERS AND AGE ===================== */
   {
-    id: "s5", part: 2, minutes: 15, title: "Les nombres de 0 à 20 et l'âge : j'ai … ans",
+    id: "s5", part: 2, minutes: 20, title: "Les nombres de 0 à 20 et l'âge : j'ai … ans",
     exam: { tcf: "<span class='fr'>Quel âge avez-vous ?</span> comes up in nearly every Task 1. Answer with a full sentence, <span class='fr'>J'ai vingt ans</span>, and make the liaison. Numbers also come back in the listening test (prices, times, phone numbers), so learn 0 to 20 perfectly now.",
       tef: "Numbers come back everywhere in the TEF: in the listening test (prices, times, phone numbers) and in Section A, where you often ask about prices and times. Learn 0 to 20 perfectly now, and always give your age with avoir: <span class='fr'>J'ai vingt ans</span>." },
     blocks: [
@@ -427,7 +427,26 @@ The examiner asks: <span class="fr">Quel âge avez-vous ?</span> = How old are y
       { t: "type", q: "Traduisez : <b>I am 19 years old.</b>", a: ["J'ai dix-neuf ans."], alt: ["J'ai 19 ans."], hint: "French says \"I have … years\"", exp: "Age uses avoir, not être: <span class='fr'>j'ai</span> + number + <span class='fr'>ans</span>. 19 = dix-neuf (10 + 9)." },
       { t: "type", q: "Traduisez : <b>She is 11 years old.</b>", a: ["Elle a onze ans."], alt: ["Elle a 11 ans."], hint: "avoir with elle = a", exp: "Age uses avoir: elle + avoir = <span class='fr'>elle a</span>, then the number and <span class='fr'>ans</span>: <span class='fr'>Elle a onze ans.</span>" },
       { t: "order", q: "Construisez : <b>My son is six, my daughter is three.</b>", w: ["Mon", "fils", "a", "six", "ans,", "ma", "fille", "a", "trois", "ans."], exp: "Age uses avoir: <span class='fr'>mon fils a</span>, <span class='fr'>ma fille a</span>, and French always adds <span class='fr'>ans</span> after the number, even when English doesn't." },
-      { t: "oral", kid: "o5", mode: "cue", title: "Dites-le en français", items: [{"cue": "16", "fr": "seize"}, {"cue": "12", "fr": "douze"}, {"cue": "17", "fr": "dix-sept"}, {"cue": "I am 20 years old.", "fr": "J'ai vingt ans."}, {"cue": "How old are you? (vous)", "fr": "Quel âge avez-vous ?"}, {"cue": "I'm 19 and I'm a student. (a woman)", "fr": "J'ai dix-neuf ans et je suis étudiante."}, {"cue": "He's 20 and he's an engineer.", "fr": "Il a vingt ans et il est ingénieur."}] }
+      { t: "oral", kid: "o5", mode: "cue", title: "Dites-le en français", items: [{"cue": "16", "fr": "seize"}, {"cue": "12", "fr": "douze"}, {"cue": "17", "fr": "dix-sept"}, {"cue": "I am 20 years old.", "fr": "J'ai vingt ans."}, {"cue": "How old are you? (vous)", "fr": "Quel âge avez-vous ?"}, {"cue": "I'm 19 and I'm a student. (a woman)", "fr": "J'ai dix-neuf ans et je suis étudiante."}, {"cue": "He's 20 and he's an engineer.", "fr": "Il a vingt ans et il est ingénieur."}] },
+      { t: "listen", kid: "l1", id: "d1", title: "Carlos à l'accueil d'une école de langues",
+        intro: "Your first listening dialogue. Carlos registers at a language school. Everything in it comes from this lesson. <span class='fr'>l'accueil</span> = the reception desk.",
+        lines: [
+          { who: "La secrétaire", v: "f", fr: "Bonjour monsieur ! Comment vous appelez-vous ?" },
+          { who: "Carlos", v: "m", fr: "Bonjour madame. Je m'appelle Carlos Silva." },
+          { who: "La secrétaire", v: "f", fr: "Vous êtes espagnol ?" },
+          { who: "Carlos", v: "m", fr: "Non, je ne suis pas espagnol. Je suis brésilien, je viens du Brésil." },
+          { who: "La secrétaire", v: "f", fr: "Quel âge avez-vous ?" },
+          { who: "Carlos", v: "m", fr: "J'ai dix-neuf ans." },
+          { who: "La secrétaire", v: "f", fr: "Vous êtes étudiant ?" },
+          { who: "Carlos", v: "m", fr: "Oui, je suis étudiant." },
+          { who: "La secrétaire", v: "f", fr: "Merci, monsieur Silva. Au revoir !" },
+          { who: "Carlos", v: "m", fr: "Au revoir madame." }
+        ] },
+      { t: "mc", kid: "l2", topic: "numbers", q: "Carlos vient d'où ?", o: ["d'Espagne", "du Brésil", "du Mexique"], a: 1, exp: "<span class='fr'>Je suis brésilien, je viens du Brésil.</span>" },
+      { t: "mc", kid: "l3", topic: "numbers", q: "Quel âge a Carlos ?", o: ["9 ans", "19 ans", "17 ans"], a: 1, exp: "<span class='fr'>J'ai dix-neuf ans.</span> dix-neuf = 19." },
+      { t: "mc", kid: "l4", topic: "numbers", q: "Vrai ou faux : Carlos est espagnol.", o: ["Vrai", "Faux"], a: 1, exp: "Faux: <span class='fr'>Non, je ne suis pas espagnol.</span>" },
+      { t: "mc", kid: "l5", topic: "numbers", q: "Carlos est…", o: ["médecin", "étudiant", "professeur"], a: 1, exp: "<span class='fr'>Oui, je suis étudiant.</span>" },
+      { t: "type", kid: "l6", topic: "numbers", q: "Dictée. Écoutez et écrivez : <button class='play' data-say='Il a dix-neuf ans.'>Écouter</button>", a: ["Il a dix-neuf ans."], alt: ["Il a 19 ans."], hint: "avoir for age, with il", exp: "<span class='fr'>Il a dix-neuf ans.</span>" },
     ]
   },
   /* ===================== STAGE 6: TCF TASK 1 ===================== */

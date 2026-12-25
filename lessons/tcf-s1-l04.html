@@ -378,7 +378,7 @@ the boot (je, tu, il, ils): <span class="fr">j'achète</span>, <span class="fr">
       { t: "mc", q: "Which form is wrong?", o: ["ils travaillent", "nous voyagons", "elle achète"], a: 1, exp: "The soft g needs e before o: <span class='fr'>nous voyageons</span>." },
       { t: "gaps", q: "Complétez :", text: "Mes parents ___ (habiter) en Inde. Ils ___ (parler) hindi et ils ___ (préférer) le thé.", a: [["habitent"], ["parlent"], ["préfèrent"]], hint: "ils → -ent; préférer changes", exp: "Gaps 1 and 2: ils → -ent: <span class='fr'>habitent</span>, <span class='fr'>parlent</span>. Gap 3: inside the boot: <span class='fr'>préfèrent</span>." },
       { t: "gaps", q: "Complétez :", text: "Vous ___ (travailler) où ? Nous ___ (commencer) le travail tôt.", a: [["travaillez"], ["commençons"]], hint: "vous → -ez / ç before -ons", exp: "Gap 1: <span class='fr'>vous travaillez</span>. Gap 2: <span class='fr'>nous commençons</span>." },
-      { t: "type", q: "Traduisez : <b>I am working in a hospital.</b>", a: ["Je travaille dans un hôpital."], hint: "one present tense", exp: "<span class='fr'>Je travaille dans un hôpital.</span> No suis before another verb." },
+      { t: "type", q: "Traduisez : <b>I am working in a hospital.</b>", a: ["Je travaille dans un hôpital."], hint: "one present tense", exp: "<span class='fr'>Je travaille dans un hôpital.</span> In the present tense, no suis in front of the verb." },
       { t: "type", q: "Traduisez : <b>We buy books in French.</b>", a: ["Nous achetons des livres en français."], alt: ["On achète des livres en français."], hint: "nous achet…", exp: "nous is outside the boot: <span class='fr'>nous achetons</span>." },
       { t: "order", q: "Construisez : <b>My children love music, but they hate sport.</b>", w: ["Mes", "enfants", "adorent", "la", "musique,", "mais", "ils", "détestent", "le", "sport."], exp: "Two -ent verbs, and the article after adorer and détester." },
       { t: "oral", kid: "o2", mode: "cue", title: "Réponse rapide : la bonne forme", intro: "Say the full form with its pronoun, out loud.", items: [
@@ -1360,7 +1360,7 @@ function wnorm(t){ return " "+lower(t).replace(/[.,!?;:«»"()\[\]…—–]/g,"
 var WRITE_MISTAKES=[
   [/ je suis (\d+|un|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|treize|quatorze|quinze|seize|vingt|trente|quarante|cinquante|soixante)[a-zé-]* ans /, "Age uses avoir: <b>j'ai … ans</b>, not je suis … ans."],
   [/ je (ai|habite|aime|adore|étudie|etudie|écoute|ecoute|appelle|arrive) /, "Before a vowel or a silent h, je becomes <b>j'</b>: j'ai, j'habite, j'aime, j'étudie."],
-  [/ je suis (travaille|habite|parle|étudie|etudie|aime|adore) /, "No <i>suis</i> before another verb: <b>je travaille</b> = I work / I am working."],
+  [/ je suis (travaille|habite|parle|étudie|etudie|aime|adore) /, "In the present tense, no <i>suis</i> in front of the verb: <b>je travaille</b> = I work / I am working."],
   [/ de le /, "de + le becomes <b>du</b>: je viens du Maroc."],
   [/ de les /, "de + les becomes <b>des</b>: je viens des Philippines."],
   [/ à le /, "à + le becomes <b>au</b>: j'habite au Canada."],

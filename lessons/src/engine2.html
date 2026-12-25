@@ -645,7 +645,7 @@ function wnorm(t){ return " "+lower(t).replace(/[.,!?;:«»"()\[\]…—–]/g,"
 var WRITE_MISTAKES=[
   [/ je suis (\d+|un|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|treize|quatorze|quinze|seize|vingt|trente|quarante|cinquante|soixante)[a-zé-]* ans /, "Age uses avoir: <b>j'ai … ans</b>, not je suis … ans."],
   [/ je (ai|habite|aime|adore|étudie|etudie|écoute|ecoute|appelle|arrive) /, "Before a vowel or a silent h, je becomes <b>j'</b>: j'ai, j'habite, j'aime, j'étudie."],
-  [/ je suis (travaille|habite|parle|étudie|etudie|aime|adore) /, "No <i>suis</i> before another verb: <b>je travaille</b> = I work / I am working."],
+  [/ je suis (travaille|habite|parle|étudie|etudie|aime|adore) /, "In the present tense, no <i>suis</i> in front of the verb: <b>je travaille</b> = I work / I am working."],
   [/ de le /, "de + le becomes <b>du</b>: je viens du Maroc."],
   [/ de les /, "de + les becomes <b>des</b>: je viens des Philippines."],
   [/ à le /, "à + le becomes <b>au</b>: j'habite au Canada."],

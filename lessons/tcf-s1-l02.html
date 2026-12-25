@@ -391,14 +391,14 @@ Never <i>dans Paris</i> or <i>en Paris</i> for "in Paris".<br><br>For a <b>build
 <h4>on = nous (en français courant)</h4>
 <div class="rule">French people often say <b>on</b> instead of nous. It uses the same form as il: <span class="fr">on habite à Montréal</span> = <span class="fr">nous habitons à Montréal</span>. Both are correct in the exam.</div>
 <h4>Un seul présent</h4>
-<div class="rule">French has only one present tense: <span class="fr">je travaille</span> = I work AND I am working. Never put <span class="fr">je suis</span> in front of another verb: <i>je suis travaille</i> is wrong.</div>
+<div class="rule">French has only one present tense: <span class="fr">je travaille</span> = I work AND I am working. In the present tense, don't put <span class="fr">je suis</span> in front of a verb like <span class="fr">travaille</span>: <i>je suis travaille</i> is wrong.</div>
 `},
       { t: "video", key: "er" },
       { t: "mc", q: "je ___ (parler)", o: ["parle", "parles", "parlez"], a: 0, exp: "With je, an -er verb ends in -e: parl + e = <span class='fr'>je parle</span>." },
       { t: "mc", q: "nous ___ (habiter) à Ottawa.", o: ["habitez", "habitons", "habitent"], a: 1, exp: "nous → -ons: <span class='fr'>nous habitons</span> (with the liaison z)." },
       { t: "mc", q: "Vous ___ français ?", o: ["parles", "parlent", "parlez"], a: 2, exp: "With vous, an -er verb ends in -ez: parl + ez = <span class='fr'>vous parlez</span>." },
       { t: "mc", q: "Ils ___ (aimer) le café.", o: ["aime", "aiment", "aimons"], a: 1, exp: "ils → -ent (silent): <span class='fr'>Ils aiment le café.</span>" },
-      { t: "mc", q: "How do you say <b>I am working in Toronto</b>?", o: ["Je suis travaille à Toronto.", "Je travaille à Toronto.", "Je travailler à Toronto."], a: 1, exp: "French has one present tense: <span class='fr'>je travaille</span> = I work / I am working. No <i>suis</i> before another verb." },
+      { t: "mc", q: "How do you say <b>I am working in Toronto</b>?", o: ["Je suis travaille à Toronto.", "Je travaille à Toronto.", "Je travailler à Toronto."], a: 1, exp: "French has one present tense: <span class='fr'>je travaille</span> = I work / I am working. In the present tense, no <i>suis</i> in front of the verb." },
       { t: "mc", q: "<span class='fr'>On parle français.</span> means…", o: ["We speak French. (everyday French)", "They speak French.", "One speaks French. (only in books)"], a: 0, exp: "In everyday French, <b>on</b> = we. Same verb form as il/elle." },
       { t: "gaps", q: "Complétez avec habiter et travailler :", text: "J'___ à Lyon et je ___ dans une banque.", a: [["habite"], ["travaille"]], hint: "je → -e", exp: "Gap 1: je becomes j' before the silent h, and je → -e: <span class='fr'>j'habite</span>. Gap 2: je → -e: <span class='fr'>je travaille</span>." },
       { t: "gaps", q: "Complétez avec parler et étudier :", text: "— Tu ___ anglais ?\n— Oui, et j'___ le français.", a: [["parles"], ["étudie"]], hint: "tu → -es / j' → -e", exp: "Gap 1: with tu, -er verbs end in -es: <span class='fr'>tu parles</span>. Gap 2: j' before the vowel, and je → -e: <span class='fr'>j'étudie</span>." },
@@ -747,7 +747,7 @@ So one sentence can have both: <span class="fr">Ma langue maternelle est le russ
       { t: "type", topic: "aimer", q: "Traduisez : <b>Do you (friend) like sport?</b>", a: ["Tu aimes le sport ?"], alt: ["Est-ce que tu aimes le sport ?", "Aimes-tu le sport ?"], hint: "tu aimes + le …", exp: "<span class='fr'>Tu aimes le sport ?</span> Don't forget le after aimer." },
       { t: "order", topic: "places", q: "Construisez : <b>I come from Lebanon and I live in Canada.</b>", w: ["Je", "viens", "du", "Liban", "et", "j'habite", "au", "Canada."], exp: "<span class='fr'>du Liban</span> (come from), <span class='fr'>au Canada</span> (live in)." },
       { t: "order", topic: "possessives", q: "Construisez : <b>Your (vous) children speak French?</b>", w: ["Vos", "enfants", "parlent", "français ?"], exp: "<span class='fr'>Vos enfants parlent français ?</span> vos = your (vous), plural." },
-      { t: "mc", topic: "erverbs", q: "Trouvez l'erreur : <i>Je suis travaille dans une banque.</i>", o: ["Je travaille dans une banque.", "Je suis travailler dans une banque.", "J'ai travaille dans une banque."], a: 0, exp: "No <i>suis</i> before another verb: <span class='fr'>Je travaille dans une banque.</span>" },
+      { t: "mc", topic: "erverbs", q: "Trouvez l'erreur : <i>Je suis travaille dans une banque.</i>", o: ["Je travaille dans une banque.", "Je suis travailler dans une banque.", "J'ai travaille dans une banque."], a: 0, exp: "In the present tense, no <i>suis</i> in front of the verb: <span class='fr'>Je travaille dans une banque.</span>" },
       { t: "mc", topic: "negation", q: "Trouvez l'erreur : <i>Je n'ai pas des frères.</i>", o: ["Je n'ai pas de frères.", "Je ne pas ai des frères.", "Je n'ai des frères pas."], a: 0, exp: "After a negative, des → de: <span class='fr'>Je n'ai pas de frères.</span>" }
     ]
   },
@@ -928,7 +928,7 @@ LESSON.practice = {
     { t: "mc", q: "tu ___ (travailler)", o: ["travailles", "travaille", "travaillez"], a: 0, exp: "tu → -es: <span class='fr'>tu travailles</span>. The -es is silent." },
     { t: "gaps", q: "Complétez :", text: "Nous ___ (parler) français et ils ___ (parler) anglais.", a: [["parlons"], ["parlent"]], hint: "nous → -ons / ils → -ent", exp: "Gap 1: nous → -ons: <span class='fr'>parlons</span>. Gap 2: ils → -ent, which is silent: <span class='fr'>parlent</span>." },
     { t: "type", q: "Traduisez : <b>I study French.</b>", a: ["J'étudie le français."], hint: "j' + étudier, and le before the language", exp: "je becomes j' before é: <span class='fr'>j'étudie</span>. With étudier, the language keeps its article: <span class='fr'>le français</span>." },
-    { t: "mc", q: "How do you say <b>She is working</b>?", o: ["Elle travaille.", "Elle est travaille.", "Elle travailler."], a: 0, exp: "One present tense: <span class='fr'>elle travaille</span> = she works / she is working. Never être before another verb." } ] },
+    { t: "mc", q: "How do you say <b>She is working</b>?", o: ["Elle travaille.", "Elle est travaille.", "Elle travailler."], a: 0, exp: "One present tense: <span class='fr'>elle travaille</span> = she works / she is working. No être in front of a present-tense verb." } ] },
   aimer: { label: "aimer, adorer, détester + le, la, l', les", rule: "After aimer, adorer and détester, French always puts le, la, l' or les before the thing: j'aime le sport, j'adore la musique, je déteste l'hiver.", items: [
     { t: "mc", q: "Which sentence is correct?", o: ["J'adore musique.", "J'adore la musique.", "Je adore la musique."], a: 1, exp: "j' before a vowel, and adorer needs the article: <span class='fr'>J'adore la musique.</span>" },
     { t: "type", q: "Traduisez : <b>We like football.</b>", a: ["Nous aimons le football."], alt: ["On aime le football.", "Nous aimons le foot.", "On aime le foot."], hint: "nous aimons + le …", exp: "nous → -ons: <span class='fr'>aimons</span>, and after aimer French needs the article: <span class='fr'>le football</span>." },
@@ -1624,7 +1624,7 @@ function wnorm(t){ return " "+lower(t).replace(/[.,!?;:«»"()\[\]…—–]/g,"
 var WRITE_MISTAKES=[
   [/ je suis (\d+|un|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|treize|quatorze|quinze|seize|vingt|trente|quarante|cinquante|soixante)[a-zé-]* ans /, "Age uses avoir: <b>j'ai … ans</b>, not je suis … ans."],
   [/ je (ai|habite|aime|adore|étudie|etudie|écoute|ecoute|appelle|arrive) /, "Before a vowel or a silent h, je becomes <b>j'</b>: j'ai, j'habite, j'aime, j'étudie."],
-  [/ je suis (travaille|habite|parle|étudie|etudie|aime|adore) /, "No <i>suis</i> before another verb: <b>je travaille</b> = I work / I am working."],
+  [/ je suis (travaille|habite|parle|étudie|etudie|aime|adore) /, "In the present tense, no <i>suis</i> in front of the verb: <b>je travaille</b> = I work / I am working."],
   [/ de le /, "de + le becomes <b>du</b>: je viens du Maroc."],
   [/ de les /, "de + les becomes <b>des</b>: je viens des Philippines."],
   [/ à le /, "à + le becomes <b>au</b>: j'habite au Canada."],
