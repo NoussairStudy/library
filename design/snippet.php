@@ -134,5 +134,13 @@ header.wp-block-template-part .wp-block-navigation .current-menu-item>a,header.w
 /* no "Sign up" for students who are already logged in */
 body.logged-in header .wp-block-navigation-item:has(a[href*="student-registration"]){display:none}
 @media(max-width:700px){footer.wp-block-template-part .wp-block-group.alignwide{flex-wrap:wrap!important;flex-direction:column;align-items:flex-start!important;gap:18px!important}footer.wp-block-template-part .wp-block-group.alignwide>*{flex-wrap:wrap}}
+/* Header: keep the menu on one line; below 1180px use the menu button */
+@media (max-width:1440px){header.wp-block-template-part .wp-block-navigation__container{gap:22px!important}header.wp-block-template-part .wp-block-navigation a{font-size:15px!important}}
+@media (max-width:1180px){
+header .wp-block-navigation__responsive-container-open:not(.always-shown){display:flex!important}
+header .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open){display:none!important}
+}
+header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item a{font-size:20px!important}
+header .wp-block-navigation__responsive-container.is-menu-open .ls-nav-signin a,header .wp-block-navigation__responsive-container.is-menu-open a[href*="student-registration"]{padding:10px 20px!important;margin-top:6px}
 ' . '</style>';
 }, 99);
