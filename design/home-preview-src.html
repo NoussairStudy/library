@@ -85,7 +85,7 @@ body{margin:0;background:#fff}
 .lsh .rung span{display:block;height:34px;border-radius:9px;background:#c9d6ee}
 .lsh .rung.goal span{background:var(--red);color:#fff}
 .lsh .rung.goal{color:var(--ink)}
-.lsh .rung span{display:flex;align-items:center;padding-left:12px;color:var(--ink);font-size:13px;font-weight:600}
+.lsh .rung span{display:flex;align-items:center;padding:0 12px;color:var(--ink);font-size:13px;font-weight:600;white-space:nowrap;min-width:max-content}@media(max-width:600px){.lsh .rung{grid-template-columns:64px minmax(0,1fr)}.lsh .rung span{font-size:12px;padding:0 9px}}
 
 /* features */
 .lsh .feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
