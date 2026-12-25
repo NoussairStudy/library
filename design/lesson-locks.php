@@ -259,7 +259,7 @@ add_action( 'wp_footer', function () {
 	}
 	$owner = current_user_can( 'manage_options' ) && empty( $_GET['ls_as_student'] ); // ?ls_as_student=1 lets you see the student view
 	$trial = is_singular( 'lesson' ) && in_array( $id, ls_trial_lessons( $c ), true ) && ( ! ls_has_course( $uid, $c ) || ( current_user_can( 'manage_options' ) && ! empty( $_GET['ls_as_trial'] ) ) ); // ?ls_as_trial=1: owner preview of the trial view
-	$cfg   = array( 'trial' => $trial, 'lesson' => $id, 'offer' => ( defined( 'LS_ST_COURSE' ) && $c === LS_ST_COURSE ) ? home_url( '/product/french-exam-tcf-canada-tef-canada/?ls_from=trial' ) : add_query_arg( 'ls_from', 'trial', get_permalink( $c ) ), 'api' => esc_url_raw( rest_url( 'linguasolo/v1/trial-done' ) ), 'nonce' => wp_create_nonce( 'wp_rest' ) );
+	$cfg   = array( 'trial' => $trial, 'lesson' => $id, 'offer' => ( defined( 'LS_ST_COURSE' ) && $c === LS_ST_COURSE ) ? home_url( '/product/french-exam-tcf-canada-tef-canada/?ls_from=trial' ) : add_query_arg( 'ls_from', 'trial', get_permalink( $c ) ), 'training' => ! ( defined( 'LS_ST_COURSE' ) && $c === LS_ST_COURSE ), 'api' => esc_url_raw( rest_url( 'linguasolo/v1/trial-done' ) ), 'nonce' => wp_create_nonce( 'wp_rest' ) );
 	?>
 	<style>
 	.ls-lk-badge{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;margin:2px 12px 0 0}
@@ -309,7 +309,7 @@ add_action( 'wp_footer', function () {
 		}
 		if(TR.trial){
 			var tb=document.createElement('div');tb.className='ls-lk-note ls-trial-bar';tb.setAttribute('role','status');
-			tb.innerHTML='<b>Free lesson.</b> Your answers are saved to your account. When you finish, press <b>Next lesson</b> to continue the course.';
+			tb.innerHTML=TR.training?'<b>1st training test for free.</b> Your answers are saved to your account. When you finish, press <b>Next lesson</b> to continue the training.':'<b>1st lesson for free.</b> Your answers are saved to your account. When you finish, press <b>Next lesson</b> to continue the course.';
 			var lc=document.querySelector('.tutor-lesson-content, .tutor-course-topic-single-body, main')||document.body;lc.insertBefore(tb,lc.firstChild);
 		}
 		if(/[?&]ls_locked=1/.test(location.search)){
@@ -356,7 +356,7 @@ add_action( 'wp_head', function () {
 add_action( 'wp_footer', function () {
 	$msg = '';
 	if ( isset( $_GET['ls_trial'] ) && 'signup' === $_GET['ls_trial'] ) {
-		$msg = '<b>Create your free account to start your free lesson.</b> Your answers are saved to it, so nothing is lost if you continue with the course. Already have an account? <a href="' . esc_url( home_url( '/my-account/' ) ) . '">Sign in</a>';
+		$msg = '<b>Create your free account to start your free lesson or training test.</b> Your answers are saved to it, so nothing is lost if you continue with the course. Already have an account? <a href="' . esc_url( home_url( '/my-account/' ) ) . '">Sign in</a>';
 	} elseif ( isset( $_GET['ls_from'] ) && 'trial' === $_GET['ls_from'] ) {
 		$msg = '<b>Well done, your free lesson is saved.</b> Get the course to continue with the next lesson. Your result stays in your account and the lesson shows as passed.';
 	}
