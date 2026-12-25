@@ -315,7 +315,7 @@ s.append(Paragraph('LinguaSolo, Level 1 (A1–A2): roadmap of the 50 lessons', T
 s.append(Paragraph('French course for TCF Canada and TEF Canada. Version 4 (final), 25 December 2026, after three external reviews. Lessons 1 to 6 are built; Lessons 7 to 50 are planned.', P))
 s.append(Paragraph('How the plan works', H2))
 for t in [
- 'Grammar follows <i>Grammaire progressive du français, niveau débutant</i> (CLE International), all chapters 1 to 60 are covered, in the book's order, except that chapters 1 to 9 are regrouped in Lessons 1 to 3 and chapter 19 is brought forward to Lesson 2. This lets students speak from day one. The book is a guide only: all texts and exercises are original.',
+ 'Grammar: <i>Grammaire progressive du français, niveau débutant</i> (CLE International). All chapters 1 to 60 are covered, in the book order, except that chapters 1 to 9 are regrouped in Lessons 1 to 3 and chapter 19 is brought forward to Lesson 2. This lets students speak from day one. The book is a guide only: all texts and exercises are original.',
  'Nothing is used before it is taught. Clock time comes in Lesson 18 (chapter 29), so no earlier lesson uses it. The same holds for every word and every grammar point.',
  'Every lesson has: a warm-up on the previous lesson, sounds with audio, grammar one rule at a time with many drills, vocabulary, listening, reading, speaking practice alone (repeat, cue cards, shadowing, the same talk 3 times with less time), writing, extra work, and a final challenge.',
  'Every lesson teaches ready-made expressions and a template for its speaking and writing, plus a 3-step strategy for each exam task it trains.',
