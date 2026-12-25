@@ -17,10 +17,10 @@ H2 = ParagraphStyle('h2', parent=P, fontName='DVB', fontSize=11.5, leading=15, s
 
 # L = lesson, topic, grammar (book chapters), vocabulary, TCF part, TEF part
 R = [
-("1", "Se présenter", "Ch 1, 4, 5: être (all persons), nationality and job, simple questions (intonation), ne … pas. Numbers 0-20, j'ai … ans.",
- "Greetings, survival phrases, countries, nationalities, common jobs, numbers 0-20.",
- "Listening: short dialogue at a school reception. Reading: very simple message. Speaking: Task 1, introduce yourself. Writing: 30-50 word message about yourself.",
- "Listening: short dialogue. Reading: everyday flyer. Speaking: Section A, first step (ask simple questions about the person in an ad). Writing: 30-50 short correct sentences."),
+("1", "Se présenter", "Ch 1, 4, 5: être (all persons), nationality and job (masculine and feminine forms as vocabulary), simple questions (intonation), ne … pas. Fixed phrases taught explicitly in this lesson: je m'appelle, je viens de, j'ai … ans (avoir in full: Lesson 2). Numbers 0-20.",
+ "Greetings, survival phrases, countries, nationalities, common jobs, numbers 0-20. Fixed questions: comment, où, quel âge.",
+ "Listening: short dialogue at a school reception. Reading: very simple message. Speaking: Task 1, introduce yourself (the examiner's questions in changing order). Writing: guided message with a word bank, then 30-50 words (practice, not yet the exam format).",
+ "Listening: short dialogue. Reading: everyday flyer. Speaking: preparation for Section A: read a tiny ad and ask 3 memorised questions with prompts (not a simulation). Writing: guided sentences with a word bank, then 30-50 words."),
 ("2", "Ma famille et mon lieu de vie", "Ch 6, 7, 19: -er verbs in the present, avoir, un/une/des (first view), mon/ma/mes, à + city, en/au + country.",
  "Family members, languages, cities and countries, marital status.",
  "Listening: dialogue + answering-machine message. Reading: short email. Speaking: Task 1, family and home. Writing: 50-80 words, family.",
@@ -220,11 +220,68 @@ R = [
 ]
 assert len(R) == 50
 
+R = [list(r) for r in R]
+def row(n): return R[int(n)-1]
+def add(n, col, txt): row(n)[col] = row(n)[col].rstrip('.') + '. ' + txt
+# TEF Section A: short supported preparation until Lesson 16, building to the full format from Lesson 17, full real format from Lesson 38
+import re
+for i in range(2, 17):
+    r = row(i)
+    r[5] = re.sub(r'Speaking: Section A[^.]*\.', lambda m: m.group(0).replace('Speaking: Section A', 'Speaking: Section A preparation (3 to 5 supported questions about an ad, with prompts)'), r[5])
+row(17)[5] = row(17)[5].replace('Speaking: Section A, now with', 'Speaking: Section A, now building toward the full 5-minute format, with')
+add(27, 5, 'Section A gets longer: 6 to 8 questions with fewer prompts')
+row(38)[5] = row(38)[5].replace('(full real format, about 10 questions)', '(first full real format: about 10 questions in 5 minutes)')
+# Writing progression: guided early, toward TCF Task 1 (60-120 words) from Lesson 17
+for i in (2, 3):
+    row(i)[4] = row(i)[4].replace('Writing: 50-80 words', 'Writing: guided message (model, gaps, word bank), then 50-80 words (practice)')
+    row(i)[5] = row(i)[5].replace('Writing: 50-80 words.', 'Writing: guided sentences, then 50-80 words (practice).')
+add(17, 4, 'From here, writing is labelled TCF Task 1 and reaches the official minimum of 60 words; it grows toward 60-120 words by Lesson 35')
+# TEF writing: scaffold then official 80 words
+row(33)[5] = row(33)[5].replace('Writing: Section A starts: continue a 3-line news item (60 words).', 'Writing: guided first step toward Section A: continue a 3-line news item (60-word scaffold, clearly labelled as practice; the official minimum is 80 words).')
+row(34)[5] = row(34)[5].replace('Writing: continue a news item (70 words).', 'Writing: continue a news item (70 words, practice).')
+row(36)[5] = row(36)[5].replace('writing Section A mini.', 'writing Section A at the official minimum of 80 words.')
+# TCF writing Task 2: guided narrative first, then reaction
+row(33)[4] = row(33)[4].replace('Writing: TCF Task 2 starts, mini version (tell an event, 60 words).', 'Writing: guided first step toward TCF Task 2 (tell an event, 60 words, practice). The real Task 2 is 120-150 words and adds a comment or opinion; that comes in Level 2.')
+add(34, 4, 'Writing adds one sentence of personal reaction (j\'ai aimé… parce que…)')
+# grammar / content notes
+add(3, 2, 'Reflexive pronouns explained fully here (me, te, se…, and their place)')
+add(10, 2, 'Many contrastive drills: pas de vs pas le/la/les')
+add(12, 2, 'Students now choose the preposition themselves (Lesson 2 gave memorised examples)')
+add(17, 3, 'Making an appointment, telephone numbers')
+add(18, 3, 'Transport words taught here (bus, métro, train, gare, arrêt)')
+add(20, 2, 'Contrast: je mange du pain / un pain / de la viande')
+add(21, 3, 'Returning or exchanging an item')
+row(26)[4] = row(26)[4].replace('Speaking: Task 1, what you can do.', 'Speaking: Task 1, what you can do (je sais cuisiner, je connais…; je peux comes in Lesson 27).')
+add(27, 4, 'Speaking also: very short guided exchanges with polite requests (simple practice, not Task 2)')
+add(27, 3, 'Bank and post office at the counter')
+add(29, 2, 'Imperative for directions and instructions (prenez, allez, tournez, écoutez), taught here as a small functional set')
+add(29, 3, 'Directions in town')
+add(31, 2, 'Only regular -er verbs here; irregular participles in Lesson 32')
+add(33, 4, 'Speaking also: a simple guided role-play about a past experience (practice, not Task 2)')
+add(34, 2, 'Contrastive practice: background (imparfait) vs completed event (passé composé)')
+row(36)[2] = 'Ch 49 (summary of present, past and future, a chapter in the book) is taught in this lesson, plus review of ch 44-48 and Bilan 6.'
+add(37, 2, 'Timelines and contrastive drills; il y a = ago')
+add(37, 3, 'Frequency: souvent, parfois, rarement, toujours')
+add(38, 2, 'Fixed questions (comment, où, quand, combien, quel) have been used since Lesson 1; this lesson builds the complete system')
+add(38, 3, 'Appointments and reservations, school and childcare communication')
+add(38, 4, 'Speaking also: ask several different questions in a row (simple practice before Task 2)')
+row(39)[4] = row(39)[4].replace('TCF Task 2 starts, easy version (ask for information in a simple everyday role-play, 2 min preparation).', 'TCF Task 2 starts in its official format (5 min 30: 2 min preparation, about 3 min 30 of interaction), with prompts and a model.')
+row(40)[2] = row(40)[2] + ' Taught in short separate steps (rien, then jamais, then plus, then personne), with cumulative drills.'
+add(40, 3, 'Complaints, housing problems, household services')
+row(40)[4] = row(40)[4].replace('Speaking: Task 1 and Task 2 (easy).', 'Speaking: Task 1, and Task 2 again with fewer prompts.')
+for i in range(42, 47):
+    add(i, 2, 'Each pronoun lesson includes retrieval practice from earlier lessons')
+for i, name in ((48, 'Simulation 1'), (49, 'Simulation 2'), (50, 'Simulation 3')):
+    row(i)[1] = name + ' (A1–A2 level)'
+row(48)[4] = row(48)[4].replace('Full simulation in real conditions', 'A1–A2 level simulation in real conditions (not an official-level mock exam)')
+add(50, 4, 'Separate results for reading, listening, writing and speaking')
+R = [tuple(r) for r in R]
+
 doc = SimpleDocTemplate('/mnt/project-files/linguasolo/LinguaSolo-Level-1-roadmap-50-lessons.pdf', pagesize=landscape(A4),
                         leftMargin=10*mm, rightMargin=10*mm, topMargin=10*mm, bottomMargin=10*mm, title='LinguaSolo Level 1 roadmap (50 lessons)')
 s = []
 s.append(Paragraph('LinguaSolo, Level 1 (A1–A2): roadmap of the 50 lessons', T))
-s.append(Paragraph('French course for TCF Canada and TEF Canada. Draft of 25 December 2026. Lessons 1 to 6 are built; Lessons 7 to 50 are planned.', P))
+s.append(Paragraph('French course for TCF Canada and TEF Canada. Version 2, 25 December 2026 (after an external review). Lessons 1 to 6 are built; Lessons 7 to 50 are planned.', P))
 s.append(Paragraph('How the plan works', H2))
 for t in [
  'Grammar follows <i>Grammaire progressive du français, niveau débutant</i> (CLE International), chapters 1 to 60, in order, no chapter skipped. Lessons 1 to 3 regroup chapters 1 to 9 so that students can speak from day one. The book is a guide only: all texts and exercises are original.',
@@ -233,7 +290,11 @@ for t in [
  'Every lesson teaches ready-made expressions and a template for its speaking and writing, plus a 3-step strategy for each exam task it trains.',
  'Exam part: in each lesson the student trains only the easiest exam tasks, in fair balance between reading, listening and speaking, plus a short piece of writing. The student chooses the TCF or the TEF once, at purchase, and sees only that exam.',
  'Harder tasks come late in the level, and each one only when its tools are taught: the TCF and TEF writing on a past event start in Lesson 33, once the passé composé is complete; TCF speaking Task 2 starts in Lesson 39, once question words and polite requests are taught. TCF speaking Task 3, TCF writing Task 3 and TEF Section B (opinions) belong to Level 2 and later.',
- 'Lessons 4, 11, 16, 23, 30, 36, 41 and 47 are review lessons with a mini mock exam. Lessons 48 to 50 are full exam simulations with only the tasks and the French of Level 1.',
+ 'Writing: early lessons use guided messages (model, gaps, word bank, then free writing). These are practice, not the exam format. Official word counts: TCF Task 1 60-120 words, Task 2 120-150, Task 3 120-180; TEF Section A at least 80 words, Section B at least 200. A writing activity is only called exam practice when it meets them.',
+ 'Speaking: TCF Task 1 practice uses the examiner\'s questions in changing order and follow-up questions, and the model answer is removed step by step, so students do not just memorise a text. TEF Section A starts as a short supported preparation (3 to 5 questions) and grows to the full 5-minute format by Lesson 38.',
+ 'Vocabulary in each lesson is split into active words (to use) and recognition words (to understand).',
+ 'End of Level 1, what the student must show: listening, the main information in short, clear everyday conversations and announcements; reading, simple messages, notices, ads and everyday texts; speaking, describe self, surroundings and experiences and take part in simple routine exchanges; writing, connected simple messages on familiar topics with reasonable control. The three simulations measure this skill by skill.',
+ 'Lessons 4, 11, 16, 23, 30, 36, 41 and 47 are review lessons with a mini mock exam. Lessons 48 to 50 are A1–A2 level simulations with only the tasks and the French of Level 1; they are not official-level mock exams.',
  'Real exam facts used: TCF listening plays each recording once, and the question comes after it (39 questions, 35 min). TCF reading: 39 questions, 60 min. TCF speaking Task 1: 2-minute interview without preparation. TEF listening: 40 questions, 40 min, read the questions before the recording. TEF reading: 40 questions, 60 min. TEF speaking Section A: phone about an ad to get information (5 min).']:
     s.append(Paragraph('• ' + t, P))
 s.append(PageBreak())
