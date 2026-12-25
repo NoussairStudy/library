@@ -1031,7 +1031,7 @@ function stageNav(v, bottom){
 
 function viewIntro(m){
   var started=answered()>0;
-  m.appendChild(el("div","card",'<div class="kicker">'+esc(L.course)+' · Leçon '+L.number+'</div><h1>Leçon '+L.number+' : '+esc(L.title)+'</h1><p class="subtitle">'+esc(L.subtitle||"")+'</p>'+String(L.introHtml||"").replace(/about <b>\d+ minutes<\/b>/,"about <b>"+lessonLen()+"</b> (you can do it in several sittings: your progress is saved)")));
+  m.appendChild(el("div","card",'<div class="kicker">'+esc(L.course)+' · Leçon '+L.number+'</div><h1>Leçon '+L.number+' : '+esc(L.title)+'</h1><p class="subtitle">'+esc(L.subtitle||"")+'</p>'+String(L.introHtml||"").replace(/about <b>\d+ minutes<\/b>/,"about <b>"+lessonLen()+"</b> (you can do it in several sittings: your progress is saved)").replace(/environ <b>\d+ minutes<\/b>/,"environ <b>"+lessonLen()+"</b> (vous pouvez la faire en plusieurs fois : votre progression est enregistrée)")));
   var ex, eb=el("div","btns");
   [["tcf","TCF Canada"],["tef","TEF Canada"]].forEach(function(o){ var bt=el("button","btn"+(EXAM_CHOSEN&&EXAM===o[0]?"":" ghost"),(EXAM_CHOSEN&&EXAM===o[0]?"&#10003; ":"")+o[1]); bt.type="button"; bt.onclick=function(){ if(EXAM_CHOSEN&&EXAM===o[0]) return; setExam(o[0]); }; eb.appendChild(bt); });
   if(EXAM_CHOSEN){ ex=null; } else {
