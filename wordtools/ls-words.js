@@ -1196,6 +1196,7 @@ function lessonDone(){
 }
 function start(){
   build(); loadWords().then(refreshCount);
+  if (/[?&]ls_tour=1/.test(location.search)){ C.tourDone = false; try { localStorage.removeItem(TOUR_KEY); } catch(e){} }
   if (document.querySelector("#ls-lesson") && !tourSeen()){ var tries = 0, tw = setInterval(function(){ tries++; if (tourWord() || tries > 12){ clearInterval(tw); firstHint(); } }, 800); }
   window.addEventListener("message", function(e){ if (e.data && e.data.type === "linguasolo:lesson-complete" && !window.__lswtDone){ window.__lswtDone = 1; setTimeout(lessonDone, 1200); } });
   scanFrames();
