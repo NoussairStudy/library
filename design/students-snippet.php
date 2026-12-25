@@ -61,7 +61,7 @@ add_action( 'admin_menu', function () {
 
 function ls_st_is_admin_user( $u ) { return $u && user_can( $u, 'manage_options' ); }
 
-function ls_st_page() {
+function ls_st_body( $base, $front = false ) {
 	if ( ! current_user_can( 'manage_options' ) ) { return; }
 	$msg = '';
 	if ( isset( $_POST['ls_st_action'] ) && check_admin_referer( 'ls_st' ) ) {
@@ -112,9 +112,13 @@ function ls_st_page() {
 		return (int) $tu->get_course_completed_percent( LS_ST_COURSE, $uid ) . '%';
 	};
 	$exam = function ( $uid ) { $x = get_user_meta( $uid, 'ls_exam', true ); return $x ? strtoupper( $x ) : '–'; };
-	$base = admin_url( 'admin.php?page=ls-students' );
+	$ago = function ( $uid ) {
+		$t = (int) get_user_meta( $uid, 'ls_last_active', true );
+		if ( ! $t ) { return '–'; }
+		return human_time_diff( $t, time() ) . ' ago';
+	};
 	?>
-	<div class="wrap ls-st">
+	<div class="ls-st<?php echo $front ? ' ls-st-front' : ''; ?>">
 		<style>
 			.ls-st h1{font-size:26px;margin-bottom:6px}.ls-st .sub{color:#56617f;margin:0 0 18px}
 			.ls-st .bar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:16px 0}
@@ -123,24 +127,30 @@ function ls_st_page() {
 			.ls-st table{max-width:1100px}.ls-st td,.ls-st th{vertical-align:top}
 			.ls-st .tag{display:inline-block;font-size:12px;border-radius:999px;padding:1px 8px;background:#eef3fa;color:#1b2a55;margin-left:6px}
 			.ls-st .add{background:#fff;border:1px solid #dde4ef;border-radius:10px;padding:14px 16px;max-width:1068px;margin-top:22px}
+			.ls-st-front{font-size:15px}.ls-st-front .tw{overflow-x:auto;background:#fff;border:1px solid #dde4ef;border-radius:16px}
+			.ls-st-front table{width:100%;border-collapse:collapse;max-width:none}.ls-st-front th,.ls-st-front td{padding:12px 14px;text-align:left;border-bottom:1px solid #eef1f7;font-size:14px}
+			.ls-st-front th{background:#f4f7fc;color:#1b2a55;font-weight:700;white-space:nowrap}.ls-st-front tr:last-child td{border-bottom:0}
+			.ls-st-front h1{display:none}.ls-st-front select{min-height:44px;border-radius:10px}
+			.ls-st-front .add input{min-height:44px;width:min(100%,340px)}.ls-st-front .add .button{min-height:44px;padding:0 18px;border:0;border-radius:10px;background:#d9545a;color:#fff;font-weight:700;cursor:pointer}
+			.ls-st-front .button-link-delete{background:none;border:0;color:#b42318;cursor:pointer;text-decoration:underline}.ls-st-front .notice{background:#e3f5ec;border-radius:10px;padding:2px 14px;margin:10px 0}
 		</style>
 		<h1>Students</h1>
 		<p class="sub">Online classes: students who can book 1:1 classes with you. They also have the self-study course. Self-learners: students who only study the self-study course.</p>
 		<?php if ( $msg ) : ?><div class="notice notice-success"><p><?php echo esc_html( $msg ); ?></p></div><?php endif; ?>
 		<div class="bar">
 			<label for="ls-st-view"><strong>Show</strong></label>
-			<select id="ls-st-view" onchange="location.href='<?php echo esc_js( $base ); ?>&view='+this.value">
-				<option value="online" <?php selected( $view, 'online' ); ?>>Online classes</option>
-				<option value="self" <?php selected( $view, 'self' ); ?>>Self-learners</option>
+			<select id="ls-st-view" onchange="location.href=this.value">
+				<option value="<?php echo esc_url( add_query_arg( 'view', 'online', $base ) ); ?>" <?php selected( $view, 'online' ); ?>>Online classes</option>
+				<option value="<?php echo esc_url( add_query_arg( 'view', 'self', $base ) ); ?>" <?php selected( $view, 'self' ); ?>>Self-learners</option>
 			</select>
 			<span class="count"><?php $c = $view === 'online' ? count( $online ) : count( $self ); echo (int) $c . ( $c === 1 ? ' student' : ' students' ); ?></span>
 		</div>
 
 		<?php if ( $view === 'online' ) : ?>
-			<table class="widefat striped">
-				<thead><tr><th>Student</th><th>Email</th><th>Class packs bought</th><th>Last purchase</th><th>Classes valid until</th><th>Self-study progress</th><th>Exam</th><th></th></tr></thead>
+			<div class="tw"><table class="widefat striped">
+				<thead><tr><th>Student</th><th>Email</th><th>Class packs bought</th><th>Last purchase</th><th>Classes valid until</th><th>Self-study progress</th><th>Exam</th><th>Last active</th><th></th></tr></thead>
 				<tbody>
-				<?php if ( ! $online ) : ?><tr><td colspan="8">No online-class students yet.</td></tr><?php endif; ?>
+				<?php if ( ! $online ) : ?><tr><td colspan="9">No online-class students yet.</td></tr><?php endif; ?>
 				<?php foreach ( $online as $uid ) : $u = get_userdata( $uid ); if ( ! $u ) { continue; } $o = $orders[ $uid ] ?? null; $hand = get_user_meta( $uid, 'ls_online', true ); ?>
 					<tr>
 						<td><a href="<?php echo esc_url( get_edit_user_link( $uid ) ); ?>"><?php echo esc_html( $u->display_name ); ?></a><?php if ( $hand ) : ?><span class="tag">added by you</span><?php endif; ?></td>
@@ -150,13 +160,14 @@ function ls_st_page() {
 						<td><?php echo $o ? esc_html( wp_date( 'M j, Y', strtotime( '+6 months', $o['last'] ) ) ) : '–'; ?></td>
 						<td><?php echo esc_html( $progress( $uid ) ); ?></td>
 						<td><?php echo esc_html( $exam( $uid ) ); ?></td>
+						<td><?php echo esc_html( $ago( $uid ) ); ?></td>
 						<td><?php if ( $hand ) : ?>
 							<form method="post"><?php wp_nonce_field( 'ls_st' ); ?><input type="hidden" name="ls_st_action" value="remove"><input type="hidden" name="ls_st_uid" value="<?php echo (int) $uid; ?>"><button class="button-link-delete" type="submit">Remove</button></form>
 						<?php endif; ?></td>
 					</tr>
 				<?php endforeach; ?>
 				</tbody>
-			</table>
+			</table></div>
 			<form method="post" class="add">
 				<?php wp_nonce_field( 'ls_st' ); ?>
 				<input type="hidden" name="ls_st_action" value="add">
@@ -166,10 +177,10 @@ function ls_st_page() {
 				<p class="description">They also get the self-study course automatically.</p>
 			</form>
 		<?php else : ?>
-			<table class="widefat striped">
-				<thead><tr><th>Student</th><th>Email</th><th>Enrolled on</th><th>Progress</th><th>Exam</th></tr></thead>
+			<div class="tw"><table class="widefat striped">
+				<thead><tr><th>Student</th><th>Email</th><th>Enrolled on</th><th>Progress</th><th>Exam</th><th>Last active</th></tr></thead>
 				<tbody>
-				<?php if ( ! $self ) : ?><tr><td colspan="5">No self-learners yet.</td></tr><?php endif; ?>
+				<?php if ( ! $self ) : ?><tr><td colspan="6">No self-learners yet.</td></tr><?php endif; ?>
 				<?php foreach ( $self as $uid => $d ) : $u = get_userdata( $uid ); if ( ! $u ) { continue; } ?>
 					<tr>
 						<td><a href="<?php echo esc_url( get_edit_user_link( $uid ) ); ?>"><?php echo esc_html( $u->display_name ); ?></a></td>
@@ -177,15 +188,50 @@ function ls_st_page() {
 						<td><?php echo esc_html( mysql2date( 'M j, Y', $d ) ); ?></td>
 						<td><?php echo esc_html( $progress( $uid ) ); ?></td>
 						<td><?php echo esc_html( $exam( $uid ) ); ?></td>
+						<td><?php echo esc_html( $ago( $uid ) ); ?></td>
 					</tr>
 				<?php endforeach; ?>
 				</tbody>
-			</table>
+			</table></div>
 		<?php endif; ?>
-		<p class="description" style="margin-top:14px">Detailed answers and time per lesson are in Tools &gt; LinguaSolo stats.</p>
+		<p class="description" style="margin-top:14px">"Last active" is the last time the student opened any page of the site while logged in. Detailed answers and time per lesson are in wp-admin, Tools &gt; LinguaSolo stats.</p>
 	</div>
 	<?php
 }
+
+function ls_st_page() {
+	echo '<div class="wrap">';
+	ls_st_body( admin_url( 'admin.php?page=ls-students' ) );
+	echo '</div>';
+}
+
+/* Front-end page: [ls_students] (page /students/), only for you (administrators); everyone else gets a 404 */
+add_shortcode( 'ls_students', function () {
+	if ( ! current_user_can( 'manage_options' ) ) { return ''; }
+	ob_start();
+	ls_st_body( get_permalink(), true );
+	return ob_get_clean();
+} );
+add_action( 'template_redirect', function () {
+	if ( is_page( 'students' ) && ! current_user_can( 'manage_options' ) ) {
+		global $wp_query; $wp_query->set_404(); status_header( 404 ); nocache_headers();
+	}
+} );
+add_filter( 'wp_robots', function ( $r ) { if ( is_page( 'students' ) ) { $r['noindex'] = true; $r['nofollow'] = true; } return $r; } );
+
+/* Menu item "Students" only for you */
+add_filter( 'body_class', function ( $c ) { if ( current_user_can( 'manage_options' ) ) { $c[] = 'ls-owner'; } return $c; } );
+add_action( 'wp_head', function () {
+	echo '<style>body:not(.ls-owner) .wp-block-navigation-item:has(a[href$="/students/"]){display:none!important}</style>';
+} );
+
+/* Last active: remember when each logged-in student last opened a page (at most every 15 minutes) */
+add_action( 'init', function () {
+	if ( ! is_user_logged_in() || wp_doing_cron() ) { return; }
+	$uid = get_current_user_id();
+	$t   = (int) get_user_meta( $uid, 'ls_last_active', true );
+	if ( time() - $t > 900 ) { update_user_meta( $uid, 'ls_last_active', time() ); }
+} );
 
 /* My account: quick links to the student's course and lessons (the Tutor dashboard is no longer in the menu) */
 add_action( 'woocommerce_account_dashboard', function () {
