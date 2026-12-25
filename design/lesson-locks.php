@@ -127,7 +127,7 @@ add_action( 'wp_footer', function () {
 			var m=document.querySelector('main')||document.body;m.insertBefore(n,m.firstChild);
 		}
 		run();document.addEventListener('DOMContentLoaded',run);window.addEventListener('load',run);
-		new MutationObserver(run).observe(document.body,{childList:true,subtree:true});
+		var tm=0;new MutationObserver(function(){if(tm){return}tm=setTimeout(function(){tm=0;run()},400)}).observe(document.body,{childList:true,subtree:true});
 	})();
 	</script>
 	<?php
