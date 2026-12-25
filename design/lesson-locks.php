@@ -84,7 +84,7 @@ add_action( 'wp_footer', function () {
 	$owner = current_user_can( 'manage_options' );
 	?>
 	<style>
-	.ls-lk-badge{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;margin-left:auto;padding-left:0}
+	.ls-lk-badge{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;margin:2px 12px 0 0}
 	.ls-lk-badge svg{width:14px;height:14px}
 	.ls-st-done .ls-lk-badge{background:#22b07d;color:#fff}
 	.ls-st-locked .ls-lk-badge{background:#e7ebf3;color:#6b7590}
@@ -92,7 +92,7 @@ add_action( 'wp_footer', function () {
 	a.ls-st-locked{opacity:.62}
 	li.ls-st-locked{opacity:.62}
 	li.ls-st-done .tutor-course-content-list-item-icon,a.ls-st-done>svg:first-child{color:#22b07d!important}
-	.tutor-course-content-list-item .ls-lk-badge{margin-left:12px}
+	.tutor-learning-nav-item .ls-lk-badge{margin:0}
 	.tutor-learning-nav-item{display:flex!important;align-items:center;gap:10px}
 	.tutor-learning-nav-item .tutor-overflow-hidden{flex:1 1 auto}
 	.tutor-learning-area-footer a.ls-st-locked{pointer-events:none}
@@ -112,7 +112,7 @@ add_action( 'wp_footer', function () {
 				var li=a.closest('li.tutor-course-content-list-item');
 				var box=li||a;box.classList.add('ls-st-'+st);
 				if(st==='open'){return}
-				if(!footer){(li?li.querySelector('.tutor-course-content-list-item-title')?.parentElement||li:a).appendChild(badge(st))}
+				if(!footer){var ic=li?li.querySelector('.tutor-course-content-list-item-icon'):a.querySelector(':scope>svg');var bd=badge(st);if(ic){ic.parentNode.insertBefore(bd,ic);ic.style.display='none'}else{(li||a).insertBefore(bd,(li||a).firstChild)}}
 				if(st==='locked'&&!OWNER){
 					a.setAttribute('aria-disabled','true');a.setAttribute('tabindex','-1');a.dataset.href=a.getAttribute('href');a.removeAttribute('href');a.setAttribute('role','link');
 					a.title='Finish the lesson before to open this one';
