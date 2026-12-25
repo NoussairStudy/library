@@ -114,7 +114,7 @@
       box.appendChild(a);
     }
     var fHref = C.enrolled && L.url ? L.url : (live.indexOf(level) >= 0 ? (C.home || '/') + '?ls_trial=' + level : '');
-    card({rec: recFrench, tag: 'Full course · 5 levels', title: 'French & Exam TCF Canada / TEF Canada', text: 'Learn French from your first word up to C1, all four skills, with TCF and TEF practice in every lesson. You start at ' + L.title + ', Lesson 1.', btn: C.enrolled ? 'Start course' : 'Start course: Lesson 1 free', href: fHref});
+    card({rec: recFrench, tag: 'Full course · 5 levels', title: 'French & Exam TCF Canada / TEF Canada', text: 'Learn French from your first word up to C2, all four skills, with TCF and TEF practice in every lesson. You start at ' + L.title + ', Lesson 1.', btn: C.enrolled ? 'Start course' : 'Start course: Lesson 1 free', href: fHref});
     var ex = 'For students who already speak French. Each lesson trains one exam task in four parts: about the task, the vocabulary you need, the strategy with model answers, and a simulation with several exercises.';
     card({rec: !recFrench && tc.tcf, recTx: 'Recommended for B2+', tag: 'Exam training only', title: 'TCF Canada training', text: ex, btn: 'Start free lesson', href: tc.tcf ? (C.home || '/') + '?ls_trial=tcf' : ''});
     card({rec: !recFrench && tc.tef, recTx: 'Recommended for B2+', tag: 'Exam training only', title: 'TEF Canada training', text: ex, btn: 'Start free lesson', href: tc.tef ? (C.home || '/') + '?ls_trial=tef' : ''});
