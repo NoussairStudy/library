@@ -193,6 +193,7 @@ input.gap.bad{border-color:var(--bad);background:var(--badbg)}
 .mlist .m{border-top:1px solid var(--line);padding:10px 0;font-size:15px}
 textarea.sum{width:100%;min-height:220px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid var(--line);border-radius:10px}
 .rq{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.card.oral{border-left:5px solid #7c5cbf}.ocuetext{font-size:20px;font-weight:600;margin:10px 0}.oans{font-size:20px;margin:8px 0}.ocue .cd{font-weight:700}
 .rec{display:inline-flex;align-items:center;gap:6px}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--red);animation:bl 1s infinite}
 @keyframes bl{50%{opacity:.2}}
@@ -391,7 +392,8 @@ Do not link after a name or a normal noun: <span class="fr">Paris est grand</spa
       { t: "mc", q: "How do you say <span class='fr'>deux ans</span> (two years)?", o: ["/dø.ɑ̃/", "/dø.zɑ̃/", "/døks.ɑ̃/"], a: 1, exp: "Liaison: the silent x of <span class='fr'>deux</span> becomes /z/ before the vowel of <span class='fr'>ans</span>." },
       { t: "mc", q: "How do you say <span class='fr'>neuf ans</span> (nine years)?", o: ["/nœf.ɑ̃/", "/nœ.vɑ̃/", "/nœ.ɑ̃/"], a: 1, exp: "A special liaison: f becomes /v/ in <span class='fr'>neuf ans</span>." },
       { t: "mc", q: "How do you say <span class='fr'>et elle</span> (and she)?", o: ["/e.tɛl/", "/e ɛl/"], a: 1, exp: "Never make a liaison after <span class='fr'>et</span>: <span class='ipa'>/e ɛl/</span>." },
-      { t: "mc", q: "<b>je + ai</b> (I + have) becomes…", o: ["je ai", "j'ai", "jai"], a: 1, exp: "Elision: je loses its e before a vowel and takes an apostrophe: <span class='fr'>j'ai</span>." }
+      { t: "mc", q: "<b>je + ai</b> (I + have) becomes…", o: ["je ai", "j'ai", "jai"], a: 1, exp: "Elision: je loses its e before a vowel and takes an apostrophe: <span class='fr'>j'ai</span>." },
+      { t: "oral", kid: "o1", mode: "repeat", title: "Répétez les sons du jour", items: [{"fr": "Bonjour", "en": "Hello"}, {"fr": "Bonsoir", "en": "Good evening"}, {"fr": "Je m'appelle Priya.", "en": "My name is Priya."}, {"fr": "Je suis indienne.", "en": "I am Indian (woman)."}, {"fr": "Je viens du Canada.", "en": "I come from Canada."}, {"fr": "Vous êtes étudiant ?", "en": "Are you a student?"}] }
     ]
   },
   /* ===================== STAGE 2: GREETINGS ===================== */
@@ -467,7 +469,8 @@ French uses the verb <b>aller</b> (to go) here: "How do you go? I go well." <spa
 `},
       { t: "mc", topic: "greetings", q: "You didn't hear the examiner's question. You say:", o: ["Vous pouvez répéter, s'il vous plaît ?", "Je vais bien, merci.", "Au revoir madame."], a: 0, exp: "<span class='fr'>Vous pouvez répéter, s'il vous plaît ?</span> = Can you repeat, please? The polite way to ask for the question again." },
       { t: "mc", topic: "greetings", q: "<span class='fr'>Mon prénom est Grace. Mon nom est Okafor.</span> Okafor is…", o: ["her first name", "her family name", "her city"], a: 1, exp: "<span class='fr'>le nom</span> is the family name (Okafor) and <span class='fr'>le prénom</span> is the first name (Grace)." },
-      { t: "type", topic: "greetings", q: "Traduisez : <b>Sorry? I don't understand.</b>", a: ["Pardon ? Je ne comprends pas."], alt: ["Pardon, je ne comprends pas.", "Excusez-moi, je ne comprends pas."], hint: "pardon … je ne comprends pas", exp: "<span class='fr'>Pardon ?</span> = Sorry? and <span class='fr'>Je ne comprends pas.</span> = I don't understand. Learn it as one block: ne … pas around the verb comprends." }
+      { t: "type", topic: "greetings", q: "Traduisez : <b>Sorry? I don't understand.</b>", a: ["Pardon ? Je ne comprends pas."], alt: ["Pardon, je ne comprends pas.", "Excusez-moi, je ne comprends pas."], hint: "pardon … je ne comprends pas", exp: "<span class='fr'>Pardon ?</span> = Sorry? and <span class='fr'>Je ne comprends pas.</span> = I don't understand. Learn it as one block: ne … pas around the verb comprends." },
+      { t: "oral", kid: "o2", mode: "cue", title: "Dites-le en français", items: [{"cue": "Hello, madam.", "fr": "Bonjour madame."}, {"cue": "My name is Arjun Sharma.", "fr": "Je m'appelle Arjun Sharma."}, {"cue": "How are you? (vous)", "fr": "Comment allez-vous ?"}, {"cue": "I'm fine, thank you. And you?", "fr": "Je vais bien, merci. Et vous ?"}, {"cue": "Sorry? Can you repeat, please?", "fr": "Pardon ? Vous pouvez répéter, s'il vous plaît ?"}, {"cue": "I don't understand.", "fr": "Je ne comprends pas."}, {"cue": "Goodbye, sir.", "fr": "Au revoir monsieur."}] }
     ]
   },
   /* ===================== STAGE 3: ÊTRE, QUESTIONS, NEGATIVES ===================== */
@@ -545,7 +548,8 @@ Before a vowel, <b>ne</b> becomes <b>n'</b> (elision, Secret 5): <span class="fr
       { t: "type", q: "Traduisez : <b>He is not a doctor.</b>", a: ["Il n'est pas médecin."], hint: "il n'… pas, no article", exp: "ne becomes <span class='fr'>n'</span> before the vowel of est: <span class='fr'>Il n'est pas médecin.</span> No article before a job." },
       { t: "gaps", q: "Complétez :", text: "— Tu ___ fatigué ?\n— Non, je ne ___ pas fatigué, je suis content.", a: [["es"], ["suis"]], hint: "tu … / je …", exp: "Gap 1: tu + être = <span class='fr'>es</span> (Tu es fatigué ?). Gap 2: the answer is about you, so je + être = <span class='fr'>suis</span>, inside ne … pas: <span class='fr'>je ne suis pas fatigué</span>." },
       { t: "order", q: "Construisez (question avec vous) : <b>Are you a teacher or are you a student?</b>", w: ["Vous", "êtes", "professeur", "ou", "vous", "êtes", "étudiant ?"], exp: "With vous, être is <span class='fr'>êtes</span> <span class='ipa'>/vu.zɛt/</span> (liaison z). <span class='fr'>ou</span> = or. Your voice goes up at the end because it is a question." },
-      { t: "gaps", q: "L'examinateur demande votre profession. Complétez :", text: "— Vous êtes étudiant ?\n— Non, je ne ___ pas étudiant, je ___ ingénieur.", a: [["suis"], ["suis"]], hint: "je … twice", exp: "Gap 1: inside ne … pas, être with je: <span class='fr'>je ne suis pas étudiant</span>. Gap 2: then the real information, again with je: <span class='fr'>je suis ingénieur</span>. A negative followed by the truth is a full exam answer." }
+      { t: "gaps", q: "L'examinateur demande votre profession. Complétez :", text: "— Vous êtes étudiant ?\n— Non, je ne ___ pas étudiant, je ___ ingénieur.", a: [["suis"], ["suis"]], hint: "je … twice", exp: "Gap 1: inside ne … pas, être with je: <span class='fr'>je ne suis pas étudiant</span>. Gap 2: then the real information, again with je: <span class='fr'>je suis ingénieur</span>. A negative followed by the truth is a full exam answer." },
+      { t: "oral", kid: "o3", mode: "cue", title: "Transformez la phrase à voix haute", items: [{"cue": "<span class='fr'>Je suis fatigué.</span> → tu", "fr": "Tu es fatigué."}, {"cue": "<span class='fr'>Elle est médecin.</span> → negative", "fr": "Elle n'est pas médecin."}, {"cue": "<span class='fr'>Vous êtes étudiant.</span> → question", "fr": "Vous êtes étudiant ?"}, {"cue": "I'm not married. (a man)", "fr": "Je ne suis pas marié."}, {"cue": "Are you a student? (vous, to a woman)", "fr": "Vous êtes étudiante ?"}, {"cue": "<span class='fr'>Tu es fatigué.</span> → negative", "fr": "Tu n'es pas fatigué."}] }
     ]
   },
   /* ===================== BREAK ===================== */
@@ -609,7 +613,8 @@ A pattern you can already see: <b>le</b> country → <b>du</b>, <b>la</b> countr
       { t: "gaps", q: "Complétez (vous êtes un homme du Nigeria) :", text: "— Vous venez d'où ?\n— Je ___ du Nigeria, je suis ___.", a: [["viens"], ["nigérian"]], hint: "venir with je / nationality", exp: "Gap 1: venir with je is <span class='fr'>je viens</span>. Gap 2: a man from Nigeria is <span class='fr'>nigérian</span> (a woman: nigériane). Nationalities have no capital letter in French." },
       { t: "type", q: "Traduisez : <b>She is French and she comes from France.</b>", a: ["Elle est française et elle vient de France."], hint: "elle est … et elle vient de …", exp: "A woman: <span class='fr'>française</span>, with no capital letter. <span class='fr'>la France</span> is feminine, so <span class='fr'>de France</span>. venir with elle is <span class='fr'>vient</span>." },
       { t: "order", q: "Construisez (une femme parle) : <b>I am Iranian and I come from Iran.</b>", w: ["Je", "suis", "iranienne", "et", "je", "viens", "d'Iran."], exp: "A woman speaks: <span class='fr'>iranienne</span> (-ien → -ienne). <span class='fr'>l'Iran</span> starts with a vowel, so de becomes <span class='fr'>d'</span>: <span class='fr'>d'Iran</span>." },
-      { t: "order", q: "Construisez : <b>My husband is Filipino, he comes from the Philippines.</b>", w: ["Mon", "mari", "est", "philippin,", "il", "vient", "des", "Philippines."], exp: "A man: <span class='fr'>philippin</span>. <span class='fr'>les Philippines</span> is plural, so de + les = <span class='fr'>des</span>: <span class='fr'>il vient des Philippines</span>." }
+      { t: "order", q: "Construisez : <b>My husband is Filipino, he comes from the Philippines.</b>", w: ["Mon", "mari", "est", "philippin,", "il", "vient", "des", "Philippines."], exp: "A man: <span class='fr'>philippin</span>. <span class='fr'>les Philippines</span> is plural, so de + les = <span class='fr'>des</span>: <span class='fr'>il vient des Philippines</span>." },
+      { t: "oral", kid: "o4", mode: "cue", title: "Dites-le en français", items: [{"cue": "I'm Indian (a man), I come from India.", "fr": "Je suis indien, je viens d'Inde."}, {"cue": "I come from Brazil.", "fr": "Je viens du Brésil."}, {"cue": "I come from the Philippines.", "fr": "Je viens des Philippines."}, {"cue": "I come from Colombia.", "fr": "Je viens de Colombie."}, {"cue": "I'm Indian. (a woman)", "fr": "Je suis indienne."}, {"cue": "Where do you come from? (vous)", "fr": "Vous venez d'où ?"}] }
     ]
   },
   /* ===================== STAGE 5: NUMBERS AND AGE ===================== */
@@ -660,7 +665,8 @@ The examiner asks: <span class="fr">Quel âge avez-vous ?</span> = How old are y
       { t: "gaps", q: "Complétez la question et la réponse :", text: "— Quel âge ___-vous ?\n— J'ai vingt ___.", a: [["avez"], ["ans"]], hint: "avoir with vous / years", exp: "Gap 1: age uses avoir, with vous: <span class='fr'>avez-vous</span>. Gap 2: after the number, always <span class='fr'>ans</span>: <span class='fr'>J'ai vingt ans.</span>" },
       { t: "type", q: "Traduisez : <b>I am 19 years old.</b>", a: ["J'ai dix-neuf ans."], alt: ["J'ai 19 ans."], hint: "French says \"I have … years\"", exp: "Age uses avoir, not être: <span class='fr'>j'ai</span> + number + <span class='fr'>ans</span>. 19 = dix-neuf (10 + 9)." },
       { t: "type", q: "Traduisez : <b>She is 11 years old.</b>", a: ["Elle a onze ans."], alt: ["Elle a 11 ans."], hint: "avoir with elle = a", exp: "Age uses avoir: elle + avoir = <span class='fr'>elle a</span>, then the number and <span class='fr'>ans</span>: <span class='fr'>Elle a onze ans.</span>" },
-      { t: "order", q: "Construisez : <b>My son is six, my daughter is three.</b>", w: ["Mon", "fils", "a", "six", "ans,", "ma", "fille", "a", "trois", "ans."], exp: "Age uses avoir: <span class='fr'>mon fils a</span>, <span class='fr'>ma fille a</span>, and French always adds <span class='fr'>ans</span> after the number, even when English doesn't." }
+      { t: "order", q: "Construisez : <b>My son is six, my daughter is three.</b>", w: ["Mon", "fils", "a", "six", "ans,", "ma", "fille", "a", "trois", "ans."], exp: "Age uses avoir: <span class='fr'>mon fils a</span>, <span class='fr'>ma fille a</span>, and French always adds <span class='fr'>ans</span> after the number, even when English doesn't." },
+      { t: "oral", kid: "o5", mode: "cue", title: "Dites-le en français", items: [{"cue": "16", "fr": "seize"}, {"cue": "12", "fr": "douze"}, {"cue": "17", "fr": "dix-sept"}, {"cue": "I am 20 years old.", "fr": "J'ai vingt ans."}, {"cue": "How old are you? (vous)", "fr": "Quel âge avez-vous ?"}, {"cue": "I'm 19 and I'm a student. (a woman)", "fr": "J'ai dix-neuf ans et je suis étudiante."}, {"cue": "He's 20 and he's an engineer.", "fr": "Il a vingt ans et il est ingénieur."}] }
     ]
   },
   /* ===================== STAGE 6: TCF TASK 1 ===================== */
@@ -691,6 +697,7 @@ The examiner asks: <span class="fr">Quel âge avez-vous ?</span> = How old are y
       { t: "type", topic: "age", q: "You are Arjun (20 years old). Answer: <span class='fr'>Quel âge avez-vous ?</span>", a: ["J'ai vingt ans."], alt: ["J'ai 20 ans."], hint: "j'ai … ans", exp: "Age uses avoir: <span class='fr'>J'ai vingt ans.</span> with the liaison <span class='ipa'>/ʒe vɛ̃.tɑ̃/</span>: the t of vingt is heard before ans." },
       { t: "order", topic: "countries", q: "Construisez la phrase d'Arjun : <b>My name is Arjun and I come from India.</b>", w: ["Je", "m'appelle", "Arjun", "et", "je", "viens", "d'Inde."], exp: "Two facts in one sentence, linked with <span class='fr'>et</span>." },
       { t: "builder" },
+      { t: "oral", kid: "o6", mode: "talk", title: "Votre présentation, 3 fois", prompt: "Présentez-vous : votre nom, votre pays, votre âge, votre travail.", rounds: [45, 35, 25], check: "Did you say every part in a full sentence? Is the -e of <i>je m'appelle</i> silent? Did you use <i>je viens du / de / d'</i> correctly?", model: "Bonjour. Je m'appelle Arjun Sharma. Je suis indien, je viens d'Inde. J'ai vingt ans et je suis étudiant.", useBuilder: true },
       { t: "recorder", key: "main" }
     ]
   },
@@ -726,6 +733,7 @@ The examiner asks: <span class="fr">Quel âge avez-vous ?</span> = How old are y
       { t: "order", topic: "greetings", q: "Construisez : <b>Hello madam, I'm calling about the advert. What is your name?</b>", w: ["Bonjour", "madame,", "je", "vous", "appelle", "pour", "l'annonce.", "Comment", "vous", "appelez-vous ?"], exp: "Greeting first, then why you call (<span class='fr'>je vous appelle pour l'annonce</span>, a phrase to learn as one block), then a short polite question." },
       { t: "gaps", topic: "questions", q: "Complétez vos questions :", text: "— Vous ___ d'où ?\n— Je viens du Brésil.\n— Vous ___ brésilienne ?\n— Oui, je suis brésilienne.", a: [["venez"], ["êtes"]], hint: "venir with vous / être with vous", exp: "Gap 1: venir with vous: <span class='fr'>Vous venez d'où ?</span> Gap 2: être with vous: <span class='fr'>Vous êtes brésilienne ?</span> Your voice goes up at the end of both questions." },
       { t: "builder" },
+      { t: "oral", kid: "o6e", mode: "talk", title: "Votre appel, 3 fois", prompt: "Vous appelez Ana pour l'annonce : dites bonjour, présentez-vous, puis posez trois questions.", rounds: [45, 35, 25], check: "Did you start with <i>Bonjour madame, je vous appelle pour l'annonce</i>? Did you use <i>vous</i> in every question? Did your voice go up?", model: "Bonjour madame ! Je vous appelle pour l'annonce. Je m'appelle Arjun, je suis indien. Vous êtes étudiante ? Vous venez d'où ? Comment allez-vous ?", useBuilder: false },
       { t: "recorder", key: "main" }
     ]
   },
@@ -1714,6 +1722,7 @@ function renderRecorder(key){
     var rb=el("button","btn red sm",supported?"Enregistrer":"Démarrer"); rb.type="button"; bt.appendChild(rb);
     var cd=el("span","cd"); bt.appendChild(cd);
     var player=el("div"); d.appendChild(player);
+    var asrH=el("div","btns"); d.appendChild(asrH); asrBtn(null, asrH);
     var model=el("div"); d.appendChild(model);
     function showModel(){
       model.innerHTML='<div class="line" style="margin-top:8px"><span class="small"><b>Réponse modèle :</b></span> <span class="fr">'+esc(q.model)+'</span></div><div class="small">'+R.check+'</div>'+
@@ -1752,6 +1761,152 @@ function renderRecorder(key){
   });
   if(key==="main" && builderText(S.builder)){ c.appendChild(el("div","small",'Votre présentation : <span class="fr">'+esc(builderText(S.builder))+'</span>')); }
   c.appendChild(el("p","small","Les enregistrements restent sur votre appareil (recordings are not uploaded)."));
+  return c;
+}
+
+/* ---------- speaking alone (LESSON blocks t:"oral") ----------
+   mode "repeat": items [{fr, en}] listen, record yourself, hear yourself then the model
+   mode "cue":    items [{cue, fr}] say it out loud before the answer appears; missed cues come back
+   mode "shadow": line: id of a listen block; echo (repeat after each line) or shadowing (speak with it), with or without text
+   mode "talk":   prompt, rounds [s1,s2,s3], checklist, model: the same short talk three times, faster each time */
+/* free browser speech recognition (Chrome, Safari): shows the words the browser understood. Optional, nothing is stored. */
+var ASR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+function normW(t){ return lower(t).replace(/[.,!?;:«»"()…]/g," ").replace(/\s+/g," ").trim(); }
+function asrBtn(expected, holder){
+  if(!ASR) return null;
+  var b=el("button","btn ghost sm asr","Vérifier ce que j'ai dit"); b.type="button";
+  var out=el("div","small asrout"); 
+  b.onclick=function(){
+    var r; try{ r=new ASR(); }catch(e){ return; }
+    r.lang="fr-FR"; r.interimResults=false; r.maxAlternatives=1;
+    b.disabled=true; b.innerHTML='<span class="rec"><span class="dot"></span> Parlez…</span>';
+    var got=false;
+    r.onresult=function(e){ got=true; var t=e.results[0][0].transcript;
+      var h='<b>Compris :</b> « '+esc(t)+' »';
+      if(expected){ var ex=normW(expected).split(" "), heard=normW(t).split(" ");
+        var miss=ex.filter(function(w){ return heard.indexOf(w)<0; });
+        h+= miss.length ? '<br>Words not heard: <b>'+esc(miss.join(", "))+'</b>. Listen to the model and try again.' : '<br><span style="color:var(--ok)"><b>All the words were understood.</b></span>'; }
+      out.innerHTML=h; };
+    r.onerror=function(e){ out.textContent = e.error==="not-allowed" ? "Microphone blocked: allow it in your browser." : e.error==="network" ? "Speech check needs an internet connection." : "Nothing understood. Speak a little louder and try again."; };
+    r.onend=function(){ b.disabled=false; b.textContent="Vérifier ce que j'ai dit"; if(!got && !out.innerHTML) out.textContent="Nothing understood. Speak a little louder and try again."; };
+    out.innerHTML=""; try{ r.start(); }catch(e){ b.disabled=false; }
+  };
+  holder.appendChild(b); holder.parentNode ? holder.parentNode.appendChild(out) : holder.appendChild(out);
+  return b;
+}
+var MIC=null;
+function micOK(){ return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder); }
+function getMic(ok, bad){ if(MIC && MIC.active) return ok(MIC); if(!micOK()) return bad&&bad();
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){ MIC=s; ok(s); }).catch(function(){ toast("Microphone bloqué : autorisez le micro dans le navigateur."); bad&&bad(); }); }
+function startRec(onStop){ var h={stop:function(){}}; getMic(function(s){ var ch=[], mr; try{ mr=new MediaRecorder(s); }catch(e){ onStop(null); return; }
+  mr.ondataavailable=function(e){ if(e.data&&e.data.size) ch.push(e.data); };
+  mr.onstop=function(){ onStop(URL.createObjectURL(new Blob(ch,{type:mr.mimeType||"audio/webm"}))); };
+  mr.start(); h.stop=function(){ if(mr.state==="recording") mr.stop(); }; }, function(){ onStop(null); }); return h; }
+function playUrl(u, done){ if(!u){ done&&done(); return; } stopAudio(); var a=new Audio(u); curAudio=a; var f=false; a.onended=a.onerror=function(){ if(!f){f=true; done&&done();} }; a.play().catch(function(){ if(!f){f=true; done&&done();} }); }
+function oralState(b){ var O=S.oral||(S.oral={}); return O[b.kid]||(O[b.kid]={}); }
+function oralMark(b, k){ var o=oralState(b); o[k]=(o[k]||0)+1; o.t=Date.now(); save(); }
+function renderOral(b){
+  var c=el("div","card oral"), o=oralState(b);
+  var names={repeat:"Écoute et répète", cue:"Réponse rapide", shadow:"Écho et shadowing", talk:"Le même sujet, 3 fois"};
+  var how={repeat:"Press <b>Répéter</b>, say the sentence, and press again to stop. You then hear <b>yourself</b>, then the <b>model</b>. Listen for one difference and try again.",
+    cue:"Read the cue and <b>say the French out loud</b> before the answer appears (5 seconds). Then listen and be honest: <b>Juste</b> or <b>À revoir</b>. Cues marked À revoir come back until you have them all. Speaking out loud is the point: thinking the answer is not enough.",
+    shadow:"First <b>Écho</b>: after each line there is a pause, repeat the line in it. Then <b>Shadowing</b>: speak at the same time as the recording, like a singer with a song. Start with the text, then hide it. Use headphones if you record yourself.",
+    talk:"Give the same short talk three times, with <b>less time</b> each round. Keep the same content: the goal is to say it more smoothly and with fewer pauses. Between rounds, read the checklist and fix one thing."};
+  c.innerHTML='<div class="kicker">Parler seul · '+names[b.mode]+'</div><h3>'+esc(b.title||names[b.mode])+'</h3><div class="info">'+(b.intro?b.intro+" ":"")+how[b.mode]+'</div>';
+  var body=el("div"); c.appendChild(body);
+  var stat=el("p","small ostat"); c.appendChild(stat);
+  function upd(){ stat.textContent = o.done ? "Fait "+o.done+" fois." : ""; }
+  upd();
+  if(b.mode==="repeat"){
+    b.items.forEach(function(it){
+      var r=el("div","rq orow"); r.innerHTML='<div style="font-size:18px"><span class="fr">'+esc(it.fr)+'</span></div>'+(it.en?'<div class="small">'+esc(it.en)+'</div>':'');
+      var bt=el("div","btns"), lb=el("button","btn ghost sm","Écouter"), rb=el("button","btn red sm",micOK()?"Répéter":"Dites-le"); lb.type=rb.type="button";
+      bt.appendChild(lb); bt.appendChild(rb); r.appendChild(bt);
+      lb.onclick=function(){ speak(it.fr, $(".fr",r)); };
+      asrBtn(it.fr, bt);
+      var h=null, mine=null;
+      rb.onclick=function(){
+        if(!micOK()){ speak(it.fr, $(".fr",r)); oralMark(b,"done"); upd(); return; }
+        if(h){ h.stop(); h=null; return; }
+        rb.innerHTML='<span class="rec"><span class="dot"></span> Stop</span>';
+        var to=setTimeout(function(){ if(h){ h.stop(); h=null; } }, 2500+it.fr.split(" ").length*700);
+        h=startRec(function(u){ clearTimeout(to); h=null; rb.textContent="Répéter"; mine=u; if(!u) return;
+          playUrl(u, function(){ setTimeout(function(){ speak(it.fr, $(".fr",r)); },300); });
+          if(!$(".cmp",r)){ var cb=el("button","btn ghost sm cmp","Réécouter : moi puis le modèle"); cb.type="button"; cb.onclick=function(){ playUrl(mine,function(){ setTimeout(function(){ speak(it.fr,$(".fr",r)); },300); }); }; bt.appendChild(cb); }
+          oralMark(b,"done"); upd(); });
+      };
+      body.appendChild(r);
+    });
+  }
+  if(b.mode==="cue"){
+    var queue=[], cur=-1, timer=null, ok=0, wait=5;
+    var box=el("div","rq ocue"); body.appendChild(box);
+    function start(){ queue=b.items.map(function(x,i){return i;}); ok=0; next(); }
+    function next(){
+      clearInterval(timer);
+      if(!queue.length){ oralMark(b,"done"); upd();
+        box.innerHTML='<p><b>Bravo !</b> All '+b.items.length+' cues said correctly.</p>';
+        var a=el("button","btn red sm","Recommencer plus vite (3 s)"); a.type="button"; a.onclick=function(){ wait=3; start(); }; box.appendChild(a); return; }
+      cur=queue.shift(); var it=b.items[cur], left=wait;
+      box.innerHTML='<div class="small">Il reste '+(queue.length+1)+' · '+ok+' juste'+(ok>1?'s':'')+'</div><div class="ocuetext">'+it.cue+'</div><div class="small">Dites la phrase à voix haute… <span class="cd">'+left+'</span></div>';
+      var cbx=el("div","btns"); box.appendChild(cbx);
+      var sh=el("button","btn ghost sm","Voir la réponse"); sh.type="button"; cbx.appendChild(sh);
+      var ab=asrBtn(it.fr, cbx); if(ab) ab.addEventListener("click", function(){ clearInterval(timer); var cd=$(".cd",box); if(cd) cd.textContent=""; });
+      timer=setInterval(function(){ left--; var cd=$(".cd",box); if(cd) cd.textContent=left; if(left<=0) reveal(); },1000);
+      sh.onclick=reveal;
+      function reveal(){ clearInterval(timer); if($(".oans",box)) return; sh.remove();
+        var an=el("div","oans",'<span class="fr">'+esc(it.fr)+'</span>'); box.appendChild(an); speak(it.fr,$(".fr",an));
+        var bt=el("div","btns"), y=el("button","btn red sm","Juste"), n=el("button","btn ghost sm","À revoir"); y.type=n.type="button"; bt.appendChild(y); bt.appendChild(n); box.appendChild(bt);
+        y.onclick=function(){ ok++; next(); }; n.onclick=function(){ queue.push(cur); next(); }; }
+    }
+    var go=el("button","btn red","Commencer ("+b.items.length+" phrases)"); go.type="button"; go.onclick=start; box.appendChild(go);
+  }
+  if(b.mode==="shadow"){
+    var L0=null; STAGES.forEach(function(st){ (st.blocks||[]).forEach(function(x){ if(x.t==="listen"&&x.id===b.line) L0=x; }); });
+    if(!L0) return c;
+    var lines=L0.lines.map(function(x){ return typeof x.fr==="string"?x.fr:x.fr[EXAM]||x.fr.tcf; });
+    var tr=el("div","transcript"); tr.innerHTML=L0.lines.map(function(x,i){ return '<div class="tl" data-i="'+i+'"><span class="who">'+esc(x.who)+'</span> <span class="fr">'+esc(lines[i])+'</span></div>'; }).join("");
+    var bt=el("div","btns"); body.appendChild(bt); body.appendChild(tr);
+    var opt=el("div","small"); opt.innerHTML='<label><input type="checkbox" class="hidetx"> Cacher le texte</label> &nbsp; '+(micOK()?'<label><input type="checkbox" class="recme"> M\'enregistrer</label>':''); body.insertBefore(opt,tr);
+    var pl=el("div"); body.appendChild(pl);
+    $(".hidetx",opt).onchange=function(){ tr.style.visibility=this.checked?"hidden":""; };
+    var run=0, rec=null;
+    function play(echo){
+      var my=++run, i=0; stopAudio();
+      if($(".recme",opt)&&$(".recme",opt).checked){ rec=startRec(function(u){ if(!u) return; pl.innerHTML='<div class="small">Mon enregistrement :</div>'; var a=document.createElement("audio"); a.controls=true; a.src=u; pl.appendChild(a); }); }
+      (function nx(){
+        if(my!==run||i>=lines.length){ $$(".tl",tr).forEach(function(t){t.classList.remove("on");}); if(my===run){ if(rec){ rec.stop(); rec=null; } oralMark(b,"done"); upd(); } return; }
+        var k=i; $$(".tl",tr).forEach(function(t){t.classList.toggle("on",+t.dataset.i===k);}); i++;
+        var t0=Date.now();
+        playLine(lines[k], function(){ if(my!==run) return; var d=Date.now()-t0; setTimeout(nx, echo ? Math.max(1200, d*1.3+500) : 250); });
+      })();
+    }
+    var e1=el("button","btn red sm","Écho"), e2=el("button","btn red sm","Shadowing"), e3=el("button","btn ghost sm","Stop"); e1.type=e2.type=e3.type="button";
+    e1.onclick=function(){ play(true); }; e2.onclick=function(){ play(false); }; e3.onclick=function(){ run++; stopAudio(); if(rec){ rec.stop(); rec=null; } };
+    bt.appendChild(e1); bt.appendChild(e2); bt.appendChild(e3);
+  }
+  if(b.mode==="talk"){
+    var P=typeof b.prompt==="object"?b.prompt[EXAM]:b.prompt;
+    var head=el("div","rq"); head.innerHTML='<div style="font-size:18px">'+P+'</div>'+(b.useBuilder&&builderText(S.builder)?'<div class="small">Your answer from the page above: <span class="fr">'+esc(builderText(S.builder))+'</span></div>':'');
+    body.appendChild(head);
+    var rounds=b.rounds||[60,45,30];
+    rounds.forEach(function(sec,ri){
+      var r=el("div","rq"); r.innerHTML='<div class="small"><b>Tour '+(ri+1)+'</b> · '+sec+' secondes</div>';
+      var bt=el("div","btns"), rb=el("button","btn red sm",micOK()?"Enregistrer":"Démarrer"), cd=el("span","cd"); rb.type="button"; bt.appendChild(rb); bt.appendChild(cd); r.appendChild(bt);
+      var pl=el("div"); r.appendChild(pl);
+      if(ri===0){ var ah=el("div","btns"); r.appendChild(ah); asrBtn(null, ah); }
+      var h=null, tm=null;
+      function end(){ clearInterval(tm); tm=null; cd.textContent=""; rb.textContent="Recommencer"; if(ri===rounds.length-1){ oralMark(b,"done"); upd(); }
+        if(!$(".chk",r)) r.appendChild(el("div","small chk",(ri<rounds.length-1?'<b>Avant le tour suivant :</b> ':'<b>Bilan :</b> ')+b.check+(ri===0&&b.model?'<div class="line" style="margin-top:6px"><b>Modèle :</b> <span class="fr">'+esc(typeof b.model==="object"?b.model[EXAM]:b.model)+'</span></div>':''))); }
+      rb.onclick=function(){
+        if(tm){ if(h){ h.stop(); h=null; } else end(); return; }
+        var left=sec; cd.textContent=left+"s"; rb.innerHTML='<span class="rec"><span class="dot"></span> Stop</span>';
+        tm=setInterval(function(){ left--; cd.textContent=left+"s"; if(left<=0){ if(h){ h.stop(); h=null; } else end(); } },1000);
+        if(micOK()) h=startRec(function(u){ if(u){ pl.innerHTML=""; var a=document.createElement("audio"); a.controls=true; a.src=u; pl.appendChild(a); } end(); });
+      };
+      body.appendChild(r);
+    });
+  }
   return c;
 }
 
@@ -1850,6 +2005,7 @@ function viewStage(m, st){
     else if(b.t==="builder") m.appendChild(renderBuilder());
     else if(b.t==="recorder") m.appendChild(renderRecorder(b.key));
     else if(b.t==="listen") m.appendChild(renderListen(b));
+    else if(b.t==="oral") m.appendChild(renderOral(b));
     else if(b.t==="write") m.appendChild(renderWrite(b));
     else m.appendChild(renderItem(b,false));
   });

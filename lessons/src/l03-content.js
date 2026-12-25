@@ -10,7 +10,7 @@ const LESSON = {
   total: 100,
   title: "Ma journée et les gens autour de moi",
   subtitle: "Describing people (masculine, feminine, plural adjectives), -er verbs that change their spelling, je me lève and the other pronominal verbs, telling your day",
-  short: { s1: "Les sons", s2: "Les adjectifs", s3: "Verbes en -er (2)", s4: "Je me lève", s5: "Ma journée", s6: "Écoute", s7: "TCF tâche 1", s7e: "TEF section A", s8: "Lecture", s9: "Défi final", hw: "Travail supplémentaire" },
+  short: { s0: "Échauffement", s1: "Les sons", s2: "Les adjectifs", s3: "Verbes en -er (2)", s4: "Je me lève", s5: "Ma journée", s6: "Écoute", s7: "TCF tâche 1", s7e: "TEF section A", s8: "Lecture", s9: "Défi final", hw: "Travail supplémentaire" },
   canSay: [
     "Describe people: <span class='fr'>Mes enfants sont petits et très actifs.</span> <span class='fr'>Ma sœur est sérieuse et gentille.</span>",
     "Say what you prefer and what you buy: <span class='fr'>Je préfère le thé.</span> <span class='fr'>J'achète des livres en français.</span>",
@@ -43,6 +43,26 @@ const LESSON = {
   },
   stages: [
   /* ===================== STAGE 1: SOUNDS ===================== */
+  /* ===================== WARM-UP: LESSON 2 ===================== */
+  {
+    id: "s0", part: 1, minutes: 8, title: "Échauffement : rappel de la leçon 2",
+    exam: "Every lesson starts with a few minutes on the last one. Grammar you practise again a few days later is grammar you can use in the exam without thinking.",
+    blocks: [
+      { t: "teach", html: `<div class="info">Before the new lesson, a quick warm-up on Lesson 2. Answer fast, and say every answer out loud.</div>
+<div class="rule"><b>-er verbs:</b> je -e, tu -es, il / elle -e, nous -ons, vous -ez, ils / elles -ent: <span class="fr">nous habitons</span>, <span class="fr">ils travaillent</span>.<br>
+<b>avoir:</b> <span class="fr">j'ai</span>, <span class="fr">tu as</span>, <span class="fr">il / elle a</span>, <span class="fr">nous avons</span>, <span class="fr">vous avez</span>, <span class="fr">ils / elles ont</span>.<br>
+<b>Possessives:</b> <span class="fr">mon frère</span>, <span class="fr">ma sœur</span>, <span class="fr">mes parents</span>; <span class="fr">son mari</span>, <span class="fr">sa femme</span>.<br>
+<b>After a negative:</b> <span class="fr">Je n'ai pas de voiture.</span><br>
+<b>Places:</b> <span class="fr">à Toronto</span>, <span class="fr">en Inde</span>, <span class="fr">au Sénégal</span>, <span class="fr">aux Philippines</span>.</div>`},
+      { t: "gaps", q: "Complétez :", text: "Nous ___ (habiter) à Gatineau et ils ___ (travailler) à Ottawa.", a: [["habitons"], ["travaillent"]], hint: "nous → -ons / ils → -ent", exp: "Gap 1: <span class='fr'>nous habitons</span>. Gap 2: <span class='fr'>ils travaillent</span>, silent -ent." },
+      { t: "mc", q: "<span class='fr'>Elle ___ deux enfants.</span>", o: ["a", "as", "est"], a: 0, exp: "avoir with elle: <span class='fr'>elle a</span>." },
+      { t: "mc", q: "J'habite ___ Mexique.", o: ["en", "au", "à"], a: 1, exp: "le Mexique is masculine: <span class='fr'>au Mexique</span>." },
+      { t: "mc", q: "Ravi talks about his wife: \"C'est ___ femme.\"", o: ["son", "sa", "ses"], a: 1, exp: "femme is feminine: <span class='fr'>sa femme</span>, even if the owner is a man." },
+      { t: "type", q: "Traduisez : <b>I don't have a car.</b>", a: ["Je n'ai pas de voiture."], hint: "une → de after a negative", exp: "<span class='fr'>Je n'ai pas de voiture.</span>" },
+      { t: "type", q: "Traduisez : <b>My parents live in Senegal.</b>", a: ["Mes parents habitent au Sénégal."], hint: "mes … habitent au …", exp: "<span class='fr'>Mes parents habitent au Sénégal.</span> le Sénégal → au." },
+      { t: "oral", kid: "w", mode: "cue", title: "Dites-le en français", items: [{cue:"I live in Toronto, in Ontario.", fr:"J'habite à Toronto, en Ontario."},{cue:"I speak Arabic and English.", fr:"Je parle arabe et anglais."},{cue:"We have two children.", fr:"Nous avons deux enfants."},{cue:"My husband works in a hospital.", fr:"Mon mari travaille dans un hôpital."},{cue:"I don't have children.", fr:"Je n'ai pas d'enfants."},{cue:"Do you have brothers and sisters? (vous)", fr:"Vous avez des frères et sœurs ?"}] }
+    ]
+  },
   {
     id: "s1", part: 1, minutes: 10, title: "Les sons : le e muet et le è, c / ç et g / ge",
     exam: "Two small sound rules explain all of today's spelling changes. If you know them, you will never write <i>nous mangons</i> or say <i>je me levé</i>, two mistakes examiners hear very often at this level.",
@@ -74,7 +94,8 @@ To keep the soft sound before a, o or u, French changes the spelling:
 `},
       { t: "mc", q: "How does the c of <span class='fr'>café</span> sound?", o: ["/k/", "/s/"], a: 0, exp: "c before a sounds <span class='ipa'>/k/</span>: <span class='fr'>café</span> <span class='ipa'>/ka.fe/</span>." },
       { t: "mc", q: "How do you spell the <b>nous</b> form of <span class='fr'>commencer</span>?", o: ["nous commençons", "nous commencons", "nous commenssons"], a: 0, exp: "c before o would sound <span class='ipa'>/k/</span>: <i>commencons</i> would be read <span class='ipa'>/kɔ.mɑ̃.kɔ̃/</span>. The cedilla in ç keeps the <span class='ipa'>/s/</span> sound: <span class='fr'>nous commençons</span>. French never writes ss here." },
-      { t: "mc", q: "Which spelling gives <span class='ipa'>/mɑ̃.ʒɔ̃/</span>?", o: ["mangons", "mangeons", "manjons"], a: 1, exp: "g before o would sound <span class='ipa'>/g/</span>. The silent e keeps the soft <span class='ipa'>/ʒ/</span>: <span class='fr'>nous mangeons</span>." }
+      { t: "mc", q: "Which spelling gives <span class='ipa'>/mɑ̃.ʒɔ̃/</span>?", o: ["mangons", "mangeons", "manjons"], a: 1, exp: "g before o would sound <span class='ipa'>/g/</span>. The silent e keeps the soft <span class='ipa'>/ʒ/</span>: <span class='fr'>nous mangeons</span>." },
+      { t: "oral", kid: "o1", mode: "repeat", title: "Répétez les sons du jour", items: [{"fr": "acheter", "en": "to buy"}, {"fr": "j'achète", "en": "I buy"}, {"fr": "je me lève", "en": "I get up"}, {"fr": "nous nous levons", "en": "we get up"}, {"fr": "nous commençons", "en": "we start"}, {"fr": "nous mangeons", "en": "we eat"}] }
     ]
   },
   /* ===================== STAGE 2: ADJECTIVES ===================== */
@@ -120,7 +141,8 @@ The feminine plural is always the feminine + <b>s</b>: <span class="fr">sérieus
       { t: "mc", q: "<span class='fr'>Mes tantes sont ___.</span> (sérieux)", o: ["sérieux", "sérieuse", "sérieuses"], a: 2, exp: "Women, plural: feminine sérieuse + s = <span class='fr'>sérieuses</span>." },
       { t: "gaps", q: "Complétez :", text: "Ma fille et mon fils sont ___ (gentil).", a: [["gentils"]], hint: "a girl and a boy together", exp: "A girl and a boy together take the masculine plural: <span class='fr'>gentils</span>." },
       { t: "type", q: "Traduisez : <b>My parents are happy.</b>", a: ["Mes parents sont contents."], alt: ["Mes parents sont heureux."], hint: "mes parents sont + adjective + s", exp: "Plural, masculine (a man and a woman): <span class='fr'>contents</span>, or <span class='fr'>heureux</span>, which does not change in the plural." },
-      { t: "order", q: "Construisez : <b>My friends are nice and funny.</b>", w: ["Mes", "amis", "sont", "sympathiques", "et", "drôles."], exp: "Both adjectives take the plural -s: <span class='fr'>sympathiques</span>, <span class='fr'>drôles</span>." }
+      { t: "order", q: "Construisez : <b>My friends are nice and funny.</b>", w: ["Mes", "amis", "sont", "sympathiques", "et", "drôles."], exp: "Both adjectives take the plural -s: <span class='fr'>sympathiques</span>, <span class='fr'>drôles</span>." },
+      { t: "oral", kid: "o2", mode: "cue", title: "Dites-le en français", items: [{"cue": "My sister is kind.", "fr": "Ma sœur est gentille."}, {"cue": "My brothers are tall.", "fr": "Mes frères sont grands."}, {"cue": "<span class='fr'>Mon père est sportif.</span> → ma mère", "fr": "Ma mère est sportive."}, {"cue": "<span class='fr'>Mon amie est sérieuse.</span> → mes amies", "fr": "Mes amies sont sérieuses."}, {"cue": "My parents are happy.", "fr": "Mes parents sont contents."}, {"cue": "What is your sister like? (tu)", "fr": "Ta sœur est comment ?"}] }
     ]
   },
   /* ===================== STAGE 3: -ER VERBS WITH SPELLING CHANGES ===================== */
@@ -177,7 +199,8 @@ One more: <b>payer</b> (to pay): <span class="fr">je paie</span> (also written <
       { t: "gaps", q: "Complétez avec appeler :", text: "Elle ___ sa mère et nous ___ nos amis.", a: [["appelle"], ["appelons"]], hint: "elle → ll / nous → one l", exp: "Gap 1: elle is inside the boot: <span class='fr'>elle appelle</span>, double l. Gap 2: nous is outside: <span class='fr'>nous appelons</span>, one l." },
       { t: "type", q: "Traduisez : <b>I call my parents.</b>", a: ["J'appelle mes parents."], hint: "j'appe…e + mes", exp: "<span class='fr'>j'appelle</span>, double l, like je m'appelle. parents is plural: <span class='fr'>mes parents</span>." },
       { t: "mc", q: "Trouvez l'erreur : <i>Mes enfants s'appelent Sara et Adam.</i>", o: ["Mes enfants s'appellent Sara et Adam.", "Mes enfants s'appelons Sara et Adam.", "Mes enfants appelent Sara et Adam."], a: 0, exp: "ils (mes enfants) is inside the boot: double l, <span class='fr'>s'appellent</span>." },
-      { t: "mc", q: "je ___ (payer)", o: ["paie", "payons", "payez"], a: 0, exp: "<span class='fr'>je paie</span> (je paye is also correct). payons is for nous, payez for vous." }
+      { t: "mc", q: "je ___ (payer)", o: ["paie", "payons", "payez"], a: 0, exp: "<span class='fr'>je paie</span> (je paye is also correct). payons is for nous, payez for vous." },
+      { t: "oral", kid: "o3", mode: "cue", title: "Transformez la phrase à voix haute", items: [{"cue": "I prefer tea.", "fr": "Je préfère le thé."}, {"cue": "We eat together.", "fr": "Nous mangeons ensemble."}, {"cue": "<span class='fr'>J'achète des livres.</span> → nous", "fr": "Nous achetons des livres."}, {"cue": "<span class='fr'>Nous commençons.</span> → je", "fr": "Je commence."}, {"cue": "My children are called Sara and Adam.", "fr": "Mes enfants s'appellent Sara et Adam."}, {"cue": "I call my parents.", "fr": "J'appelle mes parents."}] }
     ]
   },
   /* ===================== BREAK ===================== */
@@ -238,7 +261,8 @@ Questions, as in Lesson 1: same sentence with your voice going up, or est-ce que
       { t: "mc", q: "Mettez à la forme négative : <span class='fr'>Je me couche tard.</span>", o: ["Je ne me couche pas tard.", "Je me ne couche pas tard.", "Je ne couche me pas tard."], a: 0, exp: "ne before me, pas after the verb: <span class='fr'>Je ne me couche pas tard.</span>" },
       { t: "type", q: "Traduisez : <b>She doesn't get up early.</b>", a: ["Elle ne se lève pas tôt."], hint: "elle ne se … pas tôt", exp: "ne + se + verb + pas: <span class='fr'>Elle ne se lève pas tôt.</span> è with elle." },
       { t: "type", q: "Demandez (avec vous) : <b>Do you go to bed late?</b>", a: ["Vous vous couchez tard ?"], alt: ["Est-ce que vous vous couchez tard ?", "Vous couchez-vous tard ?"], hint: "vous vous … ez + tard", exp: "<span class='fr'>Vous vous couchez tard ?</span> vous twice, voice going up." },
-      { t: "order", q: "Construisez : <b>My husband doesn't wake up early.</b>", w: ["Mon", "mari", "ne", "se", "réveille", "pas", "tôt."], exp: "<span class='fr'>Mon mari ne se réveille pas tôt.</span> mon mari = il, so the small word is se." }
+      { t: "order", q: "Construisez : <b>My husband doesn't wake up early.</b>", w: ["Mon", "mari", "ne", "se", "réveille", "pas", "tôt."], exp: "<span class='fr'>Mon mari ne se réveille pas tôt.</span> mon mari = il, so the small word is se." },
+      { t: "oral", kid: "o4", mode: "cue", title: "Transformez la phrase à voix haute", items: [{"cue": "I get up early.", "fr": "Je me lève tôt."}, {"cue": "<span class='fr'>Je me couche tard.</span> → nous", "fr": "Nous nous couchons tard."}, {"cue": "<span class='fr'>Je me lève tôt.</span> → negative", "fr": "Je ne me lève pas tôt."}, {"cue": "Do you go to bed late? (vous)", "fr": "Vous vous couchez tard ?"}, {"cue": "She gets dressed.", "fr": "Elle s'habille."}, {"cue": "They (women) rest on the weekend.", "fr": "Elles se reposent le week-end."}] }
     ]
   },
   /* ===================== STAGE 5: MY DAY ===================== */
@@ -269,7 +293,8 @@ New words: <span class="fr">mes collègues</span> (my colleagues), <span class="
       { t: "gaps", q: "Complétez avec la bonne forme du verbe :", text: "Le soir, je ___ (rentrer) à la maison et je ___ (cuisiner).", a: [["rentre"], ["cuisine"]], hint: "je → -e", exp: "Both are regular -er verbs: je → -e: <span class='fr'>je rentre</span>, <span class='fr'>je cuisine</span>." },
       { t: "mc", q: "<span class='fr'>Le soir, je regarde ___ télé.</span>", o: ["la", "à la", "de la"], a: 0, exp: "No à after regarder: <span class='fr'>je regarde la télé</span>." },
       { t: "type", q: "Traduisez : <b>We have lunch with our colleagues.</b>", a: ["Nous déjeunons avec nos collègues."], alt: ["On déjeune avec nos collègues."], hint: "nous déjeun… avec nos …", exp: "nous → -ons: <span class='fr'>nous déjeunons</span>. our + plural = <span class='fr'>nos</span> (Lesson 2)." },
-      { t: "type", q: "Traduisez : <b>In the evening, they (men) watch TV.</b>", a: ["Le soir, ils regardent la télé."], alt: ["Le soir ils regardent la télé.", "Ils regardent la télé le soir."], hint: "le soir, ils … -ent la télé", exp: "In the evening = <span class='fr'>le soir</span>, no word for \"in\". ils → -ent (silent): <span class='fr'>ils regardent</span>." }
+      { t: "type", q: "Traduisez : <b>In the evening, they (men) watch TV.</b>", a: ["Le soir, ils regardent la télé."], alt: ["Le soir ils regardent la télé.", "Ils regardent la télé le soir."], hint: "le soir, ils … -ent la télé", exp: "In the evening = <span class='fr'>le soir</span>, no word for \"in\". ils → -ent (silent): <span class='fr'>ils regardent</span>." },
+      { t: "oral", kid: "o5", mode: "cue", title: "Racontez à voix haute", items: [{"cue": "First I take a shower, then I get dressed.", "fr": "D'abord, je me douche, ensuite je m'habille."}, {"cue": "In the evening, I go home and I cook.", "fr": "Le soir, je rentre à la maison et je cuisine."}, {"cue": "At lunchtime, I have lunch with my colleagues.", "fr": "Le midi, je déjeune avec mes collègues."}, {"cue": "I watch TV.", "fr": "Je regarde la télé."}, {"cue": "Finally, I go to bed.", "fr": "Enfin, je me couche."}] }
     ]
   },
   /* ===================== STAGE 6: LISTENING ===================== */
@@ -300,7 +325,8 @@ New words: <span class="fr">mes collègues</span> (my colleagues), <span class="
       { t: "mc", topic: "listening", q: "Les enfants de Kwame sont…", o: ["grands et calmes", "petits et très actifs", "grands et sportifs"], a: 1, exp: "<span class='fr'>Ils sont petits et très actifs !</span> Priya's children are the tall ones." },
       { t: "mc", topic: "listening", q: "Les enfants de Priya préfèrent…", o: ["le sport", "la télé", "la radio"], a: 1, exp: "Priya says <span class='fr'>Ils préfèrent la télé !</span>" },
       { t: "type", topic: "listening", q: "Dictée. Écoutez et écrivez : <button class='play' data-say='Je ne me lève pas tôt.'>Écouter</button>", a: ["Je ne me lève pas tôt."], hint: "A negative sentence with se lever", exp: "<span class='fr'>Je ne me lève pas tôt.</span> ne, then me, then the verb with è, then pas." },
-      { t: "type", topic: "listening", q: "Dictée. Écoutez et écrivez : <button class='play' data-say='Nous mangeons ensemble.'>Écouter</button>", a: ["Nous mangeons ensemble."], hint: "nous + manger", exp: "<span class='fr'>Nous mangeons ensemble.</span> Don't forget the e of mangeons." }
+      { t: "type", topic: "listening", q: "Dictée. Écoutez et écrivez : <button class='play' data-say='Nous mangeons ensemble.'>Écouter</button>", a: ["Nous mangeons ensemble."], hint: "nous + manger", exp: "<span class='fr'>Nous mangeons ensemble.</span> Don't forget the e of mangeons." },
+      { t: "oral", kid: "o6", mode: "shadow", title: "Écho et shadowing sur le dialogue", line: "d1" }
     ]
   },
   /* ===================== STAGE 7: TCF TASK 1 ===================== */
@@ -330,6 +356,7 @@ New words: <span class="fr">mes collègues</span> (my colleagues), <span class="
       { t: "type", topic: "adjplural", q: "Répondez (your friends are calm and kind) : <span class='fr'>Vos amis sont comment ?</span>", a: ["Mes amis sont calmes et gentils."], alt: ["Ils sont calmes et gentils.", "Mes amis sont gentils et calmes."], hint: "mes amis sont … + s", exp: "Plural adjectives: <span class='fr'>calmes</span>, <span class='fr'>gentils</span>." },
       { t: "order", topic: "routine", q: "Construisez une réponse d'examen : <b>In the evening, I go home and I cook.</b>", w: ["Le", "soir,", "je", "rentre", "à", "la", "maison", "et", "je", "cuisine."], exp: "<span class='fr'>Le soir, je rentre à la maison et je cuisine.</span>" },
       { t: "builder" },
+      { t: "oral", kid: "o7", mode: "talk", title: "Votre journée, 3 fois", prompt: "Parlez-moi de votre journée.", rounds: [60, 45, 30], check: "Time words (le matin, le soir) and order words (d'abord, ensuite)? <i>je me lève</i> with me? One negative? Fix one thing, then go again, faster.", model: "Le matin, je me lève tôt. D'abord, je me douche, ensuite je m'habille. Après, je commence le travail. Le soir, je rentre à la maison et je cuisine. Enfin, je me couche.", useBuilder: true },
       { t: "recorder", key: "main" }
     ]
   },
@@ -363,6 +390,7 @@ New words: <span class="fr">mes collègues</span> (my colleagues), <span class="
       { t: "gaps", topic: "questions", q: "Complétez vos questions :", text: "— Vous ___ combien ?\n— Nous sommes trois.\n— Vous vous ___ (lever) tôt ?\n— Oui, nous nous levons tôt.\n— Vous ___ (préférer) le calme ?\n— Oui, nous sommes très calmes.", a: [["êtes"], ["levez"], ["préférez"]], hint: "être with vous / vous → -ez, no è", exp: "Gap 1: être with vous: <span class='fr'>vous êtes</span>. Gap 2: vous is outside the boot, no è: <span class='fr'>vous vous levez</span>. Gap 3: same for préférer: <span class='fr'>vous préférez</span>." },
       { t: "order", topic: "questions", q: "Construisez : <b>Hello, I'm calling about the advert. How many of you are there?</b>", w: ["Bonjour,", "je", "vous", "appelle", "pour", "l'annonce.", "Vous", "êtes", "combien ?"], exp: "<span class='fr'>je vous appelle</span> (I'm calling you) from Lesson 1, then the first question." },
       { t: "builder" },
+      { t: "oral", kid: "o7e", mode: "talk", title: "Votre appel, 3 fois", prompt: "Vous appelez Kofi pour la colocation : dites bonjour, puis posez quatre questions.", rounds: [60, 45, 30], check: "Did you start with <i>je vous appelle pour l'annonce</i>? <i>vous vous</i> with the pronominal verbs? Voice going up?", model: "Bonjour, je vous appelle pour l'annonce. Vous êtes combien ? Les colocataires sont comment ? Vous vous levez tôt ? Vous mangez ensemble le soir ?", useBuilder: false },
       { t: "recorder", key: "main" }
     ]
   },

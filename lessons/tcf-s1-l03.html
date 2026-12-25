@@ -193,6 +193,7 @@ input.gap.bad{border-color:var(--bad);background:var(--badbg)}
 .mlist .m{border-top:1px solid var(--line);padding:10px 0;font-size:15px}
 textarea.sum{width:100%;min-height:220px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid var(--line);border-radius:10px}
 .rq{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.card.oral{border-left:5px solid #7c5cbf}.ocuetext{font-size:20px;font-weight:600;margin:10px 0}.oans{font-size:20px;margin:8px 0}.ocue .cd{font-weight:700}
 .rec{display:inline-flex;align-items:center;gap:6px}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--red);animation:bl 1s infinite}
 @keyframes bl{50%{opacity:.2}}
@@ -248,7 +249,7 @@ const LESSON = {
   total: 100,
   title: "Ma journée et les gens autour de moi",
   subtitle: "Describing people (masculine, feminine, plural adjectives), -er verbs that change their spelling, je me lève and the other pronominal verbs, telling your day",
-  short: { s1: "Les sons", s2: "Les adjectifs", s3: "Verbes en -er (2)", s4: "Je me lève", s5: "Ma journée", s6: "Écoute", s7: "TCF tâche 1", s7e: "TEF section A", s8: "Lecture", s9: "Défi final", hw: "Travail supplémentaire" },
+  short: { s0: "Échauffement", s1: "Les sons", s2: "Les adjectifs", s3: "Verbes en -er (2)", s4: "Je me lève", s5: "Ma journée", s6: "Écoute", s7: "TCF tâche 1", s7e: "TEF section A", s8: "Lecture", s9: "Défi final", hw: "Travail supplémentaire" },
   canSay: [
     "Describe people: <span class='fr'>Mes enfants sont petits et très actifs.</span> <span class='fr'>Ma sœur est sérieuse et gentille.</span>",
     "Say what you prefer and what you buy: <span class='fr'>Je préfère le thé.</span> <span class='fr'>J'achète des livres en français.</span>",
@@ -281,6 +282,26 @@ const LESSON = {
   },
   stages: [
   /* ===================== STAGE 1: SOUNDS ===================== */
+  /* ===================== WARM-UP: LESSON 2 ===================== */
+  {
+    id: "s0", part: 1, minutes: 8, title: "Échauffement : rappel de la leçon 2",
+    exam: "Every lesson starts with a few minutes on the last one. Grammar you practise again a few days later is grammar you can use in the exam without thinking.",
+    blocks: [
+      { t: "teach", html: `<div class="info">Before the new lesson, a quick warm-up on Lesson 2. Answer fast, and say every answer out loud.</div>
+<div class="rule"><b>-er verbs:</b> je -e, tu -es, il / elle -e, nous -ons, vous -ez, ils / elles -ent: <span class="fr">nous habitons</span>, <span class="fr">ils travaillent</span>.<br>
+<b>avoir:</b> <span class="fr">j'ai</span>, <span class="fr">tu as</span>, <span class="fr">il / elle a</span>, <span class="fr">nous avons</span>, <span class="fr">vous avez</span>, <span class="fr">ils / elles ont</span>.<br>
+<b>Possessives:</b> <span class="fr">mon frère</span>, <span class="fr">ma sœur</span>, <span class="fr">mes parents</span>; <span class="fr">son mari</span>, <span class="fr">sa femme</span>.<br>
+<b>After a negative:</b> <span class="fr">Je n'ai pas de voiture.</span><br>
+<b>Places:</b> <span class="fr">à Toronto</span>, <span class="fr">en Inde</span>, <span class="fr">au Sénégal</span>, <span class="fr">aux Philippines</span>.</div>`},
+      { t: "gaps", q: "Complétez :", text: "Nous ___ (habiter) à Gatineau et ils ___ (travailler) à Ottawa.", a: [["habitons"], ["travaillent"]], hint: "nous → -ons / ils → -ent", exp: "Gap 1: <span class='fr'>nous habitons</span>. Gap 2: <span class='fr'>ils travaillent</span>, silent -ent." },
+      { t: "mc", q: "<span class='fr'>Elle ___ deux enfants.</span>", o: ["a", "as", "est"], a: 0, exp: "avoir with elle: <span class='fr'>elle a</span>." },
+      { t: "mc", q: "J'habite ___ Mexique.", o: ["en", "au", "à"], a: 1, exp: "le Mexique is masculine: <span class='fr'>au Mexique</span>." },
+      { t: "mc", q: "Ravi talks about his wife: \"C'est ___ femme.\"", o: ["son", "sa", "ses"], a: 1, exp: "femme is feminine: <span class='fr'>sa femme</span>, even if the owner is a man." },
+      { t: "type", q: "Traduisez : <b>I don't have a car.</b>", a: ["Je n'ai pas de voiture."], hint: "une → de after a negative", exp: "<span class='fr'>Je n'ai pas de voiture.</span>" },
+      { t: "type", q: "Traduisez : <b>My parents live in Senegal.</b>", a: ["Mes parents habitent au Sénégal."], hint: "mes … habitent au …", exp: "<span class='fr'>Mes parents habitent au Sénégal.</span> le Sénégal → au." },
+      { t: "oral", kid: "w", mode: "cue", title: "Dites-le en français", items: [{cue:"I live in Toronto, in Ontario.", fr:"J'habite à Toronto, en Ontario."},{cue:"I speak Arabic and English.", fr:"Je parle arabe et anglais."},{cue:"We have two children.", fr:"Nous avons deux enfants."},{cue:"My husband works in a hospital.", fr:"Mon mari travaille dans un hôpital."},{cue:"I don't have children.", fr:"Je n'ai pas d'enfants."},{cue:"Do you have brothers and sisters? (vous)", fr:"Vous avez des frères et sœurs ?"}] }
+    ]
+  },
   {
     id: "s1", part: 1, minutes: 10, title: "Les sons : le e muet et le è, c / ç et g / ge",
     exam: "Two small sound rules explain all of today's spelling changes. If you know them, you will never write <i>nous mangons</i> or say <i>je me levé</i>, two mistakes examiners hear very often at this level.",
@@ -312,7 +333,8 @@ To keep the soft sound before a, o or u, French changes the spelling:
 `},
       { t: "mc", q: "How does the c of <span class='fr'>café</span> sound?", o: ["/k/", "/s/"], a: 0, exp: "c before a sounds <span class='ipa'>/k/</span>: <span class='fr'>café</span> <span class='ipa'>/ka.fe/</span>." },
       { t: "mc", q: "How do you spell the <b>nous</b> form of <span class='fr'>commencer</span>?", o: ["nous commençons", "nous commencons", "nous commenssons"], a: 0, exp: "c before o would sound <span class='ipa'>/k/</span>: <i>commencons</i> would be read <span class='ipa'>/kɔ.mɑ̃.kɔ̃/</span>. The cedilla in ç keeps the <span class='ipa'>/s/</span> sound: <span class='fr'>nous commençons</span>. French never writes ss here." },
-      { t: "mc", q: "Which spelling gives <span class='ipa'>/mɑ̃.ʒɔ̃/</span>?", o: ["mangons", "mangeons", "manjons"], a: 1, exp: "g before o would sound <span class='ipa'>/g/</span>. The silent e keeps the soft <span class='ipa'>/ʒ/</span>: <span class='fr'>nous mangeons</span>." }
+      { t: "mc", q: "Which spelling gives <span class='ipa'>/mɑ̃.ʒɔ̃/</span>?", o: ["mangons", "mangeons", "manjons"], a: 1, exp: "g before o would sound <span class='ipa'>/g/</span>. The silent e keeps the soft <span class='ipa'>/ʒ/</span>: <span class='fr'>nous mangeons</span>." },
+      { t: "oral", kid: "o1", mode: "repeat", title: "Répétez les sons du jour", items: [{"fr": "acheter", "en": "to buy"}, {"fr": "j'achète", "en": "I buy"}, {"fr": "je me lève", "en": "I get up"}, {"fr": "nous nous levons", "en": "we get up"}, {"fr": "nous commençons", "en": "we start"}, {"fr": "nous mangeons", "en": "we eat"}] }
     ]
   },
   /* ===================== STAGE 2: ADJECTIVES ===================== */
@@ -358,7 +380,8 @@ The feminine plural is always the feminine + <b>s</b>: <span class="fr">sérieus
       { t: "mc", q: "<span class='fr'>Mes tantes sont ___.</span> (sérieux)", o: ["sérieux", "sérieuse", "sérieuses"], a: 2, exp: "Women, plural: feminine sérieuse + s = <span class='fr'>sérieuses</span>." },
       { t: "gaps", q: "Complétez :", text: "Ma fille et mon fils sont ___ (gentil).", a: [["gentils"]], hint: "a girl and a boy together", exp: "A girl and a boy together take the masculine plural: <span class='fr'>gentils</span>." },
       { t: "type", q: "Traduisez : <b>My parents are happy.</b>", a: ["Mes parents sont contents."], alt: ["Mes parents sont heureux."], hint: "mes parents sont + adjective + s", exp: "Plural, masculine (a man and a woman): <span class='fr'>contents</span>, or <span class='fr'>heureux</span>, which does not change in the plural." },
-      { t: "order", q: "Construisez : <b>My friends are nice and funny.</b>", w: ["Mes", "amis", "sont", "sympathiques", "et", "drôles."], exp: "Both adjectives take the plural -s: <span class='fr'>sympathiques</span>, <span class='fr'>drôles</span>." }
+      { t: "order", q: "Construisez : <b>My friends are nice and funny.</b>", w: ["Mes", "amis", "sont", "sympathiques", "et", "drôles."], exp: "Both adjectives take the plural -s: <span class='fr'>sympathiques</span>, <span class='fr'>drôles</span>." },
+      { t: "oral", kid: "o2", mode: "cue", title: "Dites-le en français", items: [{"cue": "My sister is kind.", "fr": "Ma sœur est gentille."}, {"cue": "My brothers are tall.", "fr": "Mes frères sont grands."}, {"cue": "<span class='fr'>Mon père est sportif.</span> → ma mère", "fr": "Ma mère est sportive."}, {"cue": "<span class='fr'>Mon amie est sérieuse.</span> → mes amies", "fr": "Mes amies sont sérieuses."}, {"cue": "My parents are happy.", "fr": "Mes parents sont contents."}, {"cue": "What is your sister like? (tu)", "fr": "Ta sœur est comment ?"}] }
     ]
   },
   /* ===================== STAGE 3: -ER VERBS WITH SPELLING CHANGES ===================== */
@@ -415,7 +438,8 @@ One more: <b>payer</b> (to pay): <span class="fr">je paie</span> (also written <
       { t: "gaps", q: "Complétez avec appeler :", text: "Elle ___ sa mère et nous ___ nos amis.", a: [["appelle"], ["appelons"]], hint: "elle → ll / nous → one l", exp: "Gap 1: elle is inside the boot: <span class='fr'>elle appelle</span>, double l. Gap 2: nous is outside: <span class='fr'>nous appelons</span>, one l." },
       { t: "type", q: "Traduisez : <b>I call my parents.</b>", a: ["J'appelle mes parents."], hint: "j'appe…e + mes", exp: "<span class='fr'>j'appelle</span>, double l, like je m'appelle. parents is plural: <span class='fr'>mes parents</span>." },
       { t: "mc", q: "Trouvez l'erreur : <i>Mes enfants s'appelent Sara et Adam.</i>", o: ["Mes enfants s'appellent Sara et Adam.", "Mes enfants s'appelons Sara et Adam.", "Mes enfants appelent Sara et Adam."], a: 0, exp: "ils (mes enfants) is inside the boot: double l, <span class='fr'>s'appellent</span>." },
-      { t: "mc", q: "je ___ (payer)", o: ["paie", "payons", "payez"], a: 0, exp: "<span class='fr'>je paie</span> (je paye is also correct). payons is for nous, payez for vous." }
+      { t: "mc", q: "je ___ (payer)", o: ["paie", "payons", "payez"], a: 0, exp: "<span class='fr'>je paie</span> (je paye is also correct). payons is for nous, payez for vous." },
+      { t: "oral", kid: "o3", mode: "cue", title: "Transformez la phrase à voix haute", items: [{"cue": "I prefer tea.", "fr": "Je préfère le thé."}, {"cue": "We eat together.", "fr": "Nous mangeons ensemble."}, {"cue": "<span class='fr'>J'achète des livres.</span> → nous", "fr": "Nous achetons des livres."}, {"cue": "<span class='fr'>Nous commençons.</span> → je", "fr": "Je commence."}, {"cue": "My children are called Sara and Adam.", "fr": "Mes enfants s'appellent Sara et Adam."}, {"cue": "I call my parents.", "fr": "J'appelle mes parents."}] }
     ]
   },
   /* ===================== BREAK ===================== */
@@ -476,7 +500,8 @@ Questions, as in Lesson 1: same sentence with your voice going up, or est-ce que
       { t: "mc", q: "Mettez à la forme négative : <span class='fr'>Je me couche tard.</span>", o: ["Je ne me couche pas tard.", "Je me ne couche pas tard.", "Je ne couche me pas tard."], a: 0, exp: "ne before me, pas after the verb: <span class='fr'>Je ne me couche pas tard.</span>" },
       { t: "type", q: "Traduisez : <b>She doesn't get up early.</b>", a: ["Elle ne se lève pas tôt."], hint: "elle ne se … pas tôt", exp: "ne + se + verb + pas: <span class='fr'>Elle ne se lève pas tôt.</span> è with elle." },
       { t: "type", q: "Demandez (avec vous) : <b>Do you go to bed late?</b>", a: ["Vous vous couchez tard ?"], alt: ["Est-ce que vous vous couchez tard ?", "Vous couchez-vous tard ?"], hint: "vous vous … ez + tard", exp: "<span class='fr'>Vous vous couchez tard ?</span> vous twice, voice going up." },
-      { t: "order", q: "Construisez : <b>My husband doesn't wake up early.</b>", w: ["Mon", "mari", "ne", "se", "réveille", "pas", "tôt."], exp: "<span class='fr'>Mon mari ne se réveille pas tôt.</span> mon mari = il, so the small word is se." }
+      { t: "order", q: "Construisez : <b>My husband doesn't wake up early.</b>", w: ["Mon", "mari", "ne", "se", "réveille", "pas", "tôt."], exp: "<span class='fr'>Mon mari ne se réveille pas tôt.</span> mon mari = il, so the small word is se." },
+      { t: "oral", kid: "o4", mode: "cue", title: "Transformez la phrase à voix haute", items: [{"cue": "I get up early.", "fr": "Je me lève tôt."}, {"cue": "<span class='fr'>Je me couche tard.</span> → nous", "fr": "Nous nous couchons tard."}, {"cue": "<span class='fr'>Je me lève tôt.</span> → negative", "fr": "Je ne me lève pas tôt."}, {"cue": "Do you go to bed late? (vous)", "fr": "Vous vous couchez tard ?"}, {"cue": "She gets dressed.", "fr": "Elle s'habille."}, {"cue": "They (women) rest on the weekend.", "fr": "Elles se reposent le week-end."}] }
     ]
   },
   /* ===================== STAGE 5: MY DAY ===================== */
@@ -507,7 +532,8 @@ New words: <span class="fr">mes collègues</span> (my colleagues), <span class="
       { t: "gaps", q: "Complétez avec la bonne forme du verbe :", text: "Le soir, je ___ (rentrer) à la maison et je ___ (cuisiner).", a: [["rentre"], ["cuisine"]], hint: "je → -e", exp: "Both are regular -er verbs: je → -e: <span class='fr'>je rentre</span>, <span class='fr'>je cuisine</span>." },
       { t: "mc", q: "<span class='fr'>Le soir, je regarde ___ télé.</span>", o: ["la", "à la", "de la"], a: 0, exp: "No à after regarder: <span class='fr'>je regarde la télé</span>." },
       { t: "type", q: "Traduisez : <b>We have lunch with our colleagues.</b>", a: ["Nous déjeunons avec nos collègues."], alt: ["On déjeune avec nos collègues."], hint: "nous déjeun… avec nos …", exp: "nous → -ons: <span class='fr'>nous déjeunons</span>. our + plural = <span class='fr'>nos</span> (Lesson 2)." },
-      { t: "type", q: "Traduisez : <b>In the evening, they (men) watch TV.</b>", a: ["Le soir, ils regardent la télé."], alt: ["Le soir ils regardent la télé.", "Ils regardent la télé le soir."], hint: "le soir, ils … -ent la télé", exp: "In the evening = <span class='fr'>le soir</span>, no word for \"in\". ils → -ent (silent): <span class='fr'>ils regardent</span>." }
+      { t: "type", q: "Traduisez : <b>In the evening, they (men) watch TV.</b>", a: ["Le soir, ils regardent la télé."], alt: ["Le soir ils regardent la télé.", "Ils regardent la télé le soir."], hint: "le soir, ils … -ent la télé", exp: "In the evening = <span class='fr'>le soir</span>, no word for \"in\". ils → -ent (silent): <span class='fr'>ils regardent</span>." },
+      { t: "oral", kid: "o5", mode: "cue", title: "Racontez à voix haute", items: [{"cue": "First I take a shower, then I get dressed.", "fr": "D'abord, je me douche, ensuite je m'habille."}, {"cue": "In the evening, I go home and I cook.", "fr": "Le soir, je rentre à la maison et je cuisine."}, {"cue": "At lunchtime, I have lunch with my colleagues.", "fr": "Le midi, je déjeune avec mes collègues."}, {"cue": "I watch TV.", "fr": "Je regarde la télé."}, {"cue": "Finally, I go to bed.", "fr": "Enfin, je me couche."}] }
     ]
   },
   /* ===================== STAGE 6: LISTENING ===================== */
@@ -538,7 +564,8 @@ New words: <span class="fr">mes collègues</span> (my colleagues), <span class="
       { t: "mc", topic: "listening", q: "Les enfants de Kwame sont…", o: ["grands et calmes", "petits et très actifs", "grands et sportifs"], a: 1, exp: "<span class='fr'>Ils sont petits et très actifs !</span> Priya's children are the tall ones." },
       { t: "mc", topic: "listening", q: "Les enfants de Priya préfèrent…", o: ["le sport", "la télé", "la radio"], a: 1, exp: "Priya says <span class='fr'>Ils préfèrent la télé !</span>" },
       { t: "type", topic: "listening", q: "Dictée. Écoutez et écrivez : <button class='play' data-say='Je ne me lève pas tôt.'>Écouter</button>", a: ["Je ne me lève pas tôt."], hint: "A negative sentence with se lever", exp: "<span class='fr'>Je ne me lève pas tôt.</span> ne, then me, then the verb with è, then pas." },
-      { t: "type", topic: "listening", q: "Dictée. Écoutez et écrivez : <button class='play' data-say='Nous mangeons ensemble.'>Écouter</button>", a: ["Nous mangeons ensemble."], hint: "nous + manger", exp: "<span class='fr'>Nous mangeons ensemble.</span> Don't forget the e of mangeons." }
+      { t: "type", topic: "listening", q: "Dictée. Écoutez et écrivez : <button class='play' data-say='Nous mangeons ensemble.'>Écouter</button>", a: ["Nous mangeons ensemble."], hint: "nous + manger", exp: "<span class='fr'>Nous mangeons ensemble.</span> Don't forget the e of mangeons." },
+      { t: "oral", kid: "o6", mode: "shadow", title: "Écho et shadowing sur le dialogue", line: "d1" }
     ]
   },
   /* ===================== STAGE 7: TCF TASK 1 ===================== */
@@ -568,6 +595,7 @@ New words: <span class="fr">mes collègues</span> (my colleagues), <span class="
       { t: "type", topic: "adjplural", q: "Répondez (your friends are calm and kind) : <span class='fr'>Vos amis sont comment ?</span>", a: ["Mes amis sont calmes et gentils."], alt: ["Ils sont calmes et gentils.", "Mes amis sont gentils et calmes."], hint: "mes amis sont … + s", exp: "Plural adjectives: <span class='fr'>calmes</span>, <span class='fr'>gentils</span>." },
       { t: "order", topic: "routine", q: "Construisez une réponse d'examen : <b>In the evening, I go home and I cook.</b>", w: ["Le", "soir,", "je", "rentre", "à", "la", "maison", "et", "je", "cuisine."], exp: "<span class='fr'>Le soir, je rentre à la maison et je cuisine.</span>" },
       { t: "builder" },
+      { t: "oral", kid: "o7", mode: "talk", title: "Votre journée, 3 fois", prompt: "Parlez-moi de votre journée.", rounds: [60, 45, 30], check: "Time words (le matin, le soir) and order words (d'abord, ensuite)? <i>je me lève</i> with me? One negative? Fix one thing, then go again, faster.", model: "Le matin, je me lève tôt. D'abord, je me douche, ensuite je m'habille. Après, je commence le travail. Le soir, je rentre à la maison et je cuisine. Enfin, je me couche.", useBuilder: true },
       { t: "recorder", key: "main" }
     ]
   },
@@ -601,6 +629,7 @@ New words: <span class="fr">mes collègues</span> (my colleagues), <span class="
       { t: "gaps", topic: "questions", q: "Complétez vos questions :", text: "— Vous ___ combien ?\n— Nous sommes trois.\n— Vous vous ___ (lever) tôt ?\n— Oui, nous nous levons tôt.\n— Vous ___ (préférer) le calme ?\n— Oui, nous sommes très calmes.", a: [["êtes"], ["levez"], ["préférez"]], hint: "être with vous / vous → -ez, no è", exp: "Gap 1: être with vous: <span class='fr'>vous êtes</span>. Gap 2: vous is outside the boot, no è: <span class='fr'>vous vous levez</span>. Gap 3: same for préférer: <span class='fr'>vous préférez</span>." },
       { t: "order", topic: "questions", q: "Construisez : <b>Hello, I'm calling about the advert. How many of you are there?</b>", w: ["Bonjour,", "je", "vous", "appelle", "pour", "l'annonce.", "Vous", "êtes", "combien ?"], exp: "<span class='fr'>je vous appelle</span> (I'm calling you) from Lesson 1, then the first question." },
       { t: "builder" },
+      { t: "oral", kid: "o7e", mode: "talk", title: "Votre appel, 3 fois", prompt: "Vous appelez Kofi pour la colocation : dites bonjour, puis posez quatre questions.", rounds: [60, 45, 30], check: "Did you start with <i>je vous appelle pour l'annonce</i>? <i>vous vous</i> with the pronominal verbs? Voice going up?", model: "Bonjour, je vous appelle pour l'annonce. Vous êtes combien ? Les colocataires sont comment ? Vous vous levez tôt ? Vous mangez ensemble le soir ?", useBuilder: false },
       { t: "recorder", key: "main" }
     ]
   },
@@ -1580,6 +1609,7 @@ function renderRecorder(key){
     var rb=el("button","btn red sm",supported?"Enregistrer":"Démarrer"); rb.type="button"; bt.appendChild(rb);
     var cd=el("span","cd"); bt.appendChild(cd);
     var player=el("div"); d.appendChild(player);
+    var asrH=el("div","btns"); d.appendChild(asrH); asrBtn(null, asrH);
     var model=el("div"); d.appendChild(model);
     function showModel(){
       model.innerHTML='<div class="line" style="margin-top:8px"><span class="small"><b>Réponse modèle :</b></span> <span class="fr">'+esc(q.model)+'</span></div><div class="small">'+R.check+'</div>'+
@@ -1618,6 +1648,152 @@ function renderRecorder(key){
   });
   if(key==="main" && builderText(S.builder)){ c.appendChild(el("div","small",'Votre présentation : <span class="fr">'+esc(builderText(S.builder))+'</span>')); }
   c.appendChild(el("p","small","Les enregistrements restent sur votre appareil (recordings are not uploaded)."));
+  return c;
+}
+
+/* ---------- speaking alone (LESSON blocks t:"oral") ----------
+   mode "repeat": items [{fr, en}] listen, record yourself, hear yourself then the model
+   mode "cue":    items [{cue, fr}] say it out loud before the answer appears; missed cues come back
+   mode "shadow": line: id of a listen block; echo (repeat after each line) or shadowing (speak with it), with or without text
+   mode "talk":   prompt, rounds [s1,s2,s3], checklist, model: the same short talk three times, faster each time */
+/* free browser speech recognition (Chrome, Safari): shows the words the browser understood. Optional, nothing is stored. */
+var ASR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+function normW(t){ return lower(t).replace(/[.,!?;:«»"()…]/g," ").replace(/\s+/g," ").trim(); }
+function asrBtn(expected, holder){
+  if(!ASR) return null;
+  var b=el("button","btn ghost sm asr","Vérifier ce que j'ai dit"); b.type="button";
+  var out=el("div","small asrout"); 
+  b.onclick=function(){
+    var r; try{ r=new ASR(); }catch(e){ return; }
+    r.lang="fr-FR"; r.interimResults=false; r.maxAlternatives=1;
+    b.disabled=true; b.innerHTML='<span class="rec"><span class="dot"></span> Parlez…</span>';
+    var got=false;
+    r.onresult=function(e){ got=true; var t=e.results[0][0].transcript;
+      var h='<b>Compris :</b> « '+esc(t)+' »';
+      if(expected){ var ex=normW(expected).split(" "), heard=normW(t).split(" ");
+        var miss=ex.filter(function(w){ return heard.indexOf(w)<0; });
+        h+= miss.length ? '<br>Words not heard: <b>'+esc(miss.join(", "))+'</b>. Listen to the model and try again.' : '<br><span style="color:var(--ok)"><b>All the words were understood.</b></span>'; }
+      out.innerHTML=h; };
+    r.onerror=function(e){ out.textContent = e.error==="not-allowed" ? "Microphone blocked: allow it in your browser." : e.error==="network" ? "Speech check needs an internet connection." : "Nothing understood. Speak a little louder and try again."; };
+    r.onend=function(){ b.disabled=false; b.textContent="Vérifier ce que j'ai dit"; if(!got && !out.innerHTML) out.textContent="Nothing understood. Speak a little louder and try again."; };
+    out.innerHTML=""; try{ r.start(); }catch(e){ b.disabled=false; }
+  };
+  holder.appendChild(b); holder.parentNode ? holder.parentNode.appendChild(out) : holder.appendChild(out);
+  return b;
+}
+var MIC=null;
+function micOK(){ return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder); }
+function getMic(ok, bad){ if(MIC && MIC.active) return ok(MIC); if(!micOK()) return bad&&bad();
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){ MIC=s; ok(s); }).catch(function(){ toast("Microphone bloqué : autorisez le micro dans le navigateur."); bad&&bad(); }); }
+function startRec(onStop){ var h={stop:function(){}}; getMic(function(s){ var ch=[], mr; try{ mr=new MediaRecorder(s); }catch(e){ onStop(null); return; }
+  mr.ondataavailable=function(e){ if(e.data&&e.data.size) ch.push(e.data); };
+  mr.onstop=function(){ onStop(URL.createObjectURL(new Blob(ch,{type:mr.mimeType||"audio/webm"}))); };
+  mr.start(); h.stop=function(){ if(mr.state==="recording") mr.stop(); }; }, function(){ onStop(null); }); return h; }
+function playUrl(u, done){ if(!u){ done&&done(); return; } stopAudio(); var a=new Audio(u); curAudio=a; var f=false; a.onended=a.onerror=function(){ if(!f){f=true; done&&done();} }; a.play().catch(function(){ if(!f){f=true; done&&done();} }); }
+function oralState(b){ var O=S.oral||(S.oral={}); return O[b.kid]||(O[b.kid]={}); }
+function oralMark(b, k){ var o=oralState(b); o[k]=(o[k]||0)+1; o.t=Date.now(); save(); }
+function renderOral(b){
+  var c=el("div","card oral"), o=oralState(b);
+  var names={repeat:"Écoute et répète", cue:"Réponse rapide", shadow:"Écho et shadowing", talk:"Le même sujet, 3 fois"};
+  var how={repeat:"Press <b>Répéter</b>, say the sentence, and press again to stop. You then hear <b>yourself</b>, then the <b>model</b>. Listen for one difference and try again.",
+    cue:"Read the cue and <b>say the French out loud</b> before the answer appears (5 seconds). Then listen and be honest: <b>Juste</b> or <b>À revoir</b>. Cues marked À revoir come back until you have them all. Speaking out loud is the point: thinking the answer is not enough.",
+    shadow:"First <b>Écho</b>: after each line there is a pause, repeat the line in it. Then <b>Shadowing</b>: speak at the same time as the recording, like a singer with a song. Start with the text, then hide it. Use headphones if you record yourself.",
+    talk:"Give the same short talk three times, with <b>less time</b> each round. Keep the same content: the goal is to say it more smoothly and with fewer pauses. Between rounds, read the checklist and fix one thing."};
+  c.innerHTML='<div class="kicker">Parler seul · '+names[b.mode]+'</div><h3>'+esc(b.title||names[b.mode])+'</h3><div class="info">'+(b.intro?b.intro+" ":"")+how[b.mode]+'</div>';
+  var body=el("div"); c.appendChild(body);
+  var stat=el("p","small ostat"); c.appendChild(stat);
+  function upd(){ stat.textContent = o.done ? "Fait "+o.done+" fois." : ""; }
+  upd();
+  if(b.mode==="repeat"){
+    b.items.forEach(function(it){
+      var r=el("div","rq orow"); r.innerHTML='<div style="font-size:18px"><span class="fr">'+esc(it.fr)+'</span></div>'+(it.en?'<div class="small">'+esc(it.en)+'</div>':'');
+      var bt=el("div","btns"), lb=el("button","btn ghost sm","Écouter"), rb=el("button","btn red sm",micOK()?"Répéter":"Dites-le"); lb.type=rb.type="button";
+      bt.appendChild(lb); bt.appendChild(rb); r.appendChild(bt);
+      lb.onclick=function(){ speak(it.fr, $(".fr",r)); };
+      asrBtn(it.fr, bt);
+      var h=null, mine=null;
+      rb.onclick=function(){
+        if(!micOK()){ speak(it.fr, $(".fr",r)); oralMark(b,"done"); upd(); return; }
+        if(h){ h.stop(); h=null; return; }
+        rb.innerHTML='<span class="rec"><span class="dot"></span> Stop</span>';
+        var to=setTimeout(function(){ if(h){ h.stop(); h=null; } }, 2500+it.fr.split(" ").length*700);
+        h=startRec(function(u){ clearTimeout(to); h=null; rb.textContent="Répéter"; mine=u; if(!u) return;
+          playUrl(u, function(){ setTimeout(function(){ speak(it.fr, $(".fr",r)); },300); });
+          if(!$(".cmp",r)){ var cb=el("button","btn ghost sm cmp","Réécouter : moi puis le modèle"); cb.type="button"; cb.onclick=function(){ playUrl(mine,function(){ setTimeout(function(){ speak(it.fr,$(".fr",r)); },300); }); }; bt.appendChild(cb); }
+          oralMark(b,"done"); upd(); });
+      };
+      body.appendChild(r);
+    });
+  }
+  if(b.mode==="cue"){
+    var queue=[], cur=-1, timer=null, ok=0, wait=5;
+    var box=el("div","rq ocue"); body.appendChild(box);
+    function start(){ queue=b.items.map(function(x,i){return i;}); ok=0; next(); }
+    function next(){
+      clearInterval(timer);
+      if(!queue.length){ oralMark(b,"done"); upd();
+        box.innerHTML='<p><b>Bravo !</b> All '+b.items.length+' cues said correctly.</p>';
+        var a=el("button","btn red sm","Recommencer plus vite (3 s)"); a.type="button"; a.onclick=function(){ wait=3; start(); }; box.appendChild(a); return; }
+      cur=queue.shift(); var it=b.items[cur], left=wait;
+      box.innerHTML='<div class="small">Il reste '+(queue.length+1)+' · '+ok+' juste'+(ok>1?'s':'')+'</div><div class="ocuetext">'+it.cue+'</div><div class="small">Dites la phrase à voix haute… <span class="cd">'+left+'</span></div>';
+      var cbx=el("div","btns"); box.appendChild(cbx);
+      var sh=el("button","btn ghost sm","Voir la réponse"); sh.type="button"; cbx.appendChild(sh);
+      var ab=asrBtn(it.fr, cbx); if(ab) ab.addEventListener("click", function(){ clearInterval(timer); var cd=$(".cd",box); if(cd) cd.textContent=""; });
+      timer=setInterval(function(){ left--; var cd=$(".cd",box); if(cd) cd.textContent=left; if(left<=0) reveal(); },1000);
+      sh.onclick=reveal;
+      function reveal(){ clearInterval(timer); if($(".oans",box)) return; sh.remove();
+        var an=el("div","oans",'<span class="fr">'+esc(it.fr)+'</span>'); box.appendChild(an); speak(it.fr,$(".fr",an));
+        var bt=el("div","btns"), y=el("button","btn red sm","Juste"), n=el("button","btn ghost sm","À revoir"); y.type=n.type="button"; bt.appendChild(y); bt.appendChild(n); box.appendChild(bt);
+        y.onclick=function(){ ok++; next(); }; n.onclick=function(){ queue.push(cur); next(); }; }
+    }
+    var go=el("button","btn red","Commencer ("+b.items.length+" phrases)"); go.type="button"; go.onclick=start; box.appendChild(go);
+  }
+  if(b.mode==="shadow"){
+    var L0=null; STAGES.forEach(function(st){ (st.blocks||[]).forEach(function(x){ if(x.t==="listen"&&x.id===b.line) L0=x; }); });
+    if(!L0) return c;
+    var lines=L0.lines.map(function(x){ return typeof x.fr==="string"?x.fr:x.fr[EXAM]||x.fr.tcf; });
+    var tr=el("div","transcript"); tr.innerHTML=L0.lines.map(function(x,i){ return '<div class="tl" data-i="'+i+'"><span class="who">'+esc(x.who)+'</span> <span class="fr">'+esc(lines[i])+'</span></div>'; }).join("");
+    var bt=el("div","btns"); body.appendChild(bt); body.appendChild(tr);
+    var opt=el("div","small"); opt.innerHTML='<label><input type="checkbox" class="hidetx"> Cacher le texte</label> &nbsp; '+(micOK()?'<label><input type="checkbox" class="recme"> M\'enregistrer</label>':''); body.insertBefore(opt,tr);
+    var pl=el("div"); body.appendChild(pl);
+    $(".hidetx",opt).onchange=function(){ tr.style.visibility=this.checked?"hidden":""; };
+    var run=0, rec=null;
+    function play(echo){
+      var my=++run, i=0; stopAudio();
+      if($(".recme",opt)&&$(".recme",opt).checked){ rec=startRec(function(u){ if(!u) return; pl.innerHTML='<div class="small">Mon enregistrement :</div>'; var a=document.createElement("audio"); a.controls=true; a.src=u; pl.appendChild(a); }); }
+      (function nx(){
+        if(my!==run||i>=lines.length){ $$(".tl",tr).forEach(function(t){t.classList.remove("on");}); if(my===run){ if(rec){ rec.stop(); rec=null; } oralMark(b,"done"); upd(); } return; }
+        var k=i; $$(".tl",tr).forEach(function(t){t.classList.toggle("on",+t.dataset.i===k);}); i++;
+        var t0=Date.now();
+        playLine(lines[k], function(){ if(my!==run) return; var d=Date.now()-t0; setTimeout(nx, echo ? Math.max(1200, d*1.3+500) : 250); });
+      })();
+    }
+    var e1=el("button","btn red sm","Écho"), e2=el("button","btn red sm","Shadowing"), e3=el("button","btn ghost sm","Stop"); e1.type=e2.type=e3.type="button";
+    e1.onclick=function(){ play(true); }; e2.onclick=function(){ play(false); }; e3.onclick=function(){ run++; stopAudio(); if(rec){ rec.stop(); rec=null; } };
+    bt.appendChild(e1); bt.appendChild(e2); bt.appendChild(e3);
+  }
+  if(b.mode==="talk"){
+    var P=typeof b.prompt==="object"?b.prompt[EXAM]:b.prompt;
+    var head=el("div","rq"); head.innerHTML='<div style="font-size:18px">'+P+'</div>'+(b.useBuilder&&builderText(S.builder)?'<div class="small">Your answer from the page above: <span class="fr">'+esc(builderText(S.builder))+'</span></div>':'');
+    body.appendChild(head);
+    var rounds=b.rounds||[60,45,30];
+    rounds.forEach(function(sec,ri){
+      var r=el("div","rq"); r.innerHTML='<div class="small"><b>Tour '+(ri+1)+'</b> · '+sec+' secondes</div>';
+      var bt=el("div","btns"), rb=el("button","btn red sm",micOK()?"Enregistrer":"Démarrer"), cd=el("span","cd"); rb.type="button"; bt.appendChild(rb); bt.appendChild(cd); r.appendChild(bt);
+      var pl=el("div"); r.appendChild(pl);
+      if(ri===0){ var ah=el("div","btns"); r.appendChild(ah); asrBtn(null, ah); }
+      var h=null, tm=null;
+      function end(){ clearInterval(tm); tm=null; cd.textContent=""; rb.textContent="Recommencer"; if(ri===rounds.length-1){ oralMark(b,"done"); upd(); }
+        if(!$(".chk",r)) r.appendChild(el("div","small chk",(ri<rounds.length-1?'<b>Avant le tour suivant :</b> ':'<b>Bilan :</b> ')+b.check+(ri===0&&b.model?'<div class="line" style="margin-top:6px"><b>Modèle :</b> <span class="fr">'+esc(typeof b.model==="object"?b.model[EXAM]:b.model)+'</span></div>':''))); }
+      rb.onclick=function(){
+        if(tm){ if(h){ h.stop(); h=null; } else end(); return; }
+        var left=sec; cd.textContent=left+"s"; rb.innerHTML='<span class="rec"><span class="dot"></span> Stop</span>';
+        tm=setInterval(function(){ left--; cd.textContent=left+"s"; if(left<=0){ if(h){ h.stop(); h=null; } else end(); } },1000);
+        if(micOK()) h=startRec(function(u){ if(u){ pl.innerHTML=""; var a=document.createElement("audio"); a.controls=true; a.src=u; pl.appendChild(a); } end(); });
+      };
+      body.appendChild(r);
+    });
+  }
   return c;
 }
 
@@ -1716,6 +1892,7 @@ function viewStage(m, st){
     else if(b.t==="builder") m.appendChild(renderBuilder());
     else if(b.t==="recorder") m.appendChild(renderRecorder(b.key));
     else if(b.t==="listen") m.appendChild(renderListen(b));
+    else if(b.t==="oral") m.appendChild(renderOral(b));
     else if(b.t==="write") m.appendChild(renderWrite(b));
     else m.appendChild(renderItem(b,false));
   });

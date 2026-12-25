@@ -8,7 +8,7 @@ const LESSON = {
   total: 100,
   title: "Parler de sa famille et de son lieu de vie",
   subtitle: "Regular -er verbs, the verb avoir, un / une / des, mon / ma / mes, saying no with ne… pas, cities, countries and languages",
-  short: { s1: "Les sons", s2: "Verbes en -er", s3: "Avoir", s4: "La famille", s5: "Lieux et langues", s6: "Écoute", s7: "TCF tâche 1", s7e: "TEF section A", s8: "Lecture", s9: "Défi final", hw: "Travail supplémentaire" },
+  short: { s0: "Échauffement", s1: "Les sons", s2: "Verbes en -er", s3: "Avoir", s4: "La famille", s5: "Lieux et langues", s6: "Écoute", s7: "TCF tâche 1", s7e: "TEF section A", s8: "Lecture", s9: "Défi final", hw: "Travail supplémentaire" },
   canSay: [
     "Say where you live: <span class='fr'>J'habite à Montréal, au Canada.</span>",
     "Say which languages you speak: <span class='fr'>Je parle arabe, anglais et un peu français.</span>",
@@ -44,6 +44,25 @@ const LESSON = {
   },
   stages: [
   /* ===================== STAGE 1: SOUNDS ===================== */
+  /* ===================== WARM-UP: LESSON 1 ===================== */
+  {
+    id: "s0", part: 1, minutes: 8, title: "Échauffement : rappel de la leçon 1",
+    exam: "Every lesson starts with a few minutes on the last one. Grammar you practise again a few days later is grammar you can use in the exam without thinking.",
+    blocks: [
+      { t: "teach", html: `<div class="info">Before the new lesson, a quick warm-up on Lesson 1. Answer fast, and say every answer out loud.</div>
+<div class="rule"><b>être:</b> <span class="fr">je suis</span>, <span class="fr">tu es</span>, <span class="fr">il / elle est</span>, <span class="fr">nous sommes</span>, <span class="fr">vous êtes</span>, <span class="fr">ils / elles sont</span>.<br>
+<b>Saying no:</b> <span class="fr">Je ne suis pas marié.</span> (n' before a vowel: <span class="fr">Elle n'est pas médecin.</span>)<br>
+<b>Origin:</b> <span class="fr">Je viens du Brésil.</span> <span class="fr">Je viens de Colombie.</span> <span class="fr">Je viens d'Inde.</span> <span class="fr">Je viens des Philippines.</span><br>
+<b>Age uses avoir:</b> <span class="fr">J'ai vingt ans.</span> <span class="fr">Quel âge avez-vous ?</span></div>`},
+      { t: "mc", q: "<span class='fr'>Vous ___ étudiant ?</span>", o: ["êtes", "es", "est"], a: 0, exp: "être with vous: <span class='fr'>vous êtes</span>." },
+      { t: "mc", q: "A woman from Iran says:", o: ["Je suis iranien.", "Je suis iranienne."], a: 1, exp: "Feminine: <span class='fr'>iranienne</span>, and you hear the n." },
+      { t: "gaps", q: "Complétez :", text: "Je ___ ingénieur et j'___ trente ans.", a: [["suis"], ["ai"]], hint: "job → être / age → avoir", exp: "Gap 1: a job uses être: <span class='fr'>je suis</span>. Gap 2: age uses avoir: <span class='fr'>j'ai</span> trente ans." },
+      { t: "type", q: "Traduisez : <b>I come from Lebanon.</b>", a: ["Je viens du Liban."], hint: "le Liban → du", exp: "le Liban is masculine: <span class='fr'>Je viens du Liban.</span>" },
+      { t: "type", q: "Mettez à la forme négative : <span class='fr'>Je suis marié.</span>", a: ["Je ne suis pas marié."], hint: "ne … pas around the verb", exp: "<span class='fr'>Je ne suis pas marié.</span>" },
+      { t: "mc", q: "How do you ask a stranger's age?", o: ["Quel âge avez-vous ?", "Quel âge êtes-vous ?", "Vous êtes quel âge ?"], a: 0, exp: "Age uses avoir: <span class='fr'>Quel âge avez-vous ?</span>" },
+      { t: "oral", kid: "w", mode: "cue", title: "Dites-le en français", items: [{cue:"Hello, sir. My name is Omar.", fr:"Bonjour monsieur. Je m'appelle Omar."},{cue:"I'm not a student, I'm an engineer.", fr:"Non, je ne suis pas étudiant, je suis ingénieur."},{cue:"I come from Cameroon.", fr:"Je viens du Cameroun."},{cue:"I'm 20 years old.", fr:"J'ai vingt ans."},{cue:"Where do you come from? (vous)", fr:"Vous venez d'où ?"},{cue:"Can you repeat, please?", fr:"Vous pouvez répéter, s'il vous plaît ?"}] }
+    ]
+  },
   {
     id: "s1", part: 1, minutes: 12, title: "Les sons : les finales muettes, é et è, le z de ils ont",
     exam: { tcf: "In the speaking test, many students pronounce the <b>-ent</b> of <span class='fr'>ils parlent</span>, saying <span class='ipa'>/il paʁ.lɑ̃t/</span> instead of <span class='ipa'>/il paʁl/</span>. The examiner hears it every time you talk about your parents, your children or your friends. Another very common slip is mixing <span class='fr'>ils sont</span> (they are) and <span class='fr'>ils ont</span> (they have). One sound makes the difference, and it changes the meaning of your sentence.",
@@ -93,7 +112,8 @@ So <span class="fr">le</span> <span class="ipa">/lə/</span> and <span class="fr
       { t: "mc", q: "Vous entendez : <button class='play' data-say='Ils ont deux enfants.'>Écouter</button> Which sentence is it?", o: ["Ils sont deux enfants.", "Ils ont deux enfants."], a: 1, exp: "You hear a <b>z</b>: <span class='fr'>Ils ont deux enfants.</span> = They have two children." },
       { t: "mc", q: "Vous entendez : <button class='play' data-say='Ils sont mariés.'>Écouter</button> Which sentence is it?", o: ["Ils sont mariés.", "Ils ont mariés."], a: 0, exp: "You hear an <b>s</b>: <span class='fr'>Ils sont mariés.</span> = They are married. (\"Ils ont mariés\" is not a correct sentence.)" },
       { t: "mc", q: "Which transcription is <span class='fr'>elles aiment</span>?", o: ["/ɛl.zɛm/", "/ɛl ɛm/", "/ɛl.zɛ.mɑ̃t/"], a: 0, exp: "Liaison z (elles + vowel), and the -ent of aiment is silent: <span class='ipa'>/ɛl.zɛm/</span>." },
-      { t: "mc", q: "In <span class='fr'>j'habite</span>, is the h pronounced?", o: ["Yes, like English h", "No, it is silent"], a: 1, exp: "The French h is silent (Lesson 1). That is also why je becomes j' before habite: <span class='fr'>j'habite</span> <span class='ipa'>/ʒa.bit/</span>." }
+      { t: "mc", q: "In <span class='fr'>j'habite</span>, is the h pronounced?", o: ["Yes, like English h", "No, it is silent"], a: 1, exp: "The French h is silent (Lesson 1). That is also why je becomes j' before habite: <span class='fr'>j'habite</span> <span class='ipa'>/ʒa.bit/</span>." },
+      { t: "oral", kid: "o1", mode: "repeat", title: "Répétez les sons du jour", items: [{"fr": "je parle", "en": "I speak"}, {"fr": "ils parlent", "en": "they speak"}, {"fr": "nous habitons", "en": "we live"}, {"fr": "vous avez", "en": "you have"}, {"fr": "ils ont", "en": "they have"}, {"fr": "ils sont", "en": "they are"}] }
     ]
   },
   /* ===================== STAGE 2: -ER VERBS ===================== */
@@ -156,7 +176,8 @@ Never <i>dans Paris</i> or <i>en Paris</i> for "in Paris".<br><br>For a <b>build
 `},
       { t: "mc", q: "Which sentence is correct?", o: ["Je aime le sport.", "J'aime sport.", "J'aime le sport."], a: 2, exp: "Elision (<b>j'</b>aime) and the article after aimer (<b>le</b> sport)." },
       { t: "type", q: "Traduisez (question avec vous) : <b>Do you speak English?</b>", a: ["Vous parlez anglais ?"], alt: ["Parlez-vous anglais ?", "Est-ce que vous parlez anglais ?"], hint: "Vous … ? with your voice going up", exp: "<span class='fr'>Vous parlez anglais ?</span> Languages have no capital letter in French." },
-      { t: "order", q: "Construisez : <b>I study French and I love music.</b>", w: ["J'étudie", "le", "français", "et", "j'adore", "la", "musique."], exp: "<span class='fr'>J'étudie le français et j'adore la musique.</span> After adorer: la musique." }
+      { t: "order", q: "Construisez : <b>I study French and I love music.</b>", w: ["J'étudie", "le", "français", "et", "j'adore", "la", "musique."], exp: "<span class='fr'>J'étudie le français et j'adore la musique.</span> After adorer: la musique." },
+      { t: "oral", kid: "o2", mode: "cue", title: "Transformez la phrase à voix haute", items: [{"cue": "<span class='fr'>Je parle arabe.</span> → nous", "fr": "Nous parlons arabe."}, {"cue": "<span class='fr'>J'habite à Laval.</span> → elles", "fr": "Elles habitent à Laval."}, {"cue": "<span class='fr'>Tu travailles ?</span> → vous", "fr": "Vous travaillez ?"}, {"cue": "I study French.", "fr": "J'étudie le français."}, {"cue": "I like sport.", "fr": "J'aime le sport."}, {"cue": "They (men) work in Montréal.", "fr": "Ils travaillent à Montréal."}] }
     ]
   },
   /* ===================== STAGE 3: AVOIR + UN / UNE / DES ===================== */
@@ -205,7 +226,8 @@ Compare with être: <span class="fr">ils sont</span> <span class="ipa">/il sɔ̃
       { t: "type", q: "Traduisez : <b>She has two brothers.</b>", a: ["Elle a deux frères."], hint: "elle a … + plural -s", exp: "<span class='fr'>Elle a deux frères.</span> The plural s is silent." },
       { t: "type", q: "Traduisez (question avec vous) : <b>Do you have children?</b>", a: ["Vous avez des enfants ?"], alt: ["Avez-vous des enfants ?", "Est-ce que vous avez des enfants ?"], hint: "vous avez + des …", exp: "<span class='fr'>Vous avez des enfants ?</span> One of the most common Task 1 questions." },
       { t: "order", q: "Construisez : <b>We have a house and a car.</b>", w: ["Nous", "avons", "une", "maison", "et", "une", "voiture."], exp: "<span class='fr'>Nous avons une maison et une voiture.</span> maison and voiture are both feminine." },
-      { t: "order", q: "Construisez : <b>They are married and they have a son.</b>", w: ["Ils", "sont", "mariés", "et", "ils", "ont", "un", "fils."], exp: "être for the situation (<span class='fr'>ils sont mariés</span>), avoir for what they have (<span class='fr'>ils ont un fils</span>)." }
+      { t: "order", q: "Construisez : <b>They are married and they have a son.</b>", w: ["Ils", "sont", "mariés", "et", "ils", "ont", "un", "fils."], exp: "être for the situation (<span class='fr'>ils sont mariés</span>), avoir for what they have (<span class='fr'>ils ont un fils</span>)." },
+      { t: "oral", kid: "o3", mode: "cue", title: "Dites-le en français", items: [{"cue": "I have two brothers.", "fr": "J'ai deux frères."}, {"cue": "Do you have children? (vous)", "fr": "Vous avez des enfants ?"}, {"cue": "They (men) have a house.", "fr": "Ils ont une maison."}, {"cue": "We have a car.", "fr": "Nous avons une voiture."}, {"cue": "She has a sister.", "fr": "Elle a une sœur."}, {"cue": "<span class='fr'>Tu as un frère ?</span> → vous", "fr": "Vous avez un frère ?"}] }
     ]
   },
   /* ===================== BREAK ===================== */
@@ -271,7 +293,8 @@ Another correct way: <span class="fr">Nous sommes quatre.</span> (There are four
       { t: "gaps", q: "Complétez :", text: "Elle n'a pas ___ voiture.", a: [["de"]], hint: "une becomes … after a negative", exp: "After a negative, un, une and des become <span class='fr'>de</span>: une voiture → <span class='fr'>pas de voiture</span>." },
       { t: "type", q: "Traduisez : <b>I don't have children.</b>", a: ["Je n'ai pas d'enfants."], alt: ["Je n'ai pas d'enfant.", "Moi, je n'ai pas d'enfants."], hint: "je n'ai pas d'…", exp: "<span class='fr'>Je n'ai pas d'enfants.</span> n' before ai, d' before enfants." },
       { t: "type", q: "Traduisez : <b>My wife doesn't speak English.</b>", a: ["Ma femme ne parle pas anglais."], hint: "ma femme ne … pas …", exp: "<span class='fr'>ma femme</span> (femme is feminine), then ne … pas around the verb: <span class='fr'>ne parle pas</span>. Languages have no capital letter: anglais." },
-      { t: "order", q: "Construisez : <b>I am not married and I don't have children.</b>", w: ["Je", "ne", "suis", "pas", "marié", "et", "je", "n'ai", "pas", "d'enfants."], exp: "ne … pas around each verb. After the negative, des becomes <span class='fr'>d'</span> before a vowel: <span class='fr'>pas d'enfants</span>." }
+      { t: "order", q: "Construisez : <b>I am not married and I don't have children.</b>", w: ["Je", "ne", "suis", "pas", "marié", "et", "je", "n'ai", "pas", "d'enfants."], exp: "ne … pas around each verb. After the negative, des becomes <span class='fr'>d'</span> before a vowel: <span class='fr'>pas d'enfants</span>." },
+      { t: "oral", kid: "o4", mode: "cue", title: "Dites-le en français", items: [{"cue": "My wife is called Lina.", "fr": "Ma femme s'appelle Lina."}, {"cue": "My parents live in India.", "fr": "Mes parents habitent en Inde."}, {"cue": "I don't have children.", "fr": "Je n'ai pas d'enfants."}, {"cue": "I don't speak Russian.", "fr": "Je ne parle pas russe."}, {"cue": "This is my brother.", "fr": "C'est mon frère."}, {"cue": "Her husband is an engineer.", "fr": "Son mari est ingénieur."}] }
     ]
   },
   /* ===================== STAGE 5: PLACES AND LANGUAGES ===================== */
@@ -336,7 +359,8 @@ So one sentence can have both: <span class="fr">Ma langue maternelle est le russ
 `},
       { t: "mc", q: "Which sentence is written correctly?", o: ["Je parle Anglais et Arabe.", "Je parle anglais et arabe.", "Je parle l'Anglais et l'Arabe."], a: 1, exp: "No capital letters for languages, and usually no article after parler." },
       { t: "type", q: "Traduisez : <b>They speak Spanish and a little French.</b>", a: ["Ils parlent espagnol et un peu français."], alt: ["Elles parlent espagnol et un peu français.", "Ils parlent espagnol et un peu le français."], hint: "un peu = a little", exp: "ils → -ent (silent): <span class='fr'>ils parlent</span>. After parler, no article and no capital letter: <span class='fr'>espagnol</span>. <span class='fr'>un peu</span> = a little." },
-      { t: "order", q: "Construisez : <b>My mother tongue is Russian, but I speak English well.</b>", w: ["Ma", "langue", "maternelle", "est", "le", "russe,", "mais", "je", "parle", "bien", "anglais."], exp: "After être, the language keeps its article: <span class='fr'>est le russe</span>. After parler, no article: <span class='fr'>je parle bien anglais</span>. <span class='fr'>bien</span> goes right after the verb." }
+      { t: "order", q: "Construisez : <b>My mother tongue is Russian, but I speak English well.</b>", w: ["Ma", "langue", "maternelle", "est", "le", "russe,", "mais", "je", "parle", "bien", "anglais."], exp: "After être, the language keeps its article: <span class='fr'>est le russe</span>. After parler, no article: <span class='fr'>je parle bien anglais</span>. <span class='fr'>bien</span> goes right after the verb." },
+      { t: "oral", kid: "o5", mode: "cue", title: "Dites-le en français", items: [{"cue": "I live in Toronto, in Ontario.", "fr": "J'habite à Toronto, en Ontario."}, {"cue": "I live in Canada.", "fr": "J'habite au Canada."}, {"cue": "My cousins live in the Philippines.", "fr": "Mes cousins habitent aux Philippines."}, {"cue": "I speak English well.", "fr": "Je parle bien anglais."}, {"cue": "My mother tongue is Arabic.", "fr": "Ma langue maternelle est l'arabe."}, {"cue": "Which languages do you speak? (vous)", "fr": "Vous parlez quelles langues ?"}] }
     ]
   },
   /* ===================== STAGE 6: LISTENING ===================== */
@@ -371,7 +395,8 @@ So one sentence can have both: <span class="fr">Ma langue maternelle est le russ
       { t: "mc", topic: "listening", q: "Le fils d'Omar a quel âge ?", o: ["trois ans", "six ans", "seize ans"], a: 1, exp: "<span class='fr'>Mon fils a six ans</span>, and his daughter is 3: <span class='fr'>ma fille a trois ans</span>." },
       { t: "mc", topic: "listening", q: "Omar étudie le français pour…", o: ["son travail", { tcf: "le TCF", tef: "le TEF" }, "sa femme"], a: 1, exp: { tcf: "<span class='fr'>J'étudie le français pour le TCF.</span> Like you.", tef: "<span class='fr'>J'étudie le français pour le TEF.</span> Like you." } },
       { t: "type", topic: "listening", q: "Dictée. Écoutez et écrivez : <button class='play' data-say='Je ne travaille pas.'>Écouter</button>", a: ["Je ne travaille pas."], hint: "A negative sentence with travailler", exp: "<span class='fr'>Je ne travaille pas.</span> Listen for the small word <b>ne</b>: in fast speech it is short, but it is there." },
-      { t: "type", topic: "listening", q: "Dictée. Écoutez et écrivez : <button class='play' data-say='Nous avons deux enfants.'>Écouter</button>", a: ["Nous avons deux enfants."], alt: ["Nous avons 2 enfants."], hint: "nous + avoir + a number", exp: "<span class='fr'>Nous avons deux enfants.</span> Two liaisons: <span class='fr'>nous avons</span> <span class='ipa'>/nu.za.vɔ̃/</span> and <span class='fr'>deux enfants</span> <span class='ipa'>/dø.zɑ̃.fɑ̃/</span>." }
+      { t: "type", topic: "listening", q: "Dictée. Écoutez et écrivez : <button class='play' data-say='Nous avons deux enfants.'>Écouter</button>", a: ["Nous avons deux enfants."], alt: ["Nous avons 2 enfants."], hint: "nous + avoir + a number", exp: "<span class='fr'>Nous avons deux enfants.</span> Two liaisons: <span class='fr'>nous avons</span> <span class='ipa'>/nu.za.vɔ̃/</span> and <span class='fr'>deux enfants</span> <span class='ipa'>/dø.zɑ̃.fɑ̃/</span>." },
+      { t: "oral", kid: "o6", mode: "shadow", title: "Écho et shadowing sur le dialogue", line: "d1" }
     ]
   },
   /* ===================== STAGE 7: TCF TASK 1 ===================== */
@@ -403,6 +428,7 @@ So one sentence can have both: <span class="fr">Ma langue maternelle est le russ
       { t: "order", topic: "places", q: "Construisez une réponse d'examen : <b>I live in Laval, but I work in Montréal.</b>", w: ["J'habite", "à", "Laval,", "mais", "je", "travaille", "à", "Montréal."], exp: "<span class='fr'>mais</span> (but) links two ideas: a longer, more natural answer." },
       { t: "order", topic: "negation", q: "Construisez une réponse d'examen : <b>My parents don't live in Canada, they live in India.</b>", w: ["Mes", "parents", "n'habitent", "pas", "au", "Canada,", "ils", "habitent", "en", "Inde."], exp: "<span class='fr'>Mes parents n'habitent pas au Canada, ils habitent en Inde.</span> A negative and a positive sentence together." },
       { t: "builder" },
+      { t: "oral", kid: "o7", mode: "talk", title: "Votre réponse, 3 fois", prompt: "Parlez-moi de votre famille et de votre lieu de vie.", rounds: [60, 45, 30], check: "Did you use <i>j'habite à … au / en …</i>? <i>mon / ma / mes</i> right? One sentence with <i>mais</i> or <i>ne … pas</i>? Are the -ent endings silent?", model: "J'habite à Laval, au Québec, mais je travaille à Montréal. Je parle hindi et anglais. Je suis mariée. Mon mari s'appelle Rahul. Nous avons une fille, elle a quatre ans.", useBuilder: true },
       { t: "recorder", key: "main" }
     ]
   },
@@ -436,6 +462,7 @@ So one sentence can have both: <span class="fr">Ma langue maternelle est le russ
       { t: "order", topic: "questions", q: "Construisez : <b>Do you work? Where do you work?</b>", w: ["Vous", "travaillez ?", "Vous", "travaillez", "où ?"], exp: "First the yes/no question, then a question for the detail." },
       { t: "gaps", topic: "questions", q: "Complétez vos questions :", text: "— Vous ___ où ?\n— J'habite à Gatineau.\n— Vous ___ des enfants ?\n— Oui, une fille.\n— Elle ___ quel âge ?\n— Elle a cinq ans.", a: [["habitez"], ["avez"], ["a"]], hint: "habiter with vous / avoir with vous / avoir with elle", exp: "Gap 1: habiter with vous: <span class='fr'>vous habitez</span>. Gap 2: avoir with vous: <span class='fr'>vous avez</span> des enfants. Gap 3: age uses avoir, and elle + avoir = <span class='fr'>a</span>: <span class='fr'>Elle a quel âge ?</span>" },
       { t: "builder" },
+      { t: "oral", kid: "o7e", mode: "talk", title: "Votre appel, 3 fois", prompt: "Vous appelez Madame Diallo pour l'annonce : dites bonjour, puis posez quatre questions sur la famille.", rounds: [60, 45, 30], check: "Did you start with <i>je vous appelle pour l'annonce</i>? <i>vous avez</i> (avoir) for children? Each question with the voice going up?", model: "Bonjour madame, je vous appelle pour l'annonce. Vous habitez où ? Vous avez des enfants ? Ils ont quel âge ? Ils parlent français ?", useBuilder: false },
       { t: "recorder", key: "main" }
     ]
   },
