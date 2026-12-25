@@ -51,8 +51,19 @@ function ls_course_lesson_states( $uid, $course_id ) {
 	$level = $uid ? (int) get_user_meta( $uid, 'ls_level', true ) : 0;
 	$out   = array();
 	$prev_done = true;
+	$exam      = $uid ? strtolower( (string) get_user_meta( $uid, 'ls_exam', true ) ) : '';
+	$train_prev = array(); // exam-training lessons: own sequence per exam, outside the level sequence
 	foreach ( $ids as $i => $lid ) {
 		$done = $uid && $tu && $tu->is_completed_lesson( $lid, $uid );
+		$tx   = strtolower( (string) get_post_meta( $lid, 'ls_exam_lesson', true ) ); // tcf | tef | ''
+		if ( $tx ) {
+			if ( $exam && $exam !== $tx && ! user_can( $uid, 'manage_options' ) ) { $out[ $lid ] = 'hidden'; continue; }
+			$open = $done || ! isset( $train_prev[ $tx ] ) || $train_prev[ $tx ];
+			$open = (bool) apply_filters( 'ls_lesson_open', $open, $lid, $uid, $course_id );
+			$out[ $lid ] = $done ? 'done' : ( $open ? 'open' : 'locked' );
+			$train_prev[ $tx ] = $done;
+			continue;
+		}
 		$lv   = $GLOBALS['ls_lesson_level'][ $lid ] ?? array( 1, false );
 		$open = $done || $i === 0 || $prev_done || ( $level > 1 && ( $lv[0] < $level || ( $lv[0] === $level && $lv[1] ) ) );
 		$open = (bool) apply_filters( 'ls_lesson_open', $open, $lid, $uid, $course_id );
@@ -94,7 +105,7 @@ function ls_has_course( $uid, $course_id ) {
 /* Trial lessons can be opened without buying (Tutor "preview") */
 add_action( 'init', function () {
 	if ( ! defined( 'LS_ST_COURSE' ) ) { return; }
-	$t = ls_trial_lessons( LS_ST_COURSE ); $key = implode( ',', $t );
+	$t = array_merge( ls_trial_lessons( LS_ST_COURSE ), array_map( 'intval', array_values( (array) get_option( 'ls_trial_courses', array() ) ) ) ); $key = implode( ',', $t );
 	if ( get_option( 'ls_trial_preview_set' ) === $key ) { return; }
 	foreach ( $t as $lid ) { update_post_meta( $lid, '_is_preview', 1 ); }
 	update_option( 'ls_trial_preview_set', $key, false );
@@ -139,7 +150,7 @@ add_action( 'rest_api_init', function () {
 		'permission_callback' => function () { return is_user_logged_in(); },
 		'callback'            => function ( WP_REST_Request $r ) {
 			$lid = (int) $r->get_param( 'lesson' );
-			if ( ! defined( 'LS_ST_COURSE' ) || ! in_array( $lid, ls_trial_lessons( LS_ST_COURSE ), true ) ) { return new WP_Error( 'ls_bad', 'not a trial lesson', array( 'status' => 400 ) ); }
+			if ( ! in_array( $lid, ls_trial_lessons( ls_lesson_course_id( $lid ) ), true ) ) { return new WP_Error( 'ls_bad', 'not a trial lesson', array( 'status' => 400 ) ); }
 			$uid  = get_current_user_id();
 			$done = array_values( array_unique( array_merge( (array) get_user_meta( $uid, 'ls_trial_done', true ), array( $lid ) ) ) );
 			update_user_meta( $uid, 'ls_trial_done', array_filter( array_map( 'intval', $done ) ) );
@@ -216,12 +227,12 @@ add_action( 'template_redirect', function () {
 add_action( 'template_redirect', function () {
 	if ( ! is_singular( 'lesson' ) || current_user_can( 'manage_options' ) ) { return; }
 	$lid = get_queried_object_id();
-	if ( ! is_user_logged_in() && defined( 'LS_ST_COURSE' ) && in_array( $lid, ls_trial_lessons( LS_ST_COURSE ), true ) ) {
+	if ( ! is_user_logged_in() && in_array( $lid, ls_trial_lessons( ls_lesson_course_id( $lid ) ), true ) ) {
 		// free lesson: create a free account first, so the answers are saved
 		setcookie( 'ls_trial_next', (string) $lid, time() + DAY_IN_SECONDS, COOKIEPATH, COOKIE_DOMAIN, is_ssl(), true );
 		wp_safe_redirect( home_url( '/student-registration/?ls_trial=signup' ) ); exit;
 	}
-	if ( ls_lesson_state( get_current_user_id(), $lid ) === 'locked' ) {
+	if ( in_array( ls_lesson_state( get_current_user_id(), $lid ), array( 'locked', 'hidden' ), true ) ) {
 		$c = ls_lesson_course_id( $lid );
 		wp_safe_redirect( add_query_arg( 'ls_locked', 1, get_permalink( $c ) ) );
 		exit;
@@ -232,7 +243,7 @@ add_action( 'template_redirect', function () {
 add_action( 'wp_head', function () {
 	if ( ! is_singular( 'lesson' ) ) { return; }
 	$st = ls_lesson_state( get_current_user_id(), get_queried_object_id() );
-	if ( $st !== 'locked' || current_user_can( 'manage_options' ) ) { echo '<script>window.LS_LESSON_OPEN=true;</script>' . "\n"; }
+	if ( ! in_array( $st, array( 'locked', 'hidden' ), true ) || current_user_can( 'manage_options' ) ) { echo '<script>window.LS_LESSON_OPEN=true;</script>' . "\n"; }
 }, 5 );
 
 /* Ticks and locks in the course page list, the lesson sidebar and the Next button */
@@ -248,7 +259,7 @@ add_action( 'wp_footer', function () {
 	}
 	$owner = current_user_can( 'manage_options' ) && empty( $_GET['ls_as_student'] ); // ?ls_as_student=1 lets you see the student view
 	$trial = is_singular( 'lesson' ) && in_array( $id, ls_trial_lessons( $c ), true ) && ( ! ls_has_course( $uid, $c ) || ( current_user_can( 'manage_options' ) && ! empty( $_GET['ls_as_trial'] ) ) ); // ?ls_as_trial=1: owner preview of the trial view
-	$cfg   = array( 'trial' => $trial, 'lesson' => $id, 'offer' => home_url( '/product/french-exam-tcf-canada-tef-canada/?ls_from=trial' ), 'api' => esc_url_raw( rest_url( 'linguasolo/v1/trial-done' ) ), 'nonce' => wp_create_nonce( 'wp_rest' ) );
+	$cfg   = array( 'trial' => $trial, 'lesson' => $id, 'offer' => ( defined( 'LS_ST_COURSE' ) && $c === LS_ST_COURSE ) ? home_url( '/product/french-exam-tcf-canada-tef-canada/?ls_from=trial' ) : add_query_arg( 'ls_from', 'trial', get_permalink( $c ) ), 'api' => esc_url_raw( rest_url( 'linguasolo/v1/trial-done' ) ), 'nonce' => wp_create_nonce( 'wp_rest' ) );
 	?>
 	<style>
 	.ls-lk-badge{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;margin:2px 12px 0 0}
@@ -283,6 +294,7 @@ add_action( 'wp_footer', function () {
 				var footer=a.closest('.tutor-learning-area-footer');
 				var li=a.closest('li.tutor-course-content-list-item');
 				var box=li||a;box.classList.add('ls-st-'+st);
+				if(st==='hidden'){(li||(footer?a:a)).style.display='none';return}
 				if(TR.trial&&footer&&/next/i.test(a.textContent)){a.dataset.lsLk='offer';a.setAttribute('href',TR.offer);a.classList.remove('ls-st-locked');a.textContent='Next lesson';return}
 				if(st==='open'){return}
 				if(!footer){var ic=li?li.querySelector('.tutor-course-content-list-item-icon'):a.querySelector(':scope>svg');var bd=badge(st);if(ic){ic.parentNode.insertBefore(bd,ic);ic.style.display='none'}else{(li||a).insertBefore(bd,(li||a).firstChild)}}
