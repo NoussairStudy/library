@@ -76,6 +76,7 @@ add_action( 'rest_api_init', function () {
 		ls_wt_save_words( $uid, $w ); return array( 'words' => $w );
 	} ) );
 	register_rest_route( $ns, '/prefs', array( 'methods' => 'POST', 'permission_callback' => $logged, 'callback' => function ( $req ) {
+		if ( $req->get_param( 'tour' ) ) { update_user_meta( get_current_user_id(), 'ls_wt_tour', '1' ); return array( 'tour' => true ); }
 		$l = (string) $req->get_param( 'lang' ); if ( ! isset( ls_wt_langs()[ $l ] ) ) { return new WP_Error( 'bad', 'unknown language', array( 'status' => 400 ) ); }
 		update_user_meta( get_current_user_id(), 'ls_lang', $l ); return array( 'lang' => $l );
 	} ) );
@@ -183,6 +184,7 @@ add_action( 'wp_footer', function () {
 		'logged' => (bool) $uid,
 		'lang'   => $uid ? ( get_user_meta( $uid, 'ls_lang', true ) ?: 'en' ) : 'en',
 		'langSet' => $uid ? ( '' !== (string) get_user_meta( $uid, 'ls_lang', true ) ) : false,
+		'tourDone' => $uid ? ( '' !== (string) get_user_meta( $uid, 'ls_wt_tour', true ) ) : false,
 		'langs'  => ls_wt_langs(),
 		'live'   => ls_wt_live_on(),
 		'dictV'  => (string) get_option( 'ls_wt_dict_v', '1' ),
