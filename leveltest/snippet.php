@@ -38,6 +38,15 @@ function ls_lt_enrolled( $uid = 0 ) {
 }
 
 add_action( 'rest_api_init', function () {
+	// the owner can read any student's last result (?user=ID); students read their own
+	register_rest_route( 'linguasolo/v1', '/level', array(
+		'methods'             => 'GET',
+		'permission_callback' => function () { return is_user_logged_in(); },
+		'callback'            => function ( WP_REST_Request $r ) {
+			$uid = ( current_user_can( 'manage_options' ) && $r->get_param( 'user' ) ) ? (int) $r->get_param( 'user' ) : get_current_user_id();
+			return array( 'level' => ls_lt_user_level( $uid ), 'now' => (int) get_user_meta( $uid, 'ls_level_now', true ), 'test' => json_decode( (string) get_user_meta( $uid, 'ls_level_test', true ) ) );
+		},
+	) );
 	register_rest_route( 'linguasolo/v1', '/level', array(
 		'methods'             => 'POST',
 		'permission_callback' => function () { return is_user_logged_in(); },
