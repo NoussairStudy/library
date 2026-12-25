@@ -82,8 +82,9 @@ details.ipahelp summary{cursor:pointer;font-weight:700;color:var(--navy2)}
 .model{background:#eef2fb;border-left:4px solid var(--navy);padding:12px 16px;border-radius:8px;margin:12px 0;font-size:18px}
 .advert{background:#fff;border:2px dashed #9aa7c2;padding:10px 16px;border-radius:10px;font-size:18px;line-height:1.7;margin:8px 0}.advert p{margin:4px 0}
 main.wide{max-width:1240px}
-@media(min-width:860px){.readwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}.readside{position:sticky;overflow:auto}.readside .card{margin-bottom:0;padding:12px}.readside .reading{font-size:17px;line-height:1.7}}
-@media(max-width:859px){main.wide{max-width:880px}}
+@media(min-width:640px){.readwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}.readside{position:sticky;overflow:auto}.readside .card{margin-bottom:0;padding:12px}.readside .reading{font-size:17px;line-height:1.7}}
+@media(max-width:639px){main.wide{max-width:880px}}
+@media(min-width:640px) and (max-width:859px){.readwrap{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:10px}.readside .reading{font-size:15px;line-height:1.6;padding:10px 12px}}
 .readbtn{position:fixed;left:12px;bottom:14px;z-index:25;display:none;background:var(--navy);color:#fff;border:0;border-radius:22px;padding:11px 18px;font-size:16px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .readbtn.show{display:block}
 .readsheet{position:fixed;left:0;right:0;bottom:0;z-index:26;max-height:55vh;overflow:auto;background:#fff;border-radius:16px 16px 0 0;box-shadow:0 -4px 20px rgba(0,0,0,.25);padding:10px 14px 16px;display:none}
@@ -1265,8 +1266,19 @@ function feedback(b,res,val){
 }
 function pick(a,k){ var h=0; for(var i=0;i<k.length;i++) h+=k.charCodeAt(i); return a[h%a.length]; }
 
-function mcItem(b, body){
+/* Option order is shuffled per question (stable for the same question, so a student who comes back sees the same order).
+   Answers are saved by the original index, so saved progress is not affected. Vrai/Faux, Oui/Non and Yes/No keep their order; b.fixed keeps any list as written. */
+function mcOrder(b){
   var order=b.o.map(function(_,i){return i;});
+  var plain=b.o.map(function(o){return String(o).replace(/<[^>]+>/g,"").trim().toLowerCase();});
+  if(b.fixed || (plain.length===2 && /^(vrai|oui|yes)\b/.test(plain[0]))) return order;
+  var k=String(b.key||b.q||""), h=2166136261;
+  for(var i=0;i<k.length;i++){ h^=k.charCodeAt(i); h=Math.imul(h,16777619)>>>0; }
+  for(var j=order.length-1;j>0;j--){ h=Math.imul(h^(h>>>15),2246822507)>>>0; h^=h>>>13; var r=h%(j+1), t=order[j]; order[j]=order[r]; order[r]=t; }
+  return order;
+}
+function mcItem(b, body){
+  var order=mcOrder(b);
   var opts=el("div","opts"); body.appendChild(opts);
   var btns=order.map(function(i){
     var o=el("button","opt",b.o[i]); o.type="button"; o.dataset.i=i;
@@ -1909,7 +1921,7 @@ function viewStage(m, st){
   var rd=$(".reading",m); if(rd) readingLayout(m, rd);
 }
 /* Reading stages: the text stays visible while the student answers.
-   Wide screens: text on the left (sticky), questions on the right.
+   Screens 640px wide or more (also a laptop at 100% zoom inside the course page): text on the left (sticky), questions on the right.
    Phones and narrow screens: a "Voir le texte" button opens the text over the page, without losing the place. */
 function readingLayout(m, rd){
   var rc=rd.closest(".card"); if(!rc) return;
@@ -1923,7 +1935,7 @@ function readingLayout(m, rd){
   sheet.appendChild(rd.cloneNode(true)); m.appendChild(btn); m.appendChild(sheet);
   btn.onclick=function(){ sheet.classList.add("open"); btn.classList.remove("show"); };
   $("button",sheet).onclick=function(){ sheet.classList.remove("open"); vis(); };
-  function narrow(){ return window.innerWidth<860; }
+  function narrow(){ return window.innerWidth<640; }
   var seen=true;
   function vis(){ btn.classList.toggle("show", narrow() && !seen && !sheet.classList.contains("open")); }
   if(window.IntersectionObserver){ new IntersectionObserver(function(en){ seen=en[0].isIntersecting; vis(); }).observe(rd); }

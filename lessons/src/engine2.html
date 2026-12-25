@@ -405,8 +405,19 @@ function feedback(b,res,val){
 }
 function pick(a,k){ var h=0; for(var i=0;i<k.length;i++) h+=k.charCodeAt(i); return a[h%a.length]; }
 
-function mcItem(b, body){
+/* Option order is shuffled per question (stable for the same question, so a student who comes back sees the same order).
+   Answers are saved by the original index, so saved progress is not affected. Vrai/Faux, Oui/Non and Yes/No keep their order; b.fixed keeps any list as written. */
+function mcOrder(b){
   var order=b.o.map(function(_,i){return i;});
+  var plain=b.o.map(function(o){return String(o).replace(/<[^>]+>/g,"").trim().toLowerCase();});
+  if(b.fixed || (plain.length===2 && /^(vrai|oui|yes)\b/.test(plain[0]))) return order;
+  var k=String(b.key||b.q||""), h=2166136261;
+  for(var i=0;i<k.length;i++){ h^=k.charCodeAt(i); h=Math.imul(h,16777619)>>>0; }
+  for(var j=order.length-1;j>0;j--){ h=Math.imul(h^(h>>>15),2246822507)>>>0; h^=h>>>13; var r=h%(j+1), t=order[j]; order[j]=order[r]; order[r]=t; }
+  return order;
+}
+function mcItem(b, body){
+  var order=mcOrder(b);
   var opts=el("div","opts"); body.appendChild(opts);
   var btns=order.map(function(i){
     var o=el("button","opt",b.o[i]); o.type="button"; o.dataset.i=i;
@@ -1049,7 +1060,7 @@ function viewStage(m, st){
   var rd=$(".reading",m); if(rd) readingLayout(m, rd);
 }
 /* Reading stages: the text stays visible while the student answers.
-   Wide screens: text on the left (sticky), questions on the right.
+   Screens 640px wide or more (also a laptop at 100% zoom inside the course page): text on the left (sticky), questions on the right.
    Phones and narrow screens: a "Voir le texte" button opens the text over the page, without losing the place. */
 function readingLayout(m, rd){
   var rc=rd.closest(".card"); if(!rc) return;
@@ -1063,7 +1074,7 @@ function readingLayout(m, rd){
   sheet.appendChild(rd.cloneNode(true)); m.appendChild(btn); m.appendChild(sheet);
   btn.onclick=function(){ sheet.classList.add("open"); btn.classList.remove("show"); };
   $("button",sheet).onclick=function(){ sheet.classList.remove("open"); vis(); };
-  function narrow(){ return window.innerWidth<860; }
+  function narrow(){ return window.innerWidth<640; }
   var seen=true;
   function vis(){ btn.classList.toggle("show", narrow() && !seen && !sheet.classList.contains("open")); }
   if(window.IntersectionObserver){ new IntersectionObserver(function(en){ seen=en[0].isIntersecting; vis(); }).observe(rd); }
