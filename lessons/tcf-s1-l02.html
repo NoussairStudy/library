@@ -1000,7 +1000,7 @@ function resolve(v){
 }
 document.documentElement.classList.add("exam-"+EXAM);
 L.stages = L.stages.filter(function(st){ return !st.exam_only || st.exam_only===EXAM; });
-L.stages.forEach(function(st){ if(st.blocks) st.blocks.forEach(function(b, i){ b._i = i; }); if(st.blocks) st.blocks = st.blocks.filter(function(b){ return !b.exam || b.exam===EXAM; }); });
+L.stages.forEach(function(st){ if(st.blocks){ var j=0; st.blocks.forEach(function(b){ b._i = b.kid ? b.kid : j++; }); } /* blocks added after launch carry a fixed kid so saved answers keep their keys */ if(st.blocks) st.blocks = st.blocks.filter(function(b){ return !b.exam || b.exam===EXAM; }); });
 Object.keys(L).forEach(function(k){ if(typeof L[k]!=="function") L[k]=resolve(L[k]); });
 
 /* ---------- index items ---------- */

@@ -311,7 +311,7 @@ To keep the soft sound before a, o or u, French changes the spelling:
 <div class="tip">You already know one word with ç: <span class="fr">français</span>. Without the cedilla, it would sound like <i>frankais</i>.</div>
 `},
       { t: "mc", q: "How does the c of <span class='fr'>café</span> sound?", o: ["/k/", "/s/"], a: 0, exp: "c before a sounds <span class='ipa'>/k/</span>: <span class='fr'>café</span> <span class='ipa'>/ka.fe/</span>." },
-      { t: "mc", q: "Which spelling keeps the sound <span class='ipa'>/s/</span> before o?", o: ["commençons", "commencons", "commenssons"], a: 0, exp: "ç keeps the <span class='ipa'>/s/</span> sound before a, o, u: <span class='fr'>nous commençons</span>." },
+      { t: "mc", q: "How do you spell the <b>nous</b> form of <span class='fr'>commencer</span>?", o: ["nous commençons", "nous commencons", "nous commenssons"], a: 0, exp: "c before o would sound <span class='ipa'>/k/</span>: <i>commencons</i> would be read <span class='ipa'>/kɔ.mɑ̃.kɔ̃/</span>. The cedilla in ç keeps the <span class='ipa'>/s/</span> sound: <span class='fr'>nous commençons</span>. French never writes ss here." },
       { t: "mc", q: "Which spelling gives <span class='ipa'>/mɑ̃.ʒɔ̃/</span>?", o: ["mangons", "mangeons", "manjons"], a: 1, exp: "g before o would sound <span class='ipa'>/g/</span>. The silent e keeps the soft <span class='ipa'>/ʒ/</span>: <span class='fr'>nous mangeons</span>." }
     ]
   },
@@ -379,6 +379,11 @@ The feminine plural is always the feminine + <b>s</b>: <span class="fr">sérieus
 <tr><td>ils / elles</td><td><span class="fr">ils mangent</span></td><td><span class="fr">elles commencent</span></td></tr></table>
 Same as manger: <span class="fr">voyager</span> (to travel): <span class="fr">nous voyageons</span>.</div>
 `},
+      { t: "mc", kid: "f1", q: "Choose the right form: je ___ (commencer)", o: ["commence", "commençe", "commencons"], a: 0, exp: "Before e, c already sounds <span class='ipa'>/s/</span>, so no cedilla: <span class='fr'>je commence</span>. Only nous changes." },
+      { t: "mc", kid: "f2", q: "Choose the right form: ils ___ (manger)", o: ["mangent", "mangeent", "mangeons"], a: 0, exp: "Normal ending -ent: <span class='fr'>ils mangent</span>. The extra e is only for nous (before o)." },
+      { t: "type", kid: "f3", q: "Écrivez la forme : <b>manger · nous</b>", a: ["mangeons"], alt: ["nous mangeons"], hint: "keep the soft g before o", exp: "<span class='fr'>nous mangeons</span>: the silent e keeps the <span class='ipa'>/ʒ/</span> sound." },
+      { t: "type", kid: "f4", q: "Écrivez la forme : <b>commencer · nous</b>", a: ["commençons"], alt: ["nous commençons"], hint: "c before o needs a cedilla", exp: "<span class='fr'>nous commençons</span>: ç keeps the <span class='ipa'>/s/</span> sound." },
+      { t: "type", kid: "f5", q: "Écrivez la forme : <b>manger · vous</b>", a: ["mangez"], alt: ["vous mangez"], hint: "vous → -ez", exp: "<span class='fr'>vous mangez</span>: -ez starts with e, so g is already soft. No extra e." },
       { t: "mc", q: "nous ___ (manger)", o: ["mangons", "mangeons", "mangez"], a: 1, exp: "Keep the soft g before o with a silent e: <span class='fr'>nous mangeons</span>." },
       { t: "gaps", q: "Complétez :", text: "Nous ___ (commencer) la leçon et vous ___ (commencer) le travail.", a: [["commençons"], ["commencez"]], hint: "nous → ç before o / vous → -ez", exp: "Gap 1: before -ons, c needs a cedilla: <span class='fr'>nous commençons</span>. Gap 2: before -ez (an e), no change: <span class='fr'>vous commencez</span>." },
       { t: "type", q: "Traduisez : <b>We travel a lot.</b>", a: ["Nous voyageons beaucoup."], alt: ["On voyage beaucoup."], hint: "nous voyag…ons", exp: "Like manger: <span class='fr'>nous voyageons</span>. beaucoup (a lot) goes right after the verb." },
@@ -398,6 +403,11 @@ One more: <b>payer</b> (to pay): <span class="fr">je paie</span> (also written <
 <div class="mistake">✗ <i>nous achètons</i> → ✓ <span class="fr">nous achetons</span> (no change with nous)<br>✗ <i>je préfére</i> → ✓ <span class="fr">je préfère</span><br>✗ <i>j'appele</i> → ✓ <span class="fr">j'appelle</span></div>
 `},
       { t: "video", key: "stem" },
+      { t: "mc", kid: "b1", q: "Inside or outside the boot? <b>nous</b> + acheter", o: ["outside: no change (achetons)", "inside: è (achètons)"], a: 0, exp: "With nous the ending -ons is pronounced, so the stem does not change: <span class='fr'>nous achetons</span>." },
+      { t: "type", kid: "b2", q: "Écrivez la forme : <b>acheter · tu</b>", a: ["achètes"], alt: ["tu achètes"], hint: "tu is inside the boot: è", exp: "<span class='fr'>tu achètes</span>: silent ending, so è." },
+      { t: "type", kid: "b3", q: "Écrivez la forme : <b>préférer · nous</b>", a: ["préférons"], alt: ["nous préférons"], hint: "nous is outside the boot", exp: "<span class='fr'>nous préférons</span>: both é stay, like the infinitive." },
+      { t: "type", kid: "b4", q: "Écrivez la forme : <b>appeler · ils</b>", a: ["appellent"], alt: ["ils appellent"], hint: "ils is inside the boot: ll", exp: "<span class='fr'>ils appellent</span>: double l, silent -ent." },
+      { t: "type", kid: "b5", q: "Écrivez la forme : <b>préférer · elle</b>", a: ["préfère"], alt: ["elle préfère"], hint: "elle is inside the boot: è", exp: "<span class='fr'>elle préfère</span>: the second é becomes è." },
       { t: "mc", q: "j'___ (acheter)", o: ["achete", "achète", "acheté"], a: 1, exp: "je: silent ending, so the e becomes è: <span class='fr'>j'achète</span>." },
       { t: "mc", q: "nous ___ (acheter)", o: ["achetons", "achètons"], a: 0, exp: "With nous, the ending -ons is pronounced, so no change: <span class='fr'>nous achetons</span>." },
       { t: "gaps", q: "Complétez avec préférer :", text: "Je ___ le thé, mais mon mari ___ le café.", a: [["préfère"], ["préfère"]], hint: "je … / il …", exp: "Both are inside the boot (je, il): the second é becomes è: <span class='fr'>je préfère</span>, <span class='fr'>il préfère</span>." },
@@ -441,6 +451,10 @@ Before a vowel or a silent h: <b>m', t', s'</b>. You know one already: <span cla
 <div class="mistake">✗ <i>Je lève tôt.</i> → ✓ <span class="fr">Je me lève tôt.</span> Without me, it means \"I lift\" something.<br>✗ <i>Nous se levons.</i> → ✓ <span class="fr">Nous nous levons.</span> The small word matches the person: nous… nous.</div>
 `},
       { t: "video", key: "refl" },
+      { t: "type", kid: "p1", q: "Écrivez avec le petit mot : <b>se laver · je</b>", a: ["je me lave"], hint: "je → me", exp: "<span class='fr'>je me lave</span>" },
+      { t: "type", kid: "p2", q: "Écrivez avec le petit mot : <b>se coucher · tu</b>", a: ["tu te couches"], hint: "tu → te, ending -es", exp: "<span class='fr'>tu te couches</span>" },
+      { t: "type", kid: "p3", q: "Écrivez avec le petit mot : <b>s'habiller · il</b>", a: ["il s'habille"], hint: "se → s' before the silent h", exp: "<span class='fr'>il s'habille</span>: s' before a silent h." },
+      { t: "type", kid: "p4", q: "Écrivez avec le petit mot : <b>se reposer · nous</b>", a: ["nous nous reposons"], hint: "nous… nous", exp: "<span class='fr'>nous nous reposons</span>: nous twice." },
       { t: "mc", q: "Tu ___ lèves tôt ?", o: ["me", "te", "se"], a: 1, exp: "The small word matches the person: tu → <span class='fr'>te</span>. <span class='fr'>Tu te lèves tôt ?</span>" },
       { t: "mc", q: "Elle ___ habille.", o: ["se", "s'", "m'"], a: 1, exp: "elle → se, and before the silent h of habille, se becomes <span class='fr'>s'</span>: <span class='fr'>elle s'habille</span>." },
       { t: "gaps", q: "Complétez avec le petit mot :", text: "Nous ___ couchons tard, mais vous ___ couchez tôt.", a: [["nous"], ["vous"]], hint: "nous… nous / vous… vous", exp: "Gap 1: with nous, the small word is also <span class='fr'>nous</span>. Gap 2: with vous, it is <span class='fr'>vous</span>. Yes, the word comes twice." },
@@ -868,7 +882,7 @@ function resolve(v){
 }
 document.documentElement.classList.add("exam-"+EXAM);
 L.stages = L.stages.filter(function(st){ return !st.exam_only || st.exam_only===EXAM; });
-L.stages.forEach(function(st){ if(st.blocks) st.blocks.forEach(function(b, i){ b._i = i; }); if(st.blocks) st.blocks = st.blocks.filter(function(b){ return !b.exam || b.exam===EXAM; }); });
+L.stages.forEach(function(st){ if(st.blocks){ var j=0; st.blocks.forEach(function(b){ b._i = b.kid ? b.kid : j++; }); } /* blocks added after launch carry a fixed kid so saved answers keep their keys */ if(st.blocks) st.blocks = st.blocks.filter(function(b){ return !b.exam || b.exam===EXAM; }); });
 Object.keys(L).forEach(function(k){ if(typeof L[k]!=="function") L[k]=resolve(L[k]); });
 
 /* ---------- index items ---------- */
