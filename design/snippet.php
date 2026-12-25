@@ -135,7 +135,7 @@ header.wp-block-template-part .wp-block-navigation .current-menu-item>a,header.w
 body.logged-in header .wp-block-navigation-item:has(a[href*="student-registration"]){display:none}
 @media(max-width:700px){footer.wp-block-template-part .wp-block-group.alignwide{flex-wrap:wrap!important;flex-direction:column;align-items:flex-start!important;gap:18px!important}footer.wp-block-template-part .wp-block-group.alignwide>*{flex-wrap:wrap}}
 /* Header: keep the menu on one line; below 1320px use the menu button */
-@media (max-width:1440px){header.wp-block-template-part .wp-block-navigation__container{gap:22px!important}header.wp-block-template-part .wp-block-navigation a{font-size:15px!important}}
+header.wp-block-template-part .wp-block-navigation__container{gap:20px!important}header.wp-block-template-part .wp-block-navigation a{font-size:15px!important}
 @media (max-width:1320px){
 header .wp-block-navigation__responsive-container-open:not(.always-shown){display:flex!important}
 header .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open){display:none!important}
