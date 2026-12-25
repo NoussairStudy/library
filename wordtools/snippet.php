@@ -76,7 +76,12 @@ add_action( 'rest_api_init', function () {
 		ls_wt_save_words( $uid, $w ); return array( 'words' => $w );
 	} ) );
 	register_rest_route( $ns, '/prefs', array( 'methods' => 'POST', 'permission_callback' => $logged, 'callback' => function ( $req ) {
-		if ( $req->get_param( 'tour' ) ) { update_user_meta( get_current_user_id(), 'ls_wt_tour', '1' ); return array( 'tour' => true ); }
+		if ( $req->get_param( 'tour' ) ) {
+			$k = (string) $req->get_param( 'tour' ); $k = ( '1' === $k ) ? 'lesson' : sanitize_key( $k );
+			if ( ! in_array( $k, array( 'lesson', 'tr', 'train' ), true ) ) { return new WP_Error( 'bad', 'bad tour', array( 'status' => 400 ) ); }
+			$have = ls_wt_tours( get_current_user_id() ); if ( ! in_array( $k, $have, true ) ) { $have[] = $k; }
+			update_user_meta( get_current_user_id(), 'ls_wt_tour', implode( ',', $have ) ); return array( 'tour' => $have );
+		}
 		$l = (string) $req->get_param( 'lang' ); if ( ! isset( ls_wt_langs()[ $l ] ) ) { return new WP_Error( 'bad', 'unknown language', array( 'status' => 400 ) ); }
 		update_user_meta( get_current_user_id(), 'ls_lang', $l ); return array( 'lang' => $l );
 	} ) );
@@ -162,6 +167,10 @@ function ls_wt_admin_page() {
 	echo '<p><button class="button button-primary" name="test" value="1">Save and test</button> <button class="button">Save</button></p></form></div>';
 }
 
+function ls_wt_tours( $uid ) { // which guided tours the student has finished ('1' = old value for the lesson tour)
+	$v = (string) get_user_meta( $uid, 'ls_wt_tour', true ); if ( '' === $v ) { return array(); }
+	return array_values( array_unique( array_map( function ( $x ) { return '1' === $x ? 'lesson' : $x; }, array_filter( explode( ',', $v ) ) ) ) );
+}
 /* ---------- Language the student knows, asked when the account is created ---------- */
 function ls_wt_lang_select_html( $cur ) {
 	$h = '<select name="ls_lang" id="ls_lang" required class="tutor-form-control" style="width:100%"><option value="">— Choisir / Choose —</option>';
@@ -226,7 +235,8 @@ add_action( 'wp_footer', function () {
 		'logged' => (bool) $uid,
 		'lang'   => $uid ? ( get_user_meta( $uid, 'ls_lang', true ) ?: 'en' ) : 'en',
 		'langSet' => $uid ? ( '' !== (string) get_user_meta( $uid, 'ls_lang', true ) ) : false,
-		'tourDone' => $uid ? ( '' !== (string) get_user_meta( $uid, 'ls_wt_tour', true ) ) : false,
+		'tourDone' => $uid ? in_array( 'lesson', ls_wt_tours( $uid ), true ) : false,
+		'tours'    => $uid ? ls_wt_tours( $uid ) : array(),
 		'langs'  => ls_wt_langs(),
 		'live'   => ls_wt_live_on(),
 		'dictV'  => (string) get_option( 'ls_wt_dict_v', '1' ),
