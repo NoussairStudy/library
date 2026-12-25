@@ -127,6 +127,7 @@ var CSS = ""
 + ".lswt-gaps{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px;font-size:24px;font-weight:700;color:#0c2048;margin:12px 0}.lswt-gaps input{width:30px;height:38px;text-align:center;font:700 22px/1 inherit;font-family:inherit;border:2px solid #cfd6e4;border-radius:7px}.lswt-gaps input.ok{border-color:#2a9d5c;color:#1f7a45}.lswt-gaps input.ko{border-color:#e63946;color:#b3261e;background:#fff1f0}"
 + ".lswt-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.lswt-opts button,.lswt-match button{border:1px solid #cfd6e4;background:#fff;border-radius:10px;padding:10px 6px;font:600 15px/1.25 inherit;font-family:inherit;cursor:pointer;color:#1d2433}.lswt-opts button.ok,.lswt-match button.ok{background:#e6f6ec;border-color:#2a9d5c;color:#1f7a45}.lswt-opts button.ko,.lswt-match button.ko{background:#fff1f0;border-color:#e63946;color:#b3261e}.lswt-match button.sel{border-color:#0c2048;box-shadow:0 0 0 2px #0c2048 inset}"
 + ".lswt-match{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lswt-match>div{display:flex;flex-direction:column;gap:8px}"
++ ".lswt-cta{display:flex;flex-direction:column;gap:2px;width:100%;box-sizing:border-box;background:#e63946;color:#fff;border:0;border-radius:14px;padding:12px 14px;margin:10px 0;text-align:left;cursor:pointer;font:15px/1.3 inherit;font-family:inherit;box-shadow:0 4px 14px rgba(230,57,70,.25)}.lswt-cta b{font-size:16px}.lswt-cta span{font-size:13px;opacity:.92}.lswt-cta:hover{background:#cf2f3c}.lswt-cta.blue{background:#0c2048;box-shadow:0 4px 14px rgba(12,32,72,.22)}"
 + ".lswt-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0c2048;color:#fff;padding:10px 16px;border-radius:10px;z-index:99999;font:14px/1.3 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif}"
 + "@media (max-width:900px){.lswt-dock{top:auto;bottom:16px;right:12px;transform:none;flex-direction:row;gap:8px}.lswt-btn{flex-direction:row;padding:10px 12px;border-radius:24px}.lswt-btn svg{width:22px;height:22px}"
 + ".lswt-panel{top:auto;bottom:0;right:0;left:0;transform:none;width:auto;max-width:none;height:min(78vh,620px);border-radius:16px 16px 0 0}}";
@@ -150,13 +151,13 @@ function build(){
     + "<div class='lswt-body'></div>"
     + "<div class='lswt-ft'>Ma langue : <select aria-label='Ma langue'>" + opts + "</select>" + (C.logged ? "" : "<span style='margin-left:auto'>Connectez-vous pour garder vos mots</span>") + "</div>";
   dock = el("div", "lswt-dock"); dock.appendChild(btn); document.body.appendChild(dock); document.body.appendChild(panel);
-  buildConj();
+  buildConj(); buildTrain();
   body = panel.querySelector(".lswt-body");
   btn.onclick = function(){ open(tab); };
   panel.querySelector(".lswt-x").onclick = function(){ panel.classList.remove("open"); dock.style.display = ""; };
   panel.querySelectorAll(".lswt-tabs button").forEach(function(b){ b.onclick = function(){ show(b.getAttribute("data-t")); }; });
   panel.querySelector("select").onchange = function(){ setLang(this.value); show(tab); };
-  document.addEventListener("keydown", function(e){ if (e.key === "Escape"){ panel.classList.remove("open"); closeConj(); dock.style.display = ""; } });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape"){ panel.classList.remove("open"); closeConj(); closeTrain(); dock.style.display = ""; } });
 }
 function setLang(l){
   if (!LANGS[l]) return; LANG = l; LANG_SET = true; C.lang = l; trCache = {};
@@ -172,7 +173,7 @@ function chooser(doc, box, done){
     b.onclick = function(ev){ ev.stopPropagation(); setLang(k); done(); }; wrap.appendChild(b); });
   box.querySelector(".lswt-ch").appendChild(wrap);
 }
-function open(t){ closeConj(); panel.classList.add("open"); if (window.matchMedia("(max-width:900px)").matches) dock.style.display = "none"; show(t || tab); }
+function open(t){ closeConj(); closeTrain(); panel.classList.add("open"); if (window.matchMedia("(max-width:900px)").matches) dock.style.display = "none"; show(t || tab); }
 function show(t){
   tab = t;
   if (!LANG_SET){ panel.querySelectorAll(".lswt-tabs button").forEach(function(b){ b.classList.remove("on"); }); chooser(document, body, function(){ show(t); }); return; } panel.querySelectorAll(".lswt-tabs button").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-t") === t); });
@@ -187,8 +188,10 @@ function resultRow(e){
   a.onclick = function(){ addWord({fr:e.fr, type:e.type, en:e.en, nat:nat}).then(function(ok){ a.textContent = "Ajouté"; a.disabled = true; if (ok) toast("Ajouté à mes mots"); }); };
   d.appendChild(a); return d;
 }
+function learnCta(){ var due = words.filter(isDue).length, b = el("button", "lswt-cta", "<b>Apprendre mes mots (" + words.length + ")</b><span>" + (due ? due + " à réviser aujourd'hui · " : "") + "Cartes, associer, écouter, écrire</span>"); b.type = "button"; b.onclick = function(){ learn.act = null; show("rev"); }; return b; }
 function renderFind(){
   body.innerHTML = "";
+  if (words.length) body.appendChild(learnCta());
   var dr = el("div", "lswt-dir"); var other = shortLang();
   dr.innerHTML = "<button type='button' data-d='to'>" + esc(other) + " → français</button><button type='button' data-d='from'>français → " + esc(other) + "</button>";
   dr.querySelectorAll("button").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-d") === dir); b.onclick = function(){ dir = b.getAttribute("data-d"); renderFind(); }; });
@@ -227,6 +230,7 @@ function renderFind(){
 }
 function renderList(){
   body.innerHTML = "";
+  if (words.length) body.appendChild(learnCta());
   if (!words.length){ body.appendChild(el("p", "lswt-s", "Vous n'avez pas encore de mots. Dans une leçon, cliquez ou touchez un mot français, puis « + Ajouter ». (No words yet: click or tap a French word in a lesson, then + Ajouter.)")); return; }
   words.forEach(function(w){
     var d = el("div", "lswt-r");
@@ -274,6 +278,7 @@ function sets(){
 var ACTS = [
   ["cards", "Cartes", "Flashcards, both directions", 1],
   ["match", "Associer", "Match the pairs", 3],
+  ["choose", "Choisir la traduction", "Pick the right meaning", 2],
   ["write", "Écrire le mot", "Type the French word", 1],
   ["gaps", "Lettres manquantes", "Fill in the missing letters", 1],
   ["listen", "Écouter et choisir", "Listen and choose the word", 2],
@@ -293,6 +298,9 @@ function renderRev(){
   var list = S.filter(function(s){ return s[0] === learn.set; })[0][2];
   if (learn.set === "due" && !list.length) body.appendChild(el("p", "lswt-s", "Rien à réviser pour le moment. Bravo ! Choisissez « Tous mes mots » pour vous entraîner quand même."));
   if (learn.set === "done") body.appendChild(el("p", "lswt-s", "Un mot est maîtrisé après 5 bonnes réponses espacées dans le temps (10 min, 1 jour, 3 jours, 1 semaine, 2 semaines)."));
+  var mix = el("button", "lswt-cta", "<b>Séance variée</b><span>10 mots, un exercice différent à chaque mot (mixed practice)</span>"); mix.type = "button";
+  mix.disabled = !list.length; if (!list.length) mix.style.opacity = ".5"; mix.onclick = function(){ startAct("mix", list); }; body.appendChild(mix);
+  body.appendChild(el("div", "lswt-h", "Ou choisissez un exercice"));
   var grid = el("div", "lswt-acts");
   ACTS.forEach(function(a){
     var need = a[3], ok = list.length >= need;
@@ -306,11 +314,15 @@ function pickWords(list, n){
   return list.slice().sort(function(a, b){ return (isDue(b) - isDue(a)) || ((a.b||0) - (b.b||0)) || ((b.ko||0) - (a.ko||0)) || Math.random() - .5; }).slice(0, n);
 }
 function startAct(kind, list){
-  var need = kind === "listen" || kind === "repeat";
+  var need = kind === "listen" || kind === "repeat" || kind === "mix";
   var go = function(){
-    var pool = need ? list.filter(hasAudio) : list;
+    var pool = (need && kind !== "mix") ? list.filter(hasAudio) : list;
     if (!pool.length){ toast("Pas encore d'audio pour ces mots."); return; }
-    learn.act = {kind:kind, items:pickWords(pool, kind === "match" ? 5 : 10), i:0, ok:0, all:list, dir:"nf"}; renderRev();
+    var items = pickWords(pool, kind === "match" ? 5 : 10);
+    learn.act = {kind:kind, items:items, i:0, ok:0, all:list, dir:"nf"};
+    if (kind === "mix"){ var order = shuffle(["choose", "write", "listen", "gaps", "cards"]), pos = 0;
+      learn.act.seq = items.map(function(w){ for (var t = 0; t < order.length; t++){ var k = order[pos++ % order.length]; if (k !== "listen" || hasAudio(w)) return k; } return "write"; }); }
+    renderRev();
   };
   if (need) { body.innerHTML = "<p class='lswt-s'>Chargement de l'audio…</p>"; loadAudio().then(go); } else go();
 }
@@ -332,8 +344,9 @@ function runAct(){
   var A = learn.act; body.innerHTML = "";
   if (A.kind === "match") return actMatch();
   if (A.i >= A.items.length) return finish();
-  var w = A.items[A.i];
-  ({cards:actCards, write:actWrite, gaps:actGaps, listen:actListen, repeat:actRepeat})[A.kind](w);
+  var w = A.items[A.i], k = A.kind === "mix" ? A.seq[A.i] : A.kind;
+  if (A.kind === "mix" && k === "cards") A.dir = "fn";
+  ({cards:actCards, choose:actChoose, write:actWrite, gaps:actGaps, listen:actListen, repeat:actRepeat})[k](w);
 }
 function audioBtn(w){ var b = el("button", "lswt-no", "Écouter"); b.type = "button"; b.style.flex = "none"; if (!hasAudio(w)) b.style.display = "none"; b.onclick = function(){ playWord(w); }; return b; }
 function actCards(w){
@@ -439,6 +452,20 @@ function actListen(w){
   }; box.appendChild(b); });
   body.appendChild(box);
 }
+function actChoose(w){
+  actHead("Choisir la traduction");
+  var card = el("div", "lswt-card", "<div class='q'>" + esc(w.fr) + "</div>" + (w.type ? "<div class='lswt-s'>" + esc(w.type) + "</div>" : "")); body.appendChild(card);
+  card.onclick = function(){ playWord(w); }; loadAudio().then(function(){ setTimeout(function(){ playWord(w); }, 150); });
+  var opts = distractors(w, 3).filter(function(o){ return meaning(o) && meaning(o) !== meaning(w); }).concat([w]).sort(function(){ return Math.random() - .5; });
+  var box = el("div", "lswt-opts"), done = false;
+  opts.forEach(function(o){ var b = el("button", "", esc(meaning(o))); b.type = "button"; b.dir = "auto"; b.onclick = function(){
+    if (done) return; done = true; var right = o.fr === w.fr;
+    box.querySelectorAll("button").forEach(function(x){ if (x.textContent === meaning(w)) x.className = "ok"; else if (x === b) x.className = "ko"; });
+    var nx = el("div", "lswt-row", "<button type='button' class='lswt-ok'>Suivant</button>"); body.appendChild(nx);
+    nx.querySelector("button").onclick = function(){ nextItem(right, w); };
+  }; box.appendChild(b); });
+  body.appendChild(box);
+}
 function actRepeat(w){
   actHead("Écouter et répéter");
   body.appendChild(el("div", "lswt-card", "<div class='q'>" + esc(w.fr) + "</div><div class='a' dir='auto'>" + esc(meaning(w)) + "</div><div class='lswt-s'>Écoutez, puis répétez à voix haute 3 fois. (Listen, then say it out loud 3 times.)</div>"));
@@ -511,7 +538,7 @@ function buildConj(){
 }
 function closeConj(){ if (cpanel) cpanel.classList.remove("open"); }
 function openConj(verb){
-  panel.classList.remove("open"); cpanel.classList.add("open");
+  panel.classList.remove("open"); closeTrain(); cpanel.classList.add("open");
   if (window.matchMedia("(max-width:900px)").matches) dock.style.display = "none";
   if (verb) cState.q = verb;
   renderConj();
@@ -568,6 +595,247 @@ function showVerb(out, v){
   if (v.only3) out.appendChild(el("p", "lswt-s", "Ce verbe s'utilise seulement avec « il ». (This verb is only used with « il ».)"));
   if (v.note && (cState.t === "pc" || cState.t === "pqp")) out.appendChild(el("p", "lswt-s", esc(v.note)));
   if (cState.t === "pc" && aux === "être") out.appendChild(el("p", "lswt-s", "Avec être, le participe s'accorde : elle est allée, ils sont allés. (With être, add -e for a woman and -s for plural.)"));
+}
+
+/* ---------- S'entraîner: verb conjugation and numbers trainer ---------- */
+var TICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>';
+var tbtn, tpanel, tbody, TR = {mode:"verbs", scope:"lesson", nmax:20, run:null}, TKEY = "linguasolo:train";
+function tStats(){ try { return JSON.parse(localStorage.getItem(TKEY)) || {}; } catch(e){ return {}; } }
+function tMark(key, right){ var s = tStats(), x = s[key] = s[key] || {ok:0, ko:0}; if (right) x.ok++; else x.ko++; try { localStorage.setItem(TKEY, JSON.stringify(s)); } catch(e){} }
+function tWeight(key, s){ var x = s[key]; return x ? 1 + 2 * x.ko - Math.min(x.ok, 3) * .3 : 1.5; }
+function shuffle(a){ for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function weightedPick(items, keyOf, n){
+  var s = tStats(), pool = items.map(function(it){ return {it:it, w:Math.max(.2, tWeight(keyOf(it), s)) * (0.5 + Math.random())}; });
+  return pool.sort(function(a, b){ return b.w - a.w; }).slice(0, n).map(function(x){ return x.it; });
+}
+function buildTrain(){
+  tbtn = el("button", "lswt-btn", TICON + "<span>S'entraîner</span>"); tbtn.type = "button"; tbtn.setAttribute("aria-label", "S'entraîner : conjugaison et nombres");
+  tpanel = el("div", "lswt-panel"); tpanel.setAttribute("role", "dialog"); tpanel.setAttribute("aria-label", "S'entraîner");
+  tpanel.innerHTML = "<div class='lswt-hd'>" + TICON.replace("<svg", "<svg width='22' height='22'") + "<b>S'entraîner</b><button class='lswt-x' type='button' aria-label='Fermer'>&times;</button></div>"
+    + "<div class='lswt-tabs'><button type='button' data-m='verbs' class='on'>Conjugaison</button><button type='button' data-m='nums'>Nombres</button><button type='button' data-m='words'>Mes mots</button></div><div class='lswt-body'></div>";
+  dock.appendChild(tbtn); document.body.appendChild(tpanel);
+  tbody = tpanel.querySelector(".lswt-body");
+  tbtn.onclick = function(){ openTrain(); };
+  tpanel.querySelector(".lswt-x").onclick = function(){ closeTrain(); dock.style.display = ""; };
+  tpanel.querySelectorAll(".lswt-tabs button").forEach(function(b){ b.onclick = function(){
+    var m = b.getAttribute("data-m"); if (m === "words"){ closeTrain(); learn.act = null; open("rev"); return; }
+    TR.mode = m; TR.run = null; renderTrain(); }; });
+}
+function closeTrain(){ if (tpanel) tpanel.classList.remove("open"); }
+function openTrain(mode){
+  panel.classList.remove("open"); closeConj(); tpanel.classList.add("open");
+  if (window.matchMedia("(max-width:900px)").matches) dock.style.display = "none";
+  if (mode){ TR.mode = mode; TR.run = null; }
+  renderTrain();
+}
+window.LinguaSolo.practice = function(m){ openTrain(m); };
+function renderTrain(){
+  tpanel.querySelectorAll(".lswt-tabs button").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-m") === TR.mode); });
+  tbody.innerHTML = "";
+  if (TR.run) return runTrain();
+  if (TR.mode === "verbs") trainVerbsHome(); else trainNumsHome();
+}
+/* verbs */
+var PRON_RE = /^(que |qu')?(je |j'|tu |il\/elle\/on |nous |vous |ils\/elles |il )((?:me |te |se |nous |vous |m'|t'|s'))?(.+)$/;
+function rowParts(row){
+  var vars = String(row).split(/, | \/ /), out = null;
+  vars.forEach(function(r){ var m = r.trim().match(PRON_RE); if (!m) return;
+    if (!out) out = {subj:m[2], refl:m[3] || "", forms:[]};
+    out.forms.push(m[4].trim()); });
+  return out;
+}
+function subjShow(s){ s = s.trim(); if (s === "il/elle/on") return ["il", "elle", "on"][Math.floor(Math.random() * 3)]; if (s === "ils/elles") return Math.random() < .5 ? "ils" : "elles"; return s; }
+function courseVerbs(){
+  var seen = {}, out = [];
+  (dict || []).forEach(function(e){ if (!/verbe/.test(e[2])) return;
+    var l = String(e[1]).split(/\s*\/\s*/)[0].trim(), i = cIdx[plain(l)];
+    if (i == null || seen[i] || conj[i].only3 || !conj[i].pres) return; seen[i] = 1; out.push(conj[i]); });
+  return out;
+}
+function lessonVerbs(){
+  var f = document.querySelector("#ls-lesson iframe, iframe[data-ls-lesson]"), txt = "";
+  try { txt = f.contentDocument.body.innerText || ""; } catch(e){}
+  var seen = {}, out = [];
+  (norm(txt).match(/[a-zà-ÿœ'-]+/g) || []).forEach(function(t){ t = t.replace(/^[a-z]'/, "");
+    if (seen["w" + t]) return; seen["w" + t] = 1;
+    findFr(t).forEach(function(e){ if (!/verbe/.test(e.type)) return; var i = cIdx[plain(String(e.lemma).split(/\s*\/\s*/)[0].trim())];
+      if (i != null && !seen[i] && !conj[i].only3 && conj[i].pres){ seen[i] = 1; out.push(conj[i]); } }); });
+  return out;
+}
+function trainVerbsHome(){
+  tbody.innerHTML = "<p class='lswt-s'>Chargement…</p>";
+  Promise.all([loadDict(), loadConj()]).then(function(){
+    tbody.innerHTML = "";
+    var here = lessonVerbs(), all = courseVerbs();
+    if (!here.length && TR.scope === "lesson") TR.scope = "all";
+    tbody.appendChild(el("div", "lswt-h", "Conjugaison : présent"));
+    tbody.appendChild(el("p", "lswt-s", "Verbes du cours. D'abord vous choisissez la bonne forme, puis vous l'écrivez. Les formes difficiles reviennent plus souvent. (Course verbs: choose the right form, then type it. Hard forms come back more often.)"));
+    var chips = el("div", "lswt-sug");
+    [["lesson", "Cette leçon", here], ["all", "Toutes les leçons", all]].forEach(function(s){ if (!s[2].length) return;
+      var b = el("button", TR.scope === s[0] ? "on" : "", esc(s[1]) + " (" + s[2].length + " verbes)"); b.type = "button";
+      b.onclick = function(){ TR.scope = s[0]; renderTrain(); }; chips.appendChild(b); });
+    tbody.appendChild(chips);
+    var list = TR.scope === "lesson" ? here : all;
+    var go = el("button", "lswt-cta", "<b>Commencer</b><span>10 questions</span>"); go.type = "button";
+    go.onclick = function(){ startVerbs(list); }; tbody.appendChild(go);
+    tbody.appendChild(el("div", "lswt-h", "Les verbes"));
+    tbody.appendChild(el("p", "lswt-s", list.map(function(v){ return esc(v.i); }).join(" · ")));
+  });
+}
+function startVerbs(list){
+  var cells = [];
+  list.forEach(function(v){ (v.pres || []).forEach(function(r, k){ var p = rowParts(r); if (p) cells.push({v:v, k:k, p:p}); }); });
+  var pick = weightedPick(cells, function(c){ return "v|" + c.v.i + "|" + c.k; }, 10);
+  pick.forEach(function(c, n){ c.kind = n < 4 ? "choose" : "type"; c.subj = subjShow(c.p.subj); });
+  TR.run = {type:"verbs", items:pick, i:0, ok:0, again:[], list:list}; renderTrain();
+}
+function trainHead(title){
+  var R = TR.run, h = el("div", "lswt-acth");
+  h.innerHTML = "<button type='button' class='lswt-back'>← Retour</button><b>" + esc(title) + "</b><span class='lswt-s' style='margin:0'>" + Math.min(R.i + 1, R.items.length) + " / " + R.items.length + "</span>";
+  h.querySelector("button").onclick = function(){ TR.run = null; renderTrain(); };
+  tbody.appendChild(h);
+}
+function trainNext(right, key, item){
+  var R = TR.run; tMark(key, right); if (right && !item.again) R.ok++;
+  if (!right && !item.again){ var c = {}; for (var k in item) c[k] = item[k]; c.again = 1; c.kind = "type"; R.items.push(c); }
+  R.i++; renderTrain();
+}
+function trainEnd(){
+  var R = TR.run, first = R.items.filter(function(x){ return !x.again; }).length;
+  tbody.appendChild(el("div", "lswt-card", "<div class='q'>" + R.ok + " / " + first + "</div><div class='lswt-s'>" + (R.ok === first ? "Parfait !" : "Bonnes réponses du premier coup. Les erreurs reviendront plus souvent.") + "</div>"));
+  var row = el("div", "lswt-row"); row.innerHTML = "<button type='button' class='lswt-no'>Retour</button><button type='button' class='lswt-ok'>Encore</button>"; tbody.appendChild(row);
+  row.querySelector(".lswt-no").onclick = function(){ TR.run = null; renderTrain(); };
+  row.querySelector(".lswt-ok").onclick = function(){ var t = R.type, l = R.list; TR.run = null; if (t === "verbs") startVerbs(l); else startNums(); };
+}
+function runTrain(){
+  var R = TR.run;
+  if (R.i >= R.items.length){ trainHead(R.type === "verbs" ? "Conjugaison" : "Nombres"); return trainEnd(); }
+  if (R.type === "verbs") verbItem(R.items[R.i]); else numItem(R.items[R.i]);
+}
+function verbItem(c){
+  var R = TR.run, v = c.v, key = "v|" + v.i + "|" + c.k, ans = c.p.forms, nat = "";
+  var e = findFr(v.i).filter(function(x){ return /verbe/.test(x.type); })[0]; if (e) nat = nativeOf(e);
+  trainHead(c.again ? "À revoir" : c.kind === "choose" ? "Choisir la forme" : "Écrire la forme");
+  var pre = c.subj + (/'$/.test(c.subj) ? "" : " ") + c.p.refl;
+  pre = pre.replace(/^je (me |te |se )?(?=[aeiouyéèêàâîïôûh])/, function(m0, r){ return r ? m0 : "j'"; });
+  if (/^j'$/.test(c.subj)) pre = "j'" + c.p.refl;
+  tbody.appendChild(el("div", "lswt-card", "<div class='lswt-s' style='margin:0 0 6px'>" + esc(v.i) + " · présent" + (nat || v.en ? " · <span dir='auto'>" + esc(nat || v.en) + "</span>" : "") + "</div><div class='q'>" + esc(pre) + " <span style='border-bottom:2px solid #0c2048;padding:0 18px'>&nbsp;</span></div>"));
+  var fb = el("div");
+  function result(right, almost, yours){
+    fb.innerHTML = right ? "<p class='lswt-good'>Bravo ! <b>" + esc(pre + ans[0]) + "</b></p>"
+      : "<p class='lswt-bad'>" + (almost ? "Presque : attention aux accents." : "La bonne forme :") + " <b>" + esc(pre + ans[0]) + "</b></p>"
+        + (yours ? "<table class='lswt-cmp'><tr><td>Votre réponse</td><td>" + esc(yours) + "</td></tr><tr><td>Bonne réponse</td><td><b>" + diffHtml(yours, ans[0]) + "</b></td></tr></table>" : "")
+        + "<p class='lswt-s'>" + esc(v.i) + " au présent : " + esc((v.pres || []).join(", ")) + "</p>";
+    var nx = el("div", "lswt-row", "<button type='button' class='lswt-ok'>Suivant</button>"); tbody.appendChild(nx);
+    var b = nx.querySelector("button"); b.onclick = function(){ trainNext(right, key, c); }; setTimeout(function(){ b.focus(); }, 30);
+    loadAudio().then(function(){ playWord({fr:ans[0]}); });
+  }
+  if (c.kind === "choose"){
+    var opts = [], seen = {};
+    (v.pres || []).forEach(function(r){ var p = rowParts(r); if (p && !seen[p.forms[0]]){ seen[p.forms[0]] = 1; opts.push(p.forms[0]); } });
+    if (opts.indexOf(ans[0]) < 0) opts.push(ans[0]);
+    opts = shuffle(opts.filter(function(o){ return o !== ans[0]; })).slice(0, 3).concat([ans[0]]); shuffle(opts);
+    var box = el("div", "lswt-opts"), done = false;
+    opts.forEach(function(o){ var b = el("button", "", esc(o)); b.type = "button"; b.onclick = function(){
+      if (done) return; done = true; var right = ans.indexOf(o) >= 0;
+      box.querySelectorAll("button").forEach(function(x){ if (ans.indexOf(x.textContent) >= 0) x.className = "ok"; else if (x === b) x.className = "ko"; });
+      result(right, false, null); }; box.appendChild(b); });
+    tbody.appendChild(box); tbody.appendChild(fb); return;
+  }
+  var inp = el("input", "lswt-in"); inp.placeholder = "La forme du verbe…"; inp.setAttribute("autocomplete", "off"); inp.setAttribute("autocapitalize", "off"); inp.setAttribute("spellcheck", "false");
+  tbody.appendChild(inp); tbody.appendChild(accentBar(inp));
+  var row = el("div", "lswt-row"); row.innerHTML = "<button type='button' class='lswt-no'>Je ne sais pas</button><button type='button' class='lswt-ok'>Vérifier</button>";
+  tbody.appendChild(row); tbody.appendChild(fb);
+  setTimeout(function(){ inp.focus(); }, 30);
+  var done = false;
+  function check(giveUp){
+    if (done) return; var raw = inp.value.trim(); if (!raw && !giveUp) return; done = true; row.remove(); inp.disabled = true;
+    var v2 = norm(raw), p = norm(pre); if (p && v2.indexOf(p) === 0) v2 = v2.slice(p.length).trim();
+    v2 = v2.replace(/^(je |j'|tu |il |elle |on |nous |vous |ils |elles )((me |te |se |nous |vous |m'|t'|s'))?/, "");
+    var right = ans.some(function(a){ return norm(a) === v2; }), almost = !right && v2 && ans.some(function(a){ return stripAcc(a) === stripAcc(v2); });
+    result(right, almost, giveUp && !raw ? null : v2);
+  }
+  row.querySelector(".lswt-ok").onclick = function(){ check(false); };
+  row.querySelector(".lswt-no").onclick = function(){ check(true); };
+  inp.onkeydown = function(e){ if (e.key === "Enter") check(false); };
+}
+/* numbers */
+var NU = ["zéro","un","deux","trois","quatre","cinq","six","sept","huit","neuf","dix","onze","douze","treize","quatorze","quinze","seize","dix-sept","dix-huit","dix-neuf"], NT = ["","","vingt","trente","quarante","cinquante","soixante"];
+function numFr(n){
+  if (n < 20) return NU[n];
+  var d = Math.floor(n / 10), r = n % 10;
+  if (d < 7) return NT[d] + (r === 0 ? "" : r === 1 ? " et un" : "-" + NU[r]);
+  if (d === 7) return "soixante" + (r === 1 ? " et onze" : "-" + NU[10 + r]);
+  if (d === 8) return r === 0 ? "quatre-vingts" : "quatre-vingt-" + NU[r];
+  return "quatre-vingt-" + NU[10 + r];
+}
+var NUM_RANGES = [[20, "0 à 20"], [69, "0 à 69"]];
+function trainNumsHome(){
+  tbody.appendChild(el("div", "lswt-h", "Les nombres"));
+  tbody.appendChild(el("p", "lswt-s", "Les nombres vus dans le cours. Écoutez et écrivez en chiffres, écrivez en lettres, ou choisissez ce que vous entendez. (Numbers from the course: listen and type the digits, write the word, or choose what you hear.)"));
+  var chips = el("div", "lswt-sug");
+  NUM_RANGES.forEach(function(r){ var b = el("button", TR.nmax === r[0] ? "on" : "", esc(r[1])); b.type = "button"; b.onclick = function(){ TR.nmax = r[0]; renderTrain(); }; chips.appendChild(b); });
+  tbody.appendChild(chips);
+  var go = el("button", "lswt-cta", "<b>Commencer</b><span>10 questions</span>"); go.type = "button";
+  go.onclick = function(){ startNums(); }; tbody.appendChild(go);
+}
+function startNums(){
+  tbody.innerHTML = "<p class='lswt-s'>Chargement de l'audio…</p>";
+  loadAudio().then(function(){
+    var all = []; for (var n = 0; n <= TR.nmax; n++) all.push(n);
+    var withAudio = all.filter(function(n){ return AUD && AUD[numFr(n)]; });
+    var kinds = ["hear", "write", "choose"], pick = weightedPick(all, function(n){ return "n|" + n; }, 10);
+    var items = pick.map(function(n, i){ var k = kinds[i % 3]; if (k !== "write" && withAudio.indexOf(n) < 0) k = "write"; return {n:n, kind:k}; });
+    TR.run = {type:"nums", items:shuffle(items), i:0, ok:0}; renderTrain();
+  });
+}
+function numNear(n){
+  var c = [n + 1, n - 1, n + 10, n - 10, (n % 10) * 10 + Math.floor(n / 10)];
+  if (n >= 11 && n <= 16) c.push((n - 10) * 10); if (n % 10 === 0 && n >= 20 && n <= 60) c.push(n / 10 + 10);
+  var out = {}; c.forEach(function(x){ if (x >= 0 && x <= Math.max(TR.nmax, 20) && x !== n) out[x] = 1; });
+  return shuffle(Object.keys(out).map(Number)).slice(0, 3);
+}
+function numItem(it){
+  var n = it.n, fr = numFr(n), key = "n|" + n, fb = el("div");
+  var title = {hear:"Écouter et écrire en chiffres", write:"Écrire en lettres", choose:"Écouter et choisir"}[it.kind];
+  trainHead(it.again ? "À revoir" : title);
+  function say(){ playWord({fr:fr}); }
+  function result(right, msg){
+    fb.innerHTML = (right ? "<p class='lswt-good'>Bravo ! " : "<p class='lswt-bad'>" + (msg || "La réponse :") + " ") + "<b>" + n + " = " + esc(fr) + "</b></p>";
+    var nx = el("div", "lswt-row", "<button type='button' class='lswt-ok'>Suivant</button>"); tbody.appendChild(nx);
+    var b = nx.querySelector("button"); b.onclick = function(){ trainNext(right, key, it); }; setTimeout(function(){ b.focus(); }, 30);
+    say();
+  }
+  if (it.kind === "write"){
+    tbody.appendChild(el("div", "lswt-card", "<div class='q' style='font-size:40px'>" + n + "</div><div class='lswt-s'>Écrivez ce nombre en lettres. (Write this number in words.)</div>"));
+  } else {
+    var card = el("div", "lswt-card", "<div class='q'>&#9654; Écouter</div><div class='lswt-s'>Touchez pour réécouter</div>"); card.onclick = say; tbody.appendChild(card); setTimeout(say, 200);
+  }
+  if (it.kind === "choose"){
+    var opts = shuffle(numNear(n).concat([n])), box = el("div", "lswt-opts"), done = false;
+    opts.forEach(function(o){ var b = el("button", "", String(o)); b.type = "button"; b.onclick = function(){
+      if (done) return; done = true; var right = o === n;
+      box.querySelectorAll("button").forEach(function(x){ if (+x.textContent === n) x.className = "ok"; else if (x === b) x.className = "ko"; });
+      result(right); }; box.appendChild(b); });
+    tbody.appendChild(box); tbody.appendChild(fb); return;
+  }
+  var inp = el("input", "lswt-in"); inp.setAttribute("autocomplete", "off"); inp.setAttribute("autocapitalize", "off"); inp.setAttribute("spellcheck", "false");
+  if (it.kind === "hear"){ inp.inputMode = "numeric"; inp.placeholder = "En chiffres : 23"; } else inp.placeholder = "En lettres : vingt-trois";
+  tbody.appendChild(inp); if (it.kind === "write") tbody.appendChild(accentBar(inp));
+  var row = el("div", "lswt-row"); row.innerHTML = "<button type='button' class='lswt-no'>Je ne sais pas</button><button type='button' class='lswt-ok'>Vérifier</button>";
+  tbody.appendChild(row); tbody.appendChild(fb); setTimeout(function(){ inp.focus(); }, 30);
+  var done = false;
+  function check(giveUp){
+    if (done) return; var raw = inp.value.trim(); if (!raw && !giveUp) return; done = true; row.remove(); inp.disabled = true;
+    if (it.kind === "hear") return result(raw.replace(/\s/g, "") === String(n));
+    var y = norm(raw).replace(/\s+/g, " "), a = norm(fr);
+    if (y === a || y === a.replace(/ /g, "-")) return result(true);
+    var loose = function(s){ return stripAcc(s).replace(/[- ]+/g, ""); };
+    result(false, raw && loose(y) === loose(a) ? "Presque : vérifiez les traits d'union (-), « et » et les accents." : raw ? "Pas tout à fait :" : "La réponse :");
+  }
+  row.querySelector(".lswt-ok").onclick = function(){ check(false); };
+  row.querySelector(".lswt-no").onclick = function(){ check(true); };
+  inp.onkeydown = function(e){ if (e.key === "Enter") check(false); };
 }
 
 /* ---------- inside lessons: double-click / press and hold a French word ---------- */
@@ -658,7 +926,7 @@ function popup(doc, info){
     p.querySelector(".c.x").onclick = function(ev){ ev.stopPropagation(); closePop(doc); };
     var lb = p.querySelector(".c.l"); if (lb) lb.onclick = function(ev){ ev.stopPropagation();
       loadAudio().then(function(){ if (playWord({fr:fr})) return; var t = info.el; if (t){ closePop(doc); t.dispatchEvent(new doc.defaultView.MouseEvent("click", {bubbles:true, cancelable:true})); } else lb.style.display = "none"; }); };
-    p.querySelector(".a").onclick = function(ev){ ev.stopPropagation(); var b = this; addWord(data).then(function(){ b.textContent = "Dans mes mots"; b.disabled = true; }); };
+    p.querySelector(".a").onclick = function(ev){ ev.stopPropagation(); var b = this; b.disabled = true; addWord(data).then(function(){ closePop(doc); toast("Ajouté à mes mots"); }); };
     if (!e && C.live && C.logged){
       live(res.word, "fr", LANG).then(function(t){ var nt = p.querySelector(".nt"); if (!nt) return; nt.className = ""; nt.textContent = (t && norm(t) !== norm(res.word)) ? t : "Pas de traduction trouvée."; data.en = LANG === "en" ? t : ""; data.nat = LANG === "en" ? "" : t; place(); })
         .catch(function(){ var nt = p.querySelector(".nt"); if (nt) nt.textContent = "La traduction automatique ne répond pas."; });
@@ -683,7 +951,7 @@ function renderParts(doc, p, res, info){
     + "<div class='row'><button type='button' class='a'>+ Ajouter à mes mots</button><button type='button' class='c x'>Fermer</button></div>";
   var data = {fr:res.word, type:"expression", en:"", ex:info.ctx};
   p.querySelector(".c.x").onclick = function(ev){ ev.stopPropagation(); closePop(doc); };
-  p.querySelector(".a").onclick = function(ev){ ev.stopPropagation(); var b = this; addWord(data).then(function(){ b.textContent = "Dans mes mots"; b.disabled = true; }); };
+  p.querySelector(".a").onclick = function(ev){ ev.stopPropagation(); var b = this; b.disabled = true; addWord(data).then(function(){ closePop(doc); toast("Ajouté à mes mots"); }); };
   if (C.live && C.logged) live(res.word, "fr", LANG).then(function(t){ var nt = p.querySelector(".nt"); if (nt){ nt.className = "n"; nt.textContent = t; } if (LANG === "en") data.en = t; else data.nat = t; }).catch(function(){ var nt = p.querySelector(".nt"); if (nt) nt.remove(); });
 }
 function closePop(doc){ var o = doc.querySelector(".lswt-pop"); if (o) o.remove(); }
@@ -764,7 +1032,7 @@ function bubble(html, actions){
 function firstHint(){
   var k = "linguasolo:wt-hint"; try { if (localStorage.getItem(k)) return; } catch(e){ return; }
   var touch = window.matchMedia("(pointer:coarse)").matches;
-  bubble("<b>Astuce : traduisez n'importe quel mot</b><div>" + (touch ? "Touchez" : "Cliquez sur") + " un mot français pour voir sa traduction" + (touch ? "" : " (ou sélectionnez plusieurs mots)") + ", puis « + Ajouter » pour le garder dans <b>Mes mots</b>. L'icône du son fait écouter la phrase. <span class='lswt-s'>(" + (touch ? "Tap" : "Click or select") + " a French word to translate it; the sound icon plays the audio.)</span></div><div style='margin-top:4px'><b>Conjuguer</b> : tous les temps d'un verbe.</div>",
+  bubble("<b>Astuce : traduisez n'importe quel mot</b><div>" + (touch ? "Touchez" : "Cliquez sur") + " un mot français pour voir sa traduction" + (touch ? "" : " (ou sélectionnez plusieurs mots)") + ", puis « + Ajouter » pour le garder dans <b>Mes mots</b>. L'icône du son fait écouter la phrase. <span class='lswt-s'>(" + (touch ? "Tap" : "Click or select") + " a French word to translate it; the sound icon plays the audio.)</span></div><div style='margin-top:4px'><b>Conjuguer</b> : tous les temps d'un verbe. <b>S'entraîner</b> : conjugaison et nombres.</div>",
     [["Compris", function(){ try { localStorage.setItem(k, "1"); } catch(e){} }, "lswt-ok"]]);
 }
 function lessonDone(){

@@ -75,7 +75,7 @@ complète	أكمل	completa	کامل کن	дополни	completa	完成，填�
 complétez	أكملوا، أكمل (تعليمات)	complete	کامل کنید	дополните	complete	请完成
 content	مسرور	contento	خوشحال (مرد)	довольный	contente	高兴（男）
 contente	مسرورة	contenta	خوشحال (زن)	довольная	contente	高兴（女）
-contents	مسرورون	contentos	خوشحال (جمع)	довольные	contentes	高兴（复数）
+contents	مسرورون	contentos	راضی، خوشحال	довольные	contentes	满意的
 continue	تابع، استمر	continúa	ادامه بده	продолжай	continua	继续
 cousin	ابن العم/الخال	primo	پسرعمو، پسرخاله	двоюродный брат	primo	堂兄弟，表兄弟
 cousine	ابنة العم/الخال	prima	دخترعمو، دخترخاله	двоюродная сестра	prima	堂姐妹，表姐妹
@@ -148,7 +148,7 @@ frère	أخ	hermano	برادر	брат	irmão	兄弟
 frères	إخوة	hermanos	برادران	братья	irmãos	兄弟们
 grand-mère	جدة	abuela	مادربزرگ	бабушка	avó	祖母，外婆
 grand-père	جد	abuelo	پدربزرگ	дедушка	avô	祖父，外公
-grande	كبيرة، طويلة	grande, alta	بزرگ، بلند (زن)	большая, высокая	grande, alta	大的，高的（女）
+grande	كبيرة، طويلة	grande, alta	بزرگ، بلندقد	большая, высокая	grande, alta	大，高
 habite	أسكن	vivo	زندگی می‌کنم	живу	moro	住
 habitent	يسكنون	viven	زندگی می‌کنند	живут	moram	（他们）住
 habiter	يسكن	vivir	زندگی کردن (در جایی)	жить	morar	居住
@@ -652,54 +652,54 @@ réveiller	يستيقظ	despertarse	بیدار شدن	просыпаться	aco
 réveille	يستيقظ	despertarse	بیدار شدن	просыпаться	acordar	醒来
 te	نفسك، لك	te	تو را، خودت	тебя, себя	te	你（自己）
 grand	كبير، طويل	grande, alto	بزرگ، بلند	большой, высокий	grande, alto	大，高
-grands	كبير، طويل	grande, alto	بزرگ، بلند	большой, высокий	grande, alto	大，高
-grandes	كبير، طويل	grande, alto	بزرگ، بلند	большой, высокий	grande, alto	大，高
-petite	صغير، قصير	pequeño, bajo	کوچک، کوتاه	маленький	pequeno, baixo	小，矮
-petits	صغير، قصير	pequeño, bajo	کوچک، کوتاه	маленький	pequeno, baixo	小，矮
-petites	صغير، قصير	pequeño, bajo	کوچک، کوتاه	маленький	pequeno, baixo	小，矮
+grands	كبار، طوال	grandes, altos	بزرگ، بلندقد	большие, высокие	grandes, altos	大，高
+grandes	كبيرات، طويلات	grandes, altas	بزرگ، بلندقد	большие, высокие	grandes, altas	大，高
+petite	صغيرة، قصيرة	pequeña, baja	کوچک، کوتاه‌قد	маленькая	pequena, baixa	小，矮
+petits	صغار	pequeños	کوچک	маленькие	pequenos	小
+petites	صغيرات	pequeñas	کوچک	маленькие	pequenas	小
 calme	هادئ	tranquilo	آرام	спокойный	calmo	安静的
-calmes	هادئ	tranquilo	آرام	спокойный	calmo	安静的
+calmes	هادئون	tranquilos	آرام	спокойные	calmos	安静的
 timide	خجول	tímido	خجالتی	застенчивый	tímido	害羞的
 sympathique	لطيف، ودود	simpático	خوش‌برخورد	симпатичный, приятный	simpático	友善的
-sympathiques	لطيف، ودود	simpático	خوش‌برخورد	симпатичный, приятный	simpático	友善的
+sympathiques	لطفاء، ودودون	simpáticos	خوش‌برخورد	симпатичные, приятные	simpáticos	友善的
 drôle	مضحك	gracioso	بامزه	смешной	engraçado	有趣的，好笑的
-drôles	مضحك	gracioso	بامزه	смешной	engraçado	有趣的，好笑的
+drôles	مضحكون	graciosos	بامزه	смешные	engraçados	有趣的，好笑的
 jeune	شاب، صغير السن	joven	جوان	молодой	jovem	年轻的
-sérieux	جادّ	serio	جدی	серьёзный	sério	认真的
-sérieuse	جادّ	serio	جدی	серьёзный	sério	认真的
-sérieuses	جادّ	serio	جدی	серьёзный	sério	认真的
-heureux	سعيد	feliz	خوشحال	счастливый	feliz	幸福的
-heureuse	سعيد	feliz	خوشحال	счастливый	feliz	幸福的
-heureuses	سعيد	feliz	خوشحال	счастливый	feliz	幸福的
+sérieux	جادّ، جادّون	serio, serios	جدی	серьёзный, серьёзные	sério, sérios	认真的
+sérieuse	جادّة	seria	جدی	серьёзная	séria	认真的
+sérieuses	جادّات	serias	جدی	серьёзные	sérias	认真的
+heureux	سعيد، سعداء	feliz, felices	خوشحال	счастливый, счастливые	feliz, felizes	幸福的
+heureuse	سعيدة	feliz	خوشحال	счастливая	feliz	幸福的
+heureuses	سعيدات	felices	خوشحال	счастливые	felizes	幸福的
 sportif	رياضي	deportista	ورزشکار	спортивный	esportivo	爱运动的
-sportive	رياضي	deportista	ورزشکار	спортивный	esportivo	爱运动的
+sportive	رياضية	deportista	ورزشکار	спортивная	esportiva	爱运动的
 actif	نشيط	activo	فعال	активный	ativo	积极的，活跃的
-active	نشيط	activo	فعال	активный	ativo	积极的，活跃的
-actifs	نشيط	activo	فعال	активный	ativo	积极的，活跃的
+active	نشيطة	activa	فعال	активная	ativa	积极的，活跃的
+actifs	نشيطون	activos	فعال	активные	ativos	积极的，活跃的
 gentil	لطيف	amable	مهربان	добрый, милый	gentil	和善的
-gentille	لطيف	amable	مهربان	добрый, милый	gentil	和善的
-gentils	لطيف	amable	مهربان	добрый, милый	gentil	和善的
-gentilles	لطيف	amable	مهربان	добрый, милый	gentil	和善的
+gentille	لطيفة	amable	مهربان	добрая, милая	gentil	和善的
+gentils	لطفاء	amables	مهربان	добрые, милые	gentis	和善的
+gentilles	لطيفات	amables	مهربان	добрые, милые	gentis	和善的
 beau	جميل	bonito, guapo	زیبا	красивый	bonito	漂亮的，帅的
-belle	جميل	bonito, guapo	زیبا	красивый	bonito	漂亮的，帅的
-belles	جميل	bonito, guapo	زیبا	красивый	bonito	漂亮的，帅的
-beaux	جميل	bonito, guapo	زیبا	красивый	bonito	漂亮的，帅的
-nouvelle	جديد	nuevo	جدید	новый	novo	新的
+belle	جميلة	bonita, guapa	زیبا	красивая	bonita	漂亮的
+belles	جميلات	bonitas, guapas	زیبا	красивые	bonitas	漂亮的
+beaux	جميلون	bonitos, guapos	زیبا	красивые	bonitos	漂亮的，帅的
+nouvelle	جديدة	nueva	جدید	новая	nova	新的
 génial	رائع	genial	عالی	классный, гениальный	genial, ótimo	太棒了
-géniaux	رائع	genial	عالی	классный, гениальный	genial, ótimo	太棒了
-géniales	رائع	genial	عالی	классный, гениальный	genial, ótimo	太棒了
+géniaux	رائعون	geniales	عالی	классные	geniais, ótimos	太棒了
+géniales	رائعات	geniales	عالی	классные	geniais, ótimas	太棒了
 normal	عادي	normal	عادی	нормальный	normal	正常的
-normaux	عادي	normal	عادی	нормальный	normal	正常的
-sénégalais	سنغالي	senegalés	سنگالی	сенегальский	senegalês	塞内加尔的
-sénégalaise	سنغالي	senegalés	سنگالی	сенегальский	senegalês	塞内加尔的
+normaux	عاديون	normales	عادی	нормальные	normais	正常的
+sénégalais	سنغالي	senegalés	سنگالی	сенегалец, сенегальский	senegalês	塞内加尔的
+sénégalaise	سنغالية	senegalesa	سنگالی	сенегалка, сенегальская	senegalesa	塞内加尔的
 ravi	مسرور	encantado	خوشوقت	рад	encantado	很高兴
-ravie	مسرور	encantado	خوشوقت	рад	encantado	很高兴
+ravie	مسرورة	encantada	خوشوقت	рада	encantada	很高兴
 matin	الصباح	la mañana	صبح	утро	a manhã	早上
 midi	الظهر	el mediodía	ظهر	полдень	o meio-dia	中午
 soir	المساء	la tarde, la noche	عصر، شب	вечер	a noite	晚上
 nuit	الليل	la noche	شب	ночь	a noite	夜里
 week-end	عطلة نهاية الأسبوع	el fin de semana	آخر هفته	выходные	o fim de semana	周末
-jours	يوم	día	روز	день	dia	天
+jours	أيام	días	روزها	дни	dias	天
 tous les jours	يوم	día	روز	день	dia	天
 tôt	باكرًا	temprano	زود	рано	cedo	早
 tard	متأخرًا	tarde	دیر	поздно	tarde	晚
@@ -714,16 +714,16 @@ bizarre	غريب	raro	عجیب	странный	estranho	奇怪的
 plat	طبق، وجبة	plato	غذا، بشقاب	блюдо	prato	菜
 journée	اليوم (طوال اليوم)	el día, la jornada	روز (طول روز)	день (в течение дня)	o dia	一天
 collègue	زميل في العمل	colega	همکار	коллега	colega	同事
-collègues	زميل في العمل	colega	همکار	коллега	colega	同事
+collègues	زملاء في العمل	colegas	همکاران	коллеги	colegas	同事们
 télé	التلفاز	la tele	تلویزیون	телевизор	a TV	电视
 radio	الراديو	la radio	رادیو	радио	o rádio	收音机
 thé	شاي	té	چای	чай	chá	茶
 pizza	بيتزا	pizza	پیتزا	пицца	pizza	比萨
 gare	محطة القطار	la estación de tren	ایستگاه قطار	вокзал	a estação de trem	火车站
 livre	كتاب	libro	کتاب	книга	livro	书
-livres	كتاب	libro	کتاب	книга	livro	书
+livres	كتب	libros	کتاب‌ها	книги	livros	书
 colocataire	شريك في السكن	compañero de piso	هم‌خانه	сосед по квартире	colega de quarto	室友
-colocataires	شريك في السكن	compañero de piso	هم‌خانه	сосед по квартире	colega de quarto	室友
+colocataires	شركاء في السكن	compañeros de piso	هم‌خانه‌ها	соседи по квартире	colegas de quarto	室友们
 colocation	سكن مشترك	piso compartido	خانهٔ مشترک	совместная аренда	casa compartilhada	合租
 annonce	إعلان	anuncio	آگهی	объявление	anúncio	广告，启事
 cherche	يبحث عن	buscar	دنبال ... گشتن	искать	procurar	找
@@ -732,6 +732,6 @@ plaisir	بكل سرور	con mucho gusto	با کمال میل	с удовольс
 avec plaisir	بكل سرور	con mucho gusto	با کمال میل	с удовольствием	com prazer	乐意
 football	كرة القدم	el fútbol	فوتبال	футбол	o futebol	足球
 foot	كرة القدم	el fútbol	فوتبال	футбол	o futebol	足球
-cousins	ابن العم أو الخال	primo	پسرعمو، پسرخاله	двоюродный брат	primo	堂兄弟，表兄弟
-filles	بنت، ابنة	chica, hija	دختر	девочка, дочь	menina, filha	女孩，女儿
-tantes	عمة، خالة	tía	عمه، خاله	тётя	tia	阿姨，姑姑
+cousins	أبناء العم أو الخال	primos	پسرعموها، پسرخاله‌ها	двоюродные братья	primos	堂兄弟，表兄弟
+filles	بنات	chicas, hijas	دخترها	девочки, дочери	meninas, filhas	女孩们，女儿们
+tantes	عمّات، خالات	tías	عمه‌ها، خاله‌ها	тёти	tias	阿姨们，姑姑们
