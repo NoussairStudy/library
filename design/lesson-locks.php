@@ -104,6 +104,17 @@ add_action( 'init', function () {
    so their answers are saved to it and stay after they buy the course. */
 add_action( 'template_redirect', function () {
 	if ( ! isset( $_GET['ls_trial'] ) || 'signup' === $_GET['ls_trial'] || ! defined( 'LS_ST_COURSE' ) ) { return; }
+	$tc = (array) get_option( 'ls_trial_courses', array() );
+	$key = sanitize_key( $_GET['ls_trial'] );
+	if ( isset( $tc[ $key ] ) ) {
+		$lid = (int) $tc[ $key ];
+		if ( ! $lid || get_post_status( $lid ) !== 'publish' ) { wp_safe_redirect( home_url( '/#free-lesson' ) ); exit; }
+		if ( ! is_user_logged_in() ) {
+			setcookie( 'ls_trial_next', (string) $lid, time() + DAY_IN_SECONDS, COOKIEPATH, COOKIE_DOMAIN, is_ssl(), true );
+			wp_safe_redirect( home_url( '/student-registration/?ls_trial=signup' ) ); exit;
+		}
+		wp_safe_redirect( get_permalink( $lid ) ); exit;
+	}
 	$lv = (int) $_GET['ls_trial'];
 	$f  = ls_level_first_lessons( LS_ST_COURSE );
 	if ( empty( $f[ $lv ] ) || ! in_array( $lv, ls_trial_live_levels(), true ) ) { wp_safe_redirect( home_url( '/#free-lesson' ) ); exit; }
@@ -138,6 +149,21 @@ add_action( 'rest_api_init', function () {
 		},
 	) );
 } );
+/* Owner tool (for testing): mark a user's free lesson as passed. POST /linguasolo/v1/trial-done-for {user, lesson} */
+add_action( 'rest_api_init', function () {
+	register_rest_route( 'linguasolo/v1', '/trial-done-for', array(
+		'methods'             => 'POST',
+		'permission_callback' => function () { return current_user_can( 'manage_options' ); },
+		'callback'            => function ( WP_REST_Request $r ) {
+			$uid = (int) $r->get_param( 'user' ); $lid = (int) $r->get_param( 'lesson' );
+			if ( ! $uid || ! get_userdata( $uid ) || ! in_array( $lid, ls_trial_lessons( LS_ST_COURSE ), true ) ) { return new WP_Error( 'ls_bad', 'bad user or lesson', array( 'status' => 400 ) ); }
+			$done = array_values( array_unique( array_merge( (array) get_user_meta( $uid, 'ls_trial_done', true ), array( $lid ) ) ) );
+			update_user_meta( $uid, 'ls_trial_done', array_filter( array_map( 'intval', $done ) ) );
+			return array( 'ok' => true, 'done' => get_user_meta( $uid, 'ls_trial_done', true ) );
+		},
+	) );
+} );
+
 /* After buying: the free lesson counts as passed, the level is set, and the student continues at the next lesson */
 function ls_trial_carry_over( $uid ) {
 	$done = array_filter( array_map( 'intval', (array) get_user_meta( $uid, 'ls_trial_done', true ) ) );
@@ -314,5 +340,7 @@ add_action( 'wp_footer', function () {
 /* Homepage: which free lessons are ready (window.LS_TRIAL.live = [levels]) */
 add_action( 'wp_head', function () {
 	if ( ! is_front_page() ) { return; }
-	echo '<script>window.LS_TRIAL=' . wp_json_encode( array( 'live' => ls_trial_live_levels() ) ) . ';</script>' . "\n";
+	$courses = array();
+	foreach ( (array) get_option( 'ls_trial_courses', array() ) as $k => $lid ) { if ( $lid && get_post_status( (int) $lid ) === 'publish' ) { $courses[ $k ] = true; } }
+	echo '<script>window.LS_TRIAL=' . wp_json_encode( array( 'live' => ls_trial_live_levels(), 'courses' => (object) $courses ) ) . ';</script>' . "\n";
 }, 5 );
