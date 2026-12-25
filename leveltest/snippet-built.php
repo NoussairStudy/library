@@ -377,7 +377,9 @@ add_action( 'wp_footer', function () {
 	$lang = (string) get_user_meta( get_current_user_id(), 'ls_lang', true );
 	$cefr = array( 'A1', 'A2', 'B1', 'B2', 'C1' );
 	$cfg = array(
-		'force'  => ! ls_lt_user_level() && ! current_user_can( 'manage_options' ),
+		// not forced on admins, nor on students who already finished a lesson (e.g. the Level 1 free trial)
+		'force'  => ! ls_lt_user_level() && ! current_user_can( 'manage_options' )
+			&& ! ( method_exists( tutor_utils(), 'get_completed_lesson_count_by_course' ) && tutor_utils()->get_completed_lesson_count_by_course( LS_LT_COURSE, get_current_user_id() ) ),
 		'tx'     => isset( $tx[ $lang ] ) ? $tx[ $lang ] : $tx['en'],
 		'rtl'    => in_array( $lang, array( 'ar', 'fa' ), true ),
 		'test'   => ls_lt_page_url(),
