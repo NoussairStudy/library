@@ -265,7 +265,8 @@ add_action( 'woocommerce_before_add_to_cart_form', function () {
 	if ( get_the_ID() === LS_LT_PRODUCT ) { echo ls_lt_box_html(); } // phpcs:ignore
 } );
 add_filter( 'the_content', function ( $c ) {
-	if ( is_singular( 'courses' ) && get_the_ID() === LS_LT_COURSE && in_the_loop() && is_main_query() ) { return ls_lt_box_html() . $c; }
+	static $done = false; // Tutor prints the course description outside the main loop, so show the box once
+	if ( ! $done && is_singular( 'courses' ) && get_queried_object_id() === LS_LT_COURSE && ! doing_filter( 'get_the_excerpt' ) ) { $done = true; return ls_lt_box_html() . $c; }
 	return $c;
 }, 5 );
 add_action( 'woocommerce_thankyou', function () {
