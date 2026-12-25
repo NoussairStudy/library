@@ -156,7 +156,7 @@ add_filter( 'tutor_login_redirect_url', function ( $to ) {
 	return $u ? $u : $to;
 }, 20 );
 
-/* Menu "My course": only for logged-in users */
+/* Menu "My course": only for logged-in users. Tutor's "Complete Course" button is hidden (lessons are completed one by one) */
 add_action( 'wp_head', function () {
-	echo '<style>body:not(.logged-in) .wp-block-navigation-item.ls-nav-mycourse{display:none!important}</style>';
+	echo '<style>body:not(.logged-in) .wp-block-navigation-item.ls-nav-mycourse{display:none!important}form:has(button[name=complete_course_btn]){display:none!important}</style>';
 } );
