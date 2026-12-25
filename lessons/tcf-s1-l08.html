@@ -1,0 +1,2092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leçon 8 : Mes affaires : mon, ton, son, ce, cette, ces · LinguaSolo</title>
+<style>
+:root{--navy:#0c2048;--navy2:#1b3570;--red:#e63946;--bg:#f5f7fb;--card:#fff;--ink:#1d2433;--mute:#5d6678;--ok:#1f8a4c;--okbg:#e8f6ee;--bad:#c62f3b;--badbg:#fdecee;--warn:#9a6700;--warnbg:#fff6dd;--line:#dfe4ee;--r:14px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+button{font:inherit;cursor:pointer}
+a{color:var(--navy2)}
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.top .row{max-width:880px;margin:0 auto;padding:8px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:.2px;white-space:nowrap}
+.brand b{color:var(--red)}
+.ctitle{font-size:13px;opacity:.85;flex:1;min-width:140px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.timer{font-variant-numeric:tabular-nums;background:rgba(255,255,255,.12);padding:3px 10px;border-radius:20px;font-size:14px;white-space:nowrap}
+.tbtn{background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:20px;padding:3px 10px;font-size:14px;white-space:nowrap}
+.tbtn[aria-pressed=true]{background:var(--red)}
+.rsov{position:fixed;inset:0;z-index:60;background:rgba(10,20,40,.55);display:flex;align-items:center;justify-content:center;padding:16px}.rsbox{background:#fff;border-radius:14px;max-width:440px;padding:18px 20px;box-shadow:0 10px 30px rgba(0,0,0,.3)}.rsbox h3{margin:0 0 6px}
+.course{max-width:880px;margin:0 auto;padding:0 14px 8px;display:flex;align-items:center;gap:10px}
+.course .lbl{font-size:12px;opacity:.85;white-space:nowrap}
+.segs{display:flex;gap:3px;flex:1}
+.seg{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.18);overflow:hidden}
+.seg i{display:block;height:100%;background:var(--red);width:0;transition:width .4s}
+.navwrap{max-width:880px;margin:0 auto;padding:0 6px 6px;display:flex;align-items:center;gap:4px}
+.nav{flex:1;display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.55) rgba(255,255,255,.12);scroll-behavior:smooth}
+.nav::-webkit-scrollbar{height:6px}.nav::-webkit-scrollbar-track{background:rgba(255,255,255,.12);border-radius:3px}.nav::-webkit-scrollbar-thumb{background:rgba(255,255,255,.55);border-radius:3px}
+.navarrow{flex:0 0 auto;width:30px;height:30px;border:0;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:18px;line-height:30px;padding:0;margin-bottom:8px}
+.navarrow:disabled{opacity:.3}
+.pill.home{position:sticky;left:0;z-index:2;background:#2b3c63;box-shadow:8px 0 8px var(--navy)}
+.pill.home.on{background:#fff}
+.pill{border:0;border-radius:20px;padding:4px 11px;font-size:13px;background:rgba(255,255,255,.12);color:#fff;white-space:nowrap}
+.pill.on{background:#fff;color:var(--navy);font-weight:700}
+.pill.done::after{content:" ✓";color:#7ee2a4}
+.pill.on.done::after{color:var(--ok)}
+/* layout */
+main{max-width:880px;margin:0 auto;padding:16px 14px 120px}
+.card{background:var(--card);border-radius:var(--r);padding:18px 20px;margin:14px 0;box-shadow:0 1px 3px rgba(12,32,72,.08);border:1px solid var(--line)}
+h1{font-size:26px;line-height:1.25;margin:6px 0 8px;color:var(--navy)}
+h2{font-size:22px;line-height:1.3;margin:4px 0 6px;color:var(--navy)}
+h3{font-size:18px;margin:0 0 6px;color:var(--navy)}
+h4{font-size:17px;margin:18px 0 6px;color:var(--navy)}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--red)}
+.small{font-size:14px;color:var(--mute)}
+.teach table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px;display:block;overflow-x:auto}
+.teach th,.teach td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+.teach th{background:#eef2f9;color:var(--navy)}
+.teach tr.dim td{color:var(--mute)}
+.teach ul{padding-left:22px}
+/* colour code: rule = cream/yellow, warning = light red, TCF fact + tip = sky blue */
+.rule{background:#fff8e1;border:1px solid #f1dc9a;border-left:5px solid #e0a500;padding:10px 14px;border-radius:8px;margin:12px 0}
+.rule::before{content:"Règle";display:block;font-weight:800;color:#8a6200;font-size:13px;letter-spacing:.5px;text-transform:uppercase;margin-bottom:2px}
+.rule table{background:#fff;width:100%}
+.mistake{background:#ffe8ea;border:1px solid #f6c4c9;border-left:5px solid var(--bad);padding:10px 14px;border-radius:8px;margin:12px 0}
+.mistake::before{content:"Attention";display:block;font-weight:800;color:var(--bad);font-size:13px;letter-spacing:.5px;text-transform:uppercase;margin-bottom:2px}
+.tcf{background:#e3f3fd;border:1px solid #b5ddf5;border-left:5px solid #2b9bd8;padding:10px 14px;border-radius:8px;margin:12px 0}
+.tip{background:#f1ecfb;border:1px solid #d6c8f2;border-left:5px solid #7c5cc4;padding:10px 14px;border-radius:8px;margin:12px 0}
+.tcf::before{content:"Examen TCF";display:block;font-weight:800;color:#13689a;font-size:13px;letter-spacing:.5px;text-transform:uppercase;margin-bottom:2px}
+.tip::before{content:"Astuce";display:block;font-weight:800;color:#5b3fa6;font-size:13px;letter-spacing:.5px;text-transform:uppercase;margin-bottom:2px}
+.exam.tcf::before{content:none}
+html.exam-tef .tcf:not(.exam)::before{content:"Examen TEF"}
+html.exam-tcf [data-exam="tef"],html.exam-tef [data-exam="tcf"]{display:none!important}
+.examchoice{border:2px solid #b5ddf5}
+.examline{font-size:15px;color:var(--mute);margin:-4px 2px 14px}
+.examline .btns{margin-top:6px}
+.linkbtn{background:none;border:0;padding:0;color:var(--navy2);text-decoration:underline;cursor:pointer;font:inherit}
+.info{background:#eaf7ee;border:1px solid #bfe3cb;border-left:5px solid #2e9e5b;padding:10px 14px;border-radius:8px;margin:12px 0}
+.info::before{content:"Info (English)";display:block;font-weight:800;color:#1f7a43;font-size:13px;letter-spacing:.5px;text-transform:uppercase;margin-bottom:2px}
+.ipa{font-family:"Doulos SIL","Charis SIL","Gentium Plus","Noto Sans","Segoe UI","DejaVu Sans",sans-serif;color:#5a3e9e;white-space:nowrap}
+td.ipa{white-space:normal}
+.ipa b.hl{color:#e63946;background:#fff3c4;border-radius:4px;padding:0 2px;font-weight:800}
+.ipakey td:first-child{font-size:18px}
+details.ipahelp{margin:8px 0 14px;border:1px solid var(--line);border-radius:8px;padding:6px 12px;background:#fff}
+details.ipahelp summary{cursor:pointer;font-weight:700;color:var(--navy2)}
+.astuce{background:#f1ecfb;border-left:4px solid #7c5cc4;border-radius:6px;padding:5px 10px;margin:6px 0 4px;font-size:15px}
+.words{background:#f4f6fb;border:1px dashed #c7cfe2;border-radius:8px;padding:8px 12px;margin:10px 0;font-size:15px}
+.num .ipa{display:block;font-size:13px}
+.model{background:#eef2fb;border-left:4px solid var(--navy);padding:12px 16px;border-radius:8px;margin:12px 0;font-size:18px}
+.advert{background:#fff;border:2px dashed #9aa7c2;padding:10px 16px;border-radius:10px;font-size:18px;line-height:1.7;margin:8px 0}.advert p{margin:4px 0}
+main.wide{max-width:1240px}
+@media(min-width:640px){.readwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}.readside{position:sticky;overflow:auto}.readside .card{margin-bottom:0;padding:12px}.readside .reading{font-size:17px;line-height:1.7}}
+@media(max-width:639px){main.wide{max-width:880px}}
+@media(min-width:640px) and (max-width:859px){.readwrap{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:10px}.readside .reading{font-size:15px;line-height:1.6;padding:10px 12px}}
+.readbtn{position:fixed;left:12px;bottom:14px;z-index:25;display:none;background:var(--navy);color:#fff;border:0;border-radius:22px;padding:11px 18px;font-size:16px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.readbtn.show{display:block}
+.abcwrap{overflow-x:auto;margin:6px 0 14px}table.abc{border-collapse:collapse;min-width:100%}table.abc td,table.abc th{padding:4px 8px;border-bottom:1px solid #e6e9f0;text-align:left;vertical-align:middle}table.abc button.abcl{white-space:nowrap;font-weight:700;padding:3px 10px}@media(max-width:520px){table.abc{font-size:14px}table.abc td,table.abc th{padding:3px 4px}table.abc .ipa{font-size:14px}}
+.lsbar{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:24;display:none;align-items:center;gap:8px;background:#fff;border:1px solid #d8deea;border-radius:14px;padding:8px 12px;box-shadow:0 4px 16px rgba(0,0,0,.18);max-width:calc(100% - 24px)}
+.lsbar.show{display:flex}.lsbar .btn{margin:0;white-space:nowrap}.lsbar .small{white-space:nowrap}.lsbar-t{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40vw}
+.readsheet{position:fixed;left:0;right:0;bottom:0;z-index:26;max-height:55vh;overflow:auto;background:#fff;border-radius:16px 16px 0 0;box-shadow:0 -4px 20px rgba(0,0,0,.25);padding:10px 14px 16px;display:none}
+.readsheet.open{display:block}.readsheet-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.reading{background:#fbfaf5;border:1px solid #ece6cf;padding:12px 18px;border-radius:10px;font-size:18px;line-height:1.8}
+.numgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin:10px 0}
+.num{background:#eef2fb;border-radius:10px;padding:8px;text-align:center}
+.num b{display:block;font-size:20px;color:var(--navy)}
+/* tap to hear */
+.fr{color:var(--navy2);border-bottom:1.5px dotted #8ea2cc;cursor:pointer;border-radius:3px;transition:background .15s}
+.fr:hover{background:#e9eefa}
+.fr::after{content:"";display:inline-block;width:.78em;height:.78em;margin-left:.22em;vertical-align:-.06em;background:#8ea2cc;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9v6h4l5 4V5L8 9H4z' fill='black'/%3E%3Cpath d='M16.5 8.5a5 5 0 0 1 0 7'/%3E%3Cpath d='M19.5 5.5a9 9 0 0 1 0 13'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9v6h4l5 4V5L8 9H4z' fill='black'/%3E%3Cpath d='M16.5 8.5a5 5 0 0 1 0 7'/%3E%3Cpath d='M19.5 5.5a9 9 0 0 1 0 13'/%3E%3C/svg%3E") center/contain no-repeat}
+.fr:hover::after{background:var(--navy2)}
+.fr.playing{background:#ffe1e4}
+.spk{border:0;background:#eef2fb;border-radius:50%;width:30px;height:30px;font-size:15px;line-height:30px;padding:0;vertical-align:middle;margin-left:4px}
+/* buttons */
+.btn{border:0;border-radius:10px;padding:10px 18px;font-weight:700;background:var(--navy);color:#fff}
+.btn.red{background:var(--red)}
+.btn.ghost{background:#eef2fb;color:var(--navy)}
+.btn.sm{padding:6px 12px;font-size:14px;font-weight:600}
+.btn:disabled{opacity:.45;cursor:default}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+/* exercises */
+.ex{position:relative}
+.ex .qn{font-size:12px;font-weight:700;color:var(--mute);letter-spacing:.4px;text-transform:uppercase;margin-bottom:4px;display:flex;gap:8px;align-items:center}
+.ex .qn .tag{background:#eef2fb;color:var(--navy);border-radius:10px;padding:1px 8px}
+.ex .qn .st{margin-left:auto}
+.ex .q{font-size:18px;margin-bottom:10px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;border:2px solid var(--line);background:#fff;border-radius:10px;padding:10px 14px;font-size:17px}
+.opt:hover:not(:disabled){border-color:var(--navy2)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default;color:var(--ink)}
+input.tx{width:100%;font:inherit;font-size:18px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:#fff}
+input.tx:focus,input.gap:focus{outline:none;border-color:var(--navy2)}
+input.gap{font:inherit;font-size:17px;border:0;border-bottom:2px solid var(--navy2);background:#f2f5fc;border-radius:6px 6px 0 0;padding:2px 6px;width:7.5em;max-width:100%;box-sizing:border-box;margin:2px 2px;text-align:center}
+input.gap.ok{border-color:var(--ok);background:var(--okbg)}
+input.gap.bad{border-color:var(--bad);background:var(--badbg)}
+.gaptext{font-size:18px;line-height:2.3}
+.hint{margin-top:8px;font-size:15px;background:var(--warnbg);padding:6px 12px;border-radius:8px}
+.zone{min-height:54px;border:2px dashed #b9c4dc;border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:7px;background:#f8faff;margin-bottom:10px}
+.zone.empty::before{content:"Tap the words below in the right order";color:#97a1b5;font-size:15px;padding:6px}
+.bank{display:flex;flex-wrap:wrap;gap:7px}
+.tile{border:1px solid #c9d3e8;background:#fff;border-radius:9px;padding:6px 12px;font-size:17px;box-shadow:0 1px 0 #c9d3e8}
+.tile.used{visibility:hidden}
+.tile.ok{background:var(--okbg);border-color:var(--ok)}
+.tile.bad{background:var(--badbg);border-color:var(--bad)}
+.fb{margin-top:12px;border-radius:10px;padding:12px 14px;font-size:16px}
+.fb.ok{background:var(--okbg);border:1px solid #bfe5cf}
+.fb.bad{background:var(--badbg);border:1px solid #f4c3c8}
+.fb .h{font-weight:800;margin-bottom:4px}
+.fb.ok .h{color:var(--ok)}
+.fb.bad .h{color:var(--bad)}
+.typo{background:#fff;border:1px solid #e2d6a8;border-radius:10px;padding:8px 10px;margin:8px 0}.typo .tyr{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:2px 0}.typo .lab{min-width:140px;font-size:13px;color:#6b5a1e}.typo .ty-u,.typo .ty-c{font-size:20px;font-weight:600;letter-spacing:.5px}.typo .tyhow{margin-top:4px;font-weight:600}.typo mark{background:#bde5c8;color:#0a6b2c;border-radius:3px;padding:0 2px}.typo del{background:#f8c9c9;color:#9b1c1c;text-decoration:line-through;border-radius:3px;padding:0 2px}
+.fb.near{background:#fff6dd;border:1px solid #f0d58a}
+.fb.near .h{color:#8a6100}
+.attempts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 4px}
+.attempts div{background:#f5f7fb;border-radius:10px;padding:8px;text-align:center}
+.attempts b{display:block;font-size:22px}
+.attempts span{font-size:12.5px;color:var(--mute);line-height:1.25;display:block}
+@media(max-width:520px){.attempts{grid-template-columns:repeat(2,1fr)}}
+.wcheck{margin-top:12px;border-radius:10px;padding:12px 14px;background:#f5f7fb;border:1px solid #dfe5f0}
+.wcheck .y{color:var(--ok)} .wcheck .n{color:var(--bad)}
+.wcheck ul{margin:6px 0 8px;padding-left:20px}
+.fb .note{background:var(--warnbg);border-radius:6px;padding:4px 10px;margin:6px 0;font-size:15px}
+.fb .why{margin-top:6px}
+.fb .why::before{content:"Pourquoi : ";font-weight:700}
+.fb .line{margin:4px 0}
+.fb .lab{display:inline-block;min-width:150px;font-weight:600;color:var(--mute);font-size:14px}
+.w-bad{background:#f8c9ce;text-decoration:line-through;text-decoration-color:var(--bad);border-radius:4px;padding:0 3px}
+.w-miss{background:#c9eed8;border-radius:4px;padding:0 3px;font-weight:700}
+.retry{font-size:13px;color:var(--mute);margin-left:4px}
+/* video */
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:6px}
+.vid{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.vframe{position:relative;aspect-ratio:16/9;background:#111 center/cover no-repeat;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vplay{width:64px;height:44px;border-radius:12px;background:rgba(230,57,70,.95);color:#fff;border:0;font-size:20px}
+.vmeta{padding:8px 12px;font-size:14px}
+.vmeta b{display:block;font-size:15px;line-height:1.35}
+/* accent bar */
+.accents{position:static;margin:8px 0;border-radius:10px;background:var(--navy);padding:6px;display:none;justify-content:center;gap:5px;flex-wrap:wrap}
+.accents.show{display:flex}
+.accents button{min-width:40px;height:40px;border:0;border-radius:9px;background:#fff;color:var(--navy);font-size:20px;font-weight:700}
+.accents .cap{color:#fff;font-size:12px;align-self:center;opacity:.8;margin-right:4px}
+/* misc */
+.cansay li{margin:4px 0}
+.plan{width:100%;border-collapse:collapse;font-size:15px}
+.plan td{padding:6px 4px;border-bottom:1px solid var(--line)}
+.plan td:last-child{text-align:right;color:var(--mute);white-space:nowrap}
+.plan tr.part td{font-weight:800;color:var(--navy);border-bottom:2px solid var(--navy);padding-top:12px}
+.method{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border:0}
+.method h3{color:#fff}
+.method .big{font-size:19px;font-weight:600}
+.split{display:flex;height:16px;border-radius:8px;overflow:hidden;margin:10px 0 4px}
+.split .a{background:#fff;width:80%}
+.split .b{background:var(--red);width:20%}
+.legend{display:flex;justify-content:space-between;font-size:13px;opacity:.9}
+.stagebar{height:6px;background:#e3e8f2;border-radius:3px;overflow:hidden;margin-top:8px}
+.stagebar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.bigtimer{font-size:56px;font-weight:800;text-align:center;color:var(--navy);font-variant-numeric:tabular-nums;margin:6px 0}
+.score{font-size:46px;font-weight:800;color:var(--navy);line-height:1}
+.bars .r{display:grid;grid-template-columns:1fr 90px;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.bars .b{height:10px;background:#e3e8f2;border-radius:5px;overflow:hidden;grid-column:1/3}
+.bars .b i{display:block;height:100%;background:var(--ok)}
+.mlist .m{border-top:1px solid var(--line);padding:10px 0;font-size:15px}
+textarea.sum{width:100%;min-height:220px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid var(--line);border-radius:10px}
+.rq{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.card.oral{border-left:5px solid #7c5cbf}.ocuetext{font-size:20px;font-weight:600;margin:10px 0}.oans{font-size:20px;margin:8px 0}.ocue .cd{font-weight:700}
+.rec{display:inline-flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--red);animation:bl 1s infinite}
+@keyframes bl{50%{opacity:.2}}
+.cd{font-variant-numeric:tabular-nums;font-weight:800;color:var(--red)}
+audio{width:100%;margin-top:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:600px){.accents{gap:4px;padding:5px 4px}.accents button{min-width:0;flex:1 0 11%;height:38px;font-size:18px}.accents .cap{display:none} .grid2{grid-template-columns:1fr} body{font-size:16px} .card{padding:15px 14px} h1{font-size:22px} .ctitle{display:none} .fb .lab{display:block}}
+select,input.f{font:inherit;padding:8px 10px;border:2px solid var(--line);border-radius:10px;width:100%;background:#fff}
+label.fl{display:block;font-weight:600;font-size:14px;color:var(--mute);margin:10px 0 3px}
+.toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 16px;border-radius:20px;font-size:14px;z-index:40;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:.95}
+.exam{background:#e3f3fd;border:1px solid #b5ddf5;border-left:5px solid #2b9bd8;padding:12px 16px;border-radius:10px;margin:14px 0}
+.exam .t{font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#13689a;margin-bottom:2px}
+.stagenav{display:flex;justify-content:space-between;gap:8px;margin:10px 0}
+.brand{cursor:pointer}
+.subtitle{font-size:18px;color:var(--mute);margin:0 0 10px}
+.swipehint{font-size:13px;color:var(--mute);text-align:center;margin-top:6px}
+.warnbox{background:var(--warnbg);border-radius:10px;padding:10px 14px;font-size:15px;margin:10px 0}
+.listen .transcript{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.tl{padding:5px 8px;border-radius:8px;margin:2px 0}
+.tl.on{background:#fff3c4}
+.tl .who{display:inline-block;min-width:120px;font-weight:700;color:var(--navy);font-size:14px}
+button.play{border:0;border-radius:20px;background:var(--navy);color:#fff;padding:3px 14px;font-size:14px;vertical-align:middle;margin:0 4px}
+button.play::before{content:"\25B6  "}
+button.play.playing{background:var(--red)}
+textarea.wr{font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif!important}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="row">
+    <div class="brand" id="brand" title="Retour au début de la leçon">Lingua<b>Solo</b></div>
+    <div class="ctitle" id="ctitle"></div>
+    <div class="timer" id="timer" title="Temps passé sur la leçon">Temps 00:00</div>
+    <button class="tbtn" id="slowBtn" aria-pressed="false" title="Audio lent">Audio lent</button>
+  </div>
+  <div class="course"><span class="lbl" id="lessonLbl"></span><div class="segs" id="segs"></div></div>
+  <div class="navwrap"><button class="navarrow" id="navL" type="button" aria-label="Scroll sections left">&lsaquo;</button><nav class="nav" id="nav"></nav><button class="navarrow" id="navR" type="button" aria-label="Scroll sections right">&rsaquo;</button></div>
+</header>
+<main id="main"></main>
+<div class="accents" id="accents"><span class="cap">Accents</span></div>
+<div class="toast" id="toast"></div>
+<script>
+/* LinguaSolo – Lesson 8 content: possessives (mon, ton, son…) and demonstratives (ce, cet, cette, ces); belongings, clothes, colours
+   (Grammaire progressive débutant, chapters 14 and 15). Roadmap v4, row 8.
+   Markup helpers: <span class="fr">…</span> = French with a sound icon; <button class="play" data-say="…"> = audio without text. */
+const LESSON = {
+  id: "tcf-s1-l08",
+  course: "French & Exam TCF Canada / TEF Canada",
+  number: 8,
+  total: 100,
+  title: "Mes affaires : mon, ton, son, ce, cette, ces",
+  subtitle: "Whose it is (mon, ton, son, notre, votre, leur), this and these (ce, cet, cette, ces), your things, clothes and colours",
+  short: { s7d: { tcf: "Documents TCF", tef: "Documents TEF" }, s0: "Échauffement", s1: "Les sons", s2: "Mon, ton, son", s3: "Notre, votre, leur", s4: "Ce, cette, ces", s5: "Écoute", s6: "TCF tâche 1", s6e: "TEF préparation A", s7: "Lecture", s8: "Défi final", hw: "Travail supplémentaire" },
+  canSay: [
+    "Say whose it is: <span class='fr'>C'est mon sac. C'est sa veste. Ce sont leurs clés.</span>",
+    "Point at things: <span class='fr'>J'aime cette robe et ces chaussures.</span>",
+    "Describe clothes with colours: <span class='fr'>Je porte un pantalon noir et une chemise blanche.</span>",
+    "Describe a lost object: <span class='fr'>Je cherche mon sac. Il est noir et petit.</span>",
+    "Ask about things for sale: <span class='fr'>Il y a des vêtements pour enfants ?</span>"
+  ],
+  introHtml: { tcf: "<div class='info'>Lesson 8 is about your things. You learn to say <b>whose</b> something is (my, your, his, her, our, their) and to point at things (<b>this, these</b>). You use them with clothes, colours and everyday objects.<br><br>First a warm-up on Lesson 7, then one rule at a time with drills, speaking out loud after each rule, a dialogue in a clothes shop, and a TCF Task 1 practice about your things and your style. The lesson takes about <b>90 minutes</b>, plus your <b>extra work</b>.</div>",
+    tef: "<div class='info'>Lesson 8 is about your things. You learn to say <b>whose</b> something is (my, your, his, her, our, their) and to point at things (<b>this, these</b>). You use them with clothes, colours and everyday objects.<br><br>First a warm-up on Lesson 7, then one rule at a time with drills, speaking out loud after each rule, a dialogue in a clothes shop, and a TEF Section A preparation: you phone about a second-hand sale. The lesson takes about <b>90 minutes</b>, plus your <b>extra work</b>.</div>" },
+  aboutHtml: { tcf: "<h3>Why this matters for the TCF</h3><p>Possessives are in every Task 1 answer: <span class='fr'>ma famille, mon travail, mes enfants</span>. The classic mistake is <i>sa mari</i> for <span class='fr'>son mari</span>. In the reading test, lost-and-found messages and shop dialogues are common short documents.</p>",
+    tef: "<h3>Why this matters for the TEF</h3><p>Second-hand sales and lost objects are typical everyday documents in the TEF. In Section A you ask about things for sale: <span class='fr'>Ces vêtements sont pour enfants ?</span> Possessives and ce / cette / ces make your questions precise.</p>" },
+  breakHtml: "<div class='info'>Half-time check. Four questions about your things. Record, listen to yourself, compare with the model, then <b>record a second time</b>.</div>",
+  nextLesson: "Leçon 9 (décrire quelqu'un : il a les yeux bleus)",
+  videos: {},
+  stages: [
+  /* ===================== WARM-UP: LESSON 7 ===================== */
+  {
+    id: "s0", part: 1, minutes: 7, title: "Échauffement : rappel de la leçon 7",
+    exam: "A few minutes on the last lesson first: places and au / du come back in today's dialogues.",
+    blocks: [
+      { t: "teach", html: `<div class="info">A quick warm-up on Lesson 7. Answer fast, and say every answer out loud.</div>
+<div class="rule">à + le = <span class="fr">au</span>, à + les = <span class="fr">aux</span>: <span class="fr">Je suis au parc. Elle travaille à la poste.</span><br>
+de + le = <span class="fr">du</span>, de + les = <span class="fr">des</span>: <span class="fr">J'habite près du marché, en face de la gare.</span><br>
+Directions: <span class="fr">C'est à gauche, à droite, tout droit.</span></div>`},
+      { t: "mc", q: "<span class='fr'>Je déjeune ___ restaurant.</span>", o: ["au", "à la", "du"], a: 0, exp: "à + le = <span class='fr'>au restaurant</span>." },
+      { t: "mc", q: "<span class='fr'>La poste est à côté ___ mairie.</span>", o: ["du", "de la", "des"], a: 1, exp: "mairie is feminine: <span class='fr'>de la mairie</span>." },
+      { t: "type", q: "Traduisez : <b>I live near the park.</b>", a: ["J'habite près du parc."], hint: "de + le", exp: "<span class='fr'>J'habite près du parc.</span>" },
+      { t: "type", q: "Traduisez : <b>It's on the left.</b>", a: ["C'est à gauche."], hint: "à gauche", exp: "<span class='fr'>C'est à gauche.</span>" },
+      { t: "oral", kid: "w", mode: "cue", title: "Dites-le en français", items: [
+        { cue: "I'm at the station.", fr: "Je suis à la gare." },
+        { cue: "She works at the hospital.", fr: "Elle travaille à l'hôpital." },
+        { cue: "The bank is opposite the market.", fr: "La banque est en face du marché." },
+        { cue: "Excuse me, where is the post office?", fr: "Excusez-moi, où est la poste ?" },
+        { cue: "I play tennis.", fr: "Je joue au tennis." } ] }
+    ]
+  },
+  /* ===================== STAGE 1: SOUNDS ===================== */
+  {
+    id: "s1", part: 1, minutes: 10, title: "Les sons : ce et ces, son et sa",
+    exam: "In the listening test, <span class='fr'>ce</span> and <span class='fr'>ces</span> tell you if there is one thing or several. The only difference is <span class='ipa'>/sə/</span> or <span class='ipa'>/se/</span>.",
+    blocks: [
+      { t: "teach", topic: "sounds", html: `
+<h4>Small words, one sound each</h4>
+<div class="rule"><table><tr><th>Word</th><th>Sound</th><th>Example</th></tr>
+<tr><td><span class="fr">ce</span></td><td><span class="ipa">/sə/</span></td><td><span class="fr">ce sac</span></td></tr>
+<tr><td><span class="fr">ces</span></td><td><span class="ipa">/se/</span></td><td><span class="fr">ces sacs</span></td></tr>
+<tr><td><span class="fr">cette</span>, <span class="fr">cet</span></td><td><span class="ipa">/sɛt/</span></td><td><span class="fr">cette robe</span>, <span class="fr">cet ami</span></td></tr>
+<tr><td><span class="fr">son</span></td><td><span class="ipa">/sɔ̃/</span></td><td><span class="fr">son pull</span></td></tr>
+<tr><td><span class="fr">sa</span></td><td><span class="ipa">/sa/</span></td><td><span class="fr">sa veste</span></td></tr>
+<tr><td><span class="fr">ses</span></td><td><span class="ipa">/se/</span></td><td><span class="fr">ses clés</span></td></tr></table></div>
+<div class="rule"><b>Links before a vowel:</b> <span class="fr">mon ami</span> <span class="ipa">/mɔ̃.na.mi/</span>, <span class="fr">ses amis</span> <span class="ipa">/se.za.mi/</span>, <span class="fr">ces enfants</span> <span class="ipa">/se.zɑ̃.fɑ̃/</span>.</div>
+<div class="tip"><span class="fr">ces</span> and <span class="fr">ses</span> sound the same <span class="ipa">/se/</span>. The meaning tells you which one: these, or his / her.</div>`},
+      { t: "mc", q: "Listen: <button class='play' data-say='ces chaussures'>Écouter</button> One thing or several?", o: ["one", "several"], a: 1, exp: "<span class='ipa'>/se/</span>: <span class='fr'>ces chaussures</span>, plural." },
+      { t: "mc", q: "Listen: <button class='play' data-say='ce pull'>Écouter</button> Which word do you hear?", o: ["ce", "ces"], a: 0, exp: "<span class='ipa'>/sə/</span>: <span class='fr'>ce pull</span>." },
+      { t: "mc", q: "Listen: <button class='play' data-say='son manteau'>Écouter</button> Which word do you hear?", o: ["son", "sa", "ses"], a: 0, exp: "<span class='ipa'>/sɔ̃/</span>, a nasal sound: <span class='fr'>son manteau</span>." },
+      { t: "mc", q: "In <span class='fr'>mon ami</span>, you hear…", o: ["/mɔ̃.a.mi/", "/mɔ̃.na.mi/"], a: 1, exp: "The n links: <span class='ipa'>/mɔ̃.na.mi/</span>." },
+      { t: "oral", kid: "o1", mode: "repeat", title: "Répétez les petits mots", items: [
+        { fr: "ce sac, ces sacs", en: "this bag, these bags" },
+        { fr: "cette robe, cet ami", en: "this dress, this friend" },
+        { fr: "son pull, sa veste, ses clés", en: "his or her sweater, jacket, keys" },
+        { fr: "mon ami, ses amis", en: "my friend, his or her friends" },
+        { fr: "J'aime ces chaussures.", en: "I like these shoes." } ] }
+    ]
+  },
+  /* ===================== STAGE 2: MON, TON, SON ===================== */
+  {
+    id: "s2", part: 1, minutes: 17, title: "Mon, ton, son : mes affaires, tes affaires",
+    exam: "<span class='fr'>Son mari, sa femme, ses enfants</span>: Task 1 is full of possessives. Examiners notice at once when <i>sa mari</i> comes out.",
+    blocks: [
+      { t: "teach", topic: "things", html: `
+<h4>Your things and your clothes</h4>
+<table><tr><th>Things (les affaires)</th><th>Clothes (les vêtements)</th></tr>
+<tr><td><span class="fr">un sac</span> (a bag)</td><td><span class="fr">un pantalon</span> (trousers)</td></tr>
+<tr><td><span class="fr">un téléphone</span> (a phone)</td><td><span class="fr">une chemise</span> (a shirt)</td></tr>
+<tr><td><span class="fr">une montre</span> (a watch)</td><td><span class="fr">une robe</span> (a dress)</td></tr>
+<tr><td><span class="fr">des lunettes</span> (glasses)</td><td><span class="fr">une veste</span> (a jacket)</td></tr>
+<tr><td><span class="fr">un parapluie</span> (an umbrella)</td><td><span class="fr">un pull</span> (a sweater)</td></tr>
+<tr><td><span class="fr">des clés</span> (keys, Lesson 5)</td><td><span class="fr">un manteau</span> (a coat)</td></tr>
+<tr><td><span class="fr">un portefeuille</span> (a wallet)</td><td><span class="fr">des chaussures</span> (shoes)</td></tr></table>
+<p>New verb, like parler: <span class="fr">porter</span> (to wear): <span class="fr">Je porte une veste.</span></p>`},
+      { t: "mc", topic: "things", q: "<span class='fr'>un parapluie</span> is…", o: ["an umbrella", "a wallet", "a watch"], a: 0, exp: "<span class='fr'>un parapluie</span> = an umbrella." },
+      { t: "mc", topic: "things", q: "Shoes:", o: ["des chemises", "des chaussures", "des lunettes"], a: 1, exp: "<span class='fr'>des chaussures</span> = shoes. des chemises = shirts, des lunettes = glasses." },
+      { t: "teach", topic: "poss1", html: `
+<h4>my, your, his / her</h4>
+<div class="rule">You know <span class="fr">mon, ma, mes</span> (Lesson 2). The others work the same way:<br>
+<table><tr><th></th><th>masculine</th><th>feminine</th><th>plural</th></tr>
+<tr><td>my</td><td><span class="fr">mon sac</span></td><td><span class="fr">ma montre</span></td><td><span class="fr">mes clés</span></td></tr>
+<tr><td>your (tu)</td><td><span class="fr">ton sac</span></td><td><span class="fr">ta montre</span></td><td><span class="fr">tes clés</span></td></tr>
+<tr><td>his or her</td><td><span class="fr">son sac</span></td><td><span class="fr">sa montre</span></td><td><span class="fr">ses clés</span></td></tr></table></div>
+<div class="rule"><b>The big rule:</b> son / sa / ses agree with the <b>thing</b>, not with the person.<br>
+<span class="fr">son sac</span> = his bag <b>or</b> her bag (sac is masculine). <span class="fr">sa montre</span> = his watch <b>or</b> her watch (montre is feminine).<br>
+<span class="fr">Paul cherche sa veste.</span> (Paul is a man, but veste is feminine.) <span class="fr">Marie porte son manteau.</span></div>
+<div class="rule"><b>Before a vowel</b>, ma / ta / sa become <b>mon / ton / son</b>: <span class="fr">mon amie</span>, <span class="fr">ton école</span>, <span class="fr">son adresse</span> (address).</div>
+<div class="mistake">✗ <i>sa mari</i> → ✓ <span class="fr">son mari</span> (mari is masculine). ✗ <i>ma amie</i> → ✓ <span class="fr">mon amie</span></div>`},
+      { t: "mc", topic: "poss1", q: "<span class='fr'>Tu as ___ téléphone ?</span>", o: ["ton", "ta", "tes"], a: 0, exp: "téléphone is masculine: <span class='fr'>ton téléphone</span>." },
+      { t: "mc", topic: "poss1", q: "<span class='fr'>Karim cherche ___ montre.</span>", o: ["son", "sa", "ses"], a: 1, exp: "montre is feminine: <span class='fr'>sa montre</span>, even if Karim is a man." },
+      { t: "mc", topic: "poss1", q: "<span class='fr'>Lina porte ___ manteau.</span>", o: ["son", "sa", "ses"], a: 0, exp: "manteau is masculine: <span class='fr'>son manteau</span>, even if Lina is a woman." },
+      { t: "mc", topic: "poss1", q: "<span class='fr'>C'est ___ amie Sara.</span> (my)", o: ["ma", "mon", "mes"], a: 1, exp: "Before a vowel: <span class='fr'>mon amie</span>." },
+      { t: "type", topic: "poss1", q: "Écrivez avec <b>his / her</b> : <b>clés</b>", a: ["ses clés"], hint: "plural", exp: "<span class='fr'>ses clés</span>" },
+      { t: "type", topic: "poss1", q: "Écrivez avec <b>your (tu)</b> : <b>chemise</b>", a: ["ta chemise"], hint: "feminine", exp: "<span class='fr'>ta chemise</span>" },
+      { t: "type", topic: "poss1", q: "Écrivez avec <b>my</b> : <b>école</b>", a: ["mon école"], hint: "vowel", exp: "<span class='fr'>mon école</span>: before a vowel, ma becomes mon." },
+      { t: "gaps", topic: "poss1", q: "Complétez (his / her) :", text: "Anita cherche ___ sac, ___ lunettes et ___ veste.", a: [["son"], ["ses"], ["sa"]], hint: "sac / lunettes / veste", exp: "Gap 1: sac is masculine: <span class='fr'>son sac</span>. Gap 2: plural: <span class='fr'>ses lunettes</span>. Gap 3: veste is feminine: <span class='fr'>sa veste</span>." },
+      { t: "type", topic: "poss1", q: "Traduisez : <b>Her husband is a doctor.</b>", a: ["Son mari est médecin."], hint: "mari is masculine", exp: "<span class='fr'>Son mari est médecin.</span> son because mari is masculine; no un after est + job." },
+      { t: "type", topic: "poss1", q: "Traduisez : <b>I wear my coat.</b>", a: ["Je porte mon manteau."], hint: "porter", exp: "<span class='fr'>Je porte mon manteau.</span>" },
+      { t: "order", topic: "poss1", q: "Construisez : <b>Do you have your keys?</b> (tu)", w: ["Tu", "as", "tes", "clés ?"], exp: "<span class='fr'>Tu as tes clés ?</span>" },
+      { t: "oral", kid: "o2", mode: "cue", title: "Dites-le en français", items: [
+        { cue: "my phone", fr: "mon téléphone" },
+        { cue: "your (tu) watch", fr: "ta montre" },
+        { cue: "his keys", fr: "ses clés" },
+        { cue: "her coat", fr: "son manteau" },
+        { cue: "Paul is looking for his jacket.", fr: "Paul cherche sa veste." },
+        { cue: "my friend Sara", fr: "mon amie Sara" } ] }
+    ]
+  },
+  /* ===================== STAGE 3: NOTRE, VOTRE, LEUR ===================== */
+  {
+    id: "s3", part: 1, minutes: 13, title: "Notre, votre, leur : nos affaires",
+    exam: "<span class='fr'>Votre</span> is everywhere in exam questions: <span class='fr'>Parlez-moi de votre famille, de votre travail.</span> You answer with mon / ma / mes.",
+    blocks: [
+      { t: "teach", topic: "poss2", html: `
+<h4>our, your (vous), their</h4>
+<div class="rule">With nous, vous and ils / elles there are only <b>two forms</b>: one thing or several.<br>
+<table><tr><th></th><th>one thing (m. or f.)</th><th>several</th></tr>
+<tr><td>our</td><td><span class="fr">notre maison</span></td><td><span class="fr">nos enfants</span></td></tr>
+<tr><td>your (vous)</td><td><span class="fr">votre sac</span></td><td><span class="fr">vos clés</span></td></tr>
+<tr><td>their</td><td><span class="fr">leur voiture</span></td><td><span class="fr">leurs enfants</span></td></tr></table></div>
+<div class="rule">Exam questions use <b>votre / vos</b>, and you answer with <b>mon / ma / mes</b>:<br>
+<span class="fr">Comment s'appelle votre mari ?</span> → <span class="fr">Mon mari s'appelle Ali.</span><br>
+<span class="fr">Vos enfants ont quel âge ?</span> → <span class="fr">Mes enfants ont six et neuf ans.</span></div>
+<div class="tip">Links: <span class="fr">nos amis</span> <span class="ipa">/no.za.mi/</span>, <span class="fr">vos enfants</span> <span class="ipa">/vo.zɑ̃.fɑ̃/</span>, <span class="fr">leurs enfants</span> <span class="ipa">/lœʁ.zɑ̃.fɑ̃/</span>.</div>
+<div class="mistake">✗ <i>leur enfants</i> → ✓ <span class="fr">leurs enfants</span> (plural needs the s). ✗ <i>Votre mari s'appelle Ali</i> when you speak about your own husband → ✓ <span class="fr">Mon mari s'appelle Ali.</span></div>`},
+      { t: "mc", topic: "poss2", q: "<span class='fr'>Nous aimons ___ quartier.</span>", o: ["notre", "nos", "leur"], a: 0, exp: "One thing, our: <span class='fr'>notre quartier</span>." },
+      { t: "mc", topic: "poss2", q: "<span class='fr'>Madame, ___ clés sont ici !</span>", o: ["votre", "vos", "ton"], a: 1, exp: "Plural, polite vous: <span class='fr'>vos clés</span>." },
+      { t: "mc", topic: "poss2", q: "<span class='fr'>Mes voisins cherchent ___ chat.</span> (voisins = neighbours)", o: ["leur", "leurs", "son"], a: 0, exp: "One cat, their: <span class='fr'>leur chat</span>." },
+      { t: "mc", topic: "poss2", q: "<span class='fr'>Comment s'appelle votre fille ?</span> Your answer:", o: ["Votre fille s'appelle Lina.", "Ma fille s'appelle Lina.", "Sa fille s'appelle Lina."], a: 1, exp: "You speak about your own daughter: <span class='fr'>Ma fille s'appelle Lina.</span>" },
+      { t: "type", topic: "poss2", q: "Écrivez avec <b>our</b> : <b>enfants</b>", a: ["nos enfants"], hint: "plural", exp: "<span class='fr'>nos enfants</span>" },
+      { t: "type", topic: "poss2", q: "Écrivez avec <b>their</b> : <b>appartement</b>", a: ["leur appartement"], hint: "one thing", exp: "<span class='fr'>leur appartement</span>" },
+      { t: "gaps", topic: "poss2", q: "Complétez :", text: "Nous habitons à Laval avec ___ enfants. ___ maison est petite.", a: [["nos"], ["Notre"]], hint: "our + plural / our + one thing", exp: "Gap 1: plural: <span class='fr'>nos enfants</span>. Gap 2: one thing: <span class='fr'>Notre maison</span>." },
+      { t: "type", topic: "poss2", q: "Traduisez : <b>Their children are at school.</b>", a: ["Leurs enfants sont à l'école."], hint: "leurs + plural", exp: "<span class='fr'>Leurs enfants sont à l'école.</span>" },
+      { t: "type", topic: "poss2", q: "Répondez : <span class='fr'>Votre mari travaille où ?</span> (he works at the bank)", a: ["Mon mari travaille à la banque."], hint: "mon mari …", exp: "<span class='fr'>Mon mari travaille à la banque.</span>" },
+      { t: "order", topic: "poss2", q: "Construisez : <b>Is this your bag, madam?</b>", w: ["C'est", "votre", "sac,", "madame ?"], exp: "<span class='fr'>C'est votre sac, madame ?</span>" },
+      { t: "oral", kid: "o3", mode: "cue", title: "Dites-le en français", items: [
+        { cue: "our house", fr: "notre maison" },
+        { cue: "your (vous) keys", fr: "vos clés" },
+        { cue: "their children", fr: "leurs enfants" },
+        { cue: "We love our neighbourhood.", fr: "Nous aimons notre quartier." },
+        { cue: "Answer: My husband is called Ali.", fr: "Mon mari s'appelle Ali." },
+        { cue: "Is this your bag, sir?", fr: "C'est votre sac, monsieur ?" } ] }
+    ]
+  },
+  /* ===================== BREAK ===================== */
+  { id: "break", part: 0, title: "Mini-entretien : vos affaires", isBreak: true },
+  /* ===================== STAGE 4: CE, CET, CETTE, CES + COLOURS ===================== */
+  {
+    id: "s4", part: 2, minutes: 16, title: "Ce, cet, cette, ces et les couleurs",
+    exam: "In a shop, in a lost-and-found office, in a Section A call: <span class='fr'>ce manteau noir</span>, <span class='fr'>cette robe bleue</span>. The demonstrative and the colour together say exactly which thing.",
+    blocks: [
+      { t: "teach", topic: "dem", html: `
+<h4>this, these: ce, cet, cette, ces</h4>
+<div class="rule"><table><tr><th></th><th>this / that</th><th>Example</th></tr>
+<tr><td>masculine</td><td><b>ce</b></td><td><span class="fr">ce pull</span></td></tr>
+<tr><td>masculine + vowel or silent h</td><td><b>cet</b></td><td><span class="fr">cet ordinateur</span>, <span class="fr">cet hôtel</span></td></tr>
+<tr><td>feminine</td><td><b>cette</b></td><td><span class="fr">cette robe</span></td></tr>
+<tr><td>plural</td><td><b>ces</b></td><td><span class="fr">ces chaussures</span></td></tr></table>
+<span class="fr">J'aime ce pull.</span> (I like this sweater.) <span class="fr">Cette veste est belle.</span></div>
+<div class="mistake">✗ <i>ce ordinateur</i> → ✓ <span class="fr">cet ordinateur</span> ✗ <i>cette pull</i> → ✓ <span class="fr">ce pull</span></div>`},
+      { t: "mc", topic: "dem", q: "<span class='fr'>J'aime ___ chemise.</span>", o: ["ce", "cet", "cette"], a: 2, exp: "chemise is feminine: <span class='fr'>cette chemise</span>." },
+      { t: "mc", topic: "dem", q: "<span class='fr'>___ ordinateur est à mon frère ?</span>", o: ["Ce", "Cet", "Cette"], a: 1, exp: "Masculine before a vowel: <span class='fr'>Cet ordinateur</span>." },
+      { t: "mc", topic: "dem", q: "<span class='fr'>___ lunettes sont belles.</span>", o: ["Ce", "Cette", "Ces"], a: 2, exp: "Plural: <span class='fr'>Ces lunettes</span>." },
+      { t: "type", topic: "dem", q: "Écrivez avec ce, cet, cette ou ces : <b>manteau</b>", a: ["ce manteau"], hint: "masculine", exp: "<span class='fr'>ce manteau</span>" },
+      { t: "type", topic: "dem", q: "Écrivez avec ce, cet, cette ou ces : <b>hôtel</b>", a: ["cet hôtel"], hint: "silent h", exp: "<span class='fr'>cet hôtel</span>" },
+      { t: "teach", topic: "colours", html: `
+<h4>Colours: after the noun, and they agree</h4>
+<div class="rule">Colours come <b>after</b> the noun and agree like other adjectives (Lesson 3): add <b>-e</b> for feminine, <b>-s</b> for plural.<br>
+<table><tr><th>masculine</th><th>feminine</th></tr>
+<tr><td><span class="fr">noir</span> (black)</td><td><span class="fr">noire</span></td></tr>
+<tr><td><span class="fr">bleu</span> (blue)</td><td><span class="fr">bleue</span></td></tr>
+<tr><td><span class="fr">vert</span> (green)</td><td><span class="fr">verte</span></td></tr>
+<tr><td><span class="fr">gris</span> (grey)</td><td><span class="fr">grise</span></td></tr>
+<tr><td><span class="fr">blanc</span> (white)</td><td><span class="fr">blanche</span> (special!)</td></tr>
+<tr><td><span class="fr">rouge</span> (red), <span class="fr">jaune</span> (yellow), <span class="fr">rose</span> (pink)</td><td>no change: they already end in -e</td></tr></table>
+<span class="fr">un sac noir</span>, <span class="fr">une robe noire</span>, <span class="fr">des chaussures noires</span>, <span class="fr">une chemise blanche</span>.</div>
+<div class="mistake">✗ <i>une noire robe</i> → ✓ <span class="fr">une robe noire</span> ✗ <i>une chemise blanc</i> → ✓ <span class="fr">une chemise blanche</span></div>`},
+      { t: "mc", topic: "colours", q: "<span class='fr'>une veste ___</span> (green)", o: ["vert", "verte", "vertes"], a: 1, exp: "veste is feminine: <span class='fr'>une veste verte</span>." },
+      { t: "mc", topic: "colours", q: "<span class='fr'>une chemise ___</span> (white)", o: ["blanc", "blance", "blanche"], a: 2, exp: "Special feminine: <span class='fr'>blanche</span>." },
+      { t: "type", topic: "colours", q: "Traduisez : <b>a black bag</b>", a: ["un sac noir"], hint: "colour after the noun", exp: "<span class='fr'>un sac noir</span>" },
+      { t: "type", topic: "colours", q: "Traduisez : <b>grey shoes</b>", a: ["des chaussures grises"], hint: "feminine plural", exp: "<span class='fr'>des chaussures grises</span>: chaussure is feminine, so -e + -s." },
+      { t: "gaps", topic: "colours", q: "Complétez avec les couleurs :", text: "Je porte un pantalon ___ (blue) et une chemise ___ (white).", a: [["bleu"], ["blanche"]], hint: "masculine / feminine", exp: "Gap 1: pantalon is masculine: <span class='fr'>bleu</span>. Gap 2: chemise is feminine: <span class='fr'>blanche</span>." },
+      { t: "type", topic: "dem", q: "Traduisez : <b>I like this red dress.</b>", a: ["J'aime cette robe rouge."], alt: ["J'adore cette robe rouge."], hint: "cette + noun + colour", exp: "<span class='fr'>J'aime cette robe rouge.</span>" },
+      { t: "order", topic: "dem", q: "Construisez : <b>These black shoes are beautiful.</b>", w: ["Ces", "chaussures", "noires", "sont", "belles."], exp: "<span class='fr'>Ces chaussures noires sont belles.</span>" },
+      { t: "oral", kid: "o4", mode: "cue", title: "Décrivez à voix haute", items: [
+        { cue: "this sweater", fr: "ce pull" },
+        { cue: "this computer", fr: "cet ordinateur" },
+        { cue: "this blue dress", fr: "cette robe bleue" },
+        { cue: "these black shoes", fr: "ces chaussures noires" },
+        { cue: "I'm wearing a white shirt.", fr: "Je porte une chemise blanche." },
+        { cue: "I like this green jacket.", fr: "J'aime cette veste verte." } ] }
+    ]
+  },
+  /* ===================== STAGE 5: LISTENING ===================== */
+  {
+    id: "s5", part: 2, minutes: 12, title: { tcf: "TCF, compréhension orale : dans un magasin de vêtements", tef: "TEF, compréhension orale : dans un magasin de vêtements" },
+    exam: { tcf: "Shop dialogues are common in the TCF listening test. Each recording plays <b>only once</b>, and the question comes <b>after</b> it. Press Écouter <b>before</b> you read the questions, listen once, then answer.", tef: "In the TEF listening test, the first questions show pictures, here clothes: you choose the one that matches. Read the choices first, then listen for colours and clothes." },
+    blocks: [
+      { t: "teach", kid: "xl", html: { tcf: "<div class=\"tcf\"><b>Format TCF : compréhension orale.</b> The listening test (39 questions, 35 minutes) starts with short everyday dialogues on familiar topics. Each recording plays <b>once</b>, then you see the question and choose one answer. This dialogue trains exactly that.</div>", tef: "<div class=\"tcf\"><b>Format TEF : compréhension orale.</b> The listening test (40 questions, 40 minutes) starts with short conversations and pictures. Each recording plays <b>once</b>, and you look at the choices <b>before</b> it starts. Here the pictures are described in words.</div>" } },
+      { t: "teach", kid: "xs", html: { tcf: "<div class=\"tcf\"><b>Stratégie TCF, compréhension orale.</b><ol style=\"margin:4px 0\"><li><b>Before:</b> the title tells you the place: a shop, so think of clothes and colours.</li><li><b>During:</b> listen for the colour <b>after</b> each piece of clothing, and for <i>ne … pas</i>.</li><li><b>After:</b> the question appears only now. Answer at once: your first idea is usually right.</li></ol></div>", tef: "<div class=\"tcf\"><b>Stratégie TEF, compréhension orale (images).</b><ol style=\"margin:4px 0\"><li><b>Before:</b> look at the choices and name each piece of clothing and colour in French in your head.</li><li><b>During:</b> the colour comes <b>after</b> the noun: <i>une robe noire</i>. Wait for it.</li><li><b>After:</b> choose at once and go to the next one.</li></ol></div>" } },
+      { t: "listen", id: "d1", title: "Amira cherche une robe",
+        intro: "Amira is in a clothes shop with her husband Youssef. New words: <span class='fr'>Je peux vous aider ?</span> = Can I help you?, <span class='fr'>un mariage</span> = a wedding, <span class='fr'>Vous faites quelle taille ?</span> = What size are you? (une taille = a size), <span class='fr'>moi</span> = me, <span class='fr'>trop</span> = too.",
+        lines: [
+          { who: "Le vendeur", v: "m", fr: "Bonjour madame ! Je peux vous aider ?" },
+          { who: "Amira", v: "f", fr: "Bonjour. Je cherche une robe pour le mariage de ma sœur." },
+          { who: "Le vendeur", v: "m", fr: "Cette robe rouge est très belle." },
+          { who: "Amira", v: "f", fr: "Non, le rouge, ce n'est pas mon style. Vous avez cette robe en bleu ?" },
+          { who: "Le vendeur", v: "m", fr: "Oui, en bleu et en noir. Vous faites quelle taille ?" },
+          { who: "Amira", v: "f", fr: "Taille M. Youssef, tu préfères la robe bleue ou la robe noire ?" },
+          { who: "Youssef", v: "m", fr: "La bleue ! Et moi, je cherche une chemise blanche." },
+          { who: "Le vendeur", v: "m", fr: "Les chemises sont à gauche, à côté des pantalons." },
+          { who: "Youssef", v: "m", fr: "Merci. Oh, cette chemise est trop petite pour moi." }
+        ] },
+      { t: "mc", topic: "listening", q: "Amira cherche une robe pour…", o: ["le travail", "le mariage de sa sœur", "l'école"], a: 1, exp: "<span class='fr'>Je cherche une robe pour le mariage de ma sœur.</span> un mariage = a wedding." },
+      { t: "mc", topic: "listening", q: "Amira n'aime pas…", o: ["le rouge", "le bleu", "le noir"], a: 0, exp: "<span class='fr'>Le rouge, ce n'est pas mon style.</span>" },
+      { t: "mc", fixed: true, topic: "listening", q: { tcf: "Youssef préfère…", tef: "Choisissez l'image : la robe préférée de Youssef. A. a red dress, B. a blue dress, C. a black dress." }, o: { tcf: ["la robe rouge", "la robe bleue", "la robe noire"], tef: ["A", "B", "C"] }, a: 1, exp: "<span class='fr'>La bleue !</span> = the blue one." },
+      { t: "mc", fixed: true, topic: "listening", q: { tcf: "Youssef cherche…", tef: "Choisissez l'image : ce que Youssef cherche. A. a white shirt, B. black trousers, C. a grey jacket." }, o: { tcf: ["une chemise blanche", "un pantalon noir", "une veste grise"], tef: ["A", "B", "C"] }, a: 0, exp: "<span class='fr'>Je cherche une chemise blanche.</span>" },
+      { t: "mc", topic: "listening", q: "Les chemises sont…", o: ["à droite", "à gauche, à côté des pantalons", "en face des robes"], a: 1, exp: "<span class='fr'>Les chemises sont à gauche, à côté des pantalons.</span>" },
+      { t: "mc", topic: "listening", q: "Vrai ou faux : la chemise est trop grande pour Youssef.", o: ["Vrai", "Faux"], a: 1, exp: "Faux: <span class='fr'>cette chemise est trop petite pour moi.</span> trop = too." },
+      { t: "type", topic: "listening", q: "Dictée. Écoutez et écrivez : <button class='play' data-say='Cette robe rouge est très belle.'>Écouter</button>", a: ["Cette robe rouge est très belle."], hint: "cette … rouge", exp: "<span class='fr'>Cette robe rouge est très belle.</span>" },
+      { t: "type", topic: "listening", q: "Dictée. Écoutez et écrivez : <button class='play' data-say='Je cherche une chemise blanche.'>Écouter</button>", a: ["Je cherche une chemise blanche."], hint: "blanche", exp: "<span class='fr'>Je cherche une chemise blanche.</span>" },
+      { t: "oral", kid: "o5", mode: "shadow", title: "Écho et shadowing sur le dialogue", line: "d1" }
+    ]
+  },
+  /* ===================== STAGE 6: TCF TASK 1 ===================== */
+  {
+    id: "s6", exam_only: "tcf", part: 2, minutes: 14, tcf: true, title: "TCF, tâche 1 : vos affaires et votre style",
+    exam: "The examiner may ask about your clothes or your things: <span class='fr'>Qu'est-ce que vous portez aujourd'hui ?</span> Answer in three steps, with colours and possessives.",
+    blocks: [
+      { t: "teach", html: `
+<h4>Parler de son style en trois étapes</h4>
+<div class="rule">1. What you wear today: <span class="fr">Aujourd'hui, je porte un pantalon noir et un pull gris.</span><br>
+2. What you like or don't like: <span class="fr">J'aime les vêtements simples. Je n'aime pas le jaune.</span> (simple = simple)<br>
+3. One thing you always have: <span class="fr">Dans mon sac, il y a toujours mon téléphone et mes clés.</span> (toujours = always)</div>
+<div class="model"><span class="fr">Aujourd'hui, je porte un pantalon bleu, une chemise blanche et mes chaussures noires. J'aime les vêtements simples, mais je n'aime pas le rose. Ma couleur préférée, c'est le vert. Dans mon sac, il y a toujours mon téléphone, mes clés et mon portefeuille.</span></div>`},
+      { t: "teach", kid: "st1", html: "<div class=\"tcf\"><b>Stratégie TCF, tâche 1.</b> Answer every question in <b>two sentences</b>: the answer, then one detail. Never one word. The examiner asks with <span class=\"fr\">votre / vos</span>; you answer with <span class=\"fr\">mon / ma / mes</span>. If you don't understand: <span class=\"fr\">Pardon ? Vous pouvez répéter, s'il vous plaît ?</span></div><div class=\"rule\"><b>Modèle à réutiliser</b> (change the words in … for your own):<ul style=\"margin:4px 0\"><li><span class=\"fr\">Aujourd'hui, je porte un … et une …</span></li><li><span class=\"fr\">J'aime les vêtements …, mais je n'aime pas le …</span></li><li><span class=\"fr\">Ma couleur préférée, c'est le …</span></li><li><span class=\"fr\">Dans mon sac, il y a toujours mon … et mes …</span></li></ul></div>" },
+      { t: "mc", topic: "poss2", q: "<span class='fr'>Quelle est votre couleur préférée ?</span> Best answer:", o: ["Votre couleur préférée, c'est le vert.", "Ma couleur préférée, c'est le vert.", "Vert."], a: 1, exp: "Answer about yourself with ma, in a full sentence." },
+      { t: "type", topic: "colours", q: "Répondez (black trousers and a grey sweater) : <span class='fr'>Qu'est-ce que vous portez aujourd'hui ?</span>", a: ["Aujourd'hui, je porte un pantalon noir et un pull gris."], alt: ["Je porte un pantalon noir et un pull gris."], hint: "je porte un … et un …", exp: "<span class='fr'>Aujourd'hui, je porte un pantalon noir et un pull gris.</span>" },
+      { t: "order", topic: "poss1", q: "Construisez : <b>In my bag, there are always my keys.</b>", w: ["Dans", "mon", "sac,", "il", "y", "a", "toujours", "mes", "clés."], exp: "<span class='fr'>Dans mon sac, il y a toujours mes clés.</span>" },
+      { t: "oral", kid: "o6", mode: "talk", questions: ["<span class=\"fr\">Qu'est-ce que vous portez aujourd'hui ?</span>", "<span class=\"fr\">Quelle est votre couleur préférée ?</span>", "<span class=\"fr\">Qu'est-ce qu'il y a dans votre sac ?</span>", "<span class=\"fr\">Vous aimez les vêtements simples ?</span>"], title: "Vos affaires et votre style, 3 fois", prompt: "Parlez-moi de vos vêtements et de vos affaires.", rounds: [60, 45, 35], check: "Colours after the noun and agreeing (une chemise blanche)? mon / ma / mes, never votre about yourself? One like and one dislike? Fix one thing and go again.", model: "Aujourd'hui, je porte un pantalon bleu, une chemise blanche et mes chaussures noires. J'aime les vêtements simples, mais je n'aime pas le rose. Dans mon sac, il y a toujours mon téléphone et mes clés." },
+      { t: "recorder", key: "main" }
+    ]
+  },
+  /* ===================== STAGE 6 (TEF): SECTION A PREPARATION ===================== */
+  {
+    id: "s6e", exam_only: "tef", part: 2, minutes: 14, tcf: true, title: "TEF, préparation à la section A : appeler pour une vente de garage",
+    exam: "Second-hand sales are common Section A adverts. This is still a preparation step: you ask 3 to 5 short questions with help.",
+    blocks: [
+      { t: "teach", html: `
+<div class="advert"><p><b>Annonce</b></p><p><span class="fr">Vente de garage samedi : vêtements pour enfants, livres, jouets.</span> <span class="fr">Appelez Monsieur Tremblay.</span></p></div>
+<p class="small">une vente de garage = a garage sale (second-hand things sold in front of a house), des jouets = toys.</p>
+<div class="info">In the real TEF, you phone the person in the advert; the examiner plays Monsieur Tremblay. You have 5 minutes to get information. Today is a <b>preparation step</b>: 3 to 5 short questions.</div>
+<h4>Vos questions</h4>
+<div class="rule"><span class="fr">Bonjour monsieur, je vous appelle pour la vente de garage.</span><br>
+Where: <span class="fr">La vente est où ?</span> <span class="fr">C'est près du métro ?</span><br>
+Details from the ad (le / la / les, ce / ces): <span class="fr">Les vêtements sont pour les enfants de quel âge ?</span> <span class="fr">Ces livres sont en français ?</span><br>
+New things (un / une / des): <span class="fr">Il y a des manteaux ?</span> <span class="fr">Il y a des chaussures ?</span></div>
+<div class="tcf">The ad says <span class="fr">vêtements pour enfants</span>: ask a detail with les. It doesn't mention coats: ask <span class="fr">Il y a des manteaux ?</span></div>`},
+      { t: "teach", kid: "sta", html: "<div class=\"tcf\"><b>Stratégie TEF, section A.</b><ol style=\"margin:4px 0\"><li>Read the ad and plan <b>one question per piece of information</b> in it.</li><li>Ask one short question, listen, say <span class=\"fr\">Merci.</span> or <span class=\"fr\">Très bien.</span>, then ask the next one.</li><li>Today: 3 to 5 questions. In later lessons you go up to about 10.</li></ol></div><div class=\"rule\"><b>Modèle à réutiliser</b><ul style=\"margin:4px 0\"><li>To start: <span class=\"fr\">Bonjour madame / monsieur, je vous appelle pour l'annonce.</span></li><li>To ask: <span class=\"fr\">Il y a des … ?</span> / <span class=\"fr\">Ces … sont … ?</span></li><li>To finish: <span class=\"fr\">Merci beaucoup, au revoir !</span></li></ul></div>" },
+      { t: "mc", topic: "dem", q: "You want to know if the books are in French:", o: ["Ces livres sont en français ?", "Cette livres sont en français ?", "Ce livres sont en français ?"], a: 0, exp: "Plural: <span class='fr'>ces livres</span>." },
+      { t: "type", topic: "things", q: "Demandez : <b>Are there any shoes?</b>", a: ["Il y a des chaussures ?"], alt: ["Est-ce qu'il y a des chaussures ?"], hint: "il y a des …", exp: "<span class='fr'>Il y a des chaussures ?</span>" },
+      { t: "type", topic: "places", q: "Demandez : <b>Is it near the subway?</b>", a: ["C'est près du métro ?"], alt: ["Est-ce que c'est près du métro ?"], hint: "près de + le", exp: "<span class='fr'>C'est près du métro ?</span>" },
+      { t: "order", topic: "things", q: "Construisez : <b>Where is the sale?</b>", w: ["La", "vente", "est", "où ?"], exp: "<span class='fr'>La vente est où ?</span>" },
+      { t: "oral", kid: "o6e", mode: "talk", title: "Votre appel, 3 fois", prompt: "Vous appelez Monsieur Tremblay : dites bonjour, puis posez quatre questions sur la vente de garage.", rounds: [50, 40, 30], check: "A polite start? ces / les for what is in the ad, des for new things? Voice going up?", model: "Bonjour monsieur, je vous appelle pour la vente de garage. La vente est où ? C'est près du métro ? Ces livres sont en français ? Il y a des manteaux ?", useBuilder: false },
+      { t: "recorder", key: "main" }
+    ]
+  },
+  /* ===================== STAGE 7: READING ===================== */
+  {
+    id: "s7", part: 2, minutes: 8, title: { tcf: "TCF, compréhension écrite : un sac perdu", tef: "TEF, compréhension écrite : un sac perdu" },
+    exam: { tcf: "In TCF reading, short messages test details: read each question, then find the one sentence that answers it.", tef: "In TEF reading, short messages test details: read each question, then find the one sentence that answers it." },
+    blocks: [
+      { t: "teach", html: `
+<p>Mei writes on her building's message board.</p><div class="tip">New words: <span class="fr">perdu</span> = lost, <span class="fr">un immeuble</span> = an apartment building, <span class="fr">dedans</span> = inside, <span class="fr">appelez-moi</span> = call me, <span class="fr">une fleur</span> = a flower, <span class="fr">peut-être</span> = maybe.</div>
+<div class="reading">
+<p><span class="fr">Bonjour à tous ! Je m'appelle Mei, j'habite à l'appartement 12.</span></p>
+<p><span class="fr">Je cherche mon sac. C'est un petit sac noir, avec une fleur rose.</span></p>
+<p><span class="fr">Dedans, il y a mon portefeuille, mes clés et mes lunettes. Les lunettes sont à mon fils.</span></p>
+<p><span class="fr">Le sac est peut-être dans le parc, en face de notre immeuble. Merci ! Appelez-moi.</span></p>
+</div>`},
+      { t: "mc", topic: "reading", q: "Mei cherche…", o: ["sa veste", "son sac", "ses chaussures"], a: 1, exp: "<span class='fr'>Je cherche mon sac.</span>" },
+      { t: "mc", topic: "reading", q: "Le sac est…", o: ["grand et rouge", "petit et noir", "petit et rose"], a: 1, exp: "<span class='fr'>C'est un petit sac noir, avec une fleur rose.</span> une fleur = a flower." },
+      { t: "mc", topic: "reading", q: "Les lunettes sont à…", o: ["Mei", "son fils", "son mari"], a: 1, exp: "<span class='fr'>Les lunettes sont à mon fils.</span> être à = to belong to." },
+      { t: "mc", topic: "reading", q: "Le parc est…", o: ["en face de l'immeuble", "à côté de la gare", "loin de l'immeuble"], a: 0, exp: "<span class='fr'>dans le parc, en face de notre immeuble</span>." },
+      { t: "mc", topic: "reading", q: "Vrai ou faux : il y a un téléphone dans le sac.", o: ["Vrai", "Faux"], a: 1, exp: "Faux: <span class='fr'>il y a mon portefeuille, mes clés et mes lunettes.</span> No phone." },
+      { t: "type", topic: "reading", q: "Imaginez que vous êtes Mei (relisez son message). Répondez à sa place : <span class='fr'>Qu'est-ce qu'il y a dans votre sac ?</span>", a: ["Il y a mon portefeuille, mes clés et mes lunettes."], alt: ["Dans mon sac, il y a mon portefeuille, mes clés et mes lunettes."], hint: "il y a mon …, mes …", exp: "<span class='fr'>Il y a mon portefeuille, mes clés et mes lunettes.</span>" }
+    ]
+  },
+  /* ===================== EXAM DOCUMENTS ===================== */
+  {
+    id: "s7d", part: 2, minutes: 8, title: { tcf: "TCF, compréhension écrite : un message d'objets trouvés", tef: "TEF, compréhension écrite : un avis d'objets trouvés" },
+    exam: { tcf: "The TCF reading test (39 questions, 60 minutes) starts with very simple messages and notices, then ads, menus and timetables. For each question, one answer is correct.", tef: "The TEF reading test (40 questions, 60 minutes) starts with everyday documents: flyers, notices, small ads. Read the questions first, then find the answer in the document." },
+    blocks: [
+      { t: "teach", html: { tcf: "<p>Lisez le message.</p><div class=\"info\"><b>Format TCF.</b> Short messages like this one come early in the reading test. Read the question, then find the sentence that answers it.</div><div class=\"tip\">Nouveaux mots : <span class=\"fr\">les objets trouvés</span> = lost and found (found objects), <span class=\"fr\">trouvé</span> = found.</div><div class=\"reading\"><p><b>Message de l'école de langues</b></p><p><span class=\"fr\">Bonjour à tous ! Aux objets trouvés, il y a : un parapluie vert, une montre grise et une veste bleue.</span></p><p><span class=\"fr\">La veste est dans la classe 4. Le parapluie et la montre sont à l'accueil, à côté de la bibliothèque.</span></p></div>", tef: "<p>Lisez l'avis.</p><div class=\"info\"><b>Format TEF.</b> Notices like this one come early in the reading test. Read the question, then find its key word in the notice.</div><div class=\"tip\">Nouveaux mots : <span class=\"fr\">les objets trouvés</span> = lost and found (found objects), <span class=\"fr\">trouvé</span> = found, <span class=\"fr\">cette semaine</span> = this week.</div><div class=\"reading\"><p><b>Centre sportif : objets trouvés</b></p><p><span class=\"fr\">Objets trouvés cette semaine : des lunettes noires, un sac rouge, des chaussures blanches pour enfants.</span></p><p><span class=\"fr\">Les objets sont à l'accueil, à gauche de la piscine.</span></p></div>" } },
+      { t: "teach", kid: "rs", html: { tcf: "<div class=\"tcf\"><b>Stratégie TCF, compréhension écrite.</b><ol style=\"margin:4px 0\"><li>Read the <b>question</b> first.</li><li>Find its key word in the text: an object, a colour, a place.</li><li>Read only that sentence again, then choose. You don't need to understand every word.</li></ol></div>", tef: "<div class=\"tcf\"><b>Stratégie TEF, compréhension écrite.</b><ol style=\"margin:4px 0\"><li>Look at the <b>type</b> of document (notice, flyer, ad): it tells you what it is for.</li><li>Read the question, find its key word in the document (an object, a colour), read that sentence again.</li><li>Check the colour <b>and</b> the noun: a red bag is not a red umbrella.</li></ol></div>" } },
+      { t: "mc", kid: "d1", exam: "tcf", topic: "reading", q: "Le parapluie est…", o: ["vert", "gris", "bleu"], a: 0, exp: "<span class='fr'>un parapluie vert</span>" },
+      { t: "mc", kid: "d2", exam: "tcf", topic: "reading", q: "La veste est…", o: ["à l'accueil", "dans la classe 4", "à la bibliothèque"], a: 1, exp: "<span class='fr'>La veste est dans la classe 4.</span>" },
+      { t: "mc", kid: "d3", exam: "tcf", topic: "reading", q: "L'accueil est à côté…", o: ["de la bibliothèque", "de la classe 4", "du parc"], a: 0, exp: "<span class='fr'>à l'accueil, à côté de la bibliothèque</span>." },
+      { t: "mc", kid: "d4", exam: "tcf", topic: "reading", q: "La montre est…", o: ["grise", "verte", "bleue"], a: 0, exp: "<span class='fr'>une montre grise</span>" },
+      { t: "mc", kid: "e1", exam: "tef", topic: "reading", q: "Les lunettes sont…", o: ["noires", "rouges", "blanches"], a: 0, exp: "<span class='fr'>des lunettes noires</span>" },
+      { t: "mc", kid: "e2", exam: "tef", topic: "reading", q: "Les chaussures sont pour…", o: ["les enfants", "les professeurs", "les femmes"], a: 0, exp: "<span class='fr'>des chaussures blanches pour enfants</span>" },
+      { t: "mc", kid: "e3", exam: "tef", topic: "reading", q: "Le sac est…", o: ["rouge", "noir", "blanc"], a: 0, exp: "<span class='fr'>un sac rouge</span>" },
+      { t: "mc", kid: "e4", exam: "tef", topic: "reading", q: "Les objets sont…", o: ["à l'accueil", "à la piscine", "au parc"], a: 0, exp: "<span class='fr'>Les objets sont à l'accueil, à gauche de la piscine.</span>" }
+    ]
+  },
+  /* ===================== STAGE 8: FINAL CHALLENGE ===================== */
+  {
+    id: "s8", part: 2, minutes: 10, title: "Défi final",
+    blocks: [
+      { t: "teach", html: `<p>Everything from today, mixed with earlier lessons. Try without hints.</p>` },
+      { t: "mc", topic: "poss1", q: "Trouvez l'erreur : <i>Omar cherche son veste.</i>", o: ["Omar cherche sa veste.", "Omar cherche ses veste.", "Omar cherche ton veste."], a: 0, exp: "veste is feminine: <span class='fr'>sa veste</span>. The owner does not matter." },
+      { t: "mc", topic: "dem", q: "Trouvez l'erreur : <i>ce hôtel</i>", o: ["cet hôtel", "cette hôtel", "ces hôtel"], a: 0, exp: "Masculine before a silent h: <span class='fr'>cet hôtel</span>." },
+      { t: "mc", topic: "colours", q: "Trouvez l'erreur : <i>une blanche chemise</i>", o: ["une chemise blanche", "une chemise blanc", "une blanc chemise"], a: 0, exp: "Colour after the noun, feminine: <span class='fr'>une chemise blanche</span>." },
+      { t: "gaps", topic: "poss2", q: "Complétez :", text: "Mes voisins adorent ___ chat. ___ enfants jouent ___ parc.", a: [["leur"], ["Leurs"], ["au"]], hint: "their + one / their + plural / à + le", exp: "Gap 1: one cat: <span class='fr'>leur chat</span>. Gap 2: plural: <span class='fr'>Leurs enfants</span>. Gap 3: à + le: <span class='fr'>au parc</span> (Lesson 7)." },
+      { t: "type", topic: "poss1", q: "Traduisez : <b>His wife wears a green dress.</b>", a: ["Sa femme porte une robe verte."], hint: "sa femme, une robe verte", exp: "<span class='fr'>Sa femme porte une robe verte.</span>" },
+      { t: "type", topic: "dem", q: "Traduisez : <b>These keys are on the table.</b>", a: ["Ces clés sont sur la table."], hint: "ces … sur (= on) la table", exp: "<span class='fr'>Ces clés sont sur la table.</span>" },
+      { t: "type", topic: "poss2", q: "Répondez : <span class='fr'>Comment s'appellent vos enfants ?</span> (Ali and Nour)", a: ["Mes enfants s'appellent Ali et Nour."], hint: "mes enfants …", exp: "<span class='fr'>Mes enfants s'appellent Ali et Nour.</span>" },
+      { t: "mc", topic: "places", q: "<span class='fr'>Mon portefeuille est ___ bureau, à côté ___ ordinateur.</span>", o: ["au / de l'", "à le / du", "au / du"], a: 0, exp: "à + le = <span class='fr'>au bureau</span>; before a vowel: <span class='fr'>de l'ordinateur</span>." },
+      { t: "order", topic: "dem", q: "Construisez : <b>I like this coat, but I prefer the grey coat.</b>", w: ["J'aime", "ce", "manteau,", "mais", "je", "préfère", "le", "manteau", "gris."], exp: "<span class='fr'>J'aime ce manteau, mais je préfère le manteau gris.</span>" }
+    ]
+  },
+  /* ===================== EXTRA WORK ===================== */
+  {
+    id: "hw", part: 3, minutes: 40, homework: true, title: "Travail supplémentaire",
+    exam: "Do it today or tomorrow. Say every answer out loud, even the written ones.",
+    blocks: [
+      { t: "teach", kid: "voc", html: "<div class=\"info\"><b>Vos mots de cette leçon.</b><br><b>Mots actifs</b> (learn them to use when you speak and write): <span class=\"fr\">ton, ta, tes</span>, <span class=\"fr\">son, sa, ses</span>, <span class=\"fr\">notre, nos</span>, <span class=\"fr\">votre, vos</span>, <span class=\"fr\">leur, leurs</span>, <span class=\"fr\">ce, cet, cette, ces</span>, <span class=\"fr\">un sac</span>, <span class=\"fr\">un téléphone</span>, <span class=\"fr\">une montre</span>, <span class=\"fr\">des lunettes</span>, <span class=\"fr\">un portefeuille</span>, <span class=\"fr\">un pantalon</span>, <span class=\"fr\">une chemise</span>, <span class=\"fr\">une robe</span>, <span class=\"fr\">une veste</span>, <span class=\"fr\">un pull</span>, <span class=\"fr\">un manteau</span>, <span class=\"fr\">des chaussures</span>, <span class=\"fr\">noir</span>, <span class=\"fr\">blanc, blanche</span>, <span class=\"fr\">bleu</span>, <span class=\"fr\">vert</span>, <span class=\"fr\">gris</span>, <span class=\"fr\">rouge</span>, <span class=\"fr\">porter</span><br><b>Mots à reconnaître</b> (understand them when you read and listen; you do not need to use them yet): <span class=\"fr\">un parapluie</span>, <span class=\"fr\">une taille</span>, <span class=\"fr\">trop</span>, <span class=\"fr\">un mariage</span>, <span class=\"fr\">perdu</span>, <span class=\"fr\">trouvé</span>, <span class=\"fr\">les objets trouvés</span>, <span class=\"fr\">une vente de garage</span>, <span class=\"fr\">des jouets</span>, <span class=\"fr\">un immeuble</span>, <span class=\"fr\">dedans</span>, <span class=\"fr\">peut-être</span>, <span class=\"fr\">toujours</span></div>" },
+      { t: "teach", html: `
+<p>Your extra work, about 40 minutes:</p>
+<ol><li><b>Drills</b> (12 questions).</li><li><b>Writing:</b> a message about a lost object.</li><li><b>Speaking:</b> two exam questions, recorded.</li><li><b>Quick answers out loud.</b></li></ol>
+<h4>Part 1: drills</h4>`},
+      { t: "mc", topic: "poss1", q: "<span class='fr'>Sara cherche ___ téléphone.</span>", o: ["son", "sa", "ses"], a: 0, exp: "téléphone is masculine: <span class='fr'>son téléphone</span>." },
+      { t: "mc", topic: "poss2", q: "<span class='fr'>Monsieur, c'est ___ parapluie ?</span>", o: ["votre", "vos", "ton"], a: 0, exp: "One thing, polite: <span class='fr'>votre parapluie</span>." },
+      { t: "mc", topic: "dem", q: "<span class='fr'>___ veste est à toi ?</span>", o: ["Ce", "Cet", "Cette"], a: 2, exp: "veste is feminine: <span class='fr'>Cette veste</span>. à toi = yours (you will learn it later)." },
+      { t: "type", topic: "poss1", q: "Écrivez avec <b>his / her</b> : <b>adresse</b>", a: ["son adresse"], hint: "feminine, but a vowel", exp: "<span class='fr'>son adresse</span>: before a vowel, sa becomes son." },
+      { t: "type", topic: "poss2", q: "Écrivez avec <b>their</b> : <b>clés</b>", a: ["leurs clés"], hint: "plural", exp: "<span class='fr'>leurs clés</span>" },
+      { t: "type", topic: "dem", q: "Écrivez avec ce, cet, cette ou ces : <b>ami</b>", a: ["cet ami"], hint: "vowel", exp: "<span class='fr'>cet ami</span>" },
+      { t: "type", topic: "colours", q: "Traduisez : <b>a white dress</b>", a: ["une robe blanche"], hint: "special feminine", exp: "<span class='fr'>une robe blanche</span>" },
+      { t: "gaps", topic: "poss1", q: "Complétez (my / your-tu) :", text: "C'est ___ amie Lina. Et toi, ___ amie s'appelle comment ?", a: [["mon"], ["ton"]], hint: "vowel twice", exp: "Gap 1: before a vowel: <span class='fr'>mon amie</span>. Gap 2: <span class='fr'>ton amie</span>. toi = you (after et)." },
+      { t: "gaps", topic: "colours", q: "Complétez avec les couleurs :", text: "Je porte une veste ___ (grey) et des chaussures ___ (black).", a: [["grise"], ["noires"]], hint: "feminine / feminine plural", exp: "Gap 1: veste is feminine: <span class='fr'>grise</span>. Gap 2: chaussures is feminine plural: <span class='fr'>noires</span>." },
+      { t: "type", topic: "poss2", q: "Traduisez : <b>Our children love their school.</b>", a: ["Nos enfants adorent leur école."], alt: ["Nos enfants aiment leur école."], hint: "nos … leur", exp: "<span class='fr'>Nos enfants adorent leur école.</span>" },
+      { t: "type", topic: "dem", q: "Traduisez : <b>This computer is my brother's.</b>", a: ["Cet ordinateur est à mon frère."], hint: "cet … est à …", exp: "<span class='fr'>Cet ordinateur est à mon frère.</span> être à = to belong to." },
+      { t: "order", topic: "colours", q: "Construisez : <b>I'm looking for my black umbrella.</b>", w: ["Je", "cherche", "mon", "parapluie", "noir."], exp: "<span class='fr'>Je cherche mon parapluie noir.</span>" },
+      { t: "teach", html: `<h4>Part 2: writing</h4>` },
+      { t: "teach", kid: "ws", html: { tcf: "<div class=\"tcf\"><b>Stratégie TCF, tâche 1 (écrit).</b><ol style=\"margin:4px 0\"><li>Start with <span class=\"fr\">Bonjour</span> + the name, or <span class=\"fr\">Bonjour à tous</span> on a message board.</li><li>Write <b>one sentence per point</b> of the checklist, in that order: it is your plan.</li><li>End with <span class=\"fr\">Merci !</span> and your name.</li><li>Check: colours after the noun and agreeing, son / sa / ses, then count the words.</li></ol></div>", tef: "<div class=\"tcf\"><b>Stratégie TEF (écrit).</b><ol style=\"margin:4px 0\"><li>Write <b>one sentence per point</b> of the checklist, in that order: it is your plan.</li><li>Use short, correct sentences: the examiner counts mistakes, not long words.</li><li>Check: colours after the noun and agreeing, son / sa / ses, then count the words.</li></ol></div>" } },
+      { t: "teach", kid: "wg0", html: "<h4>Étape 1 : écrit guidé</h4><div class=\"info\"><b>Writing in three steps.</b> 1. Guided: complete a model text with the word bank. 2. Alone: write your own text for the same task, with no help (the model stays hidden). 3. Check: press <b>Vérifier mon texte</b>, correct what it shows, then compare with the model.</div>" },
+      { t: "gaps", kid: "wg", q: "Complétez le modèle avec la banque de mots : <b>bleu · cette · mes · mon · noir · sa</b>", text: "Bonjour à tous ! Je cherche ___ manteau. C'est un manteau ___ avec un pull ___ dedans. Dans le manteau, il y a ___ clés. ___ veste est à ma fille : ___ veste est rose.", a: [["mon"], ["noir"], ["bleu"], ["mes"], ["Cette"], ["sa"]], hint: "bleu · cette · mes · mon · noir · sa", exp: "Gap 1: <span class=\"fr\">mon</span> (manteau is masculine). Gap 2: <span class=\"fr\">noir</span> (colour after the noun, masculine). Gap 3: <span class=\"fr\">bleu</span> (pull is masculine). Gap 4: <span class=\"fr\">mes</span> (plural: clés). Gap 5: <span class=\"fr\">Cette</span> (veste is feminine; capital at the start of the sentence). Gap 6: <span class=\"fr\">sa</span> (her jacket: veste is feminine)." },
+      { t: "write", id: "w1", title: "Étape 2, seul : Un message pour un objet perdu",
+        prompt: { tcf: "<b>Préparation à la tâche 1 du TCF.</b> This is writing practice, not yet the full exam format (the exam asks 60 to 120 words). In the exam, Task 1 is a short message to a friend, a neighbour or a colleague, where you describe or give information. Write a message of <b>60 to 80 words</b> for the message board of your building: you are looking for a lost object. Say what it is, its colour, what is inside or with it, and where it is maybe (peut-être = maybe). Use only French from Lessons 1 to 8.", tef: "<b>Préparation à la section A du TEF.</b> This is writing practice, not the TEF format (the exam asks at least 80 words). In the exam you continue a short news article; that needs the past tense, which comes later in Level 1. Here you train the base of every TEF text: short, correct sentences. Write <b>60 to 80 words</b> for the message board of your building: you are looking for a lost object. Say what it is, its colour, what is inside or with it, and where it is maybe (peut-être = maybe). Use only French from Lessons 1 to 8." },
+        checklist: ["A greeting (Bonjour à tous / Bonjour)", "What you are looking for (je cherche mon / ma / mes …)", "One colour after the noun, agreeing", "What is inside or with it, with possessives", "Where it is maybe, or a place (au / à la / près de …)"],
+        checks: [
+          function(t){ return /(^| )(bonjour|salut) /.test(t); },
+          function(t){ return / je cherche (mon|ma|mes) /.test(t); },
+          function(t){ return / (sac|manteau|pull|pantalon|parapluie|portefeuille|téléphone|chapeau) (noir|blanc|bleu|vert|gris|rouge|jaune|rose)s? /.test(t) || / (montre|veste|robe|chemise|clé|chaussure|valise)s? (noire|blanche|bleue|verte|grise|rouge|jaune|rose)s? /.test(t) || / lunettes (noires|blanches|bleues|vertes|grises|rouges|jaunes|roses) /.test(t); },
+          function(t){ return ((t.match(/ (mon|ma|mes|son|sa|ses|notre|nos|leur|leurs) /g)||[]).length >= 3); },
+          function(t){ return / (au|à la|à l'|aux|près|loin|à côté|en face|dans le|dans la) /.test(t); }
+        ],
+        min: 60, max: 80,
+        model: "Bonjour à tous ! Je m'appelle Daniel, j'habite à l'appartement 8. Je cherche mon manteau. C'est un grand manteau noir avec un pull bleu dedans. Dans le manteau, il y a mes clés et mon téléphone. Il y a aussi la veste de ma fille : sa veste est rose. Le manteau est peut-être au parc, en face de notre immeuble, ou à la piscine. Merci ! Daniel" },
+      { t: "teach", html: `<h4>Part 3: speaking</h4>` },
+      { t: "recorder", key: "hw" },
+      { t: "teach", html: `<h4>Part 4: quick answers out loud</h4>` },
+      { t: "oral", kid: "o7", mode: "cue", title: "Réponse rapide : tout ensemble", items: [
+        { cue: "her husband", fr: "son mari" },
+        { cue: "his watch", fr: "sa montre" },
+        { cue: "our children", fr: "nos enfants" },
+        { cue: "this computer", fr: "cet ordinateur" },
+        { cue: "these grey shoes", fr: "ces chaussures grises" },
+        { cue: "I'm wearing a black dress.", fr: "Je porte une robe noire." },
+        { cue: "Is this your bag, madam?", fr: "C'est votre sac, madame ?" } ] }
+    ]
+  }
+  ],
+  recorders: {
+    "break": {
+      title: "L'examinateur vous pose 4 questions",
+      seconds: 25,
+      how: "Press <b>Écouter</b>, then <b>Enregistrer</b> and answer with the truth about you, in full sentences.",
+      questions: [
+        { q: "Qu'est-ce que vous portez aujourd'hui ?", en: "What are you wearing today? Two clothes with colours.", model: "Aujourd'hui, je porte un pantalon noir et un pull gris." },
+        { q: "Quelle est votre couleur préférée ?", en: "Your favourite colour. (ma couleur préférée, c'est le …)", model: "Ma couleur préférée, c'est le bleu." },
+        { q: "Qu'est-ce qu'il y a dans votre sac ?", en: "What is in your bag? Use mon / ma / mes.", model: "Dans mon sac, il y a mon téléphone, mes clés et mon portefeuille." },
+        { q: "Comment s'appelle votre ami ou votre amie ?", en: "Your friend's name. (mon ami / mon amie s'appelle …)", model: "Mon amie s'appelle Priya." }
+      ],
+      check: "mon / ma / mes about yourself? Colours after the noun? Record once more."
+    },
+    main: { tcf: {
+      title: "Simulation d'examen : répondez à 3 questions",
+      seconds: 40,
+      questions: [
+        { q: "Qu'est-ce que vous portez aujourd'hui ?", en: "What are you wearing today?", model: "Aujourd'hui, je porte un pantalon bleu, une chemise blanche et mes chaussures noires." },
+        { q: "Vous aimez quels vêtements ?", en: "Which clothes do you like?", model: "J'aime les vêtements simples, mais je n'aime pas le rose. Ma couleur préférée, c'est le vert." },
+        { q: "Qu'est-ce qu'il y a dans votre sac ?", en: "What is in your bag?", model: "Dans mon sac, il y a toujours mon téléphone, mes clés et mon portefeuille." }
+      ],
+      check: "Two sentences per answer? Colours agreeing? mon / ma / mes?"
+    },
+      tef: {
+      title: "Simulation d'examen : posez la bonne question",
+      seconds: 20,
+      questions: [
+        { q: "La vente est devant ma maison, rue Saint-Denis.", en: "You phone Monsieur Tremblay about the garage sale. This is his answer. Start politely and ask the question that gets it. (devant = in front of)", model: "Bonjour monsieur, je vous appelle pour la vente de garage. La vente est où ?" },
+        { q: "Oui, c'est près du métro.", en: "This is his answer. Ask the question that gets it.", model: "C'est près du métro ?" },
+        { q: "Oui, ces livres sont en français.", en: "This is his answer. Ask the question that gets it.", model: "Ces livres sont en français ?" },
+        { q: "Non, il n'y a pas de manteaux.", en: "This is his answer. Ask the question that gets it.", model: "Il y a des manteaux ?" }
+      ],
+      check: "A polite start? ces for what is in the ad, des for new things? Voice going up?"
+    } },
+    hw: {
+      title: "À l'oral : 2 questions, 1 minute chacune",
+      seconds: 60,
+      questions: [
+        { q: "Parlez-moi de vos vêtements préférés.", en: "Tell me about your favourite clothes.", model: "J'aime les vêtements simples. Aujourd'hui, je porte un pantalon bleu et une chemise blanche. Ma couleur préférée, c'est le vert, mais je n'aime pas le rose." },
+        { q: "Parlez-moi des affaires de votre famille.", en: "Tell me about your family's things (his / her / their).", model: "Mon mari a un grand sac noir. Sa montre est grise. Mes enfants adorent leurs chaussures rouges, et ma fille porte toujours sa veste rose." }
+      ],
+      check: "Speak for the full minute. Listen back: son / sa / ses with the right noun? /sə/ and /se/ clear?"
+    }
+  }
+};
+var LESSON_GLOSSARY = (typeof LESSON_GLOSSARY !== "undefined") ? LESSON_GLOSSARY : {};
+
+LESSON.practice = {
+  sounds: { label: "Les sons : ce, ces, son, sa", rule: "ce /sə/, ces and ses /se/, cette and cet /sɛt/, son /sɔ̃/, sa /sa/. Links: mon ami /mɔ̃.na.mi/, ses amis /se.za.mi/.", items: [
+    { t: "mc", q: "Listen: <button class='play' data-say='ces robes'>Écouter</button>", o: ["ce", "ces"], a: 1, exp: "/se/: <span class='fr'>ces robes</span>." },
+    { t: "mc", q: "Listen: <button class='play' data-say='sa veste'>Écouter</button>", o: ["son", "sa"], a: 1, exp: "/sa/: <span class='fr'>sa veste</span>." },
+    { t: "mc", q: "<span class='fr'>nos amis</span>: you hear…", o: ["/no.za.mi/", "/no.a.mi/"], a: 0, exp: "nos links with /z/." },
+    { t: "mc", q: "<span class='fr'>cette</span> sounds like…", o: ["/sɛt/", "/sə/"], a: 0, exp: "<span class='ipa'>/sɛt/</span>" } ] },
+  things: { label: "Mes affaires et mes vêtements", rule: "un sac, un téléphone, une montre, des lunettes, un portefeuille; un pantalon, une chemise, une robe, une veste, un pull, un manteau, des chaussures. porter = to wear.", items: [
+    { t: "mc", q: "a coat", o: ["un manteau", "un pantalon"], a: 0, exp: "<span class='fr'>un manteau</span>" },
+    { t: "mc", q: "<span class='fr'>___ montre</span>", o: ["un", "une"], a: 1, exp: "<span class='fr'>une montre</span>" },
+    { t: "type", q: "Écrivez en français : <b>a shirt</b>", a: ["une chemise"], hint: "feminine", exp: "<span class='fr'>une chemise</span>" },
+    { t: "type", q: "Traduisez : <b>I wear glasses.</b>", a: ["Je porte des lunettes."], hint: "porter", exp: "<span class='fr'>Je porte des lunettes.</span>" } ] },
+  poss1: { label: "mon, ton, son", rule: "mon / ma / mes, ton / ta / tes, son / sa / ses agree with the thing, not the owner: son sac = his or her bag. Before a vowel: mon, ton, son (mon amie).", items: [
+    { t: "mc", q: "<span class='fr'>Ali cherche ___ veste.</span>", o: ["son", "sa"], a: 1, exp: "<span class='fr'>sa veste</span>" },
+    { t: "mc", q: "<span class='fr'>Elle aime ___ mari.</span>", o: ["son", "sa"], a: 0, exp: "<span class='fr'>son mari</span>" },
+    { t: "type", q: "Écrivez avec <b>my</b> : <b>amie</b>", a: ["mon amie"], hint: "vowel", exp: "<span class='fr'>mon amie</span>" },
+    { t: "type", q: "Écrivez avec <b>your (tu)</b> : <b>clés</b>", a: ["tes clés"], hint: "plural", exp: "<span class='fr'>tes clés</span>" } ] },
+  poss2: { label: "notre, votre, leur", rule: "notre / nos, votre / vos, leur / leurs: one form for one thing, one for several. Questions with votre / vos, answers with mon / ma / mes.", items: [
+    { t: "mc", q: "<span class='fr'>___ enfants sont à l'école.</span> (their)", o: ["Leur", "Leurs"], a: 1, exp: "<span class='fr'>Leurs enfants</span>" },
+    { t: "mc", q: "<span class='fr'>___ maison est grande.</span> (our)", o: ["Notre", "Nos"], a: 0, exp: "<span class='fr'>Notre maison</span>" },
+    { t: "type", q: "Répondez : <span class='fr'>Comment s'appelle votre mère ?</span> (Fatima)", a: ["Ma mère s'appelle Fatima."], hint: "ma mère …", exp: "<span class='fr'>Ma mère s'appelle Fatima.</span>" },
+    { t: "type", q: "Écrivez avec <b>your (vous)</b> : <b>clés</b>", a: ["vos clés"], hint: "plural", exp: "<span class='fr'>vos clés</span>" } ] },
+  dem: { label: "ce, cet, cette, ces", rule: "ce (masculine), cet (masculine before a vowel or silent h), cette (feminine), ces (plural).", items: [
+    { t: "mc", q: "<span class='fr'>___ robe</span>", o: ["ce", "cette"], a: 1, exp: "<span class='fr'>cette robe</span>" },
+    { t: "mc", q: "<span class='fr'>___ ordinateur</span>", o: ["ce", "cet"], a: 1, exp: "<span class='fr'>cet ordinateur</span>" },
+    { t: "type", q: "Écrivez avec ce, cet, cette ou ces : <b>chaussures</b>", a: ["ces chaussures"], hint: "plural", exp: "<span class='fr'>ces chaussures</span>" },
+    { t: "type", q: "Écrivez avec ce, cet, cette ou ces : <b>pull</b>", a: ["ce pull"], hint: "masculine", exp: "<span class='fr'>ce pull</span>" } ] },
+  colours: { label: "Les couleurs", rule: "After the noun, agreeing: noir / noire, bleu / bleue, vert / verte, gris / grise, blanc / blanche; rouge, jaune, rose do not change in the feminine.", items: [
+    { t: "mc", q: "<span class='fr'>une robe ___</span> (black)", o: ["noir", "noire"], a: 1, exp: "<span class='fr'>une robe noire</span>" },
+    { t: "mc", q: "<span class='fr'>une veste ___</span> (white)", o: ["blanc", "blanche"], a: 1, exp: "<span class='fr'>blanche</span>" },
+    { t: "type", q: "Traduisez : <b>a green sweater</b>", a: ["un pull vert"], hint: "after the noun", exp: "<span class='fr'>un pull vert</span>" },
+    { t: "type", q: "Traduisez : <b>red shoes</b>", a: ["des chaussures rouges"], hint: "rouge + s", exp: "<span class='fr'>des chaussures rouges</span>" } ] },
+  places: { label: "Rappel : au, du, à côté de", rule: "à + le = au, à + les = aux, de + le = du, de + les = des (Lesson 7).", items: [
+    { t: "mc", q: "<span class='fr'>Je suis ___ bureau.</span>", o: ["au", "à le"], a: 0, exp: "<span class='fr'>au bureau</span>" },
+    { t: "mc", q: "<span class='fr'>près ___ métro</span>", o: ["du", "de le"], a: 0, exp: "<span class='fr'>près du métro</span>" },
+    { t: "type", q: "Traduisez : <b>next to the computer</b>", a: ["à côté de l'ordinateur"], hint: "de l'", exp: "<span class='fr'>à côté de l'ordinateur</span>" },
+    { t: "type", q: "Traduisez : <b>at the shops</b>", a: ["aux magasins"], hint: "à + les", exp: "<span class='fr'>aux magasins</span>" } ] }
+};
+
+</script>
+<script>
+(function(){
+"use strict";
+var L = LESSON;
+var KEY = "linguasolo:" + L.id;
+var $ = function(s, r){ return (r||document).querySelector(s); };
+var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+function el(tag, cls, html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];}); }
+function strip(h){ var d=document.createElement("div"); d.innerHTML=h; return (d.textContent||"").replace(/\s+/g," ").trim(); }
+function toast(m, ms){ var t=$("#toast"); t.textContent=m; t.classList.add("show"); clearTimeout(toast._t); toast._t=setTimeout(function(){t.classList.remove("show");},ms||1800); }
+
+/* ---------- state ---------- */
+var S;
+function blank(){ return {v:2, started:Date.now(), elapsed:0, view:"intro", ans:{}, prac:{}, builder:{}, rec:{}, write:{}, finished:false, completedSent:false}; }
+try { S = JSON.parse(localStorage.getItem(KEY)) || blank(); } catch(e){ S = blank(); }
+if(!S.ans) S = blank();
+if(!S.write) S.write={}; if(!S.rec) S.rec={};
+var canStore = true;
+var dirty=false;
+function save(){ S.saved=Date.now(); dirty=true; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){ if(canStore){ canStore=false; toast("Progress can't be saved in this browser (private mode?)"); } } }
+
+/* ---------- exam choice (TCF Canada or TEF Canada) ----------
+   One course, two exams. Content can give any value as {tcf:..., tef:...}; a block or stage
+   with exam:"tcf" or exam:"tef" only shows for that exam; HTML with data-exam="tcf|tef" is hidden for the other. */
+var EXAM_KEY = "linguasolo:exam";
+// Personal teacher corrections are not part of the self-study course. The host page can turn the
+// "send to the teacher" buttons back on for a package that includes them: window.LS_TEACHER = true.
+function teacherOn(){ var v=hostVar("LS_TEACHER"); return v===true || v==="1" || v===1; }
+function hostVar(n){ var v=null; try{ v=window[n]; }catch(e){} if(!v){ try{ if(window.parent!==window) v=window.parent[n]; }catch(e){} } return v||null; }
+var EXAM = hostVar("LS_EXAM");
+try { if(EXAM!=="tcf" && EXAM!=="tef") EXAM = localStorage.getItem(EXAM_KEY); } catch(e){}
+var EXAM_CHOSEN = EXAM==="tcf" || EXAM==="tef";
+if(!EXAM_CHOSEN) EXAM = "tcf";
+var EXNAME = EXAM==="tef" ? "TEF" : "TCF";
+function setExam(x){
+  try { localStorage.setItem(EXAM_KEY, x); } catch(e){}
+  try { window.LS_EXAM = x; if(window.parent!==window) window.parent.LS_EXAM = x; } catch(e){}
+  var api = hostVar("LS_EXAM_API"), done = false;
+  function fin(){ if(done) return; done = true; location.reload(); }
+  if(api && api.url){
+    try { fetch(api.url, {method:"POST", credentials:"same-origin", headers:{"Content-Type":"application/json","X-WP-Nonce":api.nonce||""}, body:JSON.stringify({exam:x})}).then(fin, fin); } catch(e){ fin(); }
+    setTimeout(fin, 4000);
+  } else fin();
+}
+function isVariant(v){ if(!v || typeof v!=="object" || Array.isArray(v)) return false; var k=Object.keys(v); return k.length>0 && k.every(function(x){ return x==="tcf"||x==="tef"; }); }
+function resolve(v){
+  if(isVariant(v)) return resolve(v[EXAM]);
+  if(Array.isArray(v)) return v.map(resolve);
+  if(v && typeof v==="object"){ Object.keys(v).forEach(function(k){ v[k]=resolve(v[k]); }); }
+  return v;
+}
+document.documentElement.classList.add("exam-"+EXAM);
+L.stages = L.stages.filter(function(st){ return !st.exam_only || st.exam_only===EXAM; });
+L.stages.forEach(function(st){ if(st.blocks){ var j=0; st.blocks.forEach(function(b){ b._i = b.kid ? b.kid : j++; }); } /* blocks added after launch carry a fixed kid so saved answers keep their keys */ if(st.blocks) st.blocks = st.blocks.filter(function(b){ return !b.exam || b.exam===EXAM; }); });
+Object.keys(L).forEach(function(k){ if(typeof L[k]!=="function") L[k]=resolve(L[k]); });
+
+/* ---------- index items ---------- */
+var STAGES = L.stages;
+var ITEMS = []; // scored items
+var num = 0;
+STAGES.forEach(function(st){
+  if(!st.blocks) return;
+  st.items = []; var curTopic=null;
+  st.blocks.forEach(function(b){
+    if(b.t==="teach" && b.topic) curTopic=b.topic;
+    if(b.t==="mc"||b.t==="type"||b.t==="gaps"||b.t==="order"){
+      if(!b.topic) b.topic=curTopic;
+      num++; b.key = st.id + "-" + b._i; b.n = num; b.stage = st; b.hw = !!st.homework;
+      st.items.push(b); ITEMS.push(b);
+    }
+  });
+});
+var TOTAL = ITEMS.length;
+/* targeted practice bank (LESSON.practice: topic -> {label, rule, items}) */
+var PRACTICE = L.practice || {};
+Object.keys(PRACTICE).forEach(function(t){ (PRACTICE[t].items||[]).forEach(function(b,i){ b.key="pt-"+t+"-"+i; b.topic=t; b.bank=true; }); });
+var LEARN_AGAIN_DAYS = 3;
+function topicState(t){
+  var P=PRACTICE[t]; if(!P) return null;
+  var done=P.items.filter(function(b){ return S.prac[b.key] && S.prac[b.key].last; }).length;
+  return {done:done, total:P.items.length, learned: done===P.items.length};
+}
+function weakTopics(){
+  var c={};
+  ITEMS.forEach(function(b){ var r=S.ans[b.key]; if(r && !r.ok && b.topic && PRACTICE[b.topic]) c[b.topic]=(c[b.topic]||0)+1; });
+  return Object.keys(c).sort(function(a,b){ return c[b]-c[a]; }).map(function(t){ return {t:t, n:c[t]}; });
+}
+var CORE = ITEMS.filter(function(b){return !b.hw;}), HWI = ITEMS.filter(function(b){return b.hw;});
+var STAGE_NUM = {}; var sn=0;
+STAGES.forEach(function(st){ if(!st.isBreak && !st.homework){ sn++; STAGE_NUM[st.id]=sn; } });
+var NSTAGES = sn;
+/* Lesson length = sum of the stage estimates plus the 5-minute break (course review 2026-12-25: the fixed "90 minutes" was too low). */
+var LESSON_MIN = 0; STAGES.forEach(function(st){ if(st.isBreak) LESSON_MIN+=5; else if(!st.homework) LESSON_MIN+=(st.minutes||0); });
+var LESSON_MIN5 = Math.round(LESSON_MIN/5)*5;
+function lessonLen(){ var h=Math.floor(LESSON_MIN5/60), m=LESSON_MIN5%60; return h ? (h+" h"+(m?" "+(m<10?"0":"")+m:"")) : (m+" min"); }
+
+/* ---------- speech ---------- */
+var voice = null, slow = false, speaking = null;
+function pickVoice(){
+  if(!("speechSynthesis" in window)) return;
+  var vs = speechSynthesis.getVoices();
+  var fr = vs.filter(function(v){ return /^fr[-_]FR/i.test(v.lang); });
+  if(!fr.length) fr = vs.filter(function(v){ return /^fr/i.test(v.lang); });
+  fr.sort(function(a,b){ return score(b)-score(a); });
+  function score(v){ var s=0; if(/google|natural|premium|enhanced|amélie|thomas|audrey|denise|henri/i.test(v.name)) s+=2; if(v.localService) s+=1; return s; }
+  voice = fr[0] || null;
+}
+if("speechSynthesis" in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+var AUDIO=null, curAudio=null;
+function setAudio(map){ AUDIO={}; Object.keys(map).forEach(function(k){ var v=map[k]; AUDIO[akey(k)]= v.indexOf("data:")===0||v.indexOf("http")===0 ? v : "data:audio/mpeg;base64,"+v; }); }
+if(typeof LESSON_AUDIO!=="undefined") setAudio(LESSON_AUDIO);
+else { var aurl=null; try{ aurl=window.LS_AUDIO_URL||(window.parent!==window&&window.parent.LS_AUDIO_URL); }catch(e){}
+  if(aurl) fetch(aurl).then(function(r){return r.json();}).then(setAudio).catch(function(){}); }
+function akey(t){ return t.normalize("NFC").replace(/[’‘]/g,"'").replace(/[—–]/g," ").replace(/\s+/g," ").trim().toLowerCase(); }
+function speak(text, node, forceSlow){
+  if(AUDIO){ var src=AUDIO[akey(text)];
+    if(src){ if("speechSynthesis" in window) speechSynthesis.cancel(); if(curAudio){ curAudio.pause(); }
+      if(speaking) speaking.classList.remove("playing");
+      var a=new Audio(src); a.playbackRate=(slow||forceSlow)?0.7:1; if("preservesPitch" in a) a.preservesPitch=true;
+      if(node){ speaking=node; node.classList.add("playing"); a.onended=a.onerror=function(){ node.classList.remove("playing"); }; }
+      curAudio=a; a.play().catch(function(){ node&&node.classList.remove("playing"); }); return; } }
+  speakTTS(text,node,forceSlow);
+}
+function speakTTS(text, node, forceSlow){
+  if(!("speechSynthesis" in window)){ toast("Audio non disponible dans ce navigateur"); return; }
+  text = text.replace(/[—–]/g," ").replace(/\s+/g," ").trim();
+  if(!text) return;
+  speechSynthesis.cancel();
+  if(speaking) speaking.classList.remove("playing");
+  var u = new SpeechSynthesisUtterance(text);
+  u.lang = "fr-FR"; if(voice) u.voice = voice;
+  u.rate = (slow||forceSlow) ? 0.6 : 0.92;
+  if(node){ speaking=node; node.classList.add("playing"); u.onend = u.onerror = function(){ node.classList.remove("playing"); }; }
+  speechSynthesis.speak(u);
+  if(!voice && !speak._warned){ speak._warned=true; setTimeout(function(){ if(!voice) toast("No French voice found on this device: audio may sound English. See the tip on the first page."); },400); }
+}
+function playLine(text, done){
+  var src=AUDIO&&AUDIO[akey(text)];
+  if(src){ if(curAudio) curAudio.pause(); var a=new Audio(src); a.playbackRate=slow?0.7:1; if("preservesPitch" in a) a.preservesPitch=true; curAudio=a;
+    var fin=false; a.onended=a.onerror=function(){ if(!fin){fin=true; done&&done();} }; a.play().catch(function(){ if(!fin){fin=true; done&&done();} }); return; }
+  if(!("speechSynthesis" in window)){ done&&done(); return; }
+  speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(text); u.lang="fr-FR"; if(voice) u.voice=voice; u.rate=slow?0.6:0.92;
+  u.onend=u.onerror=function(){ done&&done(); }; speechSynthesis.speak(u);
+}
+function stopAudio(){ if(curAudio) curAudio.pause(); if("speechSynthesis" in window) speechSynthesis.cancel(); }
+document.addEventListener("click", function(e){
+  var f = e.target.closest && e.target.closest(".fr");
+  if(f && !e.target.closest("button.opt") ){ speak(f.textContent, f); }
+  var pb = e.target.closest && e.target.closest("button.play");
+  if(pb){ e.preventDefault(); e.stopPropagation(); speak(pb.getAttribute("data-say"), pb); }
+});
+$("#slowBtn").addEventListener("click", function(){ slow=!slow; this.setAttribute("aria-pressed", slow); toast(slow?"Audio lent":"Vitesse normale"); });
+
+/* ---------- timer ---------- */
+var counted=false, tick = Date.now(), lastAct = Date.now(), IDLE_MS = 120000; // after 2 minutes without any action, the clock stops
+["pointerdown","keydown","scroll","touchstart","input"].forEach(function(ev){ document.addEventListener(ev, function(){ lastAct=Date.now(); }, {passive:true, capture:true}); });
+function fmt(sec){ sec=Math.max(0,Math.round(sec)); var m=Math.floor(sec/60), s=sec%60; return (m<10?"0":"")+m+":"+(s<10?"0":"")+s; }
+setInterval(function(){
+  var now = Date.now();
+  if(!document.hidden && !S.finished && (now-lastAct < IDLE_MS || (curAudio && !curAudio.paused))){ var dt=Math.min(5,(now-tick)/1000); S.elapsed += dt; counted=true; S.st=S.st||{}; S.st[S.view]=(S.st[S.view]||0)+dt; }
+  tick = now;
+  $("#timer").textContent = "Temps " + fmt(S.elapsed) + " / " + fmt(LESSON_MIN5*60);
+  if(counted && Math.round(S.elapsed)%10===0) save(); counted=false;
+}, 1000);
+
+/* ---------- normalisation & grading ---------- */
+var OPTIONAL = {"bonjour":1,"bonsoir":1,"salut":1,"madame":1,"monsieur":1,"oui":1,"alors":1,"euh":1};
+function lower(s){ return s.normalize("NFC").toLowerCase().replace(/[’‘`´]/g,"'").replace(/œ/g,"oe"); }
+function noAcc(s){ return s.normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
+function normTok(t){ return lower(t).replace(/[.,!?;:…«»"()\[\]¿¡]/g,"").replace(/^'+|'+$/g,"").trim(); }
+// tokens: display words + comparison sub-tokens (hyphens split)
+function toks(s){
+  var disp = String(s).replace(/([?!;:])/g," $1").split(/\s+/).filter(Boolean);
+  var cmp = [];
+  disp.forEach(function(d, i){
+    var n = normTok(d); if(!n) return;
+    n.split("-").filter(Boolean).forEach(function(p){ cmp.push({t:p, d:i}); });
+  });
+  return {disp:disp, cmp:cmp};
+}
+function lev(a,b){
+  if(Math.abs(a.length-b.length)>1) return 2;
+  var m=a.length,n=b.length,prev=[],cur=[],i,j;
+  for(j=0;j<=n;j++) prev[j]=j;
+  var pp=null;
+  for(i=1;i<=m;i++){ cur=[i]; for(j=1;j<=n;j++){ cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
+    if(pp&&i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1]) cur[j]=Math.min(cur[j],pp[j-2]+1); } pp=prev; prev=cur; }
+  return prev[n];
+}
+// 0 exact, 1 accent only, 2 typo, 3 apostrophe, -1 no
+function tokEq(u,c){
+  if(u===c) return 0;
+  var ua=noAcc(u), ca=noAcc(c);
+  if(ua===ca) return 1;
+  if(ua.replace(/'/g,"")===ca.replace(/'/g,"")) return 3;
+  // typo tolerance on long words, but never on word endings (French grammar lives there: viens/vient, marocain/marocaine)
+  if(ca.replace(/'/g,"").length>=5 && lev(ua,ca)<=1 && (ua.slice(-2)===ca.slice(-2) || ua.split("").sort().join("")===ca.split("").sort().join(""))) return 2;
+  return -1;
+}
+function align(U, C){
+  var m=U.length,n=C.length,i,j,D=[];
+  for(i=0;i<=m;i++){ D[i]=[]; for(j=0;j<=n;j++) D[i][j]=0; }
+  for(i=m-1;i>=0;i--) for(j=n-1;j>=0;j--){
+    D[i][j] = tokEq(U[i].t,C[j].t)>=0 ? 1+D[i+1][j+1] : Math.max(D[i+1][j],D[i][j+1]);
+  }
+  var pairs=[]; i=0;j=0;
+  while(i<m&&j<n){
+    var q=tokEq(U[i].t,C[j].t);
+    if(q>=0 && D[i][j]===1+D[i+1][j+1]){ pairs.push([i,j,q]); i++; j++; }
+    else if(D[i+1][j]>=D[i][j+1]) i++; else j++;
+  }
+  return pairs;
+}
+function judge(user, cand, allowExtra, strict){
+  var UT=toks(user), U=UT.cmp, CT=toks(cand), C=CT.cmp;
+  var pairs=align(U,C);
+  var mu={}, mc={}, notes={acc:[],typo:[],apo:[],cap:[]};
+  pairs.forEach(function(p){ mu[p[0]]=1; mc[p[1]]=p[2];
+    // A capital letter where French writes a small one (nationalities, languages: Je suis Indien, je parle Anglais) is a mistake, like an accent.
+    var ud=U[p[0]].d, uw=UT.disp[ud]||"", cw=(CT.disp[C[p[1]].d]||"").replace(/^[«"(]+/,""), uw0=uw.replace(/^[«"(—–-]+/,"");
+    var start = ud===0 || /[.!?…:—–]$/.test(UT.disp[ud-1]||"") || /^[—–-]$/.test(UT.disp[ud-1]||"");
+    if(!start && uw0 && cw && uw0[0]!==uw0[0].toLowerCase() && cw[0]===cw[0].toLowerCase() && cw[0]!==cw[0].toUpperCase() && !/^(madame|monsieur)$/i.test(normTok(cw)) && (C[p[1]].d!==(p[1]>0?C[p[1]-1].d:-1)))
+      notes.cap.push(cw.replace(/[.,!?;:…»«]+$/,""));
+    var w=CT.disp[C[p[1]].d].replace(/[.,!?;:…»«]+$/,"").replace(/^[«"]+/,"");
+    if(p[2]===1) notes.acc.push(w); else if(p[2]===2){ notes.typo.push(w); var dw=UT.disp[U[p[0]].d].replace(/[.,!?;:…»«"()]+/g,"").replace(/^'+|'+$/g,""); (notes.typoU=notes.typoU||[]).push(dw.indexOf("-")<0 && lower(dw)===U[p[0]].t ? dw : U[p[0]].t); } else if(p[2]===3) notes.apo.push(w); });
+  var missReq=0, missOpt=0;
+  C.forEach(function(c,j){ if(!(j in mc)){ var w=noAcc(c.t); if(OPTIONAL[w] && !(strict && (strict.all || strict[w]))) missOpt++; else missReq++; } });
+  var extraIn=0, extraPre=0, extraPost=0;
+  var first = pairs.length?pairs[0][0]:U.length, last = pairs.length?pairs[pairs.length-1][0]:-1;
+  U.forEach(function(u,i){ if(!mu[i]){ if(i<first) extraPre++; else if(i>last) extraPost++; else extraIn++; } });
+  var extra = extraPre+extraPost+extraIn;
+  var ok = pairs.length>0 && missReq===0 && extraIn===0 && (extra===0 || (allowExtra && extraPre<=3 && extraPost<=6));
+  return {ok:ok, cand:cand, pairs:pairs, U:U, C:C, CT:CT, notes:notes, missOpt:missOpt, extra:extra,
+    score: pairs.length*2 - missReq*2 - extra - notes.typo.length*0.5 - notes.acc.length*0.2};
+}
+function grade(user, acc, alt, allowExtra, strict){
+  var cands = acc.map(function(a){return {s:a,alt:false};}).concat((alt||[]).map(function(a){return {s:a,alt:true};}));
+  var best=null, bestOk=null;
+  cands.forEach(function(c){
+    var r=judge(user,c.s,allowExtra,strict); r.isAlt=c.alt;
+    if(r.ok){ var pen=r.notes.acc.length+r.notes.typo.length*2+r.notes.apo.length+r.extra*0.5+r.missOpt*0.3+(c.alt?0.1:0); r.pen=pen; if(!bestOk||pen<bestOk.pen) bestOk=r; }
+    if(!best||r.score>best.score) best=r;
+  });
+  var r = bestOk || (best && (best.ok=false, best));
+  // An accent or apostrophe mistake is a real mistake (marie/marié, a/à, j'ai). A likely typo is not counted:
+  // the student is asked to check the word and type it again.
+  if(r && r.ok && (r.notes.acc.length || r.notes.apo.length || r.notes.cap.length)){ r.ok=false; r.spell=true; }
+  else if(r && r.ok && r.notes.typo.length){ r.ok=false; r.near=true; }
+  return r;
+}
+/* Typo feedback: both words side by side, the letters to change highlighted, and one short instruction. */
+function typoDiff(a, b){
+  var A=a.toLowerCase(), B=b.toLowerCase(), k=0, q=function(c){ return "« "+esc(c)+" »"; };
+  while(k<A.length && k<B.length && A[k]===B[k]) k++;
+  var pre=esc(b.slice(0,k)), preA=esc(a.slice(0,k));
+  if(A.length+1===B.length){ var c=b[k], dbl=(B[k-1]===B[k]||B[k+1]===B[k]);
+    return {yours:esc(a), right:pre+'<mark>'+esc(c)+'</mark>'+esc(b.slice(k+1)), how:(dbl?"Ajoutez un deuxième "+q(c)+" (add a second "+esc(c)+").":"Ajoutez la lettre "+q(c)+" (add the letter "+esc(c)+").")}; }
+  if(A.length===B.length+1){ var x=a[k];
+    return {yours:preA+'<del>'+esc(x)+'</del>'+esc(a.slice(k+1)), right:esc(b), how:"Enlevez le "+q(x)+" en trop (remove the extra "+esc(x)+")."}; }
+  if(A.length===B.length){
+    if(A[k+1]===B[k] && A[k]===B[k+1] && A.slice(k+2)===B.slice(k+2))
+      return {yours:preA+'<del>'+esc(a.substr(k,2))+'</del>'+esc(a.slice(k+2)), right:pre+'<mark>'+esc(b.substr(k,2))+'</mark>'+esc(b.slice(k+2)), how:"Inversez les lettres : "+q(a.substr(k,2))+" devient "+q(b.substr(k,2))+" (swap the two letters)."};
+    return {yours:preA+'<del>'+esc(a[k])+'</del>'+esc(a.slice(k+1)), right:pre+'<mark>'+esc(b[k])+'</mark>'+esc(b.slice(k+1)), how:"Remplacez "+q(a[k])+" par "+q(b[k])+" (change "+esc(a[k])+" to "+esc(b[k])+")."};
+  }
+  return {yours:esc(a), right:esc(b), how:"Vérifiez l'orthographe (check the spelling)."};
+}
+function nearHtml(words, typed, gapNo){
+  var rows=words.map(function(w,i){ var d=typoDiff(typed&&typed[i]||"", w);
+    return '<div class="typo">'+(gapNo&&gapNo[i]?'<div class="small"><b>Trou '+gapNo[i]+'</b></div>':'')+
+      '<div class="tyr"><span class="lab">Votre réponse</span><span class="ty-u">'+d.yours+'</span></div>'+
+      '<div class="tyr"><span class="lab">Bonne orthographe</span><span class="ty-c">'+d.right+'</span></div>'+
+      '<div class="tyhow">'+d.how+'</div></div>'; }).join("");
+  return '<div class="fb near"><div class="h">Faute de frappe ? (typo)</div>'+
+    '<div class="small">Your answer is right, except for the spelling of one word. This is not a grammar mistake and it does not count as an error.</div>'+rows+
+    '<div class="btns"><button type="button" class="btn sm fixtypo">Corriger pour moi</button></div>'+
+    '<div class="small">Corrigez le mot vous-même (c\'est mieux pour la mémoire), puis appuyez sur Vérifier. Ou touchez « Corriger pour moi ».</div></div>';
+}
+function spellWhat(r){
+  var w=[]; if(r.notes.acc.length) w.push('accents : <b>'+esc(uniq(r.notes.acc).join(", "))+'</b> (an accent changes the sound and sometimes the meaning)');
+  if(r.notes.apo.length) w.push('apostrophe : <b>'+esc(uniq(r.notes.apo).join(", "))+'</b>');
+  if(r.notes.cap.length) w.push('small letter : <b>'+esc(uniq(r.notes.cap).join(", "))+'</b> (in French, nationalities and languages take no capital letter)');
+  return w.join(" · ");
+}
+function noteHtml(r){
+  var h="";
+  if(r.extra) h+='<div class="note">Détails en plus : accepté ! (In the exam, more correct French = more points.)</div>';
+  if(r.missOpt && !r.extra) h+='<div class="note">A shorter answer is fine here. The full version is: <span class="fr">'+esc(r.cand)+'</span></div>';
+  return h;
+}
+function uniq(a){ return a.filter(function(x,i){return a.indexOf(x)===i;}); }
+function diffHtml(r, userRaw){
+  var UT=toks(userRaw), badD={}, mu={};
+  r.pairs.forEach(function(p){ mu[p[0]]=1; });
+  r.U.forEach(function(u,i){ if(!mu[i]) badD[u.d]=1; });
+  var yours = UT.disp.map(function(w,i){ return badD[i]?'<span class="w-bad">'+esc(w)+'</span>':esc(w); }).join(" ");
+  var mc={}; r.pairs.forEach(function(p){ mc[p[1]]=1; });
+  var missD={}; r.C.forEach(function(c,j){ if(!mc[j]) missD[c.d]=1; });
+  var corr = r.CT.disp.map(function(w,i){ return missD[i]?'<span class="w-miss">'+esc(w)+'</span>':esc(w); }).join(" ");
+  var wrongW = UT.disp.filter(function(w,i){return badD[i];}), missW = r.CT.disp.filter(function(w,i){return missD[i];});
+  var what = [];
+  if(wrongW.length) what.push('wrong or extra: <b>'+esc(wrongW.join(" "))+'</b>');
+  if(missW.length) what.push('missing: <b>'+esc(missW.join(" "))+'</b>');
+  if(!what.length) what.push('the words are right but in the wrong order');
+  return {yours:yours||"<i>(empty)</i>", corr:corr, what:what.join(" · ")};
+}
+
+/* ---------- accent keyboard ---------- */
+var lastInput=null, ACC=$("#accents");
+["é","è","ê","à","â","ç","ô","î","û","ù","ë","ï","œ","'","É"].forEach(function(ch){
+  var b=el("button",null,ch==="'"?"’":ch); b.type="button";
+  b.addEventListener("mousedown",function(e){e.preventDefault();});
+  b.addEventListener("touchstart",function(e){e.preventDefault(); insertCh(ch);},{passive:false});
+  b.addEventListener("click",function(){ insertCh(ch); });
+  ACC.appendChild(b);
+});
+/* Gap fields grow with what the student types, so the whole answer stays visible (tester report 3, part 3). */
+function gapFit(g){ var n=Math.max(+g.dataset.minw||4, (g.value||"").length+2); g.style.width=n+"ch"; }
+function insertCh(ch){
+  var i=lastInput; if(!i||i.disabled||i.readOnly) return;
+  var s=i.selectionStart==null?i.value.length:i.selectionStart, e=i.selectionEnd==null?s:i.selectionEnd;
+  i.value=i.value.slice(0,s)+ch+i.value.slice(e); i.focus(); i.setSelectionRange(s+1,s+1);
+  i.dispatchEvent(new Event("input",{bubbles:true}));
+}
+/* The accent bar opens right under the field being typed in (every text field: single words, gaps,
+   translations, the builder, writing tasks), so it is never hidden behind the phone keyboard or below the page. */
+var ACC_SEL='input[type=text]:not([readonly]),input:not([type]):not([readonly]),textarea:not([readonly])';
+function accAnchor(t){ var a=t; while(a.parentElement && a.parentElement!==document.body && getComputedStyle(a).display.indexOf("inline")===0) a=a.parentElement; return a; }
+document.addEventListener("focusin",function(e){
+  var t=e.target; if(!(t.matches && t.matches(ACC_SEL)) || t.type==="email" || t.id==="whoMail") return;
+  lastInput=t; var bar=ACC, an=accAnchor(t);
+  if(an.nextSibling!==bar) an.parentNode.insertBefore(bar, an.nextSibling);
+  bar.classList.add("show");
+});
+document.addEventListener("focusout",function(){ setTimeout(function(){ var a=document.activeElement; if(!(a&&a.matches&&a.matches(ACC_SEL))) ACC.classList.remove("show"); },150); });
+
+/* ---------- seeded shuffle ---------- */
+function shuffle(arr, seedStr){
+  var h=0; for(var i=0;i<seedStr.length;i++) h=(h*31+seedStr.charCodeAt(i))|0;
+  function rnd(){ h=(h*1103515245+12345)&0x7fffffff; return h/0x7fffffff; }
+  var a=arr.slice();
+  for(var k=0;k<6;k++){ for(i=a.length-1;i>0;i--){ var j=Math.floor(rnd()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } if(a.join("|")!==arr.join("|")) break; }
+  return a;
+}
+
+/* ---------- exercise rendering ---------- */
+var TYPE_LABEL={mc:"Choisissez",type:"Écrivez",gaps:"Complétez",order:"Construisez la phrase"};
+function store(practice){ return practice?S.prac:S.ans; }
+function renderItem(b, practice){
+  var key=(practice?"p:":"")+b.key;
+  var box=el("div","card ex"); box.id="ex-"+key;
+  var rec=store(practice)[b.key];
+  var head='<div class="qn"><span>'+(practice?"Entraînement":"Question "+b.n)+'</span><span class="tag">'+TYPE_LABEL[b.t]+'</span><span class="st"></span></div>';
+  box.innerHTML=head+'<div class="q">'+b.q+'</div>'+(b.tip?'<div class="astuce"><b>Astuce:</b> '+b.tip+'</div>':'');
+  var body=el("div"); box.appendChild(body);
+  var fb=el("div"); box.appendChild(fb);
+  var ctl=el("div","btns"); box.appendChild(ctl);
+  var api = ({mc:mcItem,type:typeItem,gaps:gapsItem,order:orderItem})[b.t](b, body, ctl);
+  function status(){
+    var r=store(practice)[b.key]; var st=$(".st",box);
+    if(!r){ st.textContent=""; return; }
+    st.innerHTML = practice ? (r.last?'<span style="color:var(--ok)">corrigé</span>':'') : (r.ok?'<span style="color:var(--ok)">correct</span>':'<span style="color:var(--bad)">erreur au 1er essai</span>');
+  }
+  function submit(){
+    var val=api.value(); if(api.empty(val)){ toast("Répondez d'abord"); return; }
+    var res=api.check(val);
+    if(res.near){ fb.innerHTML=res.html; fb.className="";
+      var fxb=$(".fixtypo",fb); if(fxb) fxb.onclick=function(){ applyTypoFix(api, res); fb.innerHTML=""; submit(); };
+      if(!practice){ S.ty=S.ty||{}; S.ty[b.key]=(S.ty[b.key]||0)+1; save(); } return; }
+    var st=store(practice);
+    if(!st[b.key]) st[b.key]={ok:res.ok, v:val, t:Date.now(), h:(!practice&&S.hint&&S.hint[b.key])?1:0, n:1};
+    else { st[b.key].n=(st[b.key].n||1)+1; if(res.ok && !st[b.key].ok) st[b.key].fix=1; }
+    st[b.key].last=res.ok; st[b.key].lv=val;
+    save(); show(res, val); status(); updateProgress(); if(practice) practiceUpdate(b);
+  }
+  function show(res, val){
+    api.lock(res, val);
+    fb.innerHTML=feedback(b,res,val); fb.className="";
+    ctl.innerHTML="";
+    if(!res.ok){
+      var t=el("button","btn ghost sm","Réessayer"); t.type="button";
+      t.onclick=function(){ fb.innerHTML=""; api.reset(); drawCtl(); };
+      ctl.appendChild(t); ctl.appendChild(el("span","retry", practice?"":"Réessayer ne change pas le score, mais ça aide à mémoriser."));
+    }
+  }
+  function drawCtl(){
+    ctl.innerHTML="";
+    if(b.t!=="mc"){ var c=el("button","btn","Vérifier"); c.type="button"; c.onclick=submit; ctl.appendChild(c); }
+    if(b.hint){ var h=el("button","btn ghost sm","Indice"); h.type="button"; h.onclick=function(){ if(!practice && !store(false)[b.key]){ S.hint=S.hint||{}; S.hint[b.key]=1; save(); } if(!$(".hint",box)){ var d=el("div","hint","<b>Indice :</b> "+b.hint); body.appendChild(d);} h.disabled=true; }; ctl.appendChild(h); }
+    if(b.t==="order"){ var rs=el("button","btn ghost sm","Effacer"); rs.type="button"; rs.onclick=function(){ api.reset(); }; ctl.appendChild(rs); }
+  }
+  api.onPick = submit;
+  drawCtl();
+  if(rec && rec.lv!==undefined){ api.set(rec.lv); var rr=api.check(rec.lv); if(rr.near) rr={ok:false, detail:rr.html}; show(rr, rec.lv); }
+  status();
+  box.addEventListener("keydown",function(e){ if(e.key==="Enter" && e.target.matches("input")){ e.preventDefault(); if(!e.target.disabled) submit(); } });
+  return box;
+}
+function feedback(b,res,val){
+  var h="";
+  if(res.ok){
+    h+='<div class="fb ok"><div class="h">'+pick(["Correct !","Exactement !","Très bien !","Bravo !","Parfait !"],b.key)+'</div>';
+    if(res.notes) h+=res.notes;
+    if(res.model) h+='<div class="line"><span class="lab">Réponse modèle</span><span class="fr">'+esc(res.model)+'</span></div>';
+  } else {
+    h+='<div class="fb bad"><div class="h">Pas tout à fait. Voici ce qu\'il faut corriger :</div>';
+    h+=res.detail||"";
+  }
+  h+='<div class="why">'+b.exp+'</div></div>';
+  return h;
+}
+function pick(a,k){ var h=0; for(var i=0;i<k.length;i++) h+=k.charCodeAt(i); return a[h%a.length]; }
+
+/* Option order is shuffled per question (stable for the same question, so a student who comes back sees the same order).
+   Answers are saved by the original index, so saved progress is not affected. Vrai/Faux, Oui/Non and Yes/No keep their order; b.fixed keeps any list as written. */
+function mcOrder(b){
+  var order=b.o.map(function(_,i){return i;});
+  var plain=b.o.map(function(o){return String(o).replace(/<[^>]+>/g,"").trim().toLowerCase();});
+  if(b.fixed || (plain.length===2 && /^(vrai|oui|yes)\b/.test(plain[0]))) return order;
+  var k=String(b.key||b.q||""), h=2166136261;
+  for(var i=0;i<k.length;i++){ h^=k.charCodeAt(i); h=Math.imul(h,16777619)>>>0; }
+  for(var j=order.length-1;j>0;j--){ h=Math.imul(h^(h>>>15),2246822507)>>>0; h=(h^(h>>>13))>>>0; var r=h%(j+1), t=order[j]; order[j]=order[r]; order[r]=t; }
+  return order;
+}
+function mcItem(b, body){
+  var order=mcOrder(b);
+  var opts=el("div","opts"); body.appendChild(opts);
+  var btns=order.map(function(i){
+    var o=el("button","opt",b.o[i]); o.type="button"; o.dataset.i=i;
+    o.onclick=function(){ chosen=i; api.onPick(); };
+    opts.appendChild(o); return o;
+  });
+  var chosen=null;
+  var api={
+    value:function(){return chosen;}, empty:function(v){return v===null||v===undefined;},
+    set:function(v){chosen=v;},
+    check:function(v){
+      var ok=(+v===b.a);
+      return {ok:ok, detail: ok?"":'<div class="line"><span class="lab">Votre réponse</span><span class="w-bad">'+b.o[v]+'</span></div><div class="line"><span class="lab">Bonne réponse</span><b>'+b.o[b.a]+'</b></div>'};
+    },
+    lock:function(res,v){ btns.forEach(function(o){ o.disabled=true; var i=+o.dataset.i; if(i===b.a) o.classList.add("ok"); if(i===+v && !res.ok) o.classList.add("bad"); }); },
+    reset:function(){ chosen=null; btns.forEach(function(o){o.disabled=false;o.classList.remove("ok","bad");}); }
+  };
+  return api;
+}
+/* Greeting words are optional in free answers, but required when the English prompt asks for them ("Hello, sir"). */
+function strictFor(b){
+  var q=strip(b.q||"").toLowerCase(), st={};
+  if(/\b(sir|mister|mr)\b/.test(q)) st.monsieur=1;
+  if(/\b(madam|ma'am|mrs|ms)\b/.test(q)) st.madame=1;
+  if(/\b(hello|good morning|good afternoon)\b/.test(q)) st.bonjour=1;
+  if(/\bgood evening\b/.test(q)) st.bonsoir=1;
+  if(/\b(hi)\b/.test(q)) st.salut=1;
+  if(/\byes\b/.test(q)) st.oui=1;
+  return st;
+}
+function replaceWord(str, from, to){
+  var low=str.toLowerCase(), f=from.toLowerCase(), i=-1, k=0;
+  while((k=low.indexOf(f,k))>=0){ var bef=k?low[k-1]:" ", aft=low[k+f.length]||" "; if(!/[a-zà-ÿœ]/.test(bef) && !/[a-zà-ÿœ]/.test(aft)){ i=k; break; } k++; }
+  return i<0?str:str.slice(0,i)+to+str.slice(i+from.length);
+}
+function applyTypoFix(api, res){
+  var v=api.value();
+  if(res.fixGaps){ v=v.slice(); res.fixGaps.forEach(function(f){ v[f[0]]=replaceWord(v[f[0]]||"", f[1], f[2]); }); }
+  else if(res.fix){ res.fix.forEach(function(f){ v=replaceWord(v, f[0], f[1]); }); }
+  api.set(v);
+}
+function typeItem(b, body){
+  var inp=el("input","tx"); inp.type="text"; inp.autocomplete="off"; inp.setAttribute("autocapitalize","off"); inp.setAttribute("autocorrect","off"); inp.spellcheck=false; inp.placeholder="Écrivez votre réponse en français…";
+  body.appendChild(inp);
+  var api={
+    value:function(){return inp.value;}, empty:function(v){return !String(v).trim();},
+    set:function(v){inp.value=v;},
+    check:function(v){
+      var r=grade(v,b.a,b.alt,true,strictFor(b));
+      if(r.near) return {near:true, html:nearHtml(r.notes.typo, r.notes.typoU), fix:r.notes.typoU.map(function(u,i){return [u, r.notes.typo[i]];})};
+      if(r.ok) return {ok:true, notes:noteHtml(r)+(r.isAlt||r.cand!==b.a[0]?'<div class="line"><span class="lab">Réponse principale</span><span class="fr">'+esc(b.a[0])+'</span></div>':"")};
+      var d=diffHtml(r,v);
+      var det='<div class="line"><span class="lab">Votre réponse</span>'+d.yours+'</div>'+
+        '<div class="line"><span class="lab">Bonne réponse</span><span class="fr">'+esc(b.a[0])+'</span></div>';
+      if(r.cand!==b.a[0]) det+='<div class="line"><span class="lab">Réponse acceptée la plus proche</span>'+d.corr+'</div>';
+      else det+='<div class="line"><span class="lab">Compare</span>'+d.corr+'</div>';
+      det+='<div class="line"><span class="lab">À corriger</span>'+(r.spell?spellWhat(r):d.what)+'</div>';
+      return {ok:false, detail:det};
+    },
+    lock:function(){ inp.disabled=true; },
+    reset:function(){ inp.disabled=false; inp.value=""; inp.focus(); }
+  };
+  return api;
+}
+function gapsItem(b, body){
+  var parts=b.text.split("___");
+  var wrap=el("div","gaptext"); body.appendChild(wrap);
+  var inputs=[];
+  parts.forEach(function(p,i){
+    wrap.appendChild(document.createTextNode(""));
+    var span=el("span"); span.innerHTML=esc(p).replace(/\n/g,"<br>"); wrap.appendChild(span);
+    if(i<parts.length-1){
+      var g=el("input","gap"); g.type="text"; g.autocomplete="off"; g.setAttribute("autocapitalize","off"); g.spellcheck=false; g.setAttribute("aria-label","gap "+(i+1));
+      var longest=b.a[i].reduce(function(m,s){return Math.max(m,s.length);},3);
+      g.dataset.minw=Math.max(4,longest+2); g.style.width=g.dataset.minw+"ch";
+      g.addEventListener("input", function(){ gapFit(this); });
+      wrap.appendChild(g); inputs.push(g);
+    }
+  });
+  function fullWith(vals){ var s=""; parts.forEach(function(p,i){ s+=p; if(i<vals.length) s+=vals[i]; }); return s.replace(/\n/g," "); }
+  var api={
+    value:function(){return inputs.map(function(g){return g.value;});},
+    empty:function(v){return v.every(function(x){return !x.trim();});},
+    set:function(v){ inputs.forEach(function(g,i){g.value=v[i]||""; gapFit(g);}); },
+    check:function(v){
+      var ok=true, notes="", rows=[], per=[], nw=[], nu=[], gn=[], fx=[], wrong=0;
+      inputs.forEach(function(g,i){
+        var r=grade(v[i]||"", b.a[i], b.alt&&b.alt[i], false, {all:true});
+        per.push(r.ok);
+        if(r.near){ nw=nw.concat(r.notes.typo); nu=nu.concat(r.notes.typoU||[]); r.notes.typo.forEach(function(w,k){ gn.push(inputs.length>1?i+1:0); fx.push([i, (r.notes.typoU||[])[k], w]); }); ok=false; return; }
+        if(!r.ok){ ok=false; wrong++; rows.push('<div class="line"><span class="lab">Trou '+(i+1)+'</span><span class="w-bad">'+(esc(v[i])||"(vide)")+'</span> → <span class="w-miss">'+esc(b.a[i][0])+'</span>'+(b.a[i].length>1?' <span class="small">(also: '+esc(b.a[i].slice(1).join(", "))+')</span>':'')+(r.spell?' <span class="small">('+spellWhat(r)+')</span>':'')+'</div>'); }
+        else { notes+=noteHtml(r); if(r.isAlt) notes+='<div class="note">Trou '+(i+1)+' : accepted, but the best answer is <b>'+esc(b.a[i][0])+'</b>.</div>'; }
+      });
+      if(nw.length && !wrong) return {near:true, html:nearHtml(nw, nu, inputs.length>1?gn:null), fixGaps:fx};
+      var full=fullWith(b.a.map(function(x){return x[0];}));
+      return {ok:ok, per:per, notes:notes+'<div class="line"><span class="lab">Phrase complète</span><span class="fr">'+esc(full)+'</span></div>',
+        detail:rows.join("")+'<div class="line"><span class="lab">Version correcte</span><span class="fr">'+esc(full)+'</span></div>'};
+    },
+    lock:function(res){ inputs.forEach(function(g,i){ g.disabled=true; g.classList.add(res.per[i]?"ok":"bad"); }); },
+    reset:function(){ var first=null; inputs.forEach(function(g){ g.disabled=false; if(g.classList.contains("bad")){ g.value=""; if(!first) first=g; } g.classList.remove("ok","bad"); }); (first||inputs[0]).focus(); }
+  };
+  return api;
+}
+function orderItem(b, body){
+  var zone=el("div","zone empty"), bank=el("div","bank");
+  body.appendChild(zone); body.appendChild(bank);
+  var words=b.w.map(function(w,i){return {w:w,i:i};});
+  var sh=shuffle(words.map(function(x){return x.i;}), b.key);
+  var picked=[], locked=false;
+  var tiles={};
+  sh.forEach(function(i){
+    var t=el("button","tile"); t.type="button"; t.textContent=b.w[i]; t.dataset.i=i;
+    t.onclick=function(){ if(locked) return; add(i); };
+    bank.appendChild(t); tiles[i]=t;
+  });
+  function draw(){
+    zone.innerHTML=""; zone.classList.toggle("empty",!picked.length);
+    picked.forEach(function(i,pos){
+      var t=el("button","tile"); t.type="button"; t.textContent=b.w[i]; t.dataset.p=pos;
+      t.onclick=function(){ if(locked) return; picked.splice(pos,1); draw(); };
+      zone.appendChild(t);
+    });
+    Object.keys(tiles).forEach(function(i){ tiles[i].classList.toggle("used", picked.indexOf(+i)>=0); });
+  }
+  function add(i){ picked.push(i); draw(); speakTile(b.w[i]); }
+  function speakTile(w){ /* light feedback only */ }
+  function sentence(arr){ return arr.map(function(i){return b.w[i];}).join(" "); }
+  var api={
+    value:function(){return picked.slice();},
+    empty:function(v){ if(v.length<b.w.length){ toast("Utilisez d'abord tous les mots"); return true; } return false; },
+    set:function(v){ picked=v.slice(); draw(); },
+    check:function(v){
+      var us=sentence(v), cs=b.w.join(" ");
+      var cands=[cs].concat((b.alt||[]).map(function(a){return a.join(" ");}));
+      var ok=cands.some(function(c){ return toks(c).cmp.map(function(x){return x.t;}).join(" ")===toks(us).cmp.map(function(x){return x.t;}).join(" "); });
+      var badPos={};
+      if(!ok){ // LCS by word text against correct order
+        var U=v.map(function(i){return b.w[i];}), C=b.w, m=U.length, n=C.length, D=[],x,y;
+        for(x=0;x<=m;x++){D[x]=[];for(y=0;y<=n;y++)D[x][y]=0;}
+        for(x=m-1;x>=0;x--)for(y=n-1;y>=0;y--)D[x][y]=U[x]===C[y]?1+D[x+1][y+1]:Math.max(D[x+1][y],D[x][y+1]);
+        x=0;y=0; var keep={};
+        while(x<m&&y<n){ if(U[x]===C[y]){keep[x]=1;x++;y++;} else if(D[x+1][y]>=D[x][y+1]) x++; else y++; }
+        for(x=0;x<m;x++) if(!keep[x]) badPos[x]=1;
+      }
+      var yours=v.map(function(i,p){ return badPos[p]?'<span class="w-bad">'+esc(b.w[i])+'</span>':esc(b.w[i]); }).join(" ");
+      return {ok:ok, badPos:badPos,
+        notes:'<div class="line"><span class="lab">Listen</span><span class="fr">'+esc(cs)+'</span></div>',
+        detail:'<div class="line"><span class="lab">Votre ordre</span>'+yours+'</div><div class="line"><span class="lab">Bon ordre</span><span class="fr">'+esc(cs)+'</span></div><div class="line"><span class="lab">À corriger</span>les mots en rouge ne sont pas à la bonne place</div>'};
+    },
+    lock:function(res){ locked=true; $$(".tile",zone).forEach(function(t,p){ t.classList.add(res.badPos[p]?"bad":"ok"); }); },
+    reset:function(){ locked=false; picked=[]; draw(); }
+  };
+  return api;
+}
+
+/* ---------- teach + video blocks ---------- */
+function renderTeach(b){ var c=el("div","card teach",b.html); return c; }
+function renderVideos(key){
+  var V=L.videos[key]||{}, list=V.list||V||[], label=V.label||key;
+  var c=el("div","card");
+  c.innerHTML='<div class="kicker">Vidéo</div><h3>À regarder : '+esc(label)+'</h3><div class="info">Short lessons by French teachers on YouTube. Watch one, then come back and do the exercises below.</div>';
+  var g=el("div","vids"); c.appendChild(g);
+  list.forEach(function(v){
+    var d=el("div","vid");
+    var f=el("div","vframe"); f.style.backgroundImage="url(https://i.ytimg.com/vi/"+v.id+"/hqdefault.jpg)";
+    var p=el("button","vplay","&#9654;"); p.type="button"; p.setAttribute("aria-label","Play "+v.title);
+    f.appendChild(p);
+    f.onclick=function(){ if($("iframe",f)) return; var i=document.createElement("iframe"); i.src="https://www.youtube-nocookie.com/embed/"+v.id+"?autoplay=1&rel=0"; i.allow="autoplay; encrypted-media; picture-in-picture; fullscreen"; i.allowFullscreen=true; i.title=v.title; f.innerHTML=""; f.appendChild(i); };
+    d.appendChild(f);
+    d.appendChild(el("div","vmeta",'<b>'+esc(v.title)+'</b>'+esc(v.channel)+(v.min?' · about '+v.min+' min':'')+' · <a href="https://www.youtube.com/watch?v='+v.id+'" target="_blank" rel="noopener">open on YouTube</a>'));
+    g.appendChild(d);
+  });
+  c.appendChild(el("p","small",'La vidéo ne marche pas ? <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+encodeURIComponent("French "+label)+'">Chercher sur YouTube « French '+esc(label)+' »</a>.'));
+  return c;
+}
+
+/* ---------- listening ---------- */
+function renderListen(b){
+  var c=el("div","card listen");
+  var st=S.listen||(S.listen={}); var me=st[b.id]||(st[b.id]={plays:0,open:false});
+  c.innerHTML='<div class="kicker">Compréhension orale</div><h3>'+esc(b.title)+'</h3><p>'+(b.intro||"")+'</p><div class="info">'+(EXAM==="tcf"?'Exam habit: press <b>Écouter le dialogue</b> before you read the questions (in the TCF the question comes after the recording). Listen once, then answer below. Listen again only to check, and open the transcript only after you have answered.':'Read the questions below first. Then press <b>Écouter le dialogue</b> and answer. Open the transcript only after you have answered.')+'</div>';
+  var bt=el("div","btns"), pl=el("button","btn red","&#9654; Écouter le dialogue"), stp=el("button","btn ghost","Stop"), info=el("span","small");
+  pl.type=stp.type="button"; bt.appendChild(pl); bt.appendChild(stp); bt.appendChild(info); c.appendChild(bt);
+  var tr=el("div","transcript"); tr.style.display=me.open?"":"none";
+  tr.innerHTML=b.lines.map(function(x,i){ return '<div class="tl" data-i="'+i+'"><span class="who">'+esc(x.who)+'</span> <span class="fr">'+esc(x.fr)+'</span></div>'; }).join("");
+  var tb=el("button","btn ghost sm",me.open?"Cacher la transcription":"Voir la transcription"); tb.type="button";
+  tb.onclick=function(){ me.open=!me.open; save(); tr.style.display=me.open?"":"none"; tb.textContent=me.open?"Cacher la transcription":"Voir la transcription"; };
+  function upd(){ info.textContent=me.plays?("Écouté "+me.plays+" fois"):""; }
+  upd();
+  var run=0;
+  pl.onclick=function(){
+    var my=++run, i=0; me.plays++; save(); upd();
+    (function next(){
+      if(my!==run || i>=b.lines.length){ $$(".tl",tr).forEach(function(t){t.classList.remove("on");}); return; }
+      var line=b.lines[i]; $$(".tl",tr).forEach(function(t){t.classList.toggle("on",+t.dataset.i===i);});
+      i++; playLine(line.fr, function(){ if(my===run) setTimeout(next,450); });
+    })();
+  };
+  stp.onclick=function(){ run++; stopAudio(); bar.classList.remove("playing"); };
+  c.appendChild(tb); c.appendChild(tr);
+  /* The player follows the student down the page (Noussair 2026-12-25): when the play buttons scroll out of view,
+     a small bar stays at the bottom of the screen to play, stop and see how many times it was heard. */
+  var bar=el("div","lsbar"), bp=el("button","btn red sm","&#9654; Écouter"), bs=el("button","btn ghost sm","Stop"), bi=el("span","small");
+  bp.type=bs.type="button"; bar.innerHTML='<b class="lsbar-t">Le dialogue</b>'; bar.appendChild(bp); bar.appendChild(bs); bar.appendChild(bi); c.appendChild(bar);
+  bp.onclick=function(){ pl.onclick(); bar.classList.add("playing"); bi.textContent=info.textContent; };
+  bs.onclick=function(){ stp.onclick(); };
+  var origUpd=upd; upd=function(){ origUpd(); bi.textContent=info.textContent; }; upd();
+  function barVis(){ if(!c.isConnected){ window.removeEventListener("scroll", barVis); window.removeEventListener("resize", barVis); return; } bar.classList.toggle("show", bt.getBoundingClientRect().bottom<0); }
+  window.addEventListener("scroll", barVis, {passive:true}); window.addEventListener("resize", barVis);
+  return c;
+}
+
+/* ---------- writing task ---------- */
+function words(t){ return (t.trim().match(/[A-Za-zÀ-ÿœŒ'’-]+/g)||[]).length; }
+/* Rule-based writing check. It only reports what it can really detect: the checklist points the lesson
+   defines (b.checks, parallel to b.checklist), the word count, and a short list of frequent beginner
+   mistakes. It never says a text is correct. */
+function wnorm(t){ return " "+lower(t).replace(/[.,!?;:«»"()\[\]…—–]/g," ").replace(/\s+/g," ").trim()+" "; }
+var WRITE_MISTAKES=[
+  [/ je suis (\d+|un|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|treize|quatorze|quinze|seize|vingt|trente|quarante|cinquante|soixante)[a-zé-]* ans /, "Age uses avoir: <b>j'ai … ans</b>, not je suis … ans."],
+  [/ je (ai|habite|aime|adore|étudie|etudie|écoute|ecoute|appelle|arrive) /, "Before a vowel or a silent h, je becomes <b>j'</b>: j'ai, j'habite, j'aime, j'étudie."],
+  [/ je suis (travaille|habite|parle|étudie|etudie|aime|adore) /, "In the present tense, no <i>suis</i> in front of the verb: <b>je travaille</b> = I work / I am working."],
+  [/ de le /, "de + le becomes <b>du</b>: je viens du Maroc."],
+  [/ de les /, "de + les becomes <b>des</b>: je viens des Philippines."],
+  [/ à le /, "à + le becomes <b>au</b>: j'habite au Canada."],
+  [/ à les /, "à + les becomes <b>aux</b>: j'habite aux États-Unis."],
+  [/ en (canada|québec|quebec|maroc|sénégal|senegal|cameroun|brésil|bresil|nigeria|pakistan|liban|mexique|manitoba) /, "Masculine countries and provinces take <b>au</b>: au Canada, au Maroc, au Québec."],
+  [/ dans (toronto|montréal|montreal|paris|ottawa|québec|quebec|laval|calgary|vancouver|gatineau) /, "Before a city, use <b>à</b>: j'habite à Toronto."],
+  [/ (je|tu|il|elle|on|nous|vous|ils|elles) (?!ne |n')[a-zéèêàç']+ pas /, "In written French, a negative needs <b>ne</b> (or n') before the verb: je <b>ne</b> parle <b>pas</b>."],
+  [/ (n'ai|n'a|n'avons|n'avez|n'ont|n'as) pas (un|une|des) /, "After a negative, un / une / des become <b>de</b> (d'): je n'ai pas <b>d'</b>enfants."],
+  [/ (à|de) (le|les) /, "à and de join le and les: à + le = <b>au</b>, à + les = <b>aux</b>, de + le = <b>du</b>, de + les = <b>des</b> (au parc, près du parc)."],
+  [/ je suis (un|une) (étudiant|étudiante|etudiant|etudiante|ingénieur|ingénieure|ingenieur|médecin|medecin|infirmier|infirmière|infirmiere|professeur|professeure|avocat|avocate|informaticien|informaticienne|comptable) /, "No article before a job after être: <b>je suis étudiant</b>."]
+];
+var LANG_CAP=/(^|\s)(parle|parles|parlons|parlez|parlent|étudie|étudies|étudions|étudiez|étudient) (pas )?(Français|Anglais|Arabe|Espagnol|Russe|Chinois|Hindi|Ourdou|Persan|Portugais|Turc|Tagalog|Pendjabi|Allemand|Italien)(?=[\s.,!?]|$)/;
+function writeCheckHtml(b, text){
+  var t=wnorm(text), n=words(text), h='<div class="wcheck"><b>Vérification automatique</b><ul>';
+  (b.checklist||[]).forEach(function(lab,i){
+    var c=b.checks&&b.checks[i]; if(!c) return;
+    var found=false; try{ found = typeof c==="function" ? !!c(t, text) : c.some(function(re){ return new RegExp(re).test(t); }); }catch(e){}
+    h+='<li class="'+(found?"y":"n")+'">'+(found?"Trouvé : ":"Pas trouvé : ")+'<span style="color:var(--ink)">'+lab+'</span></li>';
+  });
+  h+='<li class="'+(n>=b.min&&n<=b.max+20?"y":"n")+'"><span style="color:var(--ink)">Longueur : '+n+' mots (objectif : '+b.min+' à '+b.max+')</span></li></ul>';
+  var hits=WRITE_MISTAKES.filter(function(m){ return m[0].test(t); }).map(function(m){ return m[1]; });
+  if(LANG_CAP.test(text)) hits.push("Languages have no capital letter in French: je parle <b>anglais</b>.");
+  if(/(^|[.!?]\s+)[a-zéèàç]/.test(text.trim())) hits.push("Start each sentence with a capital letter.");
+  h+= hits.length ? '<b>À vérifier dans votre texte :</b><ul>'+hits.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul>' : '<p class="small">No frequent beginner mistake found.</p>';
+  h+='<p class="small">This check only looks for the points above and for some frequent mistakes. It cannot see every grammar or spelling mistake, so it does not mean your text is correct. Correct what it found, check again, then compare your text with the model.</p></div>';
+  return h;
+}
+function renderWrite(b){
+  var W=S.write[b.id]||(S.write[b.id]={text:"",sent:0});
+  var c=el("div","card");
+  c.innerHTML='<div class="kicker">Writing</div><h3>'+esc(b.title)+'</h3><p>'+b.prompt+'</p><p class="small"><b>Include:</b></p><ul class="small">'+b.checklist.map(function(x){return "<li>"+x+"</li>";}).join("")+'</ul>';
+  var ta=el("textarea","sum wr"); ta.placeholder="Écrivez votre texte en français ici…"; ta.value=W.text||""; ta.style.minHeight="170px"; ta.style.font="17px/1.6 inherit"; c.appendChild(ta);
+  var cnt=el("div","small"); c.appendChild(cnt);
+  function upd(){ var n=words(ta.value); cnt.innerHTML=n+" words"+(n<b.min?" · aim for at least "+b.min:n>b.max+20?" · a bit long: aim for "+b.min+" to "+b.max:" · good length"); }
+  ta.oninput=function(){ W.text=ta.value; save(); upd(); updateProgress(); }; upd();
+  var bt=el("div","btns"), chk=el("button","btn red","Vérifier mon texte"), mb=el("button","btn ghost","Voir un texte modèle"), stt=el("span","small");
+  chk.type=mb.type="button"; bt.appendChild(chk); bt.appendChild(mb);
+  var snd=null;
+  if(teacherOn()){ snd=el("button","btn ghost","Envoyer au professeur pour correction"); snd.type="button"; bt.appendChild(snd); }
+  bt.appendChild(stt); c.appendChild(bt);
+  var res=el("div"); c.appendChild(res);
+  var model=el("div"); c.appendChild(model);
+  mb.onclick=function(){ if(words(ta.value)<b.min && !mb.dataset.sure){ mb.dataset.sure=1; mb.textContent="Écrivez d'abord votre texte. Touchez encore pour voir le modèle"; return; } model.innerHTML='<div class="model"><span class="fr">'+esc(b.model)+'</span></div>'+(b.compare?'<p class="small">'+b.compare+'</p>':'')+''; mb.disabled=true; };
+  chk.onclick=function(){
+    var n=words(ta.value); if(n<Math.round(b.min*0.5)){ res.innerHTML='<div class="wcheck">Écrivez au moins '+b.min+' mots, puis vérifiez.</div>'; return; }
+    res.innerHTML=writeCheckHtml(b, ta.value); W.checked=Date.now(); save(); updateProgress();
+  };
+  if(W.checked && W.text) res.innerHTML=writeCheckHtml(b, W.text);
+  if(snd){
+    if(W.sent) stt.textContent="Envoyé. Vous pouvez renvoyer une version corrigée.";
+    snd.onclick=function(){
+      var n=words(ta.value); if(n<Math.round(b.min*0.6)){ stt.textContent="Écrivez au moins "+b.min+" mots."; return; }
+      var text="EXTRA WORK, writing task: "+b.title+"\nLesson "+L.number+": "+L.title+"\nWords: "+n+"\n\n"+ta.value.trim();
+      sendToTeacher(text, "Extra work: lesson "+L.number+" writing", stt, function(){ W.sent=Date.now(); save(); updateProgress(); snd.textContent="Envoyé"; });
+    };
+  }
+  return c;
+}
+function whoFields(box){
+  var U={}; try{ U=(window.parent!==window&&window.parent.LS_USER)||{}; }catch(e){}
+  if(!S.who) S.who={name:U.name||"",email:U.email||""};
+  if(!S.who.name && U.name) S.who.name=U.name; if(!S.who.email && U.email) S.who.email=U.email;
+  return S.who;
+}
+function sendToTeacher(text, subject, stt, ok){
+  var sender=null; try{ if(window.parent!==window && typeof window.parent.LS_SEND==="function") sender=window.parent.LS_SEND; }catch(e){}
+  if(!sender && typeof window.LS_SEND==="function") sender=window.LS_SEND;
+  if(!sender){ copy(text); stt.innerHTML='Texte copié. Collez-le dans le formulaire sur <a href="https://linguasolo.com/contact/" target="_blank" rel="noopener">linguasolo.com/contact</a>.'; return; }
+  var who=whoFields();
+  if(!who.name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(who.email||"")){
+    var nm=prompt("Votre nom / Your name:", who.name||""); if(nm===null) return;
+    var em=prompt("Votre e-mail / Your email (for my reply):", who.email||""); if(em===null) return;
+    S.who={name:nm.trim(),email:em.trim()}; save(); who=S.who;
+    if(!who.name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(who.email)){ stt.textContent="Indiquez votre nom et un e-mail valide, s'il vous plaît."; return; }
+  }
+  stt.textContent="Envoi…";
+  Promise.resolve(sender(text, L, {name:who.name,email:who.email}, subject)).then(function(r){ if(r&&r.ok){ stt.textContent="Envoyé ! Je vous réponds par e-mail."; ok&&ok(); } else { stt.textContent=(r&&r.message)||"Envoi impossible. Copiez votre texte et utilisez la page contact."; } },
+    function(){ stt.textContent="Envoi impossible. Copiez votre texte et utilisez la page contact."; });
+}
+
+/* ---------- builder (configured in LESSON.builder) ---------- */
+function builderText(B){ return (L.builder && L.builder.text) ? L.builder.text(B||{}) : ""; }
+function renderBuilder(){
+  var B=S.builder, cfg=L.builder;
+  var c=el("div","card");
+  c.innerHTML='<div class="kicker">À vous !</div><h3>'+esc(cfg.title)+'</h3><p>'+esc(cfg.intro)+'</p>';
+  var f=el("div","grid2"); c.appendChild(f);
+  cfg.fields.forEach(function(fd){
+    var w=el("div"); w.appendChild(el("label","fl",esc(fd.label)));
+    var inp;
+    if(fd.type==="text"){ inp=el("input","f"); inp.maxLength=40; inp.placeholder=fd.placeholder||""; }
+    else { inp=el("select"); var opts=fd.options||[["","Choose"]].concat(cfg.lists[fd.from]); inp.innerHTML=opts.map(function(o){return '<option value="'+esc(o[0])+'">'+esc(o[1])+'</option>';}).join(""); }
+    inp.dataset.k=fd.id; w.appendChild(inp); f.appendChild(w);
+  });
+  var out=el("div","model"); c.appendChild(out);
+  var expl=el("div","small"); c.appendChild(expl);
+  var bt=el("div","btns");
+  bt.innerHTML='<button class="btn" type="button" data-a="l">Écouter</button><button class="btn ghost" type="button" data-a="s">Écouter lentement</button><button class="btn ghost" type="button" data-a="c">Copier</button>';
+  c.appendChild(bt);
+  $$("[data-k]",f).forEach(function(x){ var v=B[x.dataset.k]; if(v!=null) x.value=v; });
+  function upd(){
+    $$("[data-k]",f).forEach(function(x){ B[x.dataset.k]=x.value.replace(/[<>]/g,""); });
+    save();
+    var t=builderText(B);
+    out.innerHTML=t?'<span class="fr">'+esc(t)+'</span>':'<span class="small">Votre texte apparaît ici. (Your text appears here as you fill in the steps.)</span>';
+    expl.innerHTML=cfg.explain?cfg.explain(B):"";
+    updateProgress();
+  }
+  upd();
+  $$("[data-k]",f).forEach(function(x){ x.addEventListener("input",upd); x.addEventListener("change",upd); });
+  $("[data-a=l]",bt).onclick=function(){ var t=builderText(B); if(t) speak(t,$(".fr",out)); else toast("Remplissez d'abord les étapes"); };
+  $("[data-a=s]",bt).onclick=function(){ var t=builderText(B); if(t) speak(t,$(".fr",out),true); };
+  $("[data-a=c]",bt).onclick=function(){ copy(builderText(B)); };
+  return c;
+}
+
+/* ---------- recorder ---------- */
+function renderRecorder(key){
+  key=key||"main"; var R=L.recorders[key], c=el("div","card"); var RS=S.rec[key]||(S.rec[key]={});
+  c.innerHTML='<div class="kicker">Parlez à voix haute</div><h3>'+esc(R.title)+'</h3><div class="info">'+(R.how||'For each question: press <b>Écouter</b> to hear the examiner, then <b>Enregistrer</b> and answer out loud.')+' You have <b>'+R.seconds+' seconds</b> each, a practice limit that trains you to answer without stopping, not an exam rule.'+(EXAM==="tcf"?' (In TCF Task 1 the examiner talks with you for 2 minutes in total, without preparation.)':'')+' Then play yourself back and compare with the model.</div>';
+  var supported = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+  if(!supported) c.appendChild(el("div","warnbox","Recording isn't available in this browser. You can still do the task: press Démarrer and answer out loud, then read the model answer and compare."));
+  var stream=null;
+  R.questions.forEach(function(q,qi){
+    var d=el("div","rq");
+    var mine = qi===0&&S.builder.name ? "" : "";
+    d.innerHTML='<div class="small">Question '+(qi+1)+' sur '+R.questions.length+'</div><div style="font-size:19px"><span class="fr">'+esc(q.q)+'</span></div><div class="small">'+esc(q.en)+'</div>';
+    var bt=el("div","btns"); d.appendChild(bt);
+    var lb=el("button","btn ghost sm","Écouter"); lb.type="button"; lb.onclick=function(){ speak(q.q,$(".fr",d)); }; bt.appendChild(lb);
+    var rb=el("button","btn red sm",supported?"Enregistrer":"Démarrer"); rb.type="button"; bt.appendChild(rb);
+    var cd=el("span","cd"); bt.appendChild(cd);
+    var player=el("div"); d.appendChild(player);
+    var asrH=el("div","btns"); d.appendChild(asrH); asrBtn(null, asrH);
+    var model=el("div"); d.appendChild(model);
+    function showModel(){
+      model.innerHTML='<div class="line" style="margin-top:8px"><span class="small"><b>Réponse modèle :</b></span> <span class="fr">'+esc(q.model)+'</span></div><div class="small">'+R.check+'</div>'+
+        '<label class="small" style="display:block;margin-top:6px"><input type="checkbox" class="selfok"'+(RS[qi]&&RS[qi].self?" checked":"")+'> I answered out loud in full sentences</label>';
+      $(".selfok",model).onchange=function(){ RS[qi]=RS[qi]||{}; RS[qi].self=this.checked; save(); updateProgress(); };
+    }
+    if(RS[qi]&&RS[qi].done) showModel();
+    var mr=null, timer=null, left=0;
+    function finish(){
+      clearInterval(timer); cd.textContent=""; rb.textContent=supported?"Recommencer":"Recommencer"; rb.disabled=false;
+      RS[qi]=RS[qi]||{}; RS[qi].done=true; save(); showModel(); updateProgress();
+    }
+    rb.onclick=function(){
+      if(mr && mr.state==="recording"){ mr.stop(); return; }
+      if(timer && !supported){ finish(); return; }
+      function countdown(){ left=R.seconds; cd.textContent=left+"s"; timer=setInterval(function(){ left--; cd.textContent=left+"s"; if(left<=0){ if(mr&&mr.state==="recording") mr.stop(); else finish(); } },1000); }
+      if(!supported){ rb.textContent="Stop"; countdown(); return; }
+      var go=function(st){
+        stream=st; var chunks=[];
+        try{ mr=new MediaRecorder(st); }catch(e){ toast("Erreur d'enregistrement : "+e.message); return; }
+        mr.ondataavailable=function(e){ if(e.data&&e.data.size) chunks.push(e.data); };
+        mr.onstop=function(){
+          var blob=new Blob(chunks,{type:mr.mimeType||"audio/webm"});
+          player.innerHTML=""; var a=document.createElement("audio"); a.controls=true; a.src=URL.createObjectURL(blob); player.appendChild(a);
+          finish();
+        };
+        mr.start(); rb.innerHTML='<span class="rec"><span class="dot"></span> Stop</span>'; countdown();
+      };
+      if(stream && stream.active) go(stream);
+      else navigator.mediaDevices.getUserMedia({audio:true}).then(go).catch(function(){
+        c.insertBefore(el("div","warnbox","The microphone is blocked. Allow microphone access in your browser (the icon in the address bar) and try again, or press Démarrer and answer out loud without recording."),c.children[3]);
+        supported=false; rb.textContent="Démarrer";
+      });
+    };
+    c.appendChild(d);
+  });
+  if(key==="main" && builderText(S.builder)){ c.appendChild(el("div","small",'Votre présentation : <span class="fr">'+esc(builderText(S.builder))+'</span>')); }
+  c.appendChild(el("p","small","Les enregistrements restent sur votre appareil (recordings are not uploaded)."));
+  return c;
+}
+
+/* ---------- speaking alone (LESSON blocks t:"oral") ----------
+   mode "repeat": items [{fr, en}] listen, record yourself, hear yourself then the model
+   mode "cue":    items [{cue, fr}] say it out loud before the answer appears; missed cues come back
+   mode "shadow": line: id of a listen block; echo (repeat after each line) or shadowing (speak with it), with or without text
+   mode "talk":   prompt, rounds [s1,s2,s3], checklist, model: the same short talk three times, faster each time */
+/* free browser speech recognition (Chrome, Safari): shows the words the browser understood. Optional, nothing is stored. */
+var ASR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+function normW(t){ return lower(t).replace(/[.,!?;:«»"()…]/g," ").replace(/\s+/g," ").trim(); }
+function asrBtn(expected, holder){
+  if(!ASR) return null;
+  var b=el("button","btn ghost sm asr","Vérifier ce que j'ai dit"); b.type="button";
+  var out=el("div","small asrout"); 
+  b.onclick=function(){
+    var r; try{ r=new ASR(); }catch(e){ return; }
+    r.lang="fr-FR"; r.interimResults=false; r.maxAlternatives=1;
+    b.disabled=true; b.innerHTML='<span class="rec"><span class="dot"></span> Parlez…</span>';
+    var got=false;
+    r.onresult=function(e){ got=true; var t=e.results[0][0].transcript;
+      var h='<b>Compris :</b> « '+esc(t)+' »';
+      if(expected){ var ex=normW(expected).split(" "), heard=normW(t).split(" ");
+        var miss=ex.filter(function(w){ return heard.indexOf(w)<0; });
+        h+= miss.length ? '<br>Words not heard: <b>'+esc(miss.join(", "))+'</b>. Listen to the model and try again.' : '<br><span style="color:var(--ok)"><b>All the words were understood.</b></span>'; }
+      out.innerHTML=h; };
+    r.onerror=function(e){ out.textContent = e.error==="not-allowed" ? "Microphone blocked: allow it in your browser." : e.error==="network" ? "Speech check needs an internet connection." : "Nothing understood. Speak a little louder and try again."; };
+    r.onend=function(){ b.disabled=false; b.textContent="Vérifier ce que j'ai dit"; if(!got && !out.innerHTML) out.textContent="Nothing understood. Speak a little louder and try again."; };
+    out.innerHTML=""; try{ r.start(); }catch(e){ b.disabled=false; }
+  };
+  holder.appendChild(b); holder.parentNode ? holder.parentNode.appendChild(out) : holder.appendChild(out);
+  return b;
+}
+var MIC=null;
+function micOK(){ return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder); }
+function getMic(ok, bad){ if(MIC && MIC.active) return ok(MIC); if(!micOK()) return bad&&bad();
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){ MIC=s; ok(s); }).catch(function(){ toast("Microphone bloqué : autorisez le micro dans le navigateur."); bad&&bad(); }); }
+function startRec(onStop){ var h={stop:function(){}}; getMic(function(s){ var ch=[], mr; try{ mr=new MediaRecorder(s); }catch(e){ onStop(null); return; }
+  mr.ondataavailable=function(e){ if(e.data&&e.data.size) ch.push(e.data); };
+  mr.onstop=function(){ onStop(URL.createObjectURL(new Blob(ch,{type:mr.mimeType||"audio/webm"}))); };
+  mr.start(); h.stop=function(){ if(mr.state==="recording") mr.stop(); }; }, function(){ onStop(null); }); return h; }
+function playUrl(u, done){ if(!u){ done&&done(); return; } stopAudio(); var a=new Audio(u); curAudio=a; var f=false; a.onended=a.onerror=function(){ if(!f){f=true; done&&done();} }; a.play().catch(function(){ if(!f){f=true; done&&done();} }); }
+function oralState(b){ var O=S.oral||(S.oral={}); return O[b.kid]||(O[b.kid]={}); }
+function oralMark(b, k){ var o=oralState(b); o[k]=(o[k]||0)+1; o.t=Date.now(); save(); }
+function renderOral(b){
+  var c=el("div","card oral"), o=oralState(b);
+  var names={repeat:"Écoute et répète", cue:"Réponse rapide", shadow:"Écho et shadowing", talk:"Le même sujet, 3 fois"};
+  var how={repeat:"Press <b>Répéter</b>, say the sentence, and press again to stop. You then hear <b>yourself</b>, then the <b>model</b>. Listen for one difference and try again.",
+    cue:"Read the cue and <b>say the French out loud</b> before the answer appears (5 seconds). Then listen and be honest: <b>Juste</b> or <b>À revoir</b>. Cues marked À revoir come back until you have them all. Speaking out loud is the point: thinking the answer is not enough.",
+    shadow:"First <b>Écho</b>: after each line there is a pause, repeat the line in it. Then <b>Shadowing</b>: speak at the same time as the recording, like a singer with a song. Start with the text, then hide it. Use headphones if you record yourself.",
+    talk:"Give the same short talk three times, with <b>less time</b> each round. Keep the same content: the goal is to say it more smoothly and with fewer pauses. Between rounds, read the checklist and fix one thing."};
+  c.innerHTML='<div class="kicker">Parler seul · '+names[b.mode]+'</div><h3>'+esc(b.title||names[b.mode])+'</h3><div class="info">'+(b.intro?b.intro+" ":"")+how[b.mode]+'</div>';
+  var body=el("div"); c.appendChild(body);
+  var stat=el("p","small ostat"); c.appendChild(stat);
+  function upd(){ stat.textContent = o.done ? "Fait "+o.done+" fois." : ""; }
+  upd();
+  if(b.mode==="repeat"){
+    b.items.forEach(function(it){
+      var r=el("div","rq orow"); r.innerHTML='<div style="font-size:18px"><span class="fr">'+esc(it.fr)+'</span></div>'+(it.en?'<div class="small">'+esc(it.en)+'</div>':'');
+      var bt=el("div","btns"), lb=el("button","btn ghost sm","Écouter"), rb=el("button","btn red sm",micOK()?"Répéter":"Dites-le"); lb.type=rb.type="button";
+      bt.appendChild(lb); bt.appendChild(rb); r.appendChild(bt);
+      lb.onclick=function(){ speak(it.fr, $(".fr",r)); };
+      asrBtn(it.fr, bt);
+      var h=null, mine=null;
+      rb.onclick=function(){
+        if(!micOK()){ speak(it.fr, $(".fr",r)); oralMark(b,"done"); upd(); return; }
+        if(h){ h.stop(); h=null; return; }
+        rb.innerHTML='<span class="rec"><span class="dot"></span> Stop</span>';
+        var to=setTimeout(function(){ if(h){ h.stop(); h=null; } }, 2500+it.fr.split(" ").length*700);
+        h=startRec(function(u){ clearTimeout(to); h=null; rb.textContent="Répéter"; mine=u; if(!u) return;
+          playUrl(u, function(){ setTimeout(function(){ speak(it.fr, $(".fr",r)); },300); });
+          if(!$(".cmp",r)){ var cb=el("button","btn ghost sm cmp","Réécouter : moi puis le modèle"); cb.type="button"; cb.onclick=function(){ playUrl(mine,function(){ setTimeout(function(){ speak(it.fr,$(".fr",r)); },300); }); }; bt.appendChild(cb); }
+          oralMark(b,"done"); upd(); });
+      };
+      body.appendChild(r);
+    });
+  }
+  if(b.mode==="cue"){
+    var queue=[], cur=-1, timer=null, ok=0, wait=5;
+    var box=el("div","rq ocue"); body.appendChild(box);
+    function start(){ queue=b.items.map(function(x,i){return i;}); ok=0; next(); }
+    function next(){
+      clearInterval(timer);
+      if(!queue.length){ oralMark(b,"done"); upd();
+        box.innerHTML='<p><b>Bravo !</b> All '+b.items.length+' cues said correctly.</p>';
+        var a=el("button","btn red sm","Recommencer plus vite (3 s)"); a.type="button"; a.onclick=function(){ wait=3; start(); }; box.appendChild(a); return; }
+      cur=queue.shift(); var it=b.items[cur], left=wait;
+      box.innerHTML='<div class="small">Il reste '+(queue.length+1)+' · '+ok+' juste'+(ok>1?'s':'')+'</div><div class="ocuetext">'+it.cue+'</div><div class="small">Dites la phrase à voix haute… <span class="cd">'+left+'</span></div>';
+      var cbx=el("div","btns"); box.appendChild(cbx);
+      var sh=el("button","btn ghost sm","Voir la réponse"); sh.type="button"; cbx.appendChild(sh);
+      var ab=asrBtn(it.fr, cbx); if(ab) ab.addEventListener("click", function(){ clearInterval(timer); var cd=$(".cd",box); if(cd) cd.textContent=""; });
+      timer=setInterval(function(){ left--; var cd=$(".cd",box); if(cd) cd.textContent=left; if(left<=0) reveal(); },1000);
+      sh.onclick=reveal;
+      function reveal(){ clearInterval(timer); if($(".oans",box)) return; sh.remove();
+        var an=el("div","oans",'<span class="fr">'+esc(it.fr)+'</span>'); box.appendChild(an); speak(it.fr,$(".fr",an));
+        var bt=el("div","btns"), y=el("button","btn red sm","Juste"), n=el("button","btn ghost sm","À revoir"); y.type=n.type="button"; bt.appendChild(y); bt.appendChild(n); box.appendChild(bt);
+        y.onclick=function(){ ok++; next(); }; n.onclick=function(){ queue.push(cur); next(); }; }
+    }
+    var go=el("button","btn red","Commencer ("+b.items.length+" phrases)"); go.type="button"; go.onclick=start; box.appendChild(go);
+  }
+  if(b.mode==="shadow"){
+    var L0=null; STAGES.forEach(function(st){ (st.blocks||[]).forEach(function(x){ if(x.t==="listen"&&x.id===b.line) L0=x; }); });
+    if(!L0) return c;
+    var lines=L0.lines.map(function(x){ return typeof x.fr==="string"?x.fr:x.fr[EXAM]||x.fr.tcf; });
+    var tr=el("div","transcript"); tr.innerHTML=L0.lines.map(function(x,i){ return '<div class="tl" data-i="'+i+'"><span class="who">'+esc(x.who)+'</span> <span class="fr">'+esc(lines[i])+'</span></div>'; }).join("");
+    var bt=el("div","btns"); body.appendChild(bt); body.appendChild(tr);
+    var opt=el("div","small"); opt.innerHTML='<label><input type="checkbox" class="hidetx"> Cacher le texte</label> &nbsp; '+(micOK()?'<label><input type="checkbox" class="recme"> M\'enregistrer</label>':''); body.insertBefore(opt,tr);
+    var pl=el("div"); body.appendChild(pl);
+    $(".hidetx",opt).onchange=function(){ tr.style.visibility=this.checked?"hidden":""; };
+    var run=0, rec=null;
+    function play(echo){
+      var my=++run, i=0; stopAudio();
+      if($(".recme",opt)&&$(".recme",opt).checked){ rec=startRec(function(u){ if(!u) return; pl.innerHTML='<div class="small">Mon enregistrement :</div>'; var a=document.createElement("audio"); a.controls=true; a.src=u; pl.appendChild(a); }); }
+      (function nx(){
+        if(my!==run||i>=lines.length){ $$(".tl",tr).forEach(function(t){t.classList.remove("on");}); if(my===run){ if(rec){ rec.stop(); rec=null; } oralMark(b,"done"); upd(); } return; }
+        var k=i; $$(".tl",tr).forEach(function(t){t.classList.toggle("on",+t.dataset.i===k);}); i++;
+        var t0=Date.now();
+        playLine(lines[k], function(){ if(my!==run) return; var d=Date.now()-t0; setTimeout(nx, echo ? Math.max(1200, d*1.3+500) : 250); });
+      })();
+    }
+    var e1=el("button","btn red sm","Écho"), e2=el("button","btn red sm","Shadowing"), e3=el("button","btn ghost sm","Stop"); e1.type=e2.type=e3.type="button";
+    e1.onclick=function(){ play(true); }; e2.onclick=function(){ play(false); }; e3.onclick=function(){ run++; stopAudio(); if(rec){ rec.stop(); rec=null; } };
+    bt.appendChild(e1); bt.appendChild(e2); bt.appendChild(e3);
+  }
+  if(b.mode==="talk"){
+    var P=typeof b.prompt==="object"?b.prompt[EXAM]:b.prompt;
+    var BT=b.useBuilder&&builderText(S.builder);
+    var head=el("div","rq"); head.innerHTML='<div style="font-size:18px">'+P+'</div>';
+    function firstWords(s){ return (s.match(/[^.!?]+[.!?]*/g)||[]).map(function(x){return x.trim();}).filter(Boolean).map(function(x){ return x.split(/\s+/).slice(0,2).join(" ")+" …"; }).join(" / "); }
+    function roundHelp(ri,n){ var h="", q=b.questions;
+      if(q&&q.length){ var k=Math.ceil(q.length/2), ord=ri===0?q:ri===1?q.slice().reverse():q.slice(k).concat(q.slice(0,k));
+        h+='<div class="small">L\'examinateur pose les questions dans cet ordre (il change à chaque tour) :</div><ol class="small" style="margin:2px 0 6px">'+ord.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ol>'; }
+      if(BT){ if(ri===0) h+='<div class="small">Aide : votre texte complet. <span class="fr">'+esc(BT)+'</span></div>';
+        else if(ri<n-1) h+='<div class="small">Aide : seulement les premiers mots. '+esc(firstWords(BT))+'</div>';
+        else h+='<div class="small"><b>Sans aide :</b> ne regardez pas votre texte.</div>'; }
+      return h; }
+    body.appendChild(head);
+    var rounds=b.rounds||[60,45,30];
+    rounds.forEach(function(sec,ri){
+      var r=el("div","rq"); r.innerHTML='<div class="small"><b>Tour '+(ri+1)+'</b> · '+sec+' secondes</div>'+roundHelp(ri,rounds.length);
+      var bt=el("div","btns"), rb=el("button","btn red sm",micOK()?"Enregistrer":"Démarrer"), cd=el("span","cd"); rb.type="button"; bt.appendChild(rb); bt.appendChild(cd); r.appendChild(bt);
+      var pl=el("div"); r.appendChild(pl);
+      if(ri===0){ var ah=el("div","btns"); r.appendChild(ah); asrBtn(null, ah); }
+      var h=null, tm=null;
+      function end(){ clearInterval(tm); tm=null; cd.textContent=""; rb.textContent="Recommencer"; if(ri===rounds.length-1){ oralMark(b,"done"); upd(); }
+        if(!$(".chk",r)) r.appendChild(el("div","small chk",(ri<rounds.length-1?'<b>Avant le tour suivant :</b> ':'<b>Bilan :</b> ')+b.check+(ri===0&&b.model?'<div class="line" style="margin-top:6px"><b>Modèle :</b> <span class="fr">'+esc(typeof b.model==="object"?b.model[EXAM]:b.model)+'</span></div>':''))); }
+      rb.onclick=function(){
+        if(tm){ if(h){ h.stop(); h=null; } else end(); return; }
+        var left=sec; cd.textContent=left+"s"; rb.innerHTML='<span class="rec"><span class="dot"></span> Stop</span>';
+        tm=setInterval(function(){ left--; cd.textContent=left+"s"; if(left<=0){ if(h){ h.stop(); h=null; } else end(); } },1000);
+        if(micOK()) h=startRec(function(u){ if(u){ pl.innerHTML=""; var a=document.createElement("audio"); a.controls=true; a.src=u; pl.appendChild(a); } end(); });
+      };
+      body.appendChild(r);
+    });
+  }
+  return c;
+}
+
+/* ---------- views ---------- */
+function recDone(key){ var r=S.rec[key]||{}; return Object.keys(r).filter(function(k){return r[k]&&r[k].done;}).length; }
+function stageDone(st){ if(st.isBreak) return !!S.breakDone; var ok=st.items.every(function(b){return S.ans[b.key];});
+  if(st.tcf) ok=ok&&recDone("main")>0;
+  if(st.homework){ ok=ok&&recDone("hw")>0; st.blocks.forEach(function(b){ if(b.t==="write") ok=ok&&!!(S.write[b.id]&&(S.write[b.id].checked||S.write[b.id].sent)); }); }
+  return ok; }
+function stageScore(st){ var ok=0; st.items.forEach(function(b){ if(S.ans[b.key]&&S.ans[b.key].ok) ok++; }); return [ok, st.items.length]; }
+function answered(list){ return (list||ITEMS).filter(function(b){return S.ans[b.key];}).length; }
+function updateProgress(){
+  var pct=answered()/TOTAL;
+  $("#segs").children[0].firstChild.style.width=Math.round(pct*100)+"%";
+  $$(".pill",$("#nav")).forEach(function(p){ var st=STAGES.filter(function(s){return s.id===p.dataset.v;})[0]; p.classList.toggle("done", !!st && stageDone(st)); if(p.dataset.v==="results") p.classList.toggle("done",!!S.finished); });
+  var cur=STAGES.filter(function(s){return s.id===S.view;})[0];
+  if(cur && cur.items){ var a=cur.items.filter(function(b){return S.ans[b.key];}).length; var bar=$("#stagebar i"); if(bar) bar.style.width=(cur.items.length?a/cur.items.length*100:100)+"%"; var t=$("#stagecount"); if(t) t.textContent=a+" / "+cur.items.length+" répondues"; }
+}
+function buildChrome(){
+  $("#ctitle").textContent=L.course;
+  $("#lessonLbl").textContent="Progression de la leçon "+L.number;
+  var segs=$("#segs"); segs.innerHTML=""; var s=el("div","seg"); s.title="Questions répondues"; s.appendChild(el("i")); segs.appendChild(s);
+  var nav=$("#nav"); nav.innerHTML="";
+  var views=[["intro","Début"]].concat(STAGES.map(function(s){ return [s.id, s.isBreak?"Pause":s.homework?short(s.title,s.id):STAGE_NUM[s.id]+". "+short(s.title,s.id)]; })).concat([["results","Résultats"]]);
+  views.forEach(function(v){ var p=el("button","pill",esc(v[1])); p.type="button"; p.dataset.v=v[0]; p.onclick=function(){ go(v[0]); }; nav.appendChild(p); });
+  var L1=$("#navL"), R1=$("#navR");
+  function arrows(){ L1.disabled=nav.scrollLeft<=2; R1.disabled=nav.scrollLeft+nav.clientWidth>=nav.scrollWidth-2; }
+  L1.onclick=function(){ nav.scrollBy({left:-nav.clientWidth*0.7}); }; R1.onclick=function(){ nav.scrollBy({left:nav.clientWidth*0.7}); };
+  nav.addEventListener("scroll",arrows); window.addEventListener("resize",arrows); setTimeout(arrows,50);
+  nav.firstChild.classList.add("home"); nav.firstChild.innerHTML="&#8962; Début";
+}
+var SHORT=L.short||{};
+function short(t,id){ return SHORT[id]||t.split(":")[0].slice(0,24); }
+function go(v){
+  var changed = S.view!==v;
+  S.view=v; save();
+  if(changed && (v==="results" || Date.now()-lastPush>20000)) pushProgress(v==="results");
+  $$(".pill").forEach(function(p){ p.classList.toggle("on",p.dataset.v===v); if(p.dataset.v===v) p.scrollIntoView({inline:"center",block:"nearest"}); });
+  var m=$("#main"); m.innerHTML=""; m.classList.remove("wide");
+  if(v==="intro") viewIntro(m);
+  else if(v==="results") viewResults(m);
+  else if(v==="practice") viewPractice(m);
+  else { var st=STAGES.filter(function(s){return s.id===v;})[0]; st.isBreak?viewBreak(m,st):viewStage(m,st); }
+  window.scrollTo(0,0); updateProgress();
+}
+function nextOf(v){ var ids=VIEWS(); return ids[ids.indexOf(v)+1]; }
+function prevOf(v){ var ids=VIEWS(); return ids[ids.indexOf(v)-1]; }
+function VIEWS(){ return ["intro"].concat(STAGES.map(function(s){return s.id;})).concat(["results"]); }
+function viewName(v){ if(v==="intro") return "Début"; if(v==="results") return "Résultats"; var st=STAGES.filter(function(s){return s.id===v;})[0]; return st? (st.isBreak?"Pause":st.homework?short(st.title,st.id):STAGE_NUM[st.id]+". "+short(st.title,st.id)) : ""; }
+function stageNav(v, bottom){
+  var d=el("div","stagenav"), p=prevOf(v), n=nextOf(v);
+  if(p){ var a=el("button","btn ghost sm","&larr; "+esc(viewName(p))); a.type="button"; a.onclick=function(){ go(p); }; d.appendChild(a); } else d.appendChild(el("span"));
+  if(n && !bottom){ var b=el("button","btn ghost sm",esc(viewName(n))+" &rarr;"); b.type="button"; b.onclick=function(){ go(n); }; d.appendChild(b); }
+  return d;
+}
+
+function viewIntro(m){
+  var started=answered()>0;
+  m.appendChild(el("div","card",'<div class="kicker">'+esc(L.course)+' · Leçon '+L.number+'</div><h1>Leçon '+L.number+' : '+esc(L.title)+'</h1><p class="subtitle">'+esc(L.subtitle||"")+'</p>'+String(L.introHtml||"").replace(/about <b>\d+ minutes<\/b>/,"about <b>"+lessonLen()+"</b> (you can do it in several sittings: your progress is saved)")));
+  var ex, eb=el("div","btns");
+  [["tcf","TCF Canada"],["tef","TEF Canada"]].forEach(function(o){ var bt=el("button","btn"+(EXAM_CHOSEN&&EXAM===o[0]?"":" ghost"),(EXAM_CHOSEN&&EXAM===o[0]?"&#10003; ":"")+o[1]); bt.type="button"; bt.onclick=function(){ if(EXAM_CHOSEN&&EXAM===o[0]) return; setExam(o[0]); }; eb.appendChild(bt); });
+  if(EXAM_CHOSEN){ ex=null; } else {
+    ex=el("div","card examchoice",'<h3>Quel examen préparez-vous ?</h3><div class="info">You choose only once. The French is the same for both exams; the exam tips and exam practice in all lessons will match your exam.</div>');
+    ex.appendChild(eb);
+  }
+  if(ex) m.appendChild(ex);
+  m.appendChild(el("div","card",'<h3>À la fin de la leçon, vous pouvez dire :</h3><ul class="cansay">'+L.canSay.map(function(x){return "<li>"+x+"</li>";}).join("")+'</ul>'));
+  if(L.aboutHtml) m.appendChild(el("div","card",L.aboutHtml));
+  var plan='<h3>Le plan de la leçon</h3><table class="plan">', part=0;
+  STAGES.forEach(function(s){
+    if(s.part && s.part!==part){ part=s.part; plan+='<tr class="part"><td>'+(part===1?"Partie 1":part===2?"Partie 2":"Après la leçon")+'</td><td></td></tr>'; }
+    if(s.isBreak) plan+='<tr><td>'+esc(s.title)+'</td><td>~5 min</td></tr>';
+    else plan+='<tr><td>'+(s.homework?"":STAGE_NUM[s.id]+'. ')+esc(s.title)+'</td><td>~'+s.minutes+' min</td></tr>';
+  });
+  m.appendChild(el("div","card",plan+'</table>'));
+  m.appendChild(el("div","card",'<h3>Mode d\'emploi</h3><div class="info"><ul style="margin:0;padding-left:20px">'+
+   '<li><b>Tap the sound icon</b> after a French sentence, like <span class="fr">j\'habite à Montréal</span>, to hear it. <b>Tap a word</b> to see its translation. Turn on <b>Slow audio</b> (top right) to hear it slowly. Repeat out loud every time.</li>'+
+   '<li>A <b>&#9654;</b> button means: listen without reading. That is how the exam works.</li>'+
+   '<li>Read the explanation first, then do the exercises. Every answer comes with an explanation, right or wrong. <b>Your first answer counts</b> for the score.</li>'+
+   '<li>To type accents, use the accent buttons at the bottom of the screen. A missing or wrong accent counts as a mistake, because it can change the meaning (a / à).</li>'+
+   '<li>Move with the menu at the top, the Previous and Next buttons, or by swiping on your phone. Tap <b>LinguaSolo</b> to come back here. Your progress is saved automatically.</li>'+
+   '<li>When you finish the lesson, the next lesson opens. Then do your <b>extra work</b>: it is what makes the lesson stay in your memory.</li></ul></div>'));
+  var b=el("div","btns"); var st=el("button","btn red",started?"Continuer &rarr;":"Commencer la leçon &rarr;"); st.type="button";
+  st.onclick=function(){ var first=STAGES.filter(function(s){return !stageDone(s);})[0]; go(started&&first?first.id:STAGES[0].id); };
+  b.appendChild(st); m.appendChild(b);
+}
+function viewStage(m, st){
+  var idx=STAGE_NUM[st.id];
+  m.appendChild(stageNav(st.id));
+  var h=el("div","card",'<div class="kicker">'+(st.homework?'Travail supplémentaire · environ '+st.minutes+' min':'Partie '+st.part+' · Étape '+idx+' sur '+NSTAGES+(st.tcf?' · Entraînement '+EXNAME:'')+' · environ '+st.minutes+' min')+'</div><h2>'+esc(st.title)+'</h2><div class="small" id="stagecount"></div><div class="stagebar" id="stagebar"><i></i></div>'+
+    (st.exam?'<div class="exam tcf"><div class="t">À l\'examen ('+EXNAME+')</div>'+st.exam+'</div>':''));
+  m.appendChild(h);
+  st.blocks.forEach(function(b){
+    if(b.t==="teach") m.appendChild(renderTeach(b));
+    else if(b.t==="video") m.appendChild(renderVideos(b.key));
+    else if(b.t==="builder") m.appendChild(renderBuilder());
+    else if(b.t==="recorder") m.appendChild(renderRecorder(b.key));
+    else if(b.t==="listen") m.appendChild(renderListen(b));
+    else if(b.t==="oral") m.appendChild(renderOral(b));
+    else if(b.t==="write") m.appendChild(renderWrite(b));
+    else m.appendChild(renderItem(b,false));
+  });
+  var nx=nextOf(st.id), b=el("div","btns");
+  var n=el("button","btn red",nx==="results"?"Voir mes résultats &rarr;":(STAGES.filter(function(s){return s.id===nx;})[0]||{}).homework?"Suite : travail supplémentaire &rarr;":nx==="break"?"Pause orale &rarr;":"Suite : "+esc(viewName(nx))+" &rarr;"); n.type="button";
+  n.onclick=function(){
+    var left=st.items.filter(function(x){return !S.ans[x.key];}).length;
+    if(left && !confirmInline(n,left)) return;
+    go(nx);
+  };
+  b.appendChild(n); m.appendChild(b);
+  m.appendChild(stageNav(st.id,true));
+  var rd=$(".reading",m); if(rd) readingLayout(m, rd);
+}
+/* Reading stages: the text stays visible while the student answers.
+   Screens 640px wide or more (also a laptop at 100% zoom inside the course page): text on the left (sticky), questions on the right.
+   Phones and narrow screens: a "Voir le texte" button opens the text over the page, without losing the place. */
+function readingLayout(m, rd){
+  var rc=rd.closest(".card"); if(!rc) return;
+  var wrap=el("div","readwrap"), side=el("div","readside"), qs=el("div","readqs");
+  rc.parentNode.insertBefore(wrap, rc.nextSibling); var rcard=el("div","card"); rcard.appendChild(rd); side.appendChild(rcard); wrap.appendChild(side); wrap.appendChild(qs);
+  while(wrap.nextSibling && !(wrap.nextSibling.classList && wrap.nextSibling.classList.contains("btns"))) qs.appendChild(wrap.nextSibling);
+  m.classList.add("wide");
+  var top=($(".top")||{offsetHeight:0}).offsetHeight+10; side.style.top=top+"px"; side.style.maxHeight="calc(100vh - "+(top+10)+"px)";
+  var btn=el("button","readbtn","Voir le texte"); btn.type="button";
+  var sheet=el("div","readsheet"); sheet.innerHTML='<div class="readsheet-h"><b>Le texte</b><button type="button" class="btn ghost sm">Fermer</button></div>';
+  sheet.appendChild(rd.cloneNode(true)); m.appendChild(btn); m.appendChild(sheet);
+  btn.onclick=function(){ sheet.classList.add("open"); btn.classList.remove("show"); };
+  $("button",sheet).onclick=function(){ sheet.classList.remove("open"); vis(); };
+  function narrow(){ return window.innerWidth<640; }
+  var seen=true;
+  function vis(){ btn.classList.toggle("show", narrow() && !seen && !sheet.classList.contains("open")); }
+  if(window.IntersectionObserver){ new IntersectionObserver(function(en){ seen=en[en.length-1].isIntersecting; vis(); }).observe(rd); }
+  window.addEventListener("resize", vis);
+}
+function confirmInline(btn,left){
+  if(btn.dataset.sure) return true;
+  btn.dataset.sure=1; btn.textContent=left+" question"+(left>1?"s":"")+" sans réponse. Touchez encore pour continuer";
+  return false;
+}
+function viewBreak(m, st){
+  if(L.recorders && L.recorders["break"]){
+    m.appendChild(el("div","card",'<div class="kicker">Mi-temps</div><h2>'+esc(st.title)+'</h2>'+(L.breakHtml||"")));
+    m.appendChild(renderRecorder("break"));
+    var bb=el("div","btns"), nb=el("button","btn red","Partie 2 &rarr;"); nb.type="button"; bb.appendChild(nb); m.appendChild(bb);
+    nb.onclick=function(){ S.breakDone=true; save(); go(nextOf(st.id)); };
+    return;
+  }
+  var c=el("div","card",'<div class="kicker">Mi-temps</div><h2>Pause orale : 3 minutes</h2>'+(L.breakHtml||"")+'<div class="bigtimer" id="bt">03:00</div>');
+  m.appendChild(c);
+  var b=el("div","btns"); var s=el("button","btn","Lancer le chrono (3 min)"); s.type="button";
+  var n=el("button","btn red","Partie 2 →"); n.type="button";
+  b.appendChild(s); b.appendChild(n); c.appendChild(b);
+  var left=180, t=null;
+  s.onclick=function(){ if(t) return; s.disabled=true; t=setInterval(function(){ left--; var e=$("#bt"); if(!e){clearInterval(t);return;} e.textContent=fmt(left); if(left<=0){ clearInterval(t); e.textContent="Terminé !"; speak("Bravo ! On continue."); } },1000); };
+  n.onclick=function(){ clearInterval(t); S.breakDone=true; save(); go(nextOf(st.id)); };
+}
+function attempts(list){
+  var a={first:0, hint:0, fixed:0, todo:0, typo:0};
+  (list||ITEMS).forEach(function(b){ var r=S.ans[b.key]; if(!r) return;
+    if(r.ok){ if(r.h) a.hint++; else a.first++; } else if(r.fix||r.last) a.fixed++; else a.todo++;
+    if(S.ty&&S.ty[b.key]) a.typo++; });
+  return a;
+}
+function mistakes(){ return ITEMS.filter(function(b){ return S.ans[b.key] && !S.ans[b.key].ok; }); }
+function answerText(b, v){
+  if(v==null) return "";
+  if(b.t==="mc") return strip(b.o[v]);
+  if(b.t==="type") return v;
+  if(b.t==="gaps") return v.join(" | ");
+  if(b.t==="order") return v.map(function(i){return b.w[i];}).join(" ");
+}
+function correctText(b){
+  if(b.t==="mc") return strip(b.o[b.a]);
+  if(b.t==="type") return b.a[0];
+  if(b.t==="gaps") { var p=b.text.split("___"), s=""; p.forEach(function(x,i){ s+=x; if(i<b.a.length) s+=b.a[i][0]; }); return s.replace(/\n/g," "); }
+  if(b.t==="order") return b.w.join(" ");
+}
+function viewResults(m){
+  var ok=ITEMS.filter(function(b){return S.ans[b.key]&&S.ans[b.key].ok;}).length, done=answered();
+  var pct=Math.round(ok/TOTAL*100), coreDone=answered(CORE);
+  if(coreDone>=CORE.length*0.8 && !S.finished){ S.finished=true; save(); }
+  if(S.finished) notifyComplete(pct);
+  var nl=L.nextLesson||("la leçon "+(L.number+1));
+  var msg = !S.finished ? "To finish this lesson and open "+nl+", answer at least "+Math.ceil(CORE.length*0.8)+" of the "+CORE.length+" lesson questions. You have answered "+coreDone+". Use the menu at the top to go back to any stage." :
+    pct>=85?"Excellent ! "+nl+" est ouverte.":pct>=65?"Bon travail ! "+nl+" est ouverte. Practise your mistakes once before you start it.":"Bravo, c'est fini ! "+nl+" est ouverte, but first practise your mistakes and redo the stages with the lowest score.";
+  var hwN=answered(HWI), wr=Object.keys(S.write).filter(function(k){return S.write[k].checked||S.write[k].sent;}).length;
+  msg+='<br><span class="small"><b>Travail supplémentaire :</b> '+hwN+' / '+HWI.length+' exercices · écrit : '+(wr?"vérifié":"pas encore vérifié")+' · oral : '+(recDone("hw")?"fait":"pas encore fait")+'.</span>';
+  var c=el("div","card",'<div class="kicker">Résultats de la leçon '+L.number+'</div><div class="score">'+ok+' / '+TOTAL+' <span style="font-size:22px;color:var(--mute)">('+pct+'%)</span></div><p>'+msg+'</p><p class="small">Temps : '+fmt(S.elapsed).replace(":"," min ")+' s · Premières réponses seulement.</p>'+attemptsHtml());
+  m.appendChild(c);
+  var bars='<h3>Score par étape</h3><div class="bars">';
+  STAGES.forEach(function(st){ if(st.isBreak) return; var sc=stageScore(st); var p=sc[1]?sc[0]/sc[1]*100:0;
+    bars+='<div class="r"><span>'+(st.homework?'Travail supplémentaire':STAGE_NUM[st.id]+'. '+esc(st.title))+'</span><b style="text-align:right">'+sc[0]+' / '+sc[1]+'</b><div class="b"><i style="width:'+p+'%;background:'+(p>=80?"var(--ok)":p>=60?"#e0a500":"var(--bad)")+'"></i></div></div>'; });
+  bars+='</div>';
+  bars+='<p class="small">Simulation orale : '+recDone("main")+' / '+L.recorders.main.questions.length+' questions à voix haute.</p>';
+  m.appendChild(el("div","card",bars));
+  var ms=mistakes(), wt=weakTopics();
+  if(wt.length){
+    var tl='<h3>Points à travailler</h3><ul class="small">'+wt.map(function(w){ var ts=topicState(w.t); return '<li><b>'+esc(PRACTICE[w.t].label)+'</b> : '+w.n+' erreur'+(w.n>1?'s':'')+(ts.learned?' · <span style="color:var(--ok)">appris à l\'entraînement</span>':' · '+ts.total+' exercices d\'entraînement')+'</li>'; }).join("")+'</ul>';
+    m.appendChild(el("div","card",tl));
+  }
+  var ml=el("div","card mlist",'<h3>Vos erreurs ('+ms.length+')</h3>'+(ms.length?'':'<p>Aucune erreur. Impressionnant !</p>'));
+  ms.forEach(function(b){
+    ml.appendChild(el("div","m",'<div class="small">Stage '+STAGE_NUM[b.stage.id]+' · Question '+b.n+'</div><div>'+b.q+'</div><div><span class="w-bad">'+esc(answerText(b,S.ans[b.key].v))+'</span> → <span class="fr">'+esc(correctText(b))+'</span></div><div class="small">'+b.exp+'</div>'));
+  });
+  if(ms.length){ var pb=el("div","btns"); var p=el("button","btn red",wt.length?"Revoir mes erreurs et m'entraîner":"Revoir mes erreurs"); p.type="button"; p.onclick=function(){ Object.keys(S.prac).forEach(function(k){ if(k.indexOf("pt-")!==0) delete S.prac[k]; }); save(); go("practice"); }; pb.appendChild(p); ml.appendChild(pb); }
+  m.appendChild(ml);
+  var sum=summary();
+  if(!teacherOn()){
+    var cc=el("div","card",'<h3>Votre bilan</h3><div class="info">This summary shows your score and exactly where you made mistakes. Copy it to keep it, or to share it with your own teacher or tutor.</div>');
+    var ta0=el("textarea","sum"); ta0.value=sum; ta0.readOnly=true; cc.appendChild(ta0);
+    var cb0=el("div","btns"), cp0=el("button","btn red","Copier le bilan"); cp0.type="button"; cp0.onclick=function(){ copy(ta0.value); }; cb0.appendChild(cp0);
+    var rs0=el("button","btn ghost sm","Recommencer la leçon à zéro"); rs0.type="button";
+    rs0.onclick=function(){ if(rs0.dataset.sure){ S=blank(); save(); buildChrome(); go("intro"); } else { rs0.dataset.sure=1; rs0.textContent="Cela efface vos réponses. Touchez encore pour confirmer"; } };
+    cb0.appendChild(rs0); cc.appendChild(cb0); m.appendChild(cc);
+    return;
+  }
+  var sum=summary();
+  var sc=el("div","card",'<h3>Envoyer le bilan au professeur</h3><div class="info">This summary shows me your score and exactly where you made mistakes, so I can help you before the next lesson. Add any question you have in the box below, then press <b>Envoyer au professeur</b>.</div>');
+  var ta=el("textarea","sum"); ta.value=sum; ta.readOnly=true; sc.appendChild(ta);
+  var U={}; try{ U=(window.parent!==window&&window.parent.LS_USER)||{}; }catch(e){}
+  if(!S.who) S.who={name:U.name||"",email:U.email||""};
+  var g2=el("div","grid2"); g2.innerHTML='<div><label class="fl">Votre nom</label><input class="f" id="whoName" maxlength="60"></div><div><label class="fl">Votre e-mail</label><input class="f" id="whoEmail" type="email" maxlength="100"></div>';
+  sc.appendChild(g2); $("#whoName",g2).value=S.who.name||""; $("#whoEmail",g2).value=S.who.email||"";
+  $$("input",g2).forEach(function(i){ i.oninput=function(){ S.who={name:$("#whoName",g2).value,email:$("#whoEmail",g2).value}; save(); }; });
+  sc.appendChild(el("label","fl","Votre message ou vos questions (facultatif)"));
+  var q=el("textarea","sum"); q.style.minHeight="90px"; q.placeholder="For example: I don't understand when to use du or de."; q.value=S.msg||""; q.oninput=function(){ S.msg=q.value; save(); }; sc.appendChild(q);
+  var cb=el("div","btns");
+  var snd=el("button","btn red","Envoyer au professeur"); snd.type="button";
+  var stt=el("span","small");
+  snd.onclick=function(){
+    var text=ta.value+(q.value.trim()?"\n\nMessage from the student:\n"+q.value.trim():"");
+    var sender=null; try{ if(window.parent!==window && typeof window.parent.LS_SEND==="function") sender=window.parent.LS_SEND; }catch(e){}
+    if(!sender && typeof window.LS_SEND==="function") sender=window.LS_SEND;
+    if(!sender){ copy(text); stt.innerHTML='Bilan copié. Collez-le dans le formulaire sur <a href="https://linguasolo.com/contact/" target="_blank" rel="noopener">linguasolo.com/contact</a>.'; return; }
+    var nm=$("#whoName",g2).value.trim(), em=$("#whoEmail",g2).value.trim();
+    if(!nm||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ stt.textContent="Indiquez votre nom et un e-mail valide, s'il vous plaît."; return; }
+    snd.disabled=true; stt.textContent="Envoi…";
+    Promise.resolve(sender(text, L, {name:nm,email:em}, "Lesson summary: lesson "+L.number)).then(function(r){ if(r&&r.ok){ S.sent=Date.now(); save(); stt.textContent="Envoyé ! Je vous réponds par e-mail."; snd.textContent="Envoyé"; } else { snd.disabled=false; stt.textContent=(r&&r.message)||"Envoi impossible. Copiez le bilan et utilisez la page contact."; } },
+      function(){ snd.disabled=false; stt.textContent="Envoi impossible. Copiez le bilan et utilisez la page contact."; });
+  };
+  if(S.sent){ stt.textContent="Bilan déjà envoyé. Vous pouvez le renvoyer si vous refaites des exercices."; }
+  cb.appendChild(snd);
+  var cp=el("button","btn ghost","Copier le bilan"); cp.type="button"; cp.onclick=function(){ copy(ta.value+(q.value.trim()?"\n\nMessage from the student:\n"+q.value.trim():"")); }; cb.appendChild(cp);
+  cb.appendChild(stt);
+  var rs=el("button","btn ghost sm","Recommencer la leçon à zéro"); rs.type="button";
+  rs.onclick=function(){ if(rs.dataset.sure){ S=blank(); save(); buildChrome(); go("intro"); } else { rs.dataset.sure=1; rs.textContent="Cela efface vos réponses. Touchez encore pour confirmer"; } };
+  cb.appendChild(rs); sc.appendChild(cb);
+  m.appendChild(sc);
+}
+function attemptsHtml(){
+  var a=attempts();
+  return '<div class="attempts"><div><b>'+a.first+'</b><span>Correct au 1er essai, sans indice</span></div><div><b>'+a.hint+'</b><span>Correct au 1er essai, avec indice</span></div><div><b>'+a.fixed+'</b><span>Corrigé au 2e essai ou plus</span></div><div><b>'+a.todo+'</b><span>À revoir</span></div></div>'+
+    (a.typo?'<p class="small">Fautes de frappe repérées (non comptées comme erreurs) : '+a.typo+'.</p>':'');
+}
+function summary(){
+  var ok=ITEMS.filter(function(b){return S.ans[b.key]&&S.ans[b.key].ok;}).length;
+  var lines=["LinguaSolo · "+L.course+" · Lesson "+L.number+" summary",
+    "Date: "+new Date().toISOString().slice(0,10)+" · Time spent: "+Math.round(S.elapsed/60)+" min",
+    "Score (first attempts): "+ok+"/"+TOTAL+" ("+Math.round(ok/TOTAL*100)+"%) · Answered: "+answered()+"/"+TOTAL,
+    (function(){ var a=attempts(); return "First try without hint: "+a.first+" · first try with hint: "+a.hint+" · corrected later: "+a.fixed+" · still to review: "+a.todo+" · typos caught: "+a.typo; })(), "", "Per stage:"];
+  STAGES.forEach(function(st){ if(st.isBreak) return; var sc=stageScore(st); lines.push("  "+(st.homework?"Extra work":STAGE_NUM[st.id]+". "+st.title)+": "+sc[0]+"/"+sc[1]); });
+  var ms=mistakes(); lines.push("", "Mistakes ("+ms.length+"):");
+  ms.forEach(function(b){ lines.push("  - Q"+b.n+" ["+b.t+"] "+strip(b.q)); lines.push("      I wrote: "+answerText(b,S.ans[b.key].v)); lines.push("      Correct: "+correctText(b)); });
+  var t=builderText(S.builder||{}); lines.push("", "My answers from the builder: "+(t||"(not built yet)"));
+  lines.push("Speaking simulation: "+recDone("main")+"/"+L.recorders.main.questions.length+" questions recorded or answered out loud");
+  lines.push("Extra work: "+answered(HWI)+"/"+HWI.length+" exercises, speaking "+(recDone("hw")?"done":"not done"));
+  Object.keys(S.write).forEach(function(k){ var w=S.write[k]; if(w.text&&w.text.trim()) lines.push("", "My writing ("+words(w.text)+" words):", w.text.trim()); });
+  if(teacherOn()) lines.push("", "My questions for the teacher: ");
+  return lines.join("\n");
+}
+function viewPractice(m){
+  var ms=mistakes(), wt=weakTopics();
+  if(!S.learn) S.learn={};
+  // a topic learned some days ago comes back once for review
+  wt.forEach(function(w){ var ts=S.learn[w.t]; if(ts && Date.now()-ts > LEARN_AGAIN_DAYS*864e5){ PRACTICE[w.t].items.forEach(function(b){ delete S.prac[b.key]; }); S.learn[w.t]=0; S.review=S.review||{}; S.review[w.t]=Date.now(); } });
+  save();
+  m.appendChild(el("div","card",'<div class="kicker">Entraînement</div><h2>Revoir mes erreurs</h2><div class="info">First, the '+ms.length+' questions you missed: read the explanation again, then answer. '+(wt.length?'Then, extra exercises on the topics where you made mistakes. ':'')+'This does not change your score: it is for your memory. Tip: say each answer out loud before you type it.</div>'));
+  ms.forEach(function(b){ m.appendChild(renderItem(b,true)); });
+  wt.forEach(function(w){
+    var P=PRACTICE[w.t], ts=topicState(w.t);
+    var head=el("div","card",'<div class="kicker">Entraînement ciblé · '+w.n+' erreur'+(w.n>1?'s':'')+' dans la leçon</div><h3>'+esc(P.label)+'</h3><div class="rule">'+P.rule+'</div><p class="small tstate" data-t="'+w.t+'">'+(ts.learned?'<b style="color:var(--ok)">Appris.</b> This topic will come back for a short review in a few days.':ts.done+' / '+ts.total+' exercices réussis.')+'</p>');
+    m.appendChild(head);
+    P.items.forEach(function(b){ m.appendChild(renderItem(b,true)); });
+  });
+  var b=el("div","btns"); var r=el("button","btn","← Retour aux résultats"); r.type="button"; r.onclick=function(){ go("results"); }; b.appendChild(r); m.appendChild(b);
+}
+function practiceUpdate(b){
+  if(!b.bank) return;
+  var ts=topicState(b.topic); if(!S.learn) S.learn={};
+  if(ts.learned && !S.learn[b.topic]){ S.learn[b.topic]=Date.now(); save(); toast("Thème appris !"); }
+  $$('.tstate[data-t="'+b.topic+'"]').forEach(function(p){ p.innerHTML = ts.learned?'<b style="color:var(--ok)">Appris.</b> This topic will come back for a short review in a few days.':ts.done+' / '+ts.total+' exercices réussis.'; });
+}
+function copy(t){
+  if(!t){ toast("Rien à copier"); return; }
+  var done=function(){ toast("Copié"); };
+  if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done,fallback); else fallback();
+  function fallback(){ var a=document.createElement("textarea"); a.value=t; a.style.position="fixed"; a.style.opacity="0"; document.body.appendChild(a); a.select(); try{document.execCommand("copy"); done();}catch(e){ toast("Sélectionnez le texte et copiez-le"); } a.remove(); }
+}
+function notifyComplete(pct){
+  try{ if(window.parent && window.parent!==window) window.parent.postMessage({type:"linguasolo:lesson-complete", lesson:L.id, score:pct, summary:summary()}, "*"); }catch(e){}
+}
+
+window.LS_GRADE = grade; window.LS_HAS = function(t){ return !!(AUDIO && AUDIO[akey(t)]); };
+/* ---------- swipe & home ---------- */
+$("#brand").addEventListener("click",function(){ go("intro"); });
+(function(){
+  var x0=null,y0=null,t0=0,skip=false;
+  document.addEventListener("touchstart",function(e){ if(e.touches.length!==1){x0=null;return;} var t=e.target;
+    skip=!!(t.closest&&t.closest("input,textarea,select,.zone,.bank,table,.nav,.vframe,audio,.accents"));
+    x0=e.touches[0].clientX; y0=e.touches[0].clientY; t0=Date.now(); },{passive:true});
+  document.addEventListener("touchend",function(e){ if(x0===null||skip) return; var dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0;
+    x0=null; if(Date.now()-t0>800||Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.8) return;
+    var v=S.view, to=dx<0?nextOf(v):prevOf(v); if(v==="practice") to=dx>0?"results":null; if(to){ go(to); toast(viewName(to)); } },{passive:true});
+})();
+/* ---------- boot ---------- */
+buildChrome();
+/* ---------- account sync ----------
+   Logged-in students: the lesson state is also saved to the account (window.LS_PROG_API from the site),
+   so the lesson continues on another device. Batched: when a stage changes (at most every 20 s), every
+   4 minutes while active, and when the page is hidden. Never one request per answer. */
+var PAPI=hostVar("LS_PROG_API"), lastPush=0, pushing=false, needMeta=false, PUSH_EVERY=240000;
+var META_V=(function(){ var h=0, t=ITEMS.map(function(b){return b.key+(b.q||"");}).join("|")+Object.keys(PRACTICE).join(","); for(var i=0;i<t.length;i++) h=(h*31+t.charCodeAt(i))|0; return L.id+"-m2-"+(h>>>0).toString(36); })();
+function metaPayload(){
+  var items={}; ITEMS.forEach(function(b){ var it={n:b.n, q:strip(b.q).slice(0,140), topic:b.topic||"", stage:b.stage.id}; if(b.t==="mc") it.o=b.o.map(function(o){return strip(String(o)).slice(0,80);}); items[b.key]=it; });
+  var stages={}; STAGES.forEach(function(st){ stages[st.id]=(st.homework?"Travail supplémentaire":st.isBreak?"Pause":(STAGE_NUM[st.id]+". "+st.title)); });
+  stages.intro="Début"; stages.results="Résultats"; stages.practice="Entraînement";
+  var topics={}; Object.keys(PRACTICE).forEach(function(t){ topics[t]=PRACTICE[t].label; });
+  // which stage each writing task and recorder belongs to (used by the owner's "reset a part" tool)
+  var parts={write:{}, rec:{}}; STAGES.forEach(function(st){ (st.blocks||[]).forEach(function(b){ if(b.t==="write") parts.write[b.id]=st.id; if(b.t==="recorder") parts.rec[b.key||"main"]=st.id; }); if(st.isBreak) parts.rec["break"]=st.id; });
+  return {v:META_V, title:"Leçon "+L.number+" : "+L.title, items:items, stages:stages, topics:topics, parts:parts};
+}
+function pushProgress(force, keep){
+  if(!PAPI || !PAPI.url || pushing || (!dirty && !force)) return;
+  pushing=true; lastPush=Date.now(); var wasDirty=dirty; dirty=false;
+  var body={lesson:L.id, state:S}; if(needMeta && !keep) body.meta=metaPayload();
+  try {
+    fetch(PAPI.url, {method:"POST", credentials:"same-origin", keepalive:!!keep, headers:{"Content-Type":"application/json","X-WP-Nonce":PAPI.nonce||""}, body:JSON.stringify(body)})
+      .then(function(r){ pushing=false; if(r.ok){ if(body.meta) needMeta=false; } else if(r.status===409){ pullProgress(); } else dirty=dirty||wasDirty; }, function(){ pushing=false; dirty=dirty||wasDirty; });
+  } catch(e){ pushing=false; dirty=dirty||wasDirty; }
+}
+function answeredN(x){ return x && x.ans ? Object.keys(x.ans).length : 0; }
+function pullProgress(){
+  if(!PAPI || !PAPI.url) return;
+  try {
+    fetch(PAPI.url+(PAPI.url.indexOf("?")<0?"?":"&")+"lesson="+encodeURIComponent(L.id), {credentials:"same-origin", headers:{"X-WP-Nonce":PAPI.nonce||""}})
+      .then(function(r){ return r.ok?r.json():null; }).then(function(d){
+        if(!d) return;
+        needMeta = d.metaV!==META_V;
+        var R=d.state;
+        // The teacher reset this lesson (or part of it) for the student: the account copy wins on every device.
+        if(R && R.ans && d.resetAt && (S.rv||0) < d.resetAt){
+          S=R; S.rv=d.resetAt; if(!S.write) S.write={}; if(!S.rec) S.rec={}; if(!S.prac) S.prac={}; if(!S.builder) S.builder={};
+          try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){}
+          dirty=false; buildChrome(); go(S.view && (S.view==="intro"||STAGES.some(function(s){return s.id===S.view;})) ? S.view : "intro");
+          toast(S.resetMsg ? S.resetMsg : S.resetNote ? "Votre professeur vous demande de refaire : "+S.resetNote : "Votre professeur vous demande de refaire cette leçon", 7000);
+          return;
+        }
+        var better = R && R.ans && (answeredN(R)>answeredN(S) || (answeredN(R)===answeredN(S) && (R.elapsed||0)>(S.elapsed||0)+30));
+        if(better){
+          S=R; if(!S.write) S.write={}; if(!S.rec) S.rec={}; if(!S.prac) S.prac={};
+          try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){}
+          dirty=false; buildChrome(); go(S.view && (S.view==="intro"||S.view==="results"||S.view==="practice"||STAGES.some(function(s){return s.id===S.view;})) ? S.view : "intro");
+          toast("Progression récupérée depuis votre compte");
+        } else if(answeredN(S)>answeredN(R)) { dirty=true; pushProgress(true); }
+        else if(needMeta) pushProgress(true);
+      }, function(){});
+  } catch(e){}
+}
+/* Owner only: "Recommencer la leçon" in the top bar. The site gives PAPI.restart only to administrators. */
+if(PAPI && PAPI.restart){
+  var rb=el("button","tbtn","Recommencer"); rb.type="button"; rb.title="Recommencer la leçon (visible pour vous seulement)";
+  $("#slowBtn").parentNode.insertBefore(rb, $("#slowBtn"));
+  rb.onclick=function(){
+    var ov=el("div","rsov",'<div class="rsbox"><h3>Êtes-vous sûr ?</h3><p>Toutes vos réponses de cette leçon seront effacées, et vous recommencerez au début. (Only you see this button. Your old answers stay in Tools &gt; LinguaSolo stats and can be restored.)</p><div class="btns"><button type="button" class="btn red" data-y>Oui, recommencer</button><button type="button" class="btn ghost" data-n>Annuler</button></div></div>');
+    document.body.appendChild(ov);
+    $("[data-n]",ov).onclick=function(){ ov.remove(); };
+    $("[data-y]",ov).onclick=function(){
+      this.disabled=true;
+      fetch(PAPI.restart,{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json","X-WP-Nonce":PAPI.nonce||""},body:JSON.stringify({lesson:L.id})})
+        .then(function(r){ return r.ok?r.json():null; }).then(function(d){
+          ov.remove(); if(!d||!d.state){ toast("Impossible de recommencer. Réessayez."); return; }
+          S=d.state; S.write={}; S.rec={}; S.prac={}; S.builder={}; S.ans={}; S.resetMsg="";
+          try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){}
+          dirty=false; buildChrome(); go("intro"); toast("Leçon recommencée", 3000);
+        }, function(){ ov.remove(); toast("Impossible de recommencer. Réessayez."); });
+    };
+  };
+}
+setInterval(function(){ if(dirty && Date.now()-lastPush>PUSH_EVERY) pushProgress(); }, 15000);
+window.addEventListener("pagehide", function(){ if(dirty) pushProgress(true, true); });
+var startView = S.view && (S.view==="intro"||S.view==="results"||S.view==="practice"||STAGES.some(function(s){return s.id===S.view;})) ? S.view : "intro";
+go(startView);
+window.addEventListener("beforeunload", save);
+document.addEventListener("visibilitychange", function(){ tick=Date.now(); save(); if(document.hidden) pushProgress(true, true); });
+pullProgress();
+})();
+</script>
+</body>
+</html>
