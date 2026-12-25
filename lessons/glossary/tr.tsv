@@ -427,7 +427,7 @@ négative	منفي	negativa	منفی	отрицательная	negativa	否定�
 négation	النفي	negación	منفی‌سازی	отрицание	negação	否定
 traduisez	ترجموا، ترجم	traduzca	ترجمه کنید	переведите	traduza	请翻译
 lettres	حروف	letras	حروف	буквы	letras	字母
-mot	كلمة	palabra	کلمه	слово	palavra	词
+mot	كلمة؛ رسالة قصيرة	palabra; nota	کلمه؛ یادداشت	слово; записка	palavra; bilhete	词；便条
 mots	كلمات	palabras	کلمات	слова	palavras	词（复数）
 voir	يرى	ver	دیدن	видеть	ver	看见
 erreur	خطأ	error	اشتباه	ошибка	erro	错误
@@ -897,3 +897,59 @@ combien de	كم	cuánto, cuántos	چند، چقدر	сколько	quantos, quan
 louer	يستأجر، يؤجّر	alquilar	اجاره کردن	снимать, сдавать (жильё)	alugar	租
 adorons	يحبّ كثيرًا	encantar, adorar	عاشق ... بودن	обожать	adorar	非常喜欢
 maisons	منازل	casas	خانه‌ها	дома	casas	房子
+accueil	استقبال	recepción, acogida	پذیرش	приём, ресепшен	recepção	接待
+comprends	يفهم	entender	فهمیدن	понимать	entender	明白
+conversation	محادثة	conversación	گفتگو	разговор	conversa	对话
+excusez-moi	عفوًا، المعذرة	disculpe	ببخشید	извините	com licença, desculpe	对不起，打扰一下
+fête	حفلة، عيد	fiesta	جشن	праздник	festa	节日，聚会
+gratuit	مجاني	gratis, gratuito	رایگان	бесплатный	grátis, gratuito	免费的
+gratuits	مجانية	gratuitos	رایگان	бесплатные	gratuitos	免费的
+gratuite	مجانية	gratuita	رایگان	бесплатная	gratuita	免费的
+guitare	قيثارة، غيتار	guitarra	گیتار	гитара	violão, guitarra	吉他
+heure	ساعة	hora	ساعت	час	hora	小时，点钟
+ivoirien	إيفواري	marfileño	ساحل‌عاجی	ивуариец	marfinense	科特迪瓦的
+ivoirienne	إيفوارية	marfileña	ساحل‌عاجی	ивуарийка	marfinense	科特迪瓦的
+kilo	كيلو	kilo	کیلو	килограмм	quilo	公斤
+lundi	الاثنين	lunes	دوشنبه	понедельник	segunda-feira	星期一
+samedi	السبت	sábado	شنبه	суббота	sábado	星期六
+mexicain	مكسيكي	mexicano	مکزیکی	мексиканец	mexicano	墨西哥的
+mexicaine	مكسيكية	mexicana	مکزیکی	мексиканка	mexicana	墨西哥的
+pakistanais	باكستاني	pakistaní	پاکستانی	пакистанец	paquistanês	巴基斯坦的
+pakistanaise	باكستانية	pakistaní	پاکستانی	пакистанка	paquistanesa	巴基斯坦的
+moto	دراجة نارية	moto	موتورسیکلت	мотоцикл	moto	摩托车
+pain	خبز	pan	نان	хлеб	pão	面包
+pardon	عفوًا	perdón	ببخشید	простите	perdão, desculpe	对不起
+plein	ممتلئ	lleno	پر	полный	cheio	满的
+porte	باب	puerta	در	дверь	porta	门
+prénom	الاسم الشخصي	nombre (de pila)	نام کوچک	имя	nome (próprio)	名字
+quand	متى	cuándo	کی، وقتی که	когда	quando	什么时候
+rose	وردي؛ وردة	rosa	صورتی؛ گل رز	розовый; роза	rosa	粉红色；玫瑰
+répéter	يكرّر	repetir	تکرار کردن	повторять	repetir	重复
+taxi	سيارة أجرة	taxi	تاکسی	такси	táxi	出租车
+vin	نبيذ	vino	شراب	вино	vinho	葡萄酒
+été	الصيف	verano	تابستان	лето	verão	夏天
+Espagne	إسبانيا	España	اسپانیا	Испания	Espanha	西班牙
+aimons	يحبّ	gustar, amar	دوست داشتن	любить	gostar, amar	喜欢，爱
+étudions	يدرس	estudiar	درس خواندن	учиться, изучать	estudar	学习
+baby-sitter	جليسة أطفال	niñera, canguro	پرستار بچه	няня	babá	保姆
+courriel	بريد إلكتروني	correo electrónico	ایمیل	электронное письмо	e-mail	电子邮件
+personnes	أشخاص	personas	اشخاص	люди	pessoas	人们
+répondeur	مجيب آلي	contestador	پیغام‌گیر	автоответчик	secretária eletrônica	答录机
+affiche	ملصق	cartel	پوستر، آگهی	афиша, плакат	cartaz	海报
+bisous	قبلات (في آخر رسالة)	besos	بوس‌ها (پایان پیام)	целую (в конце письма)	beijos	亲亲（信尾）
+club	نادٍ	club	باشگاه	клуб	clube	俱乐部
+marche	مشي	caminata, marcha	پیاده‌روی	ходьба	caminhada	步行
+club de marche	نادي المشي	club de senderismo	باشگاه پیاده‌روی	клуб ходьбы	clube de caminhada	步行俱乐部
+marcher	يمشي	caminar	راه رفتن	ходить	andar, caminhar	走路
+cuisinons	يطبخ	cocinar	آشپزی کردن	готовить (еду)	cozinhar	做饭
+regardez	يشاهد، ينظر	mirar, ver	نگاه کردن، تماشا کردن	смотреть	olhar, ver	看
+avis	إشعار، رأي	aviso, opinión	اطلاعیه، نظر	объявление, мнение	aviso, opinião	通知，意见
+fermé	مغلق	cerrado	بسته	закрытый	fechado	关闭的
+fermée	مغلقة	cerrada	بسته	закрытая	fechada	关闭的
+petite annonce	إعلان صغير (مبوّب)	anuncio clasificado	آگهی کوچک	объявление	anúncio classificado	分类广告
+petites annonces	إعلانات مبوّبة	anuncios clasificados	آگهی‌های کوچک	объявления	anúncios classificados	分类广告
+voulez	يريد	querer	خواستن	хотеть	querer	想要
+coiffure	تصفيف الشعر	peluquería	آرایش مو	причёска, парикмахерское дело	cabeleireiro	发型，美发
+salon de coiffure	صالون حلاقة	peluquería	آرایشگاه	парикмахерская	salão de cabeleireiro	理发店
+offre	عرض	oferta	پیشنهاد	предложение	oferta	提供
+offre d'emploi	عرض عمل	oferta de empleo	آگهی استخدام	вакансия	oferta de emprego	招聘信息
