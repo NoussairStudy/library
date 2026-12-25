@@ -81,7 +81,7 @@ add_action( 'wp_footer', function () {
 	foreach ( ls_course_lesson_states( $uid, $c ) as $lid => $st ) {
 		$map[ untrailingslashit( wp_parse_url( get_permalink( $lid ), PHP_URL_PATH ) ) ] = $st;
 	}
-	$owner = current_user_can( 'manage_options' );
+	$owner = current_user_can( 'manage_options' ) && empty( $_GET['ls_as_student'] ); // ?ls_as_student=1 lets you see the student view
 	?>
 	<style>
 	.ls-lk-badge{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;margin:2px 12px 0 0}
