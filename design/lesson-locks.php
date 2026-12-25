@@ -106,6 +106,7 @@ add_action( 'wp_footer', function () {
 		function key(a){try{return new URL(a.href,location.href).pathname.replace(/\/$/,'')}catch(e){return ''}}
 		function badge(st){var s=document.createElement('span');s.className='ls-lk-badge';s.innerHTML=st==='done'?TICK:LOCK;s.title=st==='done'?'Lesson passed':(OWNER?'Locked for students (you can open it)':'Finish the lesson before to open this one');return s}
 		function run(){
+			document.querySelectorAll('button').forEach(function(b){if(/^\s*Complete (the )?Course\s*$/i.test(b.textContent)){b.style.display='none'}});
 			document.querySelectorAll('a[href*="/lessons/"]').forEach(function(a){
 				if(a.dataset.lsLk){return}var st=MAP[key(a)];if(!st){return}a.dataset.lsLk=st;
 				var footer=a.closest('.tutor-learning-area-footer');
