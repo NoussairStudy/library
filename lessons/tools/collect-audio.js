@@ -29,7 +29,7 @@ L.stages.concat(PR.length ? [{ blocks: PR.flatMap(t => t.items) }] : []).forEach
     ["html", "q", "exp", "intro", "prompt"].forEach(k => scan(b[k]));
     if (b.o) b.o.forEach(scan);
     if (b.t === "listen") b.lines.forEach(l => add(l.fr, l.v));
-    if (b.t === "oral") { (b.items || []).forEach(it => { add(it.fr); scan(it.cue); }); if (b.model) add(b.model); scan(b.prompt); }
+    if (b.t === "oral") { (b.items || []).forEach(it => { add(it.fr); scan(it.cue); }); if (b.model) add(b.model); scan(b.prompt); (b.questions || []).forEach(scan); }
     if (b.t === "write") add(b.model);
     if (b.t === "type") { add(b.a[0]); (b.alt || []).forEach(x => add(x)); }
     if (b.t === "order") add(b.w.join(" "));

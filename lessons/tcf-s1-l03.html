@@ -604,7 +604,7 @@ New words: <span class="fr">mes collègues</span> (my colleagues), <span class="
       { t: "type", topic: "adjplural", q: "Répondez (your friends are calm and kind) : <span class='fr'>Vos amis sont comment ?</span>", a: ["Mes amis sont calmes et gentils."], alt: ["Ils sont calmes et gentils.", "Mes amis sont gentils et calmes."], hint: "mes amis sont … + s", exp: "Plural adjectives: <span class='fr'>calmes</span>, <span class='fr'>gentils</span>." },
       { t: "order", topic: "routine", q: "Construisez une réponse d'examen : <b>In the evening, I go home and I cook.</b>", w: ["Le", "soir,", "je", "rentre", "à", "la", "maison", "et", "je", "cuisine."], exp: "<span class='fr'>Le soir, je rentre à la maison et je cuisine.</span>" },
       { t: "builder" },
-      { t: "oral", kid: "o7", mode: "talk", title: "Votre journée, 3 fois", prompt: "Parlez-moi de votre journée.", rounds: [60, 45, 30], check: "Time words (le matin, le soir) and order words (d'abord, ensuite)? <i>je me lève</i> with me? One negative? Fix one thing, then go again, faster.", model: "Le matin, je me lève tôt. D'abord, je me douche, ensuite je m'habille. Après, je commence le travail. Le soir, je rentre à la maison et je cuisine. Enfin, je me couche.", useBuilder: true },
+      { t: "oral", kid: "o7", mode: "talk", questions: ["<span class=\"fr\">Vous vous levez tôt ?</span>", "<span class=\"fr\">Qu'est-ce que vous faites le soir ?</span>", "<span class=\"fr\">Qu'est-ce que vous faites le week-end ?</span>", "<span class=\"fr\">Vous préférez le matin ou le soir ?</span>"], title: "Votre journée, 3 fois", prompt: "Parlez-moi de votre journée.", rounds: [60, 45, 30], check: "Time words (le matin, le soir) and order words (d'abord, ensuite)? <i>je me lève</i> with me? One negative? Fix one thing, then go again, faster.", model: "Le matin, je me lève tôt. D'abord, je me douche, ensuite je m'habille. Après, je commence le travail. Le soir, je rentre à la maison et je cuisine. Enfin, je me couche.", useBuilder: true },
       { t: "recorder", key: "main" }
     ]
   },
@@ -707,6 +707,7 @@ New words: <span class="fr">mes collègues</span> (my colleagues), <span class="
     id: "hw", part: 3, minutes: 40, homework: true, title: "Travail supplémentaire",
     exam: "A student who does the extra work after each lesson remembers the grammar in the exam without thinking. Do it today or tomorrow, not right after the lesson: a short pause helps your memory.",
     blocks: [
+      { t: "teach", kid: "voc", html: "<div class=\"info\"><b>Vos mots de cette leçon.</b><br><b>Mots actifs</b> (learn them to use when you speak and write): <span class=\"fr\">je me lève</span>, <span class=\"fr\">je me douche</span>, <span class=\"fr\">je m'habille</span>, <span class=\"fr\">je mange</span>, <span class=\"fr\">je commence le travail</span>, <span class=\"fr\">je me couche</span>, <span class=\"fr\">d'abord</span>, <span class=\"fr\">ensuite</span>, <span class=\"fr\">après</span>, <span class=\"fr\">enfin</span>, <span class=\"fr\">le matin</span>, <span class=\"fr\">le soir</span>, <span class=\"fr\">parce que</span><br><b>Mots à reconnaître</b> (understand them when you read and listen; you do not need to use them yet): <span class=\"fr\">la nuit</span>, <span class=\"fr\">colocataire</span>, <span class=\"fr\">un mot</span>, <span class=\"fr\">bisous</span>, <span class=\"fr\">une affiche</span>, <span class=\"fr\">un club de marche</span>, <span class=\"fr\">gratuit</span>, <span class=\"fr\">un plat</span></div>" },
       { t: "teach", html: `
 <p>Your extra work has four parts. It takes about 40 minutes and you can do it in several sessions: your progress is saved.</p>
 <ol><li><b>Extra exercises</b> on today's grammar (15 questions).</li>
@@ -731,8 +732,10 @@ New words: <span class="fr">mes collègues</span> (my colleagues), <span class="
       { t: "mc", topic: "sounds", q: "Vous entendez : <button class='play' data-say='Nous commençons.'>Écouter</button> How is it written?", o: ["Nous commençons.", "Nous commencons.", "Nous commenssons."], a: 0, exp: "<span class='fr'>Nous commençons</span>: the sound <span class='ipa'>/s/</span> before o needs ç." },
       { t: "teach", html: `<h4>Part 2: writing</h4>` },
       { t: "teach", kid: "ws", html: { tcf: "<div class=\"tcf\"><b>Stratégie TCF, tâche 1 (écrit).</b><ol style=\"margin:4px 0\"><li>Start with <span class=\"fr\">Bonjour</span> + the name (to a friend: <span class=\"fr\">Salut</span>).</li><li>Write <b>one sentence per point</b> of the checklist, in that order: it is your plan.</li><li>End with <span class=\"fr\">Au revoir,</span> + your name.</li><li>Check: verb endings, accents, <span class=\"fr\">ne … pas</span>, then count the words.</li></ol></div>", tef: "<div class=\"tcf\"><b>Stratégie TEF (écrit).</b><ol style=\"margin:4px 0\"><li>Write <b>one sentence per point</b> of the checklist, in that order: it is your plan.</li><li>Use short, correct sentences: the examiner counts mistakes, not long words.</li><li>Check: verb endings, accents, <span class=\"fr\">ne … pas</span>, then count the words.</li></ol></div>" } },
-      { t: "write", id: "w1", title: "Write about your day",
-        prompt: { tcf: "<b>TCF, tâche 1 (version A1).</b> In the exam, Task 1 is a short message to a friend, a neighbour or a colleague, where you describe or give information. Write <b>50 to 80 words</b> in French about your normal day. Use only French you know from Lessons 1 to 3.", tef: "<b>TEF, section A (the base).</b> In the exam you continue a short news article; that needs the past tense, which comes later in Level 1. Here you train the base of every TEF text: short, correct sentences. Write <b>50 to 80 words</b> in French about your normal day. Use only French you know from Lessons 1 to 3." },
+      { t: "teach", kid: "wg0", html: "<h4>Étape 1 : écrit guidé</h4><div class=\"info\"><b>Writing in three steps.</b> 1. Guided: complete a model text with the word bank. 2. Alone: write your own text for the same task, with no help (the model stays hidden). 3. Check: press <b>Vérifier mon texte</b>, correct what it shows, then compare with the model.</div>" },
+      { t: "gaps", kid: "wg", q: "Complétez le modèle avec la banque de mots : <b>commence · ensuite · lève · pas · sont</b>", text: "Le matin, je me ___ tôt. D'abord, je me douche, ___ je m'habille. Ils ___ petits et très actifs ! Après, je ___ le travail. Je ne regarde ___ la télé.", a: [["lève"], ["ensuite"], ["sont"], ["commence"], ["pas"]], hint: "commence · ensuite · lève · pas · sont", exp: "Gap 1: <span class=\"fr\">lève</span> (se lever with je: je me lève). Gap 2: <span class=\"fr\">ensuite</span> (the order word after d'abord). Gap 3: <span class=\"fr\">sont</span> (être with ils). Gap 4: <span class=\"fr\">commence</span> (commencer with je). Gap 5: <span class=\"fr\">pas</span> (ne … pas around the verb)." },
+      { t: "write", id: "w1", title: "Étape 2, seul : Write about your day",
+        prompt: { tcf: "<b>Préparation à la tâche 1 du TCF.</b> This is writing practice, not yet the exam format (the exam asks 60 to 120 words). In the exam, Task 1 is a short message to a friend, a neighbour or a colleague, where you describe or give information. Write <b>50 to 80 words</b> in French about your normal day. Use only French you know from Lessons 1 to 3.", tef: "<b>Préparation à la section A du TEF.</b> This is writing practice, not the TEF format (the exam asks at least 80 words). In the exam you continue a short news article; that needs the past tense, which comes later in Level 1. Here you train the base of every TEF text: short, correct sentences. Write <b>50 to 80 words</b> in French about your normal day. Use only French you know from Lessons 1 to 3." },
         checklist: ["At least two verbs like <b>je me lève</b>, <b>je m'habille</b> (me / m')", "At least two order words: <b>d'abord, ensuite, après, enfin</b>", "At least two time words: <b>le matin, le midi, le soir, le week-end</b>", "One negative sentence (<b>ne … pas</b>)", "One sentence describing people in the plural (<b>mes enfants sont…</b>, <b>mes collègues sont…</b>)"],
         checks: [
           function(t){ var m=t.match(/ (me|te|se|nous nous|vous vous) [a-zà-ÿ]+| (m'|t'|s')[a-zà-ÿ]+/g); return !!m && m.length>=2; },
@@ -1827,11 +1830,20 @@ function renderOral(b){
   }
   if(b.mode==="talk"){
     var P=typeof b.prompt==="object"?b.prompt[EXAM]:b.prompt;
-    var head=el("div","rq"); head.innerHTML='<div style="font-size:18px">'+P+'</div>'+(b.useBuilder&&builderText(S.builder)?'<div class="small">Your answer from the page above: <span class="fr">'+esc(builderText(S.builder))+'</span></div>':'');
+    var BT=b.useBuilder&&builderText(S.builder);
+    var head=el("div","rq"); head.innerHTML='<div style="font-size:18px">'+P+'</div>';
+    function firstWords(s){ return (s.match(/[^.!?]+[.!?]*/g)||[]).map(function(x){return x.trim();}).filter(Boolean).map(function(x){ return x.split(/\s+/).slice(0,2).join(" ")+" …"; }).join(" / "); }
+    function roundHelp(ri,n){ var h="", q=b.questions;
+      if(q&&q.length){ var k=Math.ceil(q.length/2), ord=ri===0?q:ri===1?q.slice().reverse():q.slice(k).concat(q.slice(0,k));
+        h+='<div class="small">L\'examinateur pose les questions dans cet ordre (il change à chaque tour) :</div><ol class="small" style="margin:2px 0 6px">'+ord.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ol>'; }
+      if(BT){ if(ri===0) h+='<div class="small">Aide : votre texte complet. <span class="fr">'+esc(BT)+'</span></div>';
+        else if(ri<n-1) h+='<div class="small">Aide : seulement les premiers mots. '+esc(firstWords(BT))+'</div>';
+        else h+='<div class="small"><b>Sans aide :</b> ne regardez pas votre texte.</div>'; }
+      return h; }
     body.appendChild(head);
     var rounds=b.rounds||[60,45,30];
     rounds.forEach(function(sec,ri){
-      var r=el("div","rq"); r.innerHTML='<div class="small"><b>Tour '+(ri+1)+'</b> · '+sec+' secondes</div>';
+      var r=el("div","rq"); r.innerHTML='<div class="small"><b>Tour '+(ri+1)+'</b> · '+sec+' secondes</div>'+roundHelp(ri,rounds.length);
       var bt=el("div","btns"), rb=el("button","btn red sm",micOK()?"Enregistrer":"Démarrer"), cd=el("span","cd"); rb.type="button"; bt.appendChild(rb); bt.appendChild(cd); r.appendChild(bt);
       var pl=el("div"); r.appendChild(pl);
       if(ri===0){ var ah=el("div","btns"); r.appendChild(ah); asrBtn(null, ah); }
