@@ -129,7 +129,7 @@ etats-unis	les États-Unis	nom m. pl.	the United States
 étudier	étudier	verbe	to study
 examen	examen	nom m.	exam
 examinateur	examinateur	nom m.	examiner
-fait	faire	verbe	does, makes
+fait	faire	verbe	does, makes ; done, made (j'ai fait = I did)
 faites	faire	verbe	do (vous faites) ; qu'est-ce que vous faites ? = what do you do?
 famille	famille	nom f.	family
 fatigué	fatigué	adj.	tired (masculine)
@@ -917,7 +917,7 @@ maintenant	maintenant	adv.	now
 mairie	mairie	nom f.	town hall
 marché	marché	nom m.	market
 métro	métro	nom m.	subway, metro
-ouvert	ouvert	adj.	open (masculine)
+ouvert	ouvert	adj.	open (masculine) ; opened (j'ai ouvert = I opened)
 ouverte	ouvert	adj.	open (feminine)
 parcs	parc	nom m.	parks
 parking	parking	nom m.	car park, parking lot
@@ -1152,3 +1152,193 @@ un pantalon	pantalon	nom m.	a pair of trousers
 allons	aller	verbe	go (nous allons ; allons-y = let's go)
 bientôt	bientôt	adv.	soon ; à bientôt = see you soon
 voitures	voiture	nom f.	cars
+parlé	parler	verbe	spoken, talked (past participle of parler)
+mangé	manger	verbe	eaten (past participle of manger)
+travaillé	travailler	verbe	worked (past participle of travailler)
+regardé	regarder	verbe	watched, looked at (past participle of regarder)
+acheté	acheter	verbe	bought (past participle of acheter)
+visité	visiter	verbe	visited (past participle of visiter)
+appelé	appeler	verbe	called, phoned (past participle of appeler)
+dîné	dîner	verbe	had dinner (past participle of dîner)
+fini	finir	verbe	finished (past participle of finir)
+choisi	choisir	verbe	chosen (past participle of choisir)
+pris	prendre	verbe	taken (past participle of prendre)
+mis	mettre	verbe	put, put on (past participle of mettre)
+lu	lire	verbe	read (past participle of lire)
+bu	boire	verbe	drunk (past participle of boire)
+eu	avoir	verbe	had (past participle of avoir)
+dormi	dormir	verbe	slept (past participle of dormir)
+oublié	oublier	verbe	forgotten (past participle of oublier)
+préparé	préparer	verbe	prepared (past participle of préparer)
+fêté	fêter	verbe	celebrated (past participle of fêter)
+joué	jouer	verbe	played (past participle of jouer)
+loué	louer	verbe	rented (past participle of louer)
+quitté	quitter	verbe	left (a place, a person) (past participle of quitter)
+sonné	sonner	verbe	rung (the doorbell) (past participle of sonner)
+répondu	répondre	verbe	answered (past participle of répondre)
+reçu	recevoir	verbe	received (past participle of recevoir)
+reporté	reporter	verbe	postponed (past participle of reporter)
+remercié	remercier	verbe	thanked (past participle of remercier)
+offert	offrir	verbe	offered, given (a gift) (past participle of offrir)
+donné	donner	verbe	given (past participle of donner)
+expliqué	expliquer	verbe	explained (past participle of expliquer)
+laissé	laisser	verbe	left (something), let (past participle of laisser)
+récupéré	récupérer	verbe	got back, picked up (past participle of récupérer)
+goûté	goûter	verbe	tasted (past participle of goûter)
+adoré	adorer	verbe	loved (past participle of adorer)
+dansé	danser	verbe	danced (past participle of danser)
+ri	rire	verbe	laughed (past participle of rire)
+passé	passer	verbe	spent (time), passed ; also: past (past participle of passer)
+plu	plaire	verbe	pleased (ça m'a plu = I liked it) (past participle of plaire)
+cherché	chercher	verbe	looked for (past participle of chercher)
+aidé	aider	verbe	helped (past participle of aider)
+contacté	contacter	verbe	contacted (past participle of contacter)
+hier soir	hier soir	expr.	yesterday evening, last night
+dernier	dernier	adj.	last (le mois dernier = last month)
+dernière	dernier	adj.	last (la semaine dernière = last week)
+la semaine dernière	la semaine dernière	expr.	last week
+il y a deux jours	il y a	expr.	two days ago (il y a + time = ago)
+jamais	ne … jamais	adv.	never (je ne suis jamais allé = I have never been)
+ne … jamais	ne … jamais	adv.	never
+rien	ne … rien	pron.	nothing (je n'ai rien mangé = I ate nothing)
+ne … rien	ne … rien	pron.	nothing
+faire le ménage	faire le ménage	expr.	to clean the house
+ménage	faire le ménage	expr.	housework, cleaning
+exposition	exposition	nom f.	exhibition
+une exposition	exposition	nom f.	an exhibition
+mer	mer	nom f.	sea
+la mer	mer	nom f.	the sea
+anniversaire	anniversaire	nom m.	birthday
+l'anniversaire	anniversaire	nom m.	the birthday
+fêter	fêter	verbe	to celebrate
+un gâteau	gâteau	nom m.	a cake
+un colis	colis	nom m.	a parcel
+facteur	facteur	nom m.	mail carrier, postman
+le facteur	facteur	nom m.	the mail carrier
+sonner	sonner	verbe	to ring (the doorbell)
+l'immeuble	immeuble	nom m.	the building
+quitter	quitter	verbe	to leave (a place, a job)
+un marché fermier	marché fermier	nom m.	a farmers' market
+fermier	marché fermier	nom m.	farm (adj.), farmer
+le sirop d'érable	sirop d'érable	nom m.	maple syrup
+sirop	sirop d'érable	nom m.	syrup
+érable	sirop d'érable	nom m.	maple
+randonnée	randonnée	nom f.	hike
+une randonnée	randonnée	nom f.	a hike
+sommet	sommet	nom m.	top, summit
+le sommet	sommet	nom m.	the summit
+lac	lac	nom m.	lake
+un lac	lac	nom m.	a lake
+forêt	forêt	nom f.	forest
+une forêt	forêt	nom f.	a forest
+magnifique	magnifique	adj.	magnificent, beautiful
+batterie	batterie	nom f.	battery
+la batterie	batterie	nom f.	the battery
+jusqu'à	jusqu'à	prép.	until, up to
+réunion	réunion	nom f.	meeting
+la réunion	réunion	nom f.	the meeting
+reporter	reporter	verbe	to postpone
+le compte rendu	compte rendu	nom m.	the report, the minutes
+compte rendu	compte rendu	nom m.	report, minutes
+équipe	équipe	nom f.	team
+l'équipe	équipe	nom f.	the team
+un fait divers	fait divers	nom m.	a short news story (accident, theft…)
+divers	fait divers	nom m.	various
+siège	siège	nom m.	seat
+un siège	siège	nom m.	a seat
+la carte d'identité	carte d'identité	nom f.	the ID card
+carte	carte d'identité	nom f.	card
+identité	carte d'identité	nom f.	identity
+propriétaire	propriétaire	nom m./f.	owner
+le propriétaire	propriétaire	nom m./f.	the owner
+honnête	honnête	adj.	honest
+sortie	sortie	nom f.	outing ; exit
+une sortie	sortie	nom f.	an outing
+rivière	rivière	nom f.	river
+la rivière	rivière	nom f.	the river
+matériel	matériel	nom m.	equipment
+le matériel	matériel	nom m.	the equipment
+fourni	fourni	adj.	provided, supplied
+réservation	réservation	nom f.	booking, reservation
+la réservation	réservation	nom f.	the booking
+durer	durer	verbe	to last
+avoir lieu	avoir lieu	expr.	to take place
+apporter	apporter	verbe	to bring
+savoir nager	savoir nager	expr.	to be able to swim
+nager	savoir nager	expr.	to swim
+savoir	savoir nager	expr.	to know (how to)
+un maillot de bain	maillot de bain	nom m.	a swimsuit
+maillot	maillot de bain	nom m.	jersey, top
+bain	maillot de bain	nom m.	bath
+pompiers	pompier	nom m.	firefighters
+les pompiers	pompier	nom m.	the firefighters, the fire department
+héros	héros	nom m.	hero
+un héros	héros	nom m.	a hero
+fier	fier	adj.	proud
+fière	fier	adj.	proud
+nourriture	nourriture	nom f.	food
+la nourriture	nourriture	nom f.	the food
+rencontrer	rencontrer	verbe	to meet
+avoir l'air	avoir l'air	expr.	to look, to seem
+air	avoir l'air	expr.	air ; look
+poutine	poutine	nom f.	poutine (fries with cheese curds and gravy, Quebec dish)
+la poutine	poutine	nom f.	poutine
+activités	activité	nom f.	activities
+ah	ah	interj.	ah, oh
+aimerais	aimer	verbe	would like (j'aimerais = I would like)
+aller	aller	verbe	to go
+après-midi	après-midi	nom m.	afternoon
+autobus	autobus	nom m.	bus
+bus	autobus	nom m.	bus
+avait	avoir	verbe	had (il y avait = there was)
+avion	avion	nom m.	plane
+boire	boire	verbe	to drink
+cents	cent	num.	hundred (deux cents = 200)
+chez	chez	prép.	at (someone's place) : chez moi = at my place
+chocolat	chocolat	nom m.	chocolate
+compte	compte	nom m.	account
+dure	durer	verbe	lasts (ça dure 2 heures)
+déjà	déjà	adv.	already, ever
+faire	faire	verbe	to do, to make
+familles	famille	nom f.	families
+film	film	nom m.	film, movie
+finir	finir	verbe	to finish
+forêts	forêt	nom f.	forests
+groupes	groupe	nom m.	groups
+heures	heure	nom f.	hours
+jusqu'	jusqu'à	prép.	until (jusqu'à)
+kayak	kayak	nom m.	kayak
+lacs	lac	nom m.	lakes
+magnifiques	magnifique	adj.	magnificent (plural)
+mardi	mardi	nom m.	Tuesday
+match	match	nom m.	game, match
+maximum	maximum	nom m.	maximum
+message	message	nom m.	message
+mettre	mettre	verbe	to put, to put on
+montres	montre	nom f.	watches
+musée	musée	nom m.	museum
+oublier	oublier	verbe	to forget
+parfait	parfait	adj.	perfect
+partir	partir	verbe	to leave
+peuvent	pouvoir	verbe	can (ils peuvent = they can)
+photos	photo	nom f.	photos
+police	police	nom f.	police
+policiers	policier	nom m.	police officers
+pourquoi	pourquoi	adv.	why
+prendre	prendre	verbe	to take
+rencontrées	rencontrer	verbe	met (feminine plural)
+rendu	rendu	nom m.	returned ; compte rendu = report
+rentré	rentrer	verbe	come back home (je suis rentré)
+réserve	réserver	verbe	books, reserves (je réserve)
+sorties	sortie	nom f.	outings
+sous	sous	prép.	under
+sujet	sujet	nom m.	subject, topic
+super	super	adj.	great
+séries	série	nom f.	TV series
+transports	transport	nom m.	transport, transit
+troisième	troisième	adj.	third
+village	village	nom m.	village
+visiter	visiter	verbe	to visit (a place)
+écoutent	écouter	verbe	listen (ils écoutent)
+écrivez-moi	écrire	verbe	write to me
+était	être	verbe	was (c'était = it was)

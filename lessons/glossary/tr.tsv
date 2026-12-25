@@ -129,7 +129,7 @@ etats-unis	الولايات المتحدة	Estados Unidos	ایالات متحد�
 étudier	يدرس	estudiar	درس خواندن	учиться, изучать	estudar	学习
 examen	امتحان	examen	امتحان	экзамен	exame	考试
 examinateur	ممتحن	examinador	ممتحن	экзаменатор	examinador	考官
-fait	يفعل، يصنع	hace	انجام می‌دهد	делает	faz	做
+fait	يفعل، يصنع ؛ فعل (اسم مفعول)	hace ; hecho	انجام می‌دهد ؛ انجام داده	делает ; сделал (прич.)	faz ; feito	做 ；做了
 faites	تفعلون، تفعل (بأدب)	hace usted	انجام می‌دهید	делаете	faz	（您）做
 famille	عائلة	familia	خانواده	семья	família	家庭
 fatigué	متعب	cansado	خسته (مرد)	усталый	cansado	累（男）
@@ -927,7 +927,7 @@ rose	وردي؛ وردة	rosa	صورتی؛ گل رز	розовый; роза	ro
 répéter	يكرّر	repetir	تکرار کردن	повторять	repetir	重复
 taxi	سيارة أجرة	taxi	تاکسی	такси	táxi	出租车
 vin	نبيذ	vino	شراب	вино	vinho	葡萄酒
-été	الصيف	verano	تابستان	лето	verão	夏天
+été	الصيف ؛ كان (اسم مفعول من être)	verano ; sido	تابستان ؛ بوده	лето ; был (прич. от être)	verão ; sido	夏天 ；（être 的过去分词）
 Espagne	إسبانيا	España	اسپانیا	Испания	Espanha	西班牙
 aimons	يحبّ	gustar, amar	دوست داشتن	любить	gostar, amar	喜欢，爱
 étudions	يدرس	estudiar	درس خواندن	учиться, изучать	estudar	学习
@@ -978,7 +978,7 @@ maintenant	الآن	ahora	حالا	сейчас	agora	现在
 mairie	البلدية	ayuntamiento	شهرداری	мэрия	prefeitura	市政厅
 marché	سوق	mercado	بازار	рынок	mercado	市场
 métro	مترو	metro	مترو	метро	metrô	地铁
-ouvert	مفتوح	abierto	باز	открытый	aberto	开着的
+ouvert	مفتوح ؛ فتح (اسم مفعول)	abierto ; abierto (participio)	باز ؛ باز کرده	открытый ; открыл (прич.)	aberto ; aberto (particípio)	开着的 ；打开了
 ouverte	مفتوحة	abierta	باز	открытая	aberta	开着的
 parcs	حدائق عامة	parques	پارک‌ها	парки	parques	公园
 parking	موقف سيارات	aparcamiento	پارکینگ	парковка	estacionamento	停车场
@@ -1193,7 +1193,7 @@ sucre	سكر	azúcar	شکر	сахар	açúcar	糖
 rarement	نادرًا	raramente	به ندرت	редко	raramente	很少
 habitudes	عادات	costumbres	عادت‌ها	привычки	hábitos	习惯
 selon	حسب	según	طبق، به نظر	по мнению, согласно	segundo	根据
-dit	يقول	decir	گفتن	говорить, сказать	dizer	说
+dit	يقول ؛ قال (اسم مفعول)	decir ; dicho	گفتن ؛ گفته	говорить, сказать ; сказал (прич.)	dizer ; dito	说 ；说了
 dites	يقول	decir	گفتن	говорить, сказать	dizer	说
 docteur	طبيب	doctor	دکتر	доктор	doutor	医生
 à louer	للإيجار	se alquila	اجاره‌ای	сдаётся	aluga-se	出租
@@ -1213,3 +1213,193 @@ un pantalon	سروال	pantalón	شلوار	брюки	calça	裤子
 allons	يذهب	ir	رفتن	идти, ехать	ir	去
 bientôt	قريبًا	pronto	به زودی	скоро	em breve	不久
 voitures	سيارات	coches	ماشین‌ها	машины	carros	汽车
+parlé	تكلّم (اسم مفعول)	hablado	صحبت کرده	говорил (прич.)	falado	说了
+mangé	أكل (اسم مفعول)	comido	خورده	ел, съел (прич.)	comido	吃了
+travaillé	عمل (اسم مفعول)	trabajado	کار کرده	работал (прич.)	trabalhado	工作了
+regardé	شاهد (اسم مفعول)	mirado, visto	تماشا کرده	смотрел (прич.)	olhado, assistido	看了
+acheté	اشترى (اسم مفعول)	comprado	خریده	купил (прич.)	comprado	买了
+visité	زار (اسم مفعول)	visitado	بازدید کرده	посетил (прич.)	visitado	参观了
+appelé	اتصل (اسم مفعول)	llamado	زنگ زده	позвонил (прич.)	ligado, chamado	打电话了
+dîné	تعشّى (اسم مفعول)	cenado	شام خورده	ужинал (прич.)	jantado	吃了晚饭
+fini	أنهى (اسم مفعول)	terminado	تمام کرده	закончил (прич.)	terminado	完成了
+choisi	اختار (اسم مفعول)	elegido	انتخاب کرده	выбрал (прич.)	escolhido	选了
+pris	أخذ (اسم مفعول)	tomado	گرفته	взял (прич.)	pegado, tomado	拿了，乘了
+mis	وضع (اسم مفعول)	puesto	گذاشته	положил, надел (прич.)	posto	放了，穿了
+lu	قرأ (اسم مفعول)	leído	خوانده	прочитал (прич.)	lido	读了
+bu	شرب (اسم مفعول)	bebido	نوشیده	выпил (прич.)	bebido	喝了
+eu	كان لديه (اسم مفعول)	tenido	داشته	имел (прич.)	tido	有过
+dormi	نام (اسم مفعول)	dormido	خوابیده	спал (прич.)	dormido	睡了
+oublié	نسي (اسم مفعول)	olvidado	فراموش کرده	забыл (прич.)	esquecido	忘了
+préparé	حضّر (اسم مفعول)	preparado	آماده کرده	приготовил (прич.)	preparado	准备了
+fêté	احتفل (اسم مفعول)	celebrado	جشن گرفته	отпраздновал (прич.)	comemorado	庆祝了
+joué	لعب (اسم مفعول)	jugado	بازی کرده	играл (прич.)	jogado, brincado	玩了
+loué	استأجر (اسم مفعول)	alquilado	اجاره کرده	арендовал (прич.)	alugado	租了
+quitté	غادر (اسم مفعول)	dejado, salido de	ترک کرده	покинул (прич.)	deixado, saído de	离开了
+sonné	رنّ (اسم مفعول)	sonado, llamado al timbre	زنگ زده (در)	позвонил в дверь (прич.)	tocado (a campainha)	按了门铃
+répondu	أجاب (اسم مفعول)	respondido	جواب داده	ответил (прич.)	respondido	回答了
+reçu	استلم (اسم مفعول)	recibido	دریافت کرده	получил (прич.)	recebido	收到了
+reporté	أجّل (اسم مفعول)	aplazado	به تعویق انداخته	перенёс (прич.)	adiado	推迟了
+remercié	شكر (اسم مفعول)	agradecido	تشکر کرده	поблагодарил (прич.)	agradecido	感谢了
+offert	أهدى (اسم مفعول)	regalado, ofrecido	هدیه داده	подарил (прич.)	oferecido, dado de presente	送了（礼物）
+donné	أعطى (اسم مفعول)	dado	داده	дал (прич.)	dado	给了
+expliqué	شرح (اسم مفعول)	explicado	توضیح داده	объяснил (прич.)	explicado	解释了
+laissé	ترك (اسم مفعول)	dejado	گذاشته، جا گذاشته	оставил (прич.)	deixado	留下了
+récupéré	استعاد (اسم مفعول)	recuperado, recogido	پس گرفته	забрал, вернул (прич.)	recuperado, buscado	取回了
+goûté	تذوّق (اسم مفعول)	probado	چشیده	попробовал (прич.)	provado	尝了
+adoré	أحبّ كثيراً (اسم مفعول)	encantado (me ha encantado)	خیلی دوست داشته	обожал, очень понравилось (прич.)	adorado	非常喜欢
+dansé	رقص (اسم مفعول)	bailado	رقصیده	танцевал (прич.)	dançado	跳舞了
+ri	ضحك (اسم مفعول)	reído	خندیده	смеялся (прич.)	rido	笑了
+passé	قضى (وقتاً) ؛ الماضي	pasado	گذرانده ؛ گذشته	провёл (время) ; прошлое	passado	度过了；过去
+plu	أعجب (اسم مفعول)	gustado (me ha gustado)	خوش آمده (خوشم آمد)	понравилось (прич.)	agradado (gostei)	喜欢（让我喜欢）
+cherché	بحث عن (اسم مفعول)	buscado	دنبالش گشته	искал (прич.)	procurado	找了
+aidé	ساعد (اسم مفعول)	ayudado	کمک کرده	помог (прич.)	ajudado	帮助了
+contacté	تواصل مع (اسم مفعول)	contactado	تماس گرفته	связался (прич.)	contatado	联系了
+hier soir	مساء أمس	anoche	دیشب	вчера вечером	ontem à noite	昨晚
+dernier	الماضي، الأخير	último, pasado	گذشته، آخرین	прошлый, последний	último, passado	上一个，最后的
+dernière	الماضية، الأخيرة	última, pasada	گذشته، آخرین	прошлая, последняя	última, passada	上一个，最后的
+la semaine dernière	الأسبوع الماضي	la semana pasada	هفته گذشته	на прошлой неделе	na semana passada	上周
+il y a deux jours	منذ يومين	hace dos días	دو روز پیش	два дня назад	há dois dias	两天前
+jamais	لا … أبداً	no … nunca	هرگز	никогда не	nunca	从不
+ne … jamais	لا … أبداً	no … nunca	هرگز	никогда не	nunca	从不
+rien	لا … شيئاً	no … nada	هیچ چیز	ничего не	nada	什么也不
+ne … rien	لا … شيئاً	no … nada	هیچ چیز	ничего не	nada	什么也不
+faire le ménage	ينظّف البيت	limpiar la casa	خانه را تمیز کردن	убирать дом	fazer a faxina	打扫卫生
+ménage	تنظيف البيت	limpieza de la casa	نظافت خانه	уборка	limpeza da casa	家务
+exposition	معرض	exposición	نمایشگاه	выставка	exposição	展览
+une exposition	معرض	exposición	نمایشگاه	выставка	exposição	展览
+mer	بحر	mar	دریا	море	mar	大海
+la mer	بحر	mar	دریا	море	mar	大海
+anniversaire	عيد ميلاد	cumpleaños	تولد	день рождения	aniversário	生日
+l'anniversaire	عيد ميلاد	cumpleaños	تولد	день рождения	aniversário	生日
+fêter	يحتفل	celebrar	جشن گرفتن	праздновать	comemorar	庆祝
+un gâteau	كعكة	pastel, tarta	کیک	торт	bolo	蛋糕
+un colis	طرد	paquete	بسته پستی	посылка	pacote, encomenda	包裹
+facteur	ساعي البريد	cartero	پستچی	почтальон	carteiro	邮递员
+le facteur	ساعي البريد	cartero	پستچی	почтальон	carteiro	邮递员
+sonner	يرنّ، يدقّ الجرس	sonar, tocar el timbre	زنگ زدن	звонить (в дверь)	tocar (a campainha)	按门铃，响
+l'immeuble	عمارة	edificio	ساختمان آپارتمانی	многоквартирный дом	prédio	楼房
+quitter	يغادر	dejar, salir de	ترک کردن	покидать	deixar, sair de	离开
+un marché fermier	سوق المزارعين	mercado de agricultores	بازار کشاورزان	фермерский рынок	feira de produtores	农夫市场
+fermier	مزارع، ريفي	granjero, de granja	کشاورز، مزرعه‌ای	фермер, фермерский	agricultor, de fazenda	农夫，农场的
+le sirop d'érable	شراب القيقب	jarabe de arce	شربت افرا	кленовый сироп	xarope de bordo	枫糖浆
+sirop	شراب، شراب حلو	jarabe	شربت	сироп	xarope	糖浆
+érable	القيقب	arce	افرا	клён	bordo	枫树
+randonnée	نزهة سيراً على الأقدام	caminata, senderismo	پیاده‌روی در طبیعت	поход	trilha, caminhada	徒步
+une randonnée	نزهة سيراً على الأقدام	caminata, senderismo	پیاده‌روی در طبیعت	поход	trilha, caminhada	徒步
+sommet	قمّة	cima	قله	вершина	cume	山顶
+le sommet	قمّة	cima	قله	вершина	cume	山顶
+lac	بحيرة	lago	دریاچه	озеро	lago	湖
+un lac	بحيرة	lago	دریاچه	озеро	lago	湖
+forêt	غابة	bosque	جنگل	лес	floresta	森林
+une forêt	غابة	bosque	جنگل	лес	floresta	森林
+magnifique	رائع، جميل جداً	magnífico	باشکوه	великолепный	magnífico	壮丽的
+batterie	بطارية	batería	باتری	батарея, аккумулятор	bateria	电池
+la batterie	بطارية	batería	باتری	батарея, аккумулятор	bateria	电池
+jusqu'à	حتى	hasta	تا	до	até	直到
+réunion	اجتماع	reunión	جلسه	собрание, совещание	reunião	会议
+la réunion	اجتماع	reunión	جلسه	собрание, совещание	reunião	会议
+reporter	يؤجّل	aplazar	به تعویق انداختن	переносить	adiar	推迟
+le compte rendu	محضر، تقرير	acta, informe	گزارش	отчёт	relatório, ata	会议记录，报告
+compte rendu	محضر، تقرير	acta, informe	گزارش	отчёт	relatório, ata	会议记录，报告
+équipe	فريق	equipo	تیم	команда	equipe	团队
+l'équipe	فريق	equipo	تیم	команда	equipe	团队
+un fait divers	خبر محلي (حادث)	suceso, noticia breve	خبر حوادث	происшествие (в новостях)	notícia local, ocorrência	社会新闻
+divers	متنوّع	diverso	گوناگون	разный	diverso	各种
+siège	مقعد	asiento	صندلی	сиденье	assento	座位
+un siège	مقعد	asiento	صندلی	сиденье	assento	座位
+la carte d'identité	بطاقة الهوية	documento de identidad	کارت شناسایی	удостоверение личности	carteira de identidade	身份证
+carte	بطاقة	tarjeta	کارت	карта	cartão	卡
+identité	هوية	identidad	هویت	личность	identidade	身份
+propriétaire	المالك	propietario/a	مالک	владелец	proprietário/a	主人，房东
+le propriétaire	المالك	propietario/a	مالک	владелец	proprietário/a	主人，房东
+honnête	أمين، صادق	honesto/a	درستکار	честный/ая	honesto/a	诚实的
+sortie	خرجة، نزهة ؛ مخرج	salida, excursión	گردش ؛ خروجی	выход ; поездка, прогулка	saída, passeio	出游；出口
+une sortie	خرجة، نزهة ؛ مخرج	salida, excursión	گردش ؛ خروجی	выход ; поездка, прогулка	saída, passeio	出游；出口
+rivière	نهر	río	رودخانه	река	rio	河
+la rivière	نهر	río	رودخانه	река	rio	河
+matériel	معدّات	material, equipo	وسایل	снаряжение	material, equipamento	装备
+le matériel	معدّات	material, equipo	وسایل	снаряжение	material, equipamento	装备
+fourni	مُقدَّم، مُوفَّر	proporcionado/a	تأمین‌شده	предоставлен(а)	fornecido/a	提供的
+réservation	حجز	reserva	رزرو	бронирование	reserva	预订
+la réservation	حجز	reserva	رزرو	бронирование	reserva	预订
+durer	يدوم	durar	طول کشیدن	длиться	durar	持续
+avoir lieu	يُقام، يحدث	tener lugar	برگزار شدن	проходить, состояться	acontecer, ter lugar	举行
+apporter	يُحضر	traer	آوردن	приносить	trazer	带来
+savoir nager	يعرف السباحة	saber nadar	شنا بلد بودن	уметь плавать	saber nadar	会游泳
+nager	يسبح	nadar	شنا کردن	плавать	nadar	游泳
+savoir	يعرف	saber	دانستن	знать, уметь	saber	知道，会
+un maillot de bain	لباس السباحة	traje de baño	مایو	купальник, плавки	maiô, sunga	泳衣
+maillot	قميص رياضي	camiseta	پیراهن ورزشی	майка	camisa (esportiva)	运动衫
+bain	حمّام	baño	حمام	ванна	banho	洗澡
+pompiers	رجال الإطفاء	bomberos	آتش‌نشان‌ها	пожарные	bombeiros	消防员们
+les pompiers	الإطفاء	los bomberos	آتش‌نشانی	пожарные	os bombeiros	消防队
+héros	بطل	héroe	قهرمان	герой	herói	英雄
+un héros	بطل	héroe	قهرمان	герой	herói	英雄
+fier	فخور	orgulloso	مفتخر	гордый	orgulhoso	自豪的
+fière	فخورة	orgullosa	مفتخر	гордая	orgulhosa	自豪的
+nourriture	طعام	comida	غذا	еда	comida	食物
+la nourriture	طعام	comida	غذا	еда	comida	食物
+rencontrer	يلتقي، يتعرّف على	conocer, encontrarse con	ملاقات کردن، آشنا شدن	встречать, знакомиться	conhecer, encontrar	遇见，认识
+avoir l'air	يبدو	parecer	به نظر رسیدن	выглядеть	parecer	看起来
+air	هواء ؛ مظهر	aire ; aspecto	هوا ؛ ظاهر	воздух ; вид	ar ; aparência	空气；样子
+poutine	بوتين (بطاطس مقلية بالجبن والصلصة، طبق كيبيكي)	poutine (papas fritas con queso y salsa, plato de Quebec)	پوتین (سیب‌زمینی سرخ‌کرده با پنیر و سس، غذای کبک)	путин (картофель фри с сыром и соусом, блюдо Квебека)	poutine (batata frita com queijo e molho, prato do Quebec)	肉汁乳酪薯条（魁北克菜）
+la poutine	بوتين (بطاطس مقلية بالجبن والصلصة، طبق كيبيكي)	poutine (papas fritas con queso y salsa, plato de Quebec)	پوتین (سیب‌زمینی سرخ‌کرده با پنیر و سس، غذای کبک)	путин (картофель фри с сыром и соусом, блюдо Квебека)	poutine (batata frita com queijo e molho, prato do Quebec)	肉汁乳酪薯条（魁北克菜）
+activités	أنشطة	actividades	فعالیت‌ها	занятия, мероприятия	atividades	活动
+ah	آه	ah	آه	ах	ah	啊
+aimerais	أودّ	me gustaría	دوست دارم	я бы хотел(а)	eu gostaria	我想
+aller	يذهب	ir	رفتن	идти, ехать	ir	去
+après-midi	بعد الظهر	tarde	بعدازظهر	после обеда, днём	tarde	下午
+autobus	حافلة	autobús	اتوبوس	автобус	ônibus	公共汽车
+bus	حافلة	autobús	اتوبوس	автобус	ônibus	公共汽车
+avait	كان لديه (الماضي الناقص)	tenía	داشت	было, имел	tinha	有（过去）
+avion	طائرة	avión	هواپیما	самолёт	avião	飞机
+boire	يشرب	beber	نوشیدن	пить	beber	喝
+cents	مئات	cientos	صدها	сотни	centos	百
+chez	عند، في بيت	en casa de	خانه‌ی، پیش	у, дома у	na casa de	在……家
+chocolat	شوكولاتة	chocolate	شکلات	шоколад	chocolate	巧克力
+compte	حساب	cuenta	حساب	счёт	conta	账户
+dure	يدوم	dura	طول می‌کشد	длится	dura	持续
+déjà	سبق أن، من قبل	ya	قبلاً	уже	já	已经
+faire	يفعل، يصنع	hacer	انجام دادن، ساختن	делать	fazer	做
+familles	عائلات	familias	خانواده‌ها	семьи	famílias	家庭
+film	فيلم	película	فیلم	фильм	filme	电影
+finir	ينهي	terminar	تمام کردن	заканчивать	terminar	完成
+forêts	غابات	bosques	جنگل‌ها	леса	florestas	森林
+groupes	مجموعات	grupos	گروه‌ها	группы	grupos	小组
+heures	ساعات	horas	ساعت‌ها	часы	horas	小时
+jusqu'	حتى	hasta	تا	до	até	直到
+kayak	قوارب الكاياك	kayak	کایاک	каяк	caiaque	皮划艇
+lacs	بحيرات	lagos	دریاچه‌ها	озёра	lagos	湖泊
+magnifiques	رائعة	magníficos/as	باشکوه	великолепные	magníficos/as	壮丽的
+mardi	الثلاثاء	martes	سه‌شنبه	вторник	terça-feira	星期二
+match	مباراة	partido	مسابقه	матч	jogo, partida	比赛
+maximum	حد أقصى	máximo	حداکثر	максимум	máximo	最多
+message	رسالة	mensaje	پیام	сообщение	mensagem	消息
+mettre	يضع، يلبس	poner	گذاشتن، پوشیدن	класть, надевать	pôr, colocar	放，穿
+montres	ساعات يد	relojes	ساعت‌های مچی	часы (наручные)	relógios	手表
+musée	متحف	museo	موزه	музей	museu	博物馆
+oublier	ينسى	olvidar	فراموش کردن	забывать	esquecer	忘记
+parfait	ممتاز، كامل	perfecto	عالی	отлично, идеальный	perfeito	完美
+partir	يغادر، يسافر	irse, salir	رفتن، راه افتادن	уезжать, уходить	partir, ir embora	出发，离开
+peuvent	يستطيعون	pueden	می‌توانند	могут	podem	可以（他们）
+photos	صور	fotos	عکس‌ها	фотографии	fotos	照片
+police	الشرطة	policía	پلیس	полиция	polícia	警察
+policiers	رجال الشرطة	policías	پلیس‌ها	полицейские	policiais	警察们
+pourquoi	لماذا	por qué	چرا	почему	por que	为什么
+prendre	يأخذ	tomar	گرفتن	брать	pegar, tomar	拿，乘
+rencontrées	التقى بهنّ	conocidas	ملاقات‌شده	встреченные	conhecidas	遇见的
+rendu	تقرير (compte rendu)	informe (compte rendu)	گزارش	отчёт (compte rendu)	relatório (compte rendu)	报告
+rentré	عاد إلى البيت	vuelto a casa	برگشته	вернулся домой	voltado para casa	回家了
+réserve	يحجز	reserva	رزرو می‌کند	бронирует	reserva	预订
+sorties	خرجات	salidas, excursiones	گردش‌ها	поездки, прогулки	passeios	出游
+sous	تحت	debajo de	زیر	под	embaixo de	在……下面
+sujet	موضوع	tema	موضوع	тема	assunto	主题
+super	رائع	genial	عالی	супер	ótimo	超棒
+séries	مسلسلات	series	سریال‌ها	сериалы	séries	连续剧
+transports	المواصلات	transportes	وسایل حمل و نقل	транспорт	transportes	交通
+troisième	الثالث	tercero	سوم	третий	terceiro	第三
+village	قرية	pueblo	روستا	деревня	aldeia, vila	村庄
+visiter	يزور	visitar	بازدید کردن	посещать	visitar	参观
+écoutent	يستمعون	escuchan	گوش می‌دهند	слушают	escutam	听（他们）
+écrivez-moi	اكتب لي	escríbeme	برایم بنویسید	напишите мне	escreva-me	给我写信
+était	كان	era, estaba	بود	был(а), было	era, estava	是（过去）
