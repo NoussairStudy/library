@@ -32,7 +32,7 @@ R = [
 ("4", "Révision 1", "Review of ch 1-9 and Bilan 1. No new grammar.",
  "Review of Lessons 1-3.",
  "Mini mock: short dialogue, small ad, Task 1 (all topics so far), writing 60-90 words.",
- "Mini mock: dialogue, notice, Section A (language exchange), writing 60-90 words."),
+ "Mini mock: dialogue, notice, Section A preparation (language exchange), short writing 60-90 words (writing practice, not TEF format)."),
 ("5", "Les gens et les choses", "Ch 10, 11: nouns, masculine/feminine (people and things), plural (-s, -x, -aux).",
  "Jobs (masculine and feminine), workplace, everyday objects.",
  "Listening: job fair dialogue. Reading: three small job ads. Speaking: Task 1, your job and your family's jobs. Writing: 50-80 words, jobs in the family.",
@@ -60,7 +60,7 @@ R = [
 ("11", "Révision 2", "Review of ch 10-20 and Bilan 2.",
  "Review of Lessons 5-10.",
  "Mini mock: dialogues, ads and notices, Task 1, writing 60-90 words.",
- "Mini mock: pictures, notices, gap-fill, Section A, writing 60-90 words."),
+ "Mini mock: pictures, notices, gap-fill, Section A preparation, short writing 60-90 words (writing practice, not TEF format)."),
 ("12", "Où sont les gens ?", "Ch 21, 22: à, de, chez, près de, loin de; à/en/au + city or country (full rule).",
  "Travel, countries and cities, family abroad.",
  "Listening: short phone call: where people are. Reading: postcard or email from a trip. Speaking: Task 1, where your family lives. Writing: postcard, 60 words.",
@@ -108,7 +108,7 @@ R = [
 ("23", "Révision 4", "Review of ch 28-34 and Bilan 4.",
  "Review of Lessons 17-22.",
  "Mini mock: dialogues, menus and timetables, Task 1, writing 70-90 words.",
- "Mini mock: pictures, announcements, documents, gap-fill, Section A, writing 70-90 words."),
+ "Mini mock: pictures, announcements, documents, gap-fill, Section A, writing 80-90 words (Section A minimum)."),
 ("24", "Les études", "Ch 35: -ir verbs with -iss- (finir, choisir).",
  "School, studies, courses, work tasks.",
  "Listening: dialogue about a course. Reading: school notice. Speaking: Task 1, your studies. Writing: message to a school, 70 words.",
@@ -301,26 +301,32 @@ add(40, 3, 'Frequency with ne … jamais, rarement')
 for i in range(42, 47):
     add(i, 2, 'Earlier pronouns are reused in new contexts')
 add(50, 4, 'Pass criteria per skill (page 1), including one part with no word bank, model or hints')
+
+for i in (39, 42, 44):
+    row(i)[5] = row(i)[5].replace('Writing: continue a news item.', 'Writing: continue a news item (Section A practice, at least 80 words).')
+for i in (41, 47):
+    row(i)[5] = row(i)[5].replace('writing Section A.', 'writing Section A (at least 80 words).')
 R = [tuple(r) for r in R]
 
 doc = SimpleDocTemplate('/mnt/project-files/linguasolo/LinguaSolo-Level-1-roadmap-50-lessons.pdf', pagesize=landscape(A4),
                         leftMargin=10*mm, rightMargin=10*mm, topMargin=10*mm, bottomMargin=10*mm, title='LinguaSolo Level 1 roadmap (50 lessons)')
 s = []
 s.append(Paragraph('LinguaSolo, Level 1 (A1–A2): roadmap of the 50 lessons', T))
-s.append(Paragraph('French course for TCF Canada and TEF Canada. Version 3, 25 December 2026 (after two external reviews). Lessons 1 to 6 are built; Lessons 7 to 50 are planned.', P))
+s.append(Paragraph('French course for TCF Canada and TEF Canada. Version 4 (final), 25 December 2026, after three external reviews. Lessons 1 to 6 are built; Lessons 7 to 50 are planned.', P))
 s.append(Paragraph('How the plan works', H2))
 for t in [
- 'Grammar follows <i>Grammaire progressive du français, niveau débutant</i> (CLE International), chapters 1 to 60, in order, no chapter skipped. Lessons 1 to 3 regroup chapters 1 to 9, and Lesson 2 brings chapter 19 (avoir) forward, so that students can speak from day one. The book is a guide only: all texts and exercises are original.',
+ 'Grammar follows <i>Grammaire progressive du français, niveau débutant</i> (CLE International), all chapters 1 to 60 are covered, in the book's order, except that chapters 1 to 9 are regrouped in Lessons 1 to 3 and chapter 19 is brought forward to Lesson 2. This lets students speak from day one. The book is a guide only: all texts and exercises are original.',
  'Nothing is used before it is taught. Clock time comes in Lesson 18 (chapter 29), so no earlier lesson uses it. The same holds for every word and every grammar point.',
  'Every lesson has: a warm-up on the previous lesson, sounds with audio, grammar one rule at a time with many drills, vocabulary, listening, reading, speaking practice alone (repeat, cue cards, shadowing, the same talk 3 times with less time), writing, extra work, and a final challenge.',
  'Every lesson teaches ready-made expressions and a template for its speaking and writing, plus a 3-step strategy for each exam task it trains.',
  'Exam part: in each lesson the student trains only the easiest exam tasks, in fair balance between reading, listening and speaking, plus a short piece of writing. The student chooses the TCF or the TEF once, at purchase, and sees only that exam.',
  'Harder tasks come late in the level, and each one only when its tools are taught: the TCF and TEF writing on a past event start in Lesson 33, once the passé composé is complete; TCF speaking Task 2 starts in Lesson 39, once question words and polite requests are taught. TCF speaking Task 3, TCF writing Task 3 and TEF Section B (opinions) belong to Level 2 and later.',
  'Writing: early lessons use guided messages (model, gaps, word bank, then free writing). These are practice, not the exam format. Official word counts: TCF Task 1 60-120 words, Task 2 120-150, Task 3 120-180; TEF Section A at least 80 words, Section B at least 200. A writing activity is only called exam practice when it meets them.',
+ 'TEF writing before Lesson 23 is short writing practice (under 80 words, so not the TEF format), because beginners are not ready for 80 words yet. From Lesson 23, every TEF Section A writing asks for at least 80 words.',
  'Speaking: TCF Task 1 practice uses the examiner\'s questions in changing order and follow-up questions, and the model answer is removed step by step, so students do not just memorise a text. TEF Section A starts as a short supported preparation (3 to 5 questions) and grows to the full 5-minute format by Lesson 38.',
  'Vocabulary in each lesson is split into active words (to use) and recognition words (to understand).',
  'End of Level 1, what the student must show: listening, the main information in short, clear everyday conversations and announcements; reading, simple messages, notices, ads and everyday texts; speaking, describe self, surroundings and experiences and take part in simple routine exchanges; writing, connected simple messages on familiar topics with reasonable control. The three simulations measure this skill by skill.',
- 'Study time: each lesson is about 2 hours, plus 45 minutes of extra work, plus 20 minutes a day of word review and listening or shadowing (about 2 hours a week). Level 1 is about 50 x 2.75 h + 25 h = 160 hours. Students who want A2 faster add free listening (the media lessons of the full course).',
+ 'Study time: each lesson is about 2 hours, plus 45 minutes of extra work, plus 20 minutes a day of word review and listening or shadowing (about 2 hours 20 minutes a week). Level 1 is about 50 x 2.75 h + 25 h = 160 hours. Students who want A2 faster add free listening (the media lessons of the full course).',
  'Writing has three stages every time: 1. guided (model, gaps, word bank), 2. independent (same task, no help), 3. automatic check with an explanation of each mistake, then a corrected version.',
  'Feedback for students working alone, all already on the site: instant correction of every exercise with the reason; typo detection with the letter to fix; a writing check that lists missing points and frequent mistakes (it never says a text is perfect); the model text after writing; recording with playback next to a native model audio; an optional free speech check that shows what the browser understood (Chrome, Safari); results that separate first-try answers, answers after a hint and mistakes; extra practice built from each student\'s mistakes, with review after 3 days. Personal teacher correction is not part of the 100 CAD course; paid AI speaking feedback may come later.',
  'Pass criteria for the final simulations (Lessons 48 to 50), each skill scored separately, with no word bank, model or hints: listening, the essential information of everyday conversations and announcements, 70% or more; reading, everyday ads, messages and notices, 70% or more; writing, a connected message of at least 60 words (TCF Task 1) or 80 words (TEF Section A) that covers every point of the task, passes the automatic check and uses the present and the passé composé correctly; speaking, Task 1 for 2 minutes without a model and Task 2 (TCF) or Section A (TEF) with the self-check list, recorded and compared with the model answer. A2 is shown by passing all four, not by finishing Lesson 50. The report names the weak skill and the lessons to redo.',
