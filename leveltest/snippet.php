@@ -115,6 +115,9 @@ add_action( 'wp_footer', function () {
 		'enrolled'   => ls_lt_enrolled(),
 		'productUrl' => get_permalink( LS_LT_PRODUCT ),
 		'home'       => home_url( '/' ),
+		// free trial lessons that are ready (from the lesson locks snippet 12, same data as the homepage cards)
+		'trialLive'  => function_exists( 'ls_trial_live_levels' ) ? ls_trial_live_levels() : array( 1 ),
+		'trialCourses' => (object) array_filter( array_map( function ( $lid ) { return $lid && get_post_status( (int) $lid ) === 'publish'; }, (array) get_option( 'ls_trial_courses', array() ) ) ),
 		'levels'     => ls_lt_levels(),
 		'audioUrl'   => (string) get_option( 'ls_lt_audio_url', 'https://linguasolo.com/wp-content/uploads/2026/12/level-test-audio-v1.txt' ),
 	);

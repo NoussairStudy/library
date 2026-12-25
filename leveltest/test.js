@@ -99,6 +99,28 @@
     root.appendChild(c);
   }
 
+  // The three courses, as on the homepage cards. French & Exam is recommended for levels 1 to 3 (A1 to B1); TCF and TEF training
+  // for B2+ (levels 4 and 5, Noussair 2026-12-25), which get French & Exam until the TCF and TEF training courses are live. No prices here.
+  function courses(level, L) {
+    var live = C.trialLive || [1], tc = C.trialCourses || {}, examLive = !!(tc.tcf || tc.tef);
+    var recFrench = level <= 3 || !examLive;
+    var box = el('div', 'lslt-crs');
+    function card(o) {
+      var a = el(o.href ? 'a' : 'div', 'lslt-crsc' + (o.rec ? ' rec' : '') + (o.href ? '' : ' soon'));
+      if (o.href) a.href = o.href;
+      if (o.rec) a.appendChild(el('i', 'lslt-rec', o.recTx || 'Recommended for you'));
+      a.appendChild(el('small', '', o.tag)); a.appendChild(el('b', '', o.title)); a.appendChild(el('span', '', o.text));
+      a.appendChild(el('em', '', o.href ? o.btn : 'Coming soon'));
+      box.appendChild(a);
+    }
+    var fHref = C.enrolled && L.url ? L.url : (live.indexOf(level) >= 0 ? (C.home || '/') + '?ls_trial=' + level : '');
+    card({rec: recFrench, tag: 'Full course · 5 levels', title: 'French & Exam TCF Canada / TEF Canada', text: 'Learn French from your first word up to C1, all four skills, with TCF and TEF practice in every lesson. You start at ' + L.title + ', Lesson 1.', btn: C.enrolled ? 'Start course' : 'Start course: Lesson 1 free', href: fHref});
+    var ex = 'For students who already speak French. Each lesson trains one exam task in four parts: about the task, the vocabulary you need, the strategy with model answers, and a simulation with several exercises.';
+    card({rec: !recFrench && tc.tcf, recTx: 'Recommended for B2+', tag: 'Exam training only', title: 'TCF Canada training', text: ex, btn: 'Start free lesson', href: tc.tcf ? (C.home || '/') + '?ls_trial=tcf' : ''});
+    card({rec: !recFrench && tc.tef, recTx: 'Recommended for B2+', tag: 'Exam training only', title: 'TEF Canada training', text: ex, btn: 'Start free lesson', href: tc.tef ? (C.home || '/') + '?ls_trial=tef' : ''});
+    return box;
+  }
+
   function finish(level) {
     var detail = {level: level, beginner: !!S.beginner, scores: S.score.slice(0, S.beginner ? 0 : S.band + 1), answers: S.ans, minutes: Math.round((Date.now() - S.start) / 6000) / 10, at: Math.floor(Date.now() / 1000)};
     try { localStorage.setItem('linguasolo:level', JSON.stringify(detail)); } catch (e) {}
@@ -110,11 +132,7 @@
     if (level > 1) c.appendChild(tx('p', '', T.resLow));
     var msg = tx('p', 'lslt-saved', '');
     c.appendChild(msg);
-    var go = el('a', 'lslt-btn');
-    if (C.enrolled && L.url) { go.textContent = 'Commencer la Leçon 1'; go.href = L.url; }
-    else { go.textContent = 'Commencer la leçon gratuite'; go.href = (C.home || '/') + '?ls_trial=' + level; } // free Lesson 1 of the level (site design thread)
-    c.appendChild(go);
-    if (!C.enrolled) { var buy = el('a', 'lslt-btn lslt-btn2', 'Choisir le cours'); buy.href = C.productUrl || '/self-study-courses/'; c.appendChild(buy); }
+    c.appendChild(courses(level, L));
     var again = el('button', 'lslt-btn lslt-btn2', 'Refaire le test'); again.type = 'button'; again.onclick = function () { C.level = level; intro(); };
     c.appendChild(again);
     c.appendChild(tx('p', 'lslt-disc', T.disc));

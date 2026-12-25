@@ -29,6 +29,16 @@ const LS_LT_CSS = <<<'LSLT_END'
 .lslt-level{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:1.35rem;color:#d9545a}
 .lslt-saved{color:#56617f;font-size:.92rem}
 @media(max-width:600px){.lslt-card{padding:20px 16px}.lslt-btn{width:100%;text-align:center;margin-right:0}}
+.lslt-crs{display:grid;gap:14px;margin:18px 0 8px}
+.lslt-crsc{position:relative;display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid #d3def0;border-radius:18px;padding:20px;text-decoration:none!important;color:#1f2a48!important}
+a.lslt-crsc:hover{border-color:#b9c6ea;box-shadow:0 14px 32px -20px rgba(11,26,69,.45)}
+.lslt-crsc.rec{background:#eef3fa;border:2px solid #1b2a55;padding-top:30px}
+.lslt-rec{position:absolute;top:-12px;left:18px;font-style:normal;background:#1b2a55;color:#fff;border-radius:999px;padding:3px 12px;font:700 12px "Plus Jakarta Sans",sans-serif;letter-spacing:.03em}
+.lslt-crsc small{color:#d9545a;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.lslt-crsc b{font:800 19px/1.25 "Plus Jakarta Sans",sans-serif}
+.lslt-crsc span{color:#56617f;font-size:15px;line-height:1.5}
+.lslt-crsc em{font-style:normal;margin-top:8px;display:flex;justify-content:center;align-items:center;min-height:44px;border-radius:12px;background:#d9545a;color:#fff;font:700 15px "Plus Jakarta Sans",sans-serif}
+.lslt-crsc.soon em{background:#dfe5f0;color:#56617f}
 LSLT_END;
 const LS_LT_JS = <<<'LSLT_END'
 // Interface text of the level test in the student's language (English if none). Button names stay in French.
@@ -144,6 +154,28 @@ var LT_ITEMS={"A1": [{"t": "gap", "q": "Je ___ étudiante.", "o": ["suis", "es",
     root.appendChild(c);
   }
 
+  // The three courses, as on the homepage cards. French & Exam is recommended for levels 1 to 3 (A1 to B1); TCF and TEF training
+  // for B2+ (levels 4 and 5, Noussair 2026-12-25), which get French & Exam until the TCF and TEF training courses are live. No prices here.
+  function courses(level, L) {
+    var live = C.trialLive || [1], tc = C.trialCourses || {}, examLive = !!(tc.tcf || tc.tef);
+    var recFrench = level <= 3 || !examLive;
+    var box = el('div', 'lslt-crs');
+    function card(o) {
+      var a = el(o.href ? 'a' : 'div', 'lslt-crsc' + (o.rec ? ' rec' : '') + (o.href ? '' : ' soon'));
+      if (o.href) a.href = o.href;
+      if (o.rec) a.appendChild(el('i', 'lslt-rec', o.recTx || 'Recommended for you'));
+      a.appendChild(el('small', '', o.tag)); a.appendChild(el('b', '', o.title)); a.appendChild(el('span', '', o.text));
+      a.appendChild(el('em', '', o.href ? o.btn : 'Coming soon'));
+      box.appendChild(a);
+    }
+    var fHref = C.enrolled && L.url ? L.url : (live.indexOf(level) >= 0 ? (C.home || '/') + '?ls_trial=' + level : '');
+    card({rec: recFrench, tag: 'Full course · 5 levels', title: 'French & Exam TCF Canada / TEF Canada', text: 'Learn French from your first word up to C1, all four skills, with TCF and TEF practice in every lesson. You start at ' + L.title + ', Lesson 1.', btn: C.enrolled ? 'Start course' : 'Start course: Lesson 1 free', href: fHref});
+    var ex = 'For students who already speak French. Each lesson trains one exam task in four parts: about the task, the vocabulary you need, the strategy with model answers, and a simulation with several exercises.';
+    card({rec: !recFrench && tc.tcf, recTx: 'Recommended for B2+', tag: 'Exam training only', title: 'TCF Canada training', text: ex, btn: 'Start free lesson', href: tc.tcf ? (C.home || '/') + '?ls_trial=tcf' : ''});
+    card({rec: !recFrench && tc.tef, recTx: 'Recommended for B2+', tag: 'Exam training only', title: 'TEF Canada training', text: ex, btn: 'Start free lesson', href: tc.tef ? (C.home || '/') + '?ls_trial=tef' : ''});
+    return box;
+  }
+
   function finish(level) {
     var detail = {level: level, beginner: !!S.beginner, scores: S.score.slice(0, S.beginner ? 0 : S.band + 1), answers: S.ans, minutes: Math.round((Date.now() - S.start) / 6000) / 10, at: Math.floor(Date.now() / 1000)};
     try { localStorage.setItem('linguasolo:level', JSON.stringify(detail)); } catch (e) {}
@@ -155,11 +187,7 @@ var LT_ITEMS={"A1": [{"t": "gap", "q": "Je ___ étudiante.", "o": ["suis", "es",
     if (level > 1) c.appendChild(tx('p', '', T.resLow));
     var msg = tx('p', 'lslt-saved', '');
     c.appendChild(msg);
-    var go = el('a', 'lslt-btn');
-    if (C.enrolled && L.url) { go.textContent = 'Commencer la Leçon 1'; go.href = L.url; }
-    else { go.textContent = 'Commencer la leçon gratuite'; go.href = (C.home || '/') + '?ls_trial=' + level; } // free Lesson 1 of the level (site design thread)
-    c.appendChild(go);
-    if (!C.enrolled) { var buy = el('a', 'lslt-btn lslt-btn2', 'Choisir le cours'); buy.href = C.productUrl || '/self-study-courses/'; c.appendChild(buy); }
+    c.appendChild(courses(level, L));
     var again = el('button', 'lslt-btn lslt-btn2', 'Refaire le test'); again.type = 'button'; again.onclick = function () { C.level = level; intro(); };
     c.appendChild(again);
     c.appendChild(tx('p', 'lslt-disc', T.disc));
@@ -291,6 +319,9 @@ add_action( 'wp_footer', function () {
 		'enrolled'   => ls_lt_enrolled(),
 		'productUrl' => get_permalink( LS_LT_PRODUCT ),
 		'home'       => home_url( '/' ),
+		// free trial lessons that are ready (from the lesson locks snippet 12, same data as the homepage cards)
+		'trialLive'  => function_exists( 'ls_trial_live_levels' ) ? ls_trial_live_levels() : array( 1 ),
+		'trialCourses' => (object) array_filter( array_map( function ( $lid ) { return $lid && get_post_status( (int) $lid ) === 'publish'; }, (array) get_option( 'ls_trial_courses', array() ) ) ),
 		'levels'     => ls_lt_levels(),
 		'audioUrl'   => (string) get_option( 'ls_lt_audio_url', 'https://linguasolo.com/wp-content/uploads/2026/12/level-test-audio-v1.txt' ),
 	);
