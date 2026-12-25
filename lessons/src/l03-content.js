@@ -232,7 +232,7 @@ Before a vowel or a silent h: <b>m', t', s'</b>. You know one already: <span cla
 <tr><td><span class="fr">se promener</span></td><td>to go for a walk</td><td><span class="fr">je me promène</span> (è), <span class="fr">nous nous promenons</span></td></tr>
 <tr><td><span class="fr">se coucher</span></td><td>to go to bed</td><td><span class="fr">je me couche</span></td></tr></table></div>
 <h4>Quand ? Mots utiles</h4>
-<div class="rule"><span class="fr">le matin</span> (in the morning), <span class="fr">le midi</span> (at lunchtime), <span class="fr">le soir</span> (in the evening), <span class="fr">le week-end</span> (on the weekend), <span class="fr">tous les jours</span> (every day), <span class="fr">tôt</span> (early), <span class="fr">tard</span> (late). The exact time (7 heures) comes in Lesson 8.</div>
+<div class="rule"><span class="fr">le matin</span> (in the morning), <span class="fr">le midi</span> (at lunchtime), <span class="fr">le soir</span> (in the evening), <span class="fr">le week-end</span> (on the weekend), <span class="fr">tous les jours</span> (every day), <span class="fr">tôt</span> (early), <span class="fr">tard</span> (late). The exact time (7 heures) comes in a later lesson.</div>
 <div class="mistake">✗ <i>Je lève tôt.</i> → ✓ <span class="fr">Je me lève tôt.</span> Without me, it means \"I lift\" something.<br>✗ <i>Nous se levons.</i> → ✓ <span class="fr">Nous nous levons.</span> The small word matches the person: nous… nous.</div>
 `},
       { t: "video", key: "refl" },
