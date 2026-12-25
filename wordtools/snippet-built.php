@@ -848,7 +848,7 @@ function courseVerbs(){
 }
 function lessonVerbs(){
   var f = document.querySelector("#ls-lesson iframe, iframe[data-ls-lesson]"), txt = "";
-  try { txt = f.contentDocument.body.innerText || ""; } catch(e){}
+  try { txt = f.contentDocument.body.textContent || ""; } catch(e){}
   var seen = {}, out = [];
   (norm(txt).match(/[a-zà-ÿœ'-]+/g) || []).forEach(function(t){ t = t.replace(/^[a-z]'/, "");
     if (seen["w" + t]) return; seen["w" + t] = 1;
