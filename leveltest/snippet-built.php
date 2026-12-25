@@ -1,3 +1,61 @@
+const LS_LT_MODAL_CSS = <<<'LSLT_END'
+.lslt-m{position:fixed;inset:0;z-index:100000;background:rgba(19,30,62,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.lslt-mbox{background:#fff;border-radius:20px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:26px 24px;font-family:Inter,sans-serif;color:#1f2a48;box-shadow:0 30px 60px -20px rgba(11,26,69,.5)}
+.lslt-mbox h2{font:800 1.5rem "Plus Jakarta Sans",sans-serif;margin:0 0 10px}
+.lslt-mbox p{margin:0 0 14px;line-height:1.55;color:#56617f}
+.lslt-mbtn{display:block;text-align:center;background:#d9545a;color:#fff!important;text-decoration:none!important;border-radius:12px;padding:13px 18px;font:700 16px "Plus Jakarta Sans",sans-serif;margin-bottom:18px}
+.lslt-mbox .lslt-mlab{font-weight:700;color:#1f2a48;margin-bottom:8px}
+.lslt-mlv{display:grid;gap:8px}
+.lslt-mlvb{display:flex;gap:12px;align-items:center;text-align:left;background:#fbfcfe;border:1.5px solid #d6e0f0;border-radius:12px;padding:10px 14px;cursor:pointer;font:500 15px Inter,sans-serif;color:#1f2a48}
+.lslt-mlvb:hover{border-color:#1b2a55}
+.lslt-mlvb.on{border-color:#1b2a55;background:#eef3fa}
+.lslt-mlvb b{font:800 18px "Plus Jakarta Sans",sans-serif;color:#1b2a55;min-width:34px}
+.lslt-mlvb:disabled{opacity:.6;cursor:default}
+.lslt-mmsg{min-height:1em;margin-top:8px!important}
+.lslt-mclose{background:none;border:0;color:#56617f;text-decoration:underline;cursor:pointer;font:500 14px Inter,sans-serif;padding:6px 0}
+LSLT_END;
+const LS_LT_MODAL_JS = <<<'LSLT_END'
+/* "Votre niveau" box on the course page: take the test, or choose the level (window.LS_LT_M from the snippet). */
+(function () {
+  var M = window.LS_LT_M; if (!M) return;
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  var wrap = null;
+  function open(force) {
+    if (wrap) return;
+    wrap = el('div', 'lslt-m'); wrap.setAttribute('role', 'dialog'); wrap.setAttribute('aria-modal', 'true');
+    var box = el('div', 'lslt-mbox');
+    box.appendChild(el('h2', '', 'Votre niveau'));
+    var p = el('p', '', M.tx); p.setAttribute('dir', 'auto'); if (M.rtl) p.style.textAlign = 'right'; box.appendChild(p);
+    var t = el('a', 'lslt-mbtn', 'Passer le test de niveau'); t.href = M.test; box.appendChild(t);
+    box.appendChild(el('p', 'lslt-mlab', 'Je connais mon niveau :'));
+    var g = el('div', 'lslt-mlv'), msg = el('p', 'lslt-mmsg', '');
+    M.levels.forEach(function (L) {
+      var b = el('button', 'lslt-mlvb' + (L.n === M.now ? ' on' : '')); b.type = 'button';
+      b.appendChild(el('b', '', L.cefr)); b.appendChild(el('span', '', L.title));
+      b.onclick = function () {
+        [].forEach.call(g.children, function (x) { x.disabled = true; });
+        msg.textContent = '…';
+        fetch(M.api, {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json', 'X-WP-Nonce': M.nonce}, body: JSON.stringify({level: L.n, source: 'choice'})})
+          .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+          .then(function (j) { if (j.url) location.href = j.url; else location.reload(); })
+          .catch(function () { [].forEach.call(g.children, function (x) { x.disabled = false; }); msg.textContent = 'Erreur. Réessayez.'; });
+      };
+      g.appendChild(b);
+    });
+    box.appendChild(g); box.appendChild(msg);
+    if (!force) {
+      var c = el('button', 'lslt-mclose', 'Fermer'); c.type = 'button';
+      c.onclick = function () { wrap.remove(); wrap = null; };
+      box.appendChild(c);
+      wrap.addEventListener('click', function (e) { if (e.target === wrap) c.onclick(); });
+    }
+    wrap.appendChild(box); document.body.appendChild(wrap);
+  }
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.lslt-open')) open(false); });
+  if (M.force) open(true);
+})();
+
+LSLT_END;
 const LS_LT_CSS = <<<'LSLT_END'
 .lslt{max-width:720px;margin:0 auto;font-family:Inter,sans-serif;color:#1f2a48}
 .lslt-card{background:#fff;border:1px solid #dfe6f2;border-radius:18px;padding:26px 24px;box-shadow:0 6px 24px rgba(27,42,85,.06)}
@@ -259,9 +317,13 @@ add_action( 'rest_api_init', function () {
 				'minutes'  => (float) $r->get_param( 'minutes' ),
 				'at'       => time(),
 			);
-			update_user_meta( $uid, 'ls_level', $level );
+			// ls_level (read by the lesson locks) only goes up, so lessons already open stay open when a student
+			// moves down; ls_level_now is the level they chose last (where "start" takes them).
+			update_user_meta( $uid, 'ls_level', max( $level, ls_lt_user_level( $uid ) ) );
+			update_user_meta( $uid, 'ls_level_now', $level );
+			$d['source'] = $r->get_param( 'source' ) === 'choice' ? 'choice' : 'test';
 			update_user_meta( $uid, 'ls_level_test', wp_json_encode( $d ) );
-			return array( 'ok' => true, 'level' => $level );
+			return array( 'ok' => true, 'level' => $level, 'url' => ls_lt_levels()[ $level - 1 ]['url'] );
 		},
 	) );
 } );
@@ -278,24 +340,60 @@ add_action( 'wp_head', function () {
 	echo '</script>' . "\n";
 }, 5 );
 
-function ls_lt_box_html() {
-	$lvl = ls_lt_user_level();
+function ls_lt_level_now( $uid = 0 ) {
+	$uid = $uid ? $uid : get_current_user_id();
+	$n = (int) get_user_meta( $uid, 'ls_level_now', true );
+	return ( $n >= 1 && $n <= 5 ) ? $n : ls_lt_user_level( $uid );
+}
+function ls_lt_box_html( $on_course = false ) {
+	$lvl = ls_lt_level_now();
 	$levels = ls_lt_levels();
-	$css = '.lslt-box{border:1px solid #d6e0f0;background:#eef3fa;border-radius:14px;padding:16px 18px;margin:0 0 18px;color:#1f2a48;font-family:Inter,sans-serif}.lslt-box strong{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-size:1.05rem;margin-bottom:4px}.lslt-box p{margin:0 0 10px;color:#56617f;font-size:.95rem}.lslt-box a{display:inline-block;background:#d9545a;color:#fff!important;text-decoration:none;border-radius:999px;padding:9px 18px;font-weight:600}';
-	if ( $lvl ) {
-		$t = esc_html( $levels[ $lvl - 1 ]['title'] );
-		$body = '<strong>Votre niveau : ' . $t . '</strong><p>Résultat de votre test de niveau. Vous commencez à la Leçon 1 de ce niveau.</p><a href="' . esc_url( ls_lt_page_url() ) . '">Refaire le test</a>';
+	$css = '.lslt-box{border:1px solid #d6e0f0;background:#eef3fa;border-radius:14px;padding:16px 18px;margin:0 0 18px;color:#1f2a48;font-family:Inter,sans-serif}.lslt-box strong{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-size:1.05rem;margin-bottom:4px}.lslt-box p{margin:0 0 10px;color:#56617f;font-size:.95rem}.lslt-box a,.lslt-box button{display:inline-block;background:#d9545a;color:#fff!important;text-decoration:none;border:0;border-radius:999px;padding:9px 18px;font:600 15px Inter,sans-serif;cursor:pointer}';
+	if ( $on_course && ls_lt_enrolled() ) {
+		// enrolled students on the course page: their level and the "Change my level" box (lslt-modal in the footer)
+		$body = $lvl ? '<strong>Votre niveau : ' . esc_html( $levels[ $lvl - 1 ]['title'] ) . '</strong>' : '<strong>Votre niveau</strong>';
+		$body .= '<button type="button" class="lslt-open">Changer de niveau</button>';
+	} elseif ( $lvl ) {
+		$body = '<strong>Votre niveau : ' . esc_html( $levels[ $lvl - 1 ]['title'] ) . '</strong><p>Résultat de votre test de niveau. Vous commencez à la Leçon 1 de ce niveau.</p><a href="' . esc_url( ls_lt_page_url() ) . '">Refaire le test</a>';
 	} else {
 		$body = '<strong>Test de niveau gratuit</strong><p>Faites le test avant de commencer : il vous place directement au bon niveau du cours.</p><a href="' . esc_url( ls_lt_page_url() ) . '">Passer le test de niveau</a>';
 	}
 	return '<style>' . $css . '</style><div class="lslt-box">' . $body . '</div>';
 }
+
+// "Take the test" or "I know my level": opens by itself (and must be answered) the first time an enrolled
+// student opens course 45 with no level saved; the "Changer de niveau" button opens it later. Admins are never forced.
+add_action( 'wp_footer', function () {
+	if ( ! is_singular( 'courses' ) || get_queried_object_id() !== LS_LT_COURSE || ! ls_lt_enrolled() ) { return; }
+	$tx = array(
+		'en' => 'Take the free test to find your level, or choose your level yourself if you know it. The lessons you have already opened stay open.',
+		'ar' => 'قم بالاختبار المجاني لمعرفة مستواك، أو اختر مستواك بنفسك إذا كنت تعرفه. الدروس التي فتحتها من قبل تبقى مفتوحة.',
+		'es' => 'Haz la prueba gratuita para saber tu nivel, o elige tu nivel si ya lo conoces. Las lecciones que ya abriste siguen abiertas.',
+		'fa' => 'آزمون رایگان را بدهید تا سطح خود را پیدا کنید، یا اگر سطح خود را می‌دانید، خودتان آن را انتخاب کنید. درس‌هایی که قبلاً باز کرده‌اید باز می‌مانند.',
+		'ru' => 'Пройдите бесплатный тест, чтобы узнать свой уровень, или выберите уровень сами, если вы его знаете. Уроки, которые вы уже открыли, остаются открытыми.',
+		'pt' => 'Faça o teste gratuito para saber seu nível, ou escolha seu nível se já o conhece. As lições que você já abriu continuam abertas.',
+		'zh' => '参加免费测试找到你的级别，如果你知道自己的级别，也可以自己选择。你已经打开的课程会保持开放。',
+	);
+	$lang = (string) get_user_meta( get_current_user_id(), 'ls_lang', true );
+	$cefr = array( 'A1', 'A2', 'B1', 'B2', 'C1' );
+	$cfg = array(
+		'force'  => ! ls_lt_user_level() && ! current_user_can( 'manage_options' ),
+		'tx'     => isset( $tx[ $lang ] ) ? $tx[ $lang ] : $tx['en'],
+		'rtl'    => in_array( $lang, array( 'ar', 'fa' ), true ),
+		'test'   => ls_lt_page_url(),
+		'api'    => rest_url( 'linguasolo/v1/level' ),
+		'nonce'  => wp_create_nonce( 'wp_rest' ),
+		'now'    => ls_lt_level_now(),
+		'levels' => array_map( function ( $l ) use ( $cefr ) { return array( 'n' => $l['n'], 'cefr' => $cefr[ $l['n'] - 1 ], 'title' => $l['title'] ); }, ls_lt_levels() ),
+	);
+	echo '<style>' . LS_LT_MODAL_CSS . '</style><script>window.LS_LT_M=' . wp_json_encode( $cfg ) . ';' . LS_LT_MODAL_JS . '</script>' . "\n"; // phpcs:ignore
+} );
 add_action( 'woocommerce_before_add_to_cart_form', function () {
 	if ( get_the_ID() === LS_LT_PRODUCT ) { echo ls_lt_box_html(); } // phpcs:ignore
 } );
 add_filter( 'the_content', function ( $c ) {
 	static $done = false; // Tutor prints the course description outside the main loop, so show the box once
-	if ( ! $done && is_singular( 'courses' ) && get_queried_object_id() === LS_LT_COURSE && ! doing_filter( 'get_the_excerpt' ) ) { $done = true; return ls_lt_box_html() . $c; }
+	if ( ! $done && is_singular( 'courses' ) && get_queried_object_id() === LS_LT_COURSE && ! doing_filter( 'get_the_excerpt' ) ) { $done = true; return ls_lt_box_html( true ) . $c; }
 	return $c;
 }, 5 );
 add_action( 'woocommerce_thankyou', function () {
@@ -314,7 +412,7 @@ add_action( 'wp_footer', function () {
 		'logged'     => is_user_logged_in(),
 		'api'        => rest_url( 'linguasolo/v1/level' ),
 		'nonce'      => is_user_logged_in() ? wp_create_nonce( 'wp_rest' ) : '',
-		'level'      => ls_lt_user_level(),
+		'level'      => ls_lt_level_now(),
 		'lang'       => is_user_logged_in() ? (string) get_user_meta( get_current_user_id(), 'ls_lang', true ) : '',
 		'enrolled'   => ls_lt_enrolled(),
 		'productUrl' => get_permalink( LS_LT_PRODUCT ),
