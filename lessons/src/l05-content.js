@@ -7,7 +7,7 @@ const LESSON = {
   total: 100,
   title: "Les gens et les choses : masculin, féminin, pluriel",
   subtitle: "Jobs for men and women (vendeur / vendeuse, acteur / actrice), the gender of things (un bureau, une table), plurals (des bureaux, des journaux), and talking about the jobs in your family",
-  short: { s7d: { tcf: "Documents TCF", tef: "Documents TEF" }, s0: "Échauffement", s1: "Les sons", s2: "Les gens", s3: "Les choses", s4: "Le pluriel", s5: "Écoute", s6: "TCF tâche 1", s6e: "TEF section A", s7: "Lecture", s8: "Défi final", hw: "Travail supplémentaire" },
+  short: { s7d: { tcf: "Documents TCF", tef: "Documents TEF" }, s0: "Échauffement", s1: "Les sons", s2: "Les gens", s3: "Les choses", s4: "Le pluriel", s5: "Écoute", s6: "TCF tâche 1", s6e: "TEF préparation A", s7: "Lecture", s8: "Défi final", hw: "Travail supplémentaire" },
   canSay: [
     "Say a job for a man or a woman: <span class='fr'>un vendeur</span>, <span class='fr'>une vendeuse</span>; <span class='fr'>un pharmacien</span>, <span class='fr'>une pharmacienne</span>",
     "Name things around you with the right un or une: <span class='fr'>un ordinateur</span>, <span class='fr'>une chaise</span>, <span class='fr'>un bureau</span>",
@@ -272,7 +272,7 @@ Usually <b>masculine</b>: <b>-ment</b> (<span class="fr">un appartement</span>),
   },
   /* ===================== STAGE 6 (TEF): SECTION A ===================== */
   {
-    id: "s6e", exam_only: "tef", part: 2, minutes: 14, tcf: true, title: "TEF, section A : appeler pour une offre d'emploi",
+    id: "s6e", exam_only: "tef", part: 2, minutes: 14, tcf: true, title: "TEF, préparation à la section A : appeler pour une offre d'emploi",
     exam: "In Section A you phone about an advert and ask about ten questions in 5 minutes. A job advert is one of the most common topics.",
     blocks: [
       { t: "teach", html: `

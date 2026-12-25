@@ -7,7 +7,7 @@ const LESSON = {
   total: 100,
   title: "Chez moi et mon quartier : un, une, des ou le, la, les",
   subtitle: "When to say un / une / des and when to say le / la / l' / les; describing your home and your neighbourhood; asking about an apartment for rent",
-  short: { s7d: { tcf: "Documents TCF", tef: "Documents TEF" }, s0: "Échauffement", s1: "Les sons", s2: "Un, une, des", s3: "Le, la, les", s4: "Un ou le ?", s5: "Écoute", s6: "TCF tâche 1", s6e: "TEF section A", s7: "Lecture", s8: "Défi final", hw: "Travail supplémentaire" },
+  short: { s7d: { tcf: "Documents TCF", tef: "Documents TEF" }, s0: "Échauffement", s1: "Les sons", s2: "Un, une, des", s3: "Le, la, les", s4: "Un ou le ?", s5: "Écoute", s6: "TCF tâche 1", s6e: "TEF préparation A", s7: "Lecture", s8: "Défi final", hw: "Travail supplémentaire" },
   canSay: [
     "Say what there is in your home and your neighbourhood: <span class='fr'>Il y a un parc, une école et des magasins.</span>",
     "Talk about a specific thing with le / la / les: <span class='fr'>Le parc est grand. La cuisine est petite.</span>",
@@ -244,7 +244,7 @@ Plural: <span class="fr">Ce sont des amis.</span> (They are friends.)</div>
   },
   /* ===================== STAGE 6 (TEF): SECTION A ===================== */
   {
-    id: "s6e", exam_only: "tef", part: 2, minutes: 14, tcf: true, title: "TEF, section A : appeler pour un appartement à louer",
+    id: "s6e", exam_only: "tef", part: 2, minutes: 14, tcf: true, title: "TEF, préparation à la section A : appeler pour un appartement à louer",
     exam: "Apartments for rent are among the most common Section A adverts. Prepare questions on the rooms, the details and the neighbourhood.",
     blocks: [
       { t: "teach", html: `
