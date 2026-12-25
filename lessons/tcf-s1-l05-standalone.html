@@ -87,6 +87,8 @@ main.wide{max-width:1240px}
 @media(min-width:640px) and (max-width:859px){.readwrap{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:10px}.readside .reading{font-size:15px;line-height:1.6;padding:10px 12px}}
 .readbtn{position:fixed;left:12px;bottom:14px;z-index:25;display:none;background:var(--navy);color:#fff;border:0;border-radius:22px;padding:11px 18px;font-size:16px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .readbtn.show{display:block}
+.lsbar{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:24;display:none;align-items:center;gap:8px;background:#fff;border:1px solid #d8deea;border-radius:14px;padding:8px 12px;box-shadow:0 4px 16px rgba(0,0,0,.18);max-width:calc(100% - 24px)}
+.lsbar.show{display:flex}.lsbar .btn{margin:0;white-space:nowrap}.lsbar .small{white-space:nowrap}.lsbar-t{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40vw}
 .readsheet{position:fixed;left:0;right:0;bottom:0;z-index:26;max-height:55vh;overflow:auto;background:#fff;border-radius:16px 16px 0 0;box-shadow:0 -4px 20px rgba(0,0,0,.25);padding:10px 14px 16px;display:none}
 .readsheet.open{display:block}.readsheet-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
 .reading{background:#fbfaf5;border:1px solid #ece6cf;padding:12px 18px;border-radius:10px;font-size:18px;line-height:1.8}
@@ -1305,8 +1307,17 @@ function renderListen(b){
       i++; playLine(line.fr, function(){ if(my===run) setTimeout(next,450); });
     })();
   };
-  stp.onclick=function(){ run++; stopAudio(); };
+  stp.onclick=function(){ run++; stopAudio(); bar.classList.remove("playing"); };
   c.appendChild(tb); c.appendChild(tr);
+  /* The player follows the student down the page (Noussair 2026-12-25): when the play buttons scroll out of view,
+     a small bar stays at the bottom of the screen to play, stop and see how many times it was heard. */
+  var bar=el("div","lsbar"), bp=el("button","btn red sm","&#9654; Écouter"), bs=el("button","btn ghost sm","Stop"), bi=el("span","small");
+  bp.type=bs.type="button"; bar.innerHTML='<b class="lsbar-t">Le dialogue</b>'; bar.appendChild(bp); bar.appendChild(bs); bar.appendChild(bi); c.appendChild(bar);
+  bp.onclick=function(){ pl.onclick(); bar.classList.add("playing"); bi.textContent=info.textContent; };
+  bs.onclick=function(){ stp.onclick(); };
+  var origUpd=upd; upd=function(){ origUpd(); bi.textContent=info.textContent; }; upd();
+  function barVis(){ if(!c.isConnected){ window.removeEventListener("scroll", barVis); window.removeEventListener("resize", barVis); return; } bar.classList.toggle("show", bt.getBoundingClientRect().bottom<0); }
+  window.addEventListener("scroll", barVis, {passive:true}); window.addEventListener("resize", barVis);
   return c;
 }
 
@@ -1767,7 +1778,7 @@ function readingLayout(m, rd){
   function narrow(){ return window.innerWidth<640; }
   var seen=true;
   function vis(){ btn.classList.toggle("show", narrow() && !seen && !sheet.classList.contains("open")); }
-  if(window.IntersectionObserver){ new IntersectionObserver(function(en){ seen=en[0].isIntersecting; vis(); }).observe(rd); }
+  if(window.IntersectionObserver){ new IntersectionObserver(function(en){ seen=en[en.length-1].isIntersecting; vis(); }).observe(rd); }
   window.addEventListener("resize", vis);
 }
 function confirmInline(btn,left){
