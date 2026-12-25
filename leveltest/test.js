@@ -112,8 +112,9 @@
     c.appendChild(msg);
     var go = el('a', 'lslt-btn');
     if (C.enrolled && L.url) { go.textContent = 'Commencer la Leçon 1'; go.href = L.url; }
-    else { go.textContent = 'Choisir le cours'; go.href = C.productUrl || '/self-study-courses/'; }
+    else { go.textContent = 'Commencer la leçon gratuite'; go.href = (C.home || '/') + '?ls_trial=' + level; } // free Lesson 1 of the level (site design thread)
     c.appendChild(go);
+    if (!C.enrolled) { var buy = el('a', 'lslt-btn lslt-btn2', 'Choisir le cours'); buy.href = C.productUrl || '/self-study-courses/'; c.appendChild(buy); }
     var again = el('button', 'lslt-btn lslt-btn2', 'Refaire le test'); again.type = 'button'; again.onclick = function () { C.level = level; intro(); };
     c.appendChild(again);
     c.appendChild(tx('p', 'lslt-disc', T.disc));

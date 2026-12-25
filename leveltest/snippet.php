@@ -114,6 +114,7 @@ add_action( 'wp_footer', function () {
 		'lang'       => is_user_logged_in() ? (string) get_user_meta( get_current_user_id(), 'ls_lang', true ) : '',
 		'enrolled'   => ls_lt_enrolled(),
 		'productUrl' => get_permalink( LS_LT_PRODUCT ),
+		'home'       => home_url( '/' ),
 		'levels'     => ls_lt_levels(),
 		'audioUrl'   => (string) get_option( 'ls_lt_audio_url', 'https://linguasolo.com/wp-content/uploads/2026/12/level-test-audio-v1.txt' ),
 	);
