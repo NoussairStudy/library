@@ -220,9 +220,10 @@ Usually <b>masculine</b>: <b>-ment</b> (<span class="fr">un appartement</span>),
   },
   /* ===================== STAGE 5: LISTENING ===================== */
   {
-    id: "s5", part: 2, minutes: 12, title: "Écoute : au salon de l'emploi",
+    id: "s5", part: 2, minutes: 12, title: { tcf: "TCF, compréhension orale : Au salon de l'emploi", tef: "TEF, compréhension orale : Au salon de l'emploi" },
     exam: { tcf: "In the TCF listening test each recording plays <b>only once</b>, and the question comes <b>after</b> it. Train for that: press Écouter <b>before</b> you read the questions, listen once, then answer. Listen again only to check, then open the transcript. Listen for the jobs: a man or a woman, one person or several?", tef: "In the TEF listening test, conversations about work are very common. Read the questions first, then listen for the jobs: is it a man or a woman, one person or several?" },
     blocks: [
+      { t: "teach", kid: "xl", html: { tcf: "<div class=\"tcf\"><b>Format TCF : compréhension orale.</b> The listening test (39 questions, 35 minutes) starts with short everyday dialogues and messages on familiar topics. Each recording plays <b>once</b>, then you see the question and choose one answer. This dialogue trains exactly that.</div>", tef: "<div class=\"tcf\"><b>Format TEF : compréhension orale.</b> The listening test (40 questions, 40 minutes) starts with short everyday conversations, then public announcements and phone messages. Each recording plays <b>once</b>, and you read the questions <b>before</b> it starts. This dialogue trains exactly that.</div>" } },
       { t: "listen", id: "d1", title: "Kofi at a job fair in Montréal",
         intro: "Kofi talks to a recruiter at a job fair. New words: <span class='fr'>un salon de l'emploi</span> = a job fair, <span class='fr'>un hôtel</span> = a hotel, <span class='fr'>un réceptionniste</span> = a receptionist, <span class='fr'>du travail</span> = work.",
         lines: [
@@ -250,7 +251,7 @@ Usually <b>masculine</b>: <b>-ment</b> (<span class="fr">un appartement</span>),
   },
   /* ===================== STAGE 6: TCF TASK 1 ===================== */
   {
-    id: "s6", exam_only: "tcf", part: 2, minutes: 14, tcf: true, title: "TCF, tâche 1 : votre travail et votre famille",
+    id: "s6", exam_only: "tcf", part: 2, minutes: 22, tcf: true, title: "TCF, tâches 1 et 2 : votre travail, poser des questions",
     exam: "When the examiner asks about your job, add your family: one or two sentences about what they do shows you master masculine, feminine and plural.",
     blocks: [
       { t: "teach", html: `
@@ -264,6 +265,11 @@ Usually <b>masculine</b>: <b>-ment</b> (<span class="fr">un appartement</span>),
       { t: "type", topic: "plural", q: "Répondez : <span class='fr'>Vos frères travaillent ?</span> (yes, they are both cooks)", a: ["Oui, ils sont cuisiniers."], alt: ["Oui, mes frères sont cuisiniers.", "Oui, ils sont cuisiniers tous les deux."], hint: "ils sont + plural job", exp: "<span class='fr'>Oui, ils sont cuisiniers.</span>" },
       { t: "order", topic: "people", q: "Construisez : <b>My wife is a lawyer and she works in an office.</b>", w: ["Ma", "femme", "est", "avocate", "et", "elle", "travaille", "dans", "un", "bureau."], exp: "<span class='fr'>Ma femme est avocate et elle travaille dans un bureau.</span>" },
       { t: "oral", kid: "o6", mode: "talk", title: "Votre travail et votre famille, 3 fois", prompt: "Qu'est-ce que vous faites dans la vie ? Et votre famille ?", rounds: [60, 45, 35], check: "Your job with the right ending? Where you work? Two people in your family with their jobs? A plural somewhere (mes parents sont…)? Fix one thing and go again.", model: "Je suis pharmacien. Je travaille dans un hôpital. Ma femme est pharmacienne aussi. Mon père est professeur et ma mère est directrice. Mes frères sont informaticiens." },
+      { t: "teach", kid: "t2", html: "<h4>TCF, tâche 2 : poser des questions</h4><div class=\"info\"><b>The real Task 2.</b> It lasts 5 min 30: 2 minutes to prepare, then about 3 min 30 of conversation. The examiner plays a role in an everyday situation, and <b>you</b> ask the questions to get information. Here is an easy A1 version, with only the French you know.</div><div class=\"advert\"><p><b>Sujet</b></p><p><span class=\"fr\">Vous êtes au salon de l'emploi.</span> <span class=\"fr\">Vous parlez avec la directrice d'un hôtel.</span> <span class=\"fr\">Posez des questions sur le travail.</span></p></div><p class=\"small\">le salon de l'emploi = the job fair (today's listening), la directrice = the manager (woman).</p><div class=\"rule\"><table><tr><th>You want to know…</th><th>You ask</th></tr><tr><td>if they are looking for waiters</td><td><span class=\"fr\">Vous cherchez des serveurs ?</span></td></tr><tr><td>if they are also looking for cooks</td><td><span class=\"fr\">Vous cherchez aussi des cuisiniers ?</span></td></tr><tr><td>if the work is in the evening</td><td><span class=\"fr\">Le travail est le soir ?</span></td></tr><tr><td>if the work is also at the weekend</td><td><span class=\"fr\">Le travail est aussi le week-end ?</span></td></tr><tr><td>if the hotel is big</td><td><span class=\"fr\">L'hôtel est grand ?</span></td></tr><tr><td>what the colleagues are like</td><td><span class=\"fr\">Les collègues sont comment ?</span></td></tr></table></div><div class=\"tcf\">In Task 2 the examiner answers briefly. Listen, say <span class=\"fr\">Merci.</span> or <span class=\"fr\">Oui.</span>, then ask the next question. Students lose points when they stop after two questions.</div>" },
+      { t: "mc", kid: "t2b", topic: "questions", q: "In TCF Task 2, you mainly…", o: ["ask the examiner questions to get information", "answer questions about yourself", "read a text out loud"], a: 0, exp: "Task 2 = <b>you</b> ask. The examiner plays a role and answers. Task 1 is the part where you answer about yourself." },
+      { t: "type", kid: "t2c", topic: "questions", q: "Demandez à la directrice : <b>Are you looking for waiters?</b>", a: ["Vous cherchez des serveurs ?"], alt: ["Est-ce que vous cherchez des serveurs ?"], hint: "vous cherchez + des + plural", exp: "<span class='fr'>Vous cherchez des serveurs ?</span> des + plural -s." },
+      { t: "type", kid: "t2d", topic: "questions", q: "Demandez : <b>Is the hotel big?</b>", a: ["L'hôtel est grand ?"], alt: ["Est-ce que l'hôtel est grand ?"], hint: "l'hôtel est + adjective", exp: "<span class='fr'>L'hôtel est grand ?</span> hôtel is masculine, so grand." },
+      { t: "oral", kid: "t2o", mode: "talk", title: "Tâche 2 : vos questions, 3 fois", prompt: "Préparez vos questions (2 minutes), puis posez six questions à la directrice de l'hôtel.", rounds: [90, 70, 50], check: "Did you use <i>vous</i> in every question? Did your voice go up at the end? Did you ask at least five questions without stopping?", model: "Bonjour madame ! Vous cherchez des serveurs ? Vous cherchez aussi des cuisiniers ? Le travail est le soir ? Le travail est aussi le week-end ? L'hôtel est grand ? Les collègues sont comment ?", useBuilder: false },
       { t: "recorder", key: "main" }
     ]
   },
@@ -289,7 +295,7 @@ Usually <b>masculine</b>: <b>-ment</b> (<span class="fr">un appartement</span>),
   },
   /* ===================== STAGE 7: READING ===================== */
   {
-    id: "s7", part: 2, minutes: 9, title: "Lecture : la classe de français de Lucía",
+    id: "s7", part: 2, minutes: 9, title: { tcf: "TCF, compréhension écrite : La classe de français de Lucía", tef: "TEF, compréhension écrite : La classe de français de Lucía" },
     exam: { tcf: "TCF reading questions often ask \"who\": read for the jobs and the people, man or woman, one or several.", tef: "TEF reading questions often ask \"who\": read for the jobs and the people, man or woman, one or several." },
     blocks: [
       { t: "teach", html: `
@@ -306,6 +312,18 @@ Usually <b>masculine</b>: <b>-ment</b> (<span class="fr">un appartement</span>),
       { t: "mc", topic: "reading", q: "Au Canada, Lucía est…", o: ["journaliste", "serveuse", "étudiante seulement"], a: 1, exp: "<span class='fr'>Je suis serveuse dans un hôtel, mais au Pérou, je suis journaliste !</span>" },
       { t: "mc", topic: "reading", q: "Vrai ou faux : le professeur est une femme.", o: ["Vrai", "Faux"], a: 1, exp: "Faux: <span class='fr'>Notre prof, Marc… Il est aussi musicien.</span>" },
       { t: "type", topic: "reading", q: "Imaginez que vous êtes Lucía (relisez son message). Répondez à sa place : <span class='fr'>Qu'est-ce que vous faites au Canada ?</span>", a: ["Je suis serveuse dans un hôtel."], alt: ["Je suis serveuse.", "Au Canada, je suis serveuse dans un hôtel."], hint: "feminine job + where", exp: "<span class='fr'>Je suis serveuse dans un hôtel.</span>" }
+    ]
+  },
+  /* ===================== EXAM DOCUMENTS ===================== */
+  {
+    id: "s7d", part: 2, minutes: 7, title: { tcf: "TCF, compréhension écrite : des offres d'emploi", tef: "TEF, compréhension écrite : des offres d'emploi" },
+    exam: { tcf: "The TCF reading test (39 questions, 60 minutes) starts with very simple messages and short letters, then ads, menus and timetables. For each question, one answer is correct.", tef: "The TEF reading test (40 questions, 60 minutes) starts with everyday documents (flyers, notices, small ads), then a text with gaps. Read the questions first, then find the answer in the document." },
+    blocks: [
+      { t: "teach", html: "<p>Lisez les trois offres d'emploi.</p><div class=\"info\"><b>Format d'examen.</b> Short ads like these come early in both reading tests (TCF and TEF). Read the question, then find the ad that answers it.</div><div class=\"tip\">Nouveaux mots : <span class=\"fr\">une offre d'emploi</span> = a job offer, <span class=\"fr\">une pharmacie</span> = a pharmacy, <span class=\"fr\">un salon de coiffure</span> = a hair salon.</div><div class=\"reading\"><p><b>Offres d'emploi</b></p><p><b>1.</b> <span class=\"fr\">Hôtel Bellevue, Moncton : cherche deux serveurs ou serveuses, le soir.</span></p><p><b>2.</b> <span class=\"fr\">Pharmacie du Parc : cherche un pharmacien ou une pharmacienne. Vous parlez anglais et français ?</span></p><p><b>3.</b> <span class=\"fr\">Salon de coiffure Belle : cherche une coiffeuse, le week-end.</span></p></div>" },
+      { t: "mc", kid: "d1", topic: "reading", q: "Vous êtes coiffeuse. Vous appelez…", o: ["le salon de coiffure Belle", "l'hôtel Bellevue", "la pharmacie du Parc"], a: 0, exp: "Ad 3: <span class='fr'>cherche une coiffeuse</span>." },
+      { t: "mc", kid: "d2", topic: "reading", q: "L'hôtel cherche…", o: ["deux serveurs ou serveuses", "un pharmacien", "une coiffeuse"], a: 0, exp: "Ad 1: <span class='fr'>cherche deux serveurs ou serveuses</span>." },
+      { t: "mc", kid: "d3", topic: "reading", q: "Pour la pharmacie, vous parlez…", o: ["anglais et français", "espagnol", "arabe et anglais"], a: 0, exp: "Ad 2: <span class='fr'>Vous parlez anglais et français ?</span>" },
+      { t: "mc", kid: "d4", topic: "reading", q: "Le salon de coiffure cherche une coiffeuse…", o: ["le week-end", "le soir", "la nuit"], a: 0, exp: "Ad 3: <span class='fr'>le week-end</span>." }
     ]
   },
   /* ===================== STAGE 8: FINAL CHALLENGE ===================== */
@@ -347,7 +365,7 @@ Usually <b>masculine</b>: <b>-ment</b> (<span class="fr">un appartement</span>),
       { t: "order", topic: "plural", q: "Construisez : <b>We are looking for two waitresses and a cook.</b>", w: ["Nous", "cherchons", "deux", "serveuses", "et", "un", "cuisinier."], exp: "<span class='fr'>Nous cherchons deux serveuses et un cuisinier.</span>" },
       { t: "teach", html: `<h4>Part 2: writing</h4>` },
       { t: "write", id: "w1", title: "The jobs in your family",
-        prompt: "Write <b>50 to 80 words</b> about your job and the jobs of at least three people in your family. Use only French from Lessons 1 to 5.",
+        prompt: { tcf: "<b>TCF, tâche 1 (version A1).</b> In the exam, Task 1 is a short message to a friend, a neighbour or a colleague, where you describe or give information. Write <b>50 to 80 words</b> about your job and the jobs of at least three people in your family. Use only French from Lessons 1 to 5.", tef: "<b>TEF, section A (the base).</b> In the exam you continue a short news article; that needs the past tense, which comes later in Level 1. Here you train the base of every TEF text: short, correct sentences. Write <b>50 to 80 words</b> about your job and the jobs of at least three people in your family. Use only French from Lessons 1 to 5." },
         checklist: ["Your job (je suis … / je travaille dans …)", "At least three family members with mon / ma / mes", "At least one feminine job", "At least one plural (mes … sont …)", "One sentence with mais or aussi"],
         checks: [
           function(t){ return / je suis [a-zà-ÿ]+/.test(t) || / je travaille /.test(t); },

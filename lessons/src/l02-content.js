@@ -366,10 +366,11 @@ So one sentence can have both: <span class="fr">Ma langue maternelle est le russ
   },
   /* ===================== STAGE 6: LISTENING ===================== */
   {
-    id: "s6", part: 2, minutes: 10, title: "Écoute : un nouvel étudiant à l'école de langues",
+    id: "s6", part: 2, minutes: 14, title: { tcf: "TCF, compréhension orale : Un nouvel étudiant à l'école de langues", tef: "TEF, compréhension orale : Un nouvel étudiant à l'école de langues" },
     exam: { tcf: "The first documents of the TCF listening test are short everyday dialogues like this one. In the TCF listening test each recording plays <b>only once</b>, and the question comes <b>after</b> it. Train for that: press Écouter <b>before</b> you read the questions, listen once, then answer. Listen again only to check, then open the transcript.",
       tef: "In the TEF listening test (40 questions in 40 minutes), the first documents are short everyday dialogues like this one. Train the exam habit from today: read the questions first, then listen and answer. Here you may listen again, but try to answer after one or two listens before you open the transcript." },
     blocks: [
+      { t: "teach", kid: "xl", html: { tcf: "<div class=\"tcf\"><b>Format TCF : compréhension orale.</b> The listening test (39 questions, 35 minutes) starts with short everyday dialogues and messages on familiar topics. Each recording plays <b>once</b>, then you see the question and choose one answer. This dialogue trains exactly that.</div>", tef: "<div class=\"tcf\"><b>Format TEF : compréhension orale.</b> The listening test (40 questions, 40 minutes) starts with short everyday conversations, then public announcements and phone messages. Each recording plays <b>once</b>, and you read the questions <b>before</b> it starts. This dialogue trains exactly that.</div>" } },
       { t: "listen", id: "d1", title: "Omar arrives at a language school in Montréal",
         intro: "Omar is a new student. The secretary asks him some questions. New words: <span class='fr'>nouveau</span> = new, <span class='fr'>bienvenue</span> = welcome.",
         lines: [
@@ -397,7 +398,11 @@ So one sentence can have both: <span class="fr">Ma langue maternelle est le russ
       { t: "mc", topic: "listening", q: "Omar étudie le français pour…", o: ["son travail", { tcf: "le TCF", tef: "le TEF" }, "sa femme"], a: 1, exp: { tcf: "<span class='fr'>J'étudie le français pour le TCF.</span> Like you.", tef: "<span class='fr'>J'étudie le français pour le TEF.</span> Like you." } },
       { t: "type", topic: "listening", q: "Dictée. Écoutez et écrivez : <button class='play' data-say='Je ne travaille pas.'>Écouter</button>", a: ["Je ne travaille pas."], hint: "A negative sentence with travailler", exp: "<span class='fr'>Je ne travaille pas.</span> Listen for the small word <b>ne</b>: in fast speech it is short, but it is there." },
       { t: "type", topic: "listening", q: "Dictée. Écoutez et écrivez : <button class='play' data-say='Nous avons deux enfants.'>Écouter</button>", a: ["Nous avons deux enfants."], alt: ["Nous avons 2 enfants."], hint: "nous + avoir + a number", exp: "<span class='fr'>Nous avons deux enfants.</span> Two liaisons: <span class='fr'>nous avons</span> <span class='ipa'>/nu.za.vɔ̃/</span> and <span class='fr'>deux enfants</span> <span class='ipa'>/dø.zɑ̃.fɑ̃/</span>." },
-      { t: "oral", kid: "o6", mode: "shadow", title: "Écho et shadowing sur le dialogue", line: "d1" }
+      { t: "oral", kid: "o6", mode: "shadow", title: "Écho et shadowing sur le dialogue", line: "d1" },
+      { t: "listen", kid: "vm", id: "d2", title: "Un message sur le répondeur", intro: "A phone message: messages like this one come early in the listening test. <span class='fr'>un répondeur</span> = an answering machine, <span class='fr'>c'est Paul</span> = it's Paul (on the phone), <span class='fr'>la classe</span> = the class, <span class='fr'>pays</span> = countries.", lines: [ { who: "Paul", v: "m", fr: "Bonjour madame Haddad, c'est Paul, le professeur de français." }, { who: "Paul", v: "m", fr: "J'habite à Laval, mais je travaille à Montréal, à l'école de langues." }, { who: "Paul", v: "m", fr: "Dans la classe, nous sommes dix étudiants. Il y a des étudiants de six pays." }, { who: "Paul", v: "m", fr: "Au revoir, madame !" } ] },
+      { t: "mc", kid: "vm1", topic: "listening", q: "Paul est…", o: ["professeur de français", "ingénieur", "étudiant"], a: 0, exp: "<span class='fr'>c'est Paul, le professeur de français</span>" },
+      { t: "mc", kid: "vm2", topic: "listening", q: "Paul travaille…", o: ["à Montréal", "à Laval", "à Québec"], a: 0, exp: "<span class='fr'>J'habite à Laval, mais je travaille à Montréal.</span> He lives in Laval but works in Montréal." },
+      { t: "mc", kid: "vm3", topic: "listening", q: "Dans la classe, il y a…", o: ["dix étudiants", "deux étudiants", "six étudiants"], a: 0, exp: "<span class='fr'>nous sommes dix étudiants</span>. Six is the number of countries." }
     ]
   },
   /* ===================== STAGE 7: TCF TASK 1 ===================== */
@@ -469,7 +474,7 @@ So one sentence can have both: <span class="fr">Ma langue maternelle est le russ
   },
   /* ===================== STAGE 8: READING ===================== */
   {
-    id: "s8", part: 2, minutes: 8, title: "Lecture : le message de Daniela sur un forum",
+    id: "s8", part: 2, minutes: 8, title: { tcf: "TCF, compréhension écrite : Le message de Daniela sur un forum", tef: "TEF, compréhension écrite : Le message de Daniela sur un forum" },
     exam: { tcf: "There is no reading in the speaking test, but the TCF reading test starts with short real-life texts like this one: messages, posts and notices. And every sentence in this message is one you can reuse to talk about yourself.",
       tef: "There is no reading in the speaking test, but the TEF reading test (40 questions in 60 minutes) starts with short real-life texts like this one: messages, posts and notices. And every sentence in this message is one you can reuse to talk about yourself." },
     blocks: [
@@ -489,6 +494,23 @@ So one sentence can have both: <span class="fr">Ma langue maternelle est le russ
       { t: "mc", topic: "reading", q: "Vrai ou faux : Les parents de Daniela parlent français.", o: ["Vrai", "Faux"], a: 1, exp: "Faux: Daniela writes <span class='fr'>Ils ne parlent pas français.</span> The negative ne … pas is the key." },
       { t: "mc", topic: "reading", q: "Daniela parle quelles langues ?", o: ["espagnol et anglais", "espagnol et français", "anglais et français"], a: 0, exp: "Daniela writes <span class='fr'>Je parle espagnol et anglais, mais le français, c'est difficile !</span> mais (but) shows that French is the hard one." },
       { t: "type", topic: "reading", q: "Imaginez que vous êtes Daniela (relisez son message). Répondez à sa place : <span class='fr'>Vous avez des enfants ?</span>", a: ["Oui, nous avons une fille."], alt: ["Oui, j'ai une fille.", "Oui, nous avons une fille, Sofia.", "Oui, j'ai une fille, Sofia.", "Oui, une fille."], hint: "oui, nous avons …", exp: "Daniela wrote <span class='fr'>Nous avons une fille, Sofia.</span> As Daniela, you use avoir: <span class='fr'>Oui, nous avons une fille.</span>" }
+    ]
+  },
+  /* ===================== EXAM DOCUMENTS ===================== */
+  {
+    id: "s8d", part: 2, minutes: 8, title: { tcf: "TCF, compréhension écrite : un courriel", tef: "TEF, compréhension écrite : un texte à trous" },
+    exam: { tcf: "The TCF reading test (39 questions, 60 minutes) starts with very simple messages and short letters, then ads, menus and timetables. For each question, one answer is correct.", tef: "The TEF reading test (40 questions, 60 minutes) starts with everyday documents (flyers, notices, small ads), then a text with gaps. Read the questions first, then find the answer in the document." },
+    blocks: [
+      { t: "teach", html: { tcf: "<p>Lisez le courriel.</p><div class=\"info\"><b>Format TCF.</b> The first reading questions are short messages and letters like this email.</div><div class=\"tip\">Nouveau mot : <span class=\"fr\">un courriel</span> = an email (the word used in Canada).</div><div class=\"reading\"><p><b>Courriel</b></p><p><span class=\"fr\">Bonjour Paula,</span></p><p><span class=\"fr\">Je m'appelle Hamid. J'habite à Ottawa avec ma femme et mes deux enfants.</span> <span class=\"fr\">Ma femme est professeure, elle travaille dans une école.</span> <span class=\"fr\">Mes enfants ont six et neuf ans.</span> <span class=\"fr\">Nous parlons arabe et français.</span></p><p><span class=\"fr\">Au revoir, Hamid</span></p></div>", tef: "<p>Lisez le message et choisissez le bon mot pour chaque blanc.</p><div class=\"info\"><b>Format TEF.</b> Questions 8 to 17 of the reading test are a short text with gaps. For each gap you choose the right word.</div><div class=\"reading\"><p><b>Message sur un forum</b></p><p>Bonjour ! Je m'appelle Inês, je suis portugaise. J'___ (1) à Toronto avec mon mari. Nous ___ (2) deux enfants. Mon mari ___ (3) dans une grande entreprise. Moi, je ne travaille ___ (4). Nous parlons portugais et anglais, et nous ___ (5) le français.</p></div>" } },
+      { t: "mc", kid: "d1", exam: "tcf", topic: "reading", q: "Hamid habite…", o: ["à Ottawa", "à Montréal", "en Algérie"], a: 0, exp: "<span class='fr'>J'habite à Ottawa avec ma femme et mes deux enfants.</span>" },
+      { t: "mc", kid: "d2", exam: "tcf", topic: "reading", q: "Hamid a…", o: ["un enfant", "deux enfants", "trois enfants"], a: 1, exp: "<span class='fr'>mes deux enfants</span>" },
+      { t: "mc", kid: "d3", exam: "tcf", topic: "reading", q: "La femme de Hamid…", o: ["travaille dans une école", "travaille dans une grande entreprise", "ne travaille pas"], a: 0, exp: "<span class='fr'>Ma femme est professeure, elle travaille dans une école.</span>" },
+      { t: "mc", kid: "d4", exam: "tcf", topic: "reading", q: "Vrai ou faux : la famille parle arabe et français.", o: ["Vrai", "Faux"], a: 0, exp: "Vrai: <span class='fr'>Nous parlons arabe et français.</span>" },
+      { t: "mc", kid: "e1", exam: "tef", topic: "reading", q: "Blanc 1 : J'___ à Toronto.", o: ["habite", "habites", "habitons"], a: 0, exp: "je → -e, and je becomes j' before a vowel: <span class='fr'>J'habite</span>." },
+      { t: "mc", kid: "e2", exam: "tef", topic: "reading", q: "Blanc 2 : Nous ___ deux enfants.", o: ["avons", "sommes", "ont"], a: 0, exp: "avoir with nous: <span class='fr'>nous avons</span>. Children are something you have, so avoir." },
+      { t: "mc", kid: "e3", exam: "tef", topic: "reading", q: "Blanc 3 : Mon mari ___ dans une grande entreprise.", o: ["travaille", "travailles", "travaillons"], a: 0, exp: "<span class='fr'>mon mari</span> = il, so <span class='fr'>travaille</span>." },
+      { t: "mc", kid: "e4", exam: "tef", topic: "reading", q: "Blanc 4 : Moi, je ne travaille ___.", o: ["pas", "ne", "non"], a: 0, exp: "ne … pas: <span class='fr'>je ne travaille pas</span>." },
+      { t: "mc", kid: "e5", exam: "tef", topic: "reading", q: "Blanc 5 : nous ___ le français.", o: ["étudions", "étudie", "étudiez"], a: 0, exp: "nous → -ons: <span class='fr'>nous étudions</span>." }
     ]
   },
   /* ===================== STAGE 9: FINAL CHALLENGE ===================== */
@@ -539,7 +561,7 @@ So one sentence can have both: <span class="fr">Ma langue maternelle est le russ
       { t: "mc", topic: "sounds", q: "Vous entendez : <button class='play' data-say='Elles ont une maison.'>Écouter</button>", o: ["Elles sont une maison.", "Elles ont une maison."], a: 1, exp: "A z sound: <span class='fr'>Elles ont une maison.</span> = They have a house." },
       { t: "teach", html: `<h4>Part 2: writing</h4>` },
       { t: "write", id: "w1", title: "Write about your family and where you live",
-        prompt: "Write <b>50 to 80 words</b> in French about yourself and your family. Use only French you know from Lessons 1 and 2.",
+        prompt: { tcf: "<b>TCF, tâche 1 (version A1).</b> In the exam, Task 1 is a short message to a friend, a neighbour or a colleague, where you describe or give information. Write <b>50 to 80 words</b> in French about yourself and your family. Use only French you know from Lessons 1 and 2.", tef: "<b>TEF, section A (the base).</b> In the exam you continue a short news article; that needs the past tense, which comes later in Level 1. Here you train the base of every TEF text: short, correct sentences. Write <b>50 to 80 words</b> in French about yourself and your family. Use only French you know from Lessons 1 and 2." },
         checklist: ["Where you live (city and country, with à and au / en / aux)", "The languages you speak", "Your situation (married, single…) and your children, or a negative sentence", "Two or three family members: names, where they live, what they do", "At least one sentence with <b>mais</b> and one with <b>ne … pas</b>"],
         checks: [
           function(t){ return / (j'habite|nous habitons|on habite) à [a-zà-ÿ-]+/.test(t) && / (au|en|aux) [a-zà-ÿ-]+/.test(t); },

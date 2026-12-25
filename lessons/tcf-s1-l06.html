@@ -435,9 +435,10 @@ Plural: <span class="fr">Ce sont des amis.</span> (They are friends.)</div>
   },
   /* ===================== STAGE 5: LISTENING ===================== */
   {
-    id: "s5", part: 2, minutes: 12, title: "Écoute : la visite d'un appartement",
+    id: "s5", part: 2, minutes: 12, title: { tcf: "TCF, compréhension orale : La visite d'un appartement", tef: "TEF, compréhension orale : La visite d'un appartement" },
     exam: { tcf: "Visits and descriptions of places are common in the TCF listening test. In the TCF listening test each recording plays <b>only once</b>, and the question comes <b>after</b> it. Train for that: press Écouter <b>before</b> you read the questions, listen once, then answer. Listen again only to check, then open the transcript.", tef: "In the TEF listening test, visits and descriptions of places are common. Read the questions first: they tell you which rooms and places to listen for." },
     blocks: [
+      { t: "teach", kid: "xl", html: { tcf: "<div class=\"tcf\"><b>Format TCF : compréhension orale.</b> The listening test (39 questions, 35 minutes) starts with short everyday dialogues and messages on familiar topics. Each recording plays <b>once</b>, then you see the question and choose one answer. This dialogue trains exactly that.</div>", tef: "<div class=\"tcf\"><b>Format TEF : compréhension orale.</b> The listening test (40 questions, 40 minutes) starts with short everyday conversations, then public announcements and phone messages. Each recording plays <b>once</b>, and you read the questions <b>before</b> it starts. This dialogue trains exactly that.</div>" } },
       { t: "listen", id: "d1", title: "Tomás visits an apartment in Laval",
         intro: "Madame Okafor shows her apartment to Tomás. New words: <span class='fr'>voici</span> = here is, <span class='fr'>combien de</span> = how many, <span class='fr'>beaucoup</span> = a lot.",
         lines: [
@@ -505,7 +506,7 @@ New things (un / une / des): <span class="fr">Il y a un balcon ?</span> <span cl
   },
   /* ===================== STAGE 7: READING ===================== */
   {
-    id: "s7", part: 2, minutes: 9, title: "Lecture : le quartier de Ji-woo",
+    id: "s7", part: 2, minutes: 9, title: { tcf: "TCF, compréhension écrite : Le quartier de Ji-woo", tef: "TEF, compréhension écrite : Le quartier de Ji-woo" },
     exam: { tcf: "In TCF reading, descriptions of places test details: read each question, then find the one sentence that answers it.", tef: "In TEF reading, descriptions of places test details: read each question, then find the one sentence that answers it." },
     blocks: [
       { t: "teach", html: `
@@ -522,6 +523,23 @@ New things (un / une / des): <span class="fr">Il y a un balcon ?</span> <span cl
       { t: "mc", topic: "reading", q: "La bibliothèque est…", o: ["petite", "très belle", "loin"], a: 1, exp: "<span class='fr'>La bibliothèque est très belle.</span>" },
       { t: "mc", topic: "reading", q: "Vrai ou faux : Ji-woo aime l'hiver.", o: ["Vrai", "Faux"], a: 1, exp: "Faux: <span class='fr'>Je déteste l'hiver !</span> l'hiver = winter." },
       { t: "type", topic: "reading", q: "Imaginez que vous êtes Ji-woo (relisez son message). Répondez à sa place : <span class='fr'>Qu'est-ce qu'il y a dans votre quartier ?</span>", a: ["Il y a des cafés, des restaurants et une bibliothèque."], alt: ["Dans mon quartier, il y a des cafés, des restaurants et une bibliothèque.", "Il y a des cafés, des restaurants, une bibliothèque et des petits magasins."], hint: "il y a des …", exp: "<span class='fr'>Il y a des cafés, des restaurants et une bibliothèque.</span>" }
+    ]
+  },
+  /* ===================== EXAM DOCUMENTS ===================== */
+  {
+    id: "s7d", part: 2, minutes: 8, title: { tcf: "TCF, compréhension écrite : des petites annonces", tef: "TEF, compréhension écrite : un texte à trous" },
+    exam: { tcf: "The TCF reading test (39 questions, 60 minutes) starts with very simple messages and short letters, then ads, menus and timetables. For each question, one answer is correct.", tef: "The TEF reading test (40 questions, 60 minutes) starts with everyday documents (flyers, notices, small ads), then a text with gaps. Read the questions first, then find the answer in the document." },
+    blocks: [
+      { t: "teach", html: { tcf: "<p>Lisez les petites annonces.</p><div class=\"info\"><b>Format TCF.</b> Ads like these come early in the reading test. Read the question, then find the ad that answers it.</div><div class=\"tip\">Nouveau mot : <span class=\"fr\">une petite annonce</span> = a small ad.</div><div class=\"reading\"><p><b>Petites annonces : appartements</b></p><p><b>1.</b> <span class=\"fr\">Laval : grand appartement, deux chambres, un salon et une cuisine. Il y a un balcon.</span></p><p><b>2.</b> <span class=\"fr\">Montréal : petit appartement, une chambre, dans un quartier calme. Il n'y a pas de balcon.</span></p><p><b>3.</b> <span class=\"fr\">Sherbrooke : appartement pour étudiants, trois chambres, dans un quartier avec des cafés et une bibliothèque.</span></p></div>", tef: "<p>Lisez le message et choisissez le bon mot pour chaque blanc.</p><div class=\"info\"><b>Format TEF.</b> Questions 8 to 17 of the reading test are a short text with gaps. For each gap you choose the right word.</div><div class=\"reading\"><p><b>Message à une amie</b></p><p>Salut Clara ! J'habite dans ___ (1) appartement à Laval. ___ (2) appartement est petit, mais ___ (3) cuisine est très jolie. Dans le quartier, il y a ___ (4) cafés et ___ (5) bibliothèque.</p></div>" } },
+      { t: "mc", kid: "d1", exam: "tcf", topic: "reading", q: "Quel appartement a un balcon ?", o: ["l'appartement 1, à Laval", "l'appartement 2, à Montréal", "l'appartement 3, à Sherbrooke"], a: 0, exp: "Ad 1: <span class='fr'>Il y a un balcon.</span> Ad 2 says <span class='fr'>Il n'y a pas de balcon.</span>" },
+      { t: "mc", kid: "d2", exam: "tcf", topic: "reading", q: "L'appartement de Montréal a…", o: ["une chambre", "deux chambres", "trois chambres"], a: 0, exp: "Ad 2: <span class='fr'>petit appartement, une chambre</span>." },
+      { t: "mc", kid: "d3", exam: "tcf", topic: "reading", q: "L'appartement pour étudiants est à…", o: ["Sherbrooke", "Laval", "Montréal"], a: 0, exp: "Ad 3: <span class='fr'>Sherbrooke : appartement pour étudiants</span>." },
+      { t: "mc", kid: "d4", exam: "tcf", topic: "reading", q: "Le quartier de l'appartement 2 est…", o: ["calme", "grand", "joli"], a: 0, exp: "Ad 2: <span class='fr'>dans un quartier calme</span>." },
+      { t: "mc", kid: "e1", exam: "tef", topic: "reading", q: "Blanc 1 : J'habite dans ___ appartement à Laval.", o: ["un", "le", "une"], a: 0, exp: "First time you speak of it, so un; appartement is masculine: <span class='fr'>un appartement</span>." },
+      { t: "mc", kid: "e2", exam: "tef", topic: "reading", q: "Blanc 2 : ___ appartement est petit.", o: ["L'", "Un", "La"], a: 0, exp: "Now it is known: le, and le becomes l' before a vowel: <span class='fr'>L'appartement</span>." },
+      { t: "mc", kid: "e3", exam: "tef", topic: "reading", q: "Blanc 3 : mais ___ cuisine est très jolie.", o: ["la", "une", "le"], a: 0, exp: "The kitchen of this apartment, a known thing; cuisine is feminine: <span class='fr'>la cuisine</span>." },
+      { t: "mc", kid: "e4", exam: "tef", topic: "reading", q: "Blanc 4 : il y a ___ cafés.", o: ["des", "les", "un"], a: 0, exp: "After il y a, new things: un, une, des. Plural: <span class='fr'>des cafés</span>." },
+      { t: "mc", kid: "e5", exam: "tef", topic: "reading", q: "Blanc 5 : et ___ bibliothèque.", o: ["une", "la", "des"], a: 0, exp: "After il y a, a new thing, feminine: <span class='fr'>une bibliothèque</span>." }
     ]
   },
   /* ===================== STAGE 8: FINAL CHALLENGE ===================== */
@@ -563,7 +581,7 @@ New things (un / une / des): <span class="fr">Il y a un balcon ?</span> <span cl
       { t: "order", topic: "choice", q: "Construisez : <b>I live in an apartment, but I prefer houses.</b>", w: ["J'habite", "dans", "un", "appartement,", "mais", "je", "préfère", "les", "maisons."], exp: "<span class='fr'>un appartement</span> (have), <span class='fr'>les maisons</span> (prefer)." },
       { t: "teach", html: `<h4>Part 2: writing</h4>` },
       { t: "write", id: "w1", title: "Your home and your neighbourhood",
-        prompt: "Write <b>50 to 80 words</b> about where you live: your home, the rooms, your neighbourhood and what you like or don't like. Use only French from Lessons 1 to 6.",
+        prompt: { tcf: "<b>TCF, tâche 1 (version A1).</b> In the exam, Task 1 is a short message to a friend, a neighbour or a colleague, where you describe or give information. Write <b>50 to 80 words</b> about where you live: your home, the rooms, your neighbourhood and what you like or don't like. Use only French from Lessons 1 to 6.", tef: "<b>TEF, section A (the base).</b> In the exam you continue a short news article; that needs the past tense, which comes later in Level 1. Here you train the base of every TEF text: short, correct sentences. Write <b>50 to 80 words</b> about where you live: your home, the rooms, your neighbourhood and what you like or don't like. Use only French from Lessons 1 to 6." },
         checklist: ["Where you live (j'habite dans un / une … à …)", "The rooms with il y a + un / une / des", "One detail with le / la / l' / les", "One negative (il n'y a pas de …)", "One like or dislike (j'aime / je déteste le …)"],
         checks: [
           function(t){ return / j'habite (dans|à) /.test(t); },

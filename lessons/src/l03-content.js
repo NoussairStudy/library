@@ -300,10 +300,11 @@ New words: <span class="fr">mes collègues</span> (my colleagues), <span class="
   },
   /* ===================== STAGE 6: LISTENING ===================== */
   {
-    id: "s6", part: 2, minutes: 10, title: "Écoute : deux collègues parlent de leur journée",
+    id: "s6", part: 2, minutes: 10, title: { tcf: "TCF, compréhension orale : Deux collègues parlent de leur journée", tef: "TEF, compréhension orale : Deux collègues parlent de leur journée" },
     exam: { tcf: "In the TCF listening test each recording plays <b>only once</b>, and the question comes <b>after</b> it. Train for that: press Écouter <b>before</b> you read the questions, listen once, then answer. Listen again only to check (two listens at most), then open the transcript.",
       tef: "In the TEF listening test (40 questions in 40 minutes), dialogues about habits are common. Read the questions first, then listen. Here you may listen again, but try to answer after one or two listens before you open the transcript." },
     blocks: [
+      { t: "teach", kid: "xl", html: { tcf: "<div class=\"tcf\"><b>Format TCF : compréhension orale.</b> The listening test (39 questions, 35 minutes) starts with short everyday dialogues and messages on familiar topics. Each recording plays <b>once</b>, then you see the question and choose one answer. This dialogue trains exactly that.</div>", tef: "<div class=\"tcf\"><b>Format TEF : compréhension orale.</b> The listening test (40 questions, 40 minutes) starts with short everyday conversations, then public announcements and phone messages. Each recording plays <b>once</b>, and you read the questions <b>before</b> it starts. This dialogue trains exactly that.</div>" } },
       { t: "listen", id: "d1", title: "Kwame and Priya at the hospital, in the morning",
         intro: "Kwame and Priya work in a hospital in Toronto. They talk before work. New words: <span class='fr'>un peu</span> = a little (Lesson 2), <span class='fr'>la nuit</span> = at night, <span class='fr'>avec plaisir</span> = with pleasure.",
         lines: [
@@ -332,7 +333,7 @@ New words: <span class="fr">mes collègues</span> (my colleagues), <span class="
   },
   /* ===================== STAGE 7: TCF TASK 1 ===================== */
   {
-    id: "s7", exam_only: "tcf", part: 2, minutes: 15, tcf: true, title: "TCF, tâche 1 : parler de sa journée",
+    id: "s7", exam_only: "tcf", part: 2, minutes: 23, tcf: true, title: "TCF, tâches 1 et 2 : parler de sa journée, poser des questions",
     exam: "When the examiner asks about your day, don't answer with one sentence. Three or four short sentences linked by <span class='fr'>d'abord</span>, <span class='fr'>ensuite</span>, <span class='fr'>après</span>, plus one negative or one preference (<span class='fr'>je préfère…</span>), show a real A1 level and more.",
     blocks: [
       { t: "teach", html: `
@@ -358,6 +359,11 @@ New words: <span class="fr">mes collègues</span> (my colleagues), <span class="
       { t: "order", topic: "routine", q: "Construisez une réponse d'examen : <b>In the evening, I go home and I cook.</b>", w: ["Le", "soir,", "je", "rentre", "à", "la", "maison", "et", "je", "cuisine."], exp: "<span class='fr'>Le soir, je rentre à la maison et je cuisine.</span>" },
       { t: "builder" },
       { t: "oral", kid: "o7", mode: "talk", title: "Votre journée, 3 fois", prompt: "Parlez-moi de votre journée.", rounds: [60, 45, 30], check: "Time words (le matin, le soir) and order words (d'abord, ensuite)? <i>je me lève</i> with me? One negative? Fix one thing, then go again, faster.", model: "Le matin, je me lève tôt. D'abord, je me douche, ensuite je m'habille. Après, je commence le travail. Le soir, je rentre à la maison et je cuisine. Enfin, je me couche.", useBuilder: true },
+      { t: "teach", kid: "t2", html: "<h4>TCF, tâche 2 : poser des questions</h4><div class=\"info\"><b>The real Task 2.</b> It lasts 5 min 30: 2 minutes to prepare, then about 3 min 30 of conversation. The examiner plays a role in an everyday situation, and <b>you</b> ask the questions to get information. Here is an easy A1 version, with only the French you know.</div><div class=\"advert\"><p><b>Sujet</b></p><p><span class=\"fr\">Vous cherchez un partenaire pour parler français.</span> <span class=\"fr\">Vous parlez avec Sami, un étudiant.</span> <span class=\"fr\">Posez des questions sur sa journée.</span></p></div><p class=\"small\">posez des questions = ask questions, sa journée = his day.</p><div class=\"rule\"><table><tr><th>You want to know…</th><th>You ask</th></tr><tr><td>if he gets up early</td><td><span class=\"fr\">Vous vous levez tôt ?</span></td></tr><tr><td>if he works in the morning</td><td><span class=\"fr\">Vous travaillez le matin ?</span></td></tr><tr><td>if he eats at home at noon</td><td><span class=\"fr\">Vous mangez à la maison le midi ?</span></td></tr><tr><td>what he does in the evening</td><td><span class=\"fr\">Le soir, vous cuisinez ? Vous regardez la télé ?</span></td></tr><tr><td>if he goes to bed late</td><td><span class=\"fr\">Vous vous couchez tard ?</span></td></tr><tr><td>if he goes for walks at the weekend</td><td><span class=\"fr\">Vous vous promenez le week-end ?</span></td></tr></table></div><div class=\"tcf\">In Task 2 the examiner answers briefly. Listen, say <span class=\"fr\">Merci.</span> or <span class=\"fr\">Oui.</span>, then ask the next question. Students lose points when they stop after two questions.</div>" },
+      { t: "mc", kid: "t2b", topic: "questions", q: "In TCF Task 2, you mainly…", o: ["ask the examiner questions to get information", "answer questions about yourself", "read a text out loud"], a: 0, exp: "Task 2 = <b>you</b> ask. The examiner plays a role and answers. Task 1 is the part where you answer about yourself." },
+      { t: "type", kid: "t2c", topic: "questions", q: "Demandez à Sami (avec vous) : <b>Do you get up early?</b>", a: ["Vous vous levez tôt ?"], alt: ["Est-ce que vous vous levez tôt ?"], hint: "vous vous + -ez", exp: "<span class='fr'>Vous vous levez tôt ?</span> vous twice with a pronominal verb." },
+      { t: "type", kid: "t2d", topic: "questions", q: "Demandez à Sami (avec vous) : <b>Do you go for walks at the weekend?</b>", a: ["Vous vous promenez le week-end ?"], alt: ["Est-ce que vous vous promenez le week-end ?"], hint: "vous vous promenez", exp: "<span class='fr'>Vous vous promenez le week-end ?</span> No è with vous." },
+      { t: "oral", kid: "t2o", mode: "talk", title: "Tâche 2 : vos questions, 3 fois", prompt: "Préparez vos questions (2 minutes), puis posez six questions à Sami sur sa journée.", rounds: [90, 70, 50], check: "Did you use <i>vous</i> in every question? Did your voice go up at the end? Did you ask at least five questions without stopping?", model: "Bonjour Sami ! Vous vous levez tôt ? Vous travaillez le matin ? Vous mangez à la maison le midi ? Le soir, vous cuisinez ? Vous vous couchez tard ? Vous vous promenez le week-end ?", useBuilder: false },
       { t: "recorder", key: "main" }
     ]
   },
@@ -397,7 +403,7 @@ New words: <span class="fr">mes collègues</span> (my colleagues), <span class="
   },
   /* ===================== STAGE 8: READING ===================== */
   {
-    id: "s8", part: 2, minutes: 8, title: "Lecture : la journée de Maricel",
+    id: "s8", part: 2, minutes: 8, title: { tcf: "TCF, compréhension écrite : La journée de Maricel", tef: "TEF, compréhension écrite : La journée de Maricel" },
     exam: { tcf: "The TCF reading test starts with short real-life texts like this blog post. Read the questions first, then look for the answer in the text: the words are often the same.",
       tef: "The TEF reading test (40 questions in 60 minutes) starts with short real-life texts like this blog post. Read the questions first, then look for the answer in the text: the words are often the same." },
     blocks: [
@@ -416,6 +422,20 @@ New words: <span class="fr">mes collègues</span> (my colleagues), <span class="
       { t: "mc", topic: "reading", q: "Vrai ou faux : Maricel travaille le week-end.", o: ["Vrai", "Faux"], a: 1, exp: "Faux: <span class='fr'>Le week-end, je ne travaille pas.</span>" },
       { t: "mc", topic: "reading", q: "Ses enfants préfèrent…", o: ["le plat philippin", "la pizza", "le café"], a: 1, exp: "<span class='fr'>Mais mes enfants préfèrent la pizza !</span> mais (but) shows the contrast with her Filipino dish." },
       { t: "type", topic: "reading", q: "Imaginez que vous êtes Maricel (relisez son message). Répondez à sa place : <span class='fr'>Vous vous levez tôt ?</span>", a: ["Non, je me lève le midi."], alt: ["Non, je ne me lève pas tôt.", "Non, je ne me lève pas tôt, je me lève le midi.", "Non, je me lève le midi, je travaille la nuit."], hint: "non, je me lève le …", exp: "Maricel writes <span class='fr'>Je me lève le midi.</span> As Maricel: <span class='fr'>Non, je me lève le midi.</span>" }
+    ]
+  },
+  /* ===================== EXAM DOCUMENTS ===================== */
+  {
+    id: "s8d", part: 2, minutes: 7, title: { tcf: "TCF, compréhension écrite : un mot", tef: "TEF, compréhension écrite : une affiche" },
+    exam: { tcf: "The TCF reading test (39 questions, 60 minutes) starts with very simple messages and short letters, then ads, menus and timetables. For each question, one answer is correct.", tef: "The TEF reading test (40 questions, 60 minutes) starts with everyday documents (flyers, notices, small ads), then a text with gaps. Read the questions first, then find the answer in the document." },
+    blocks: [
+      { t: "teach", html: { tcf: "<p>Lisez le mot.</p><div class=\"info\"><b>Format TCF.</b> The first reading questions are short notes and messages like this one.</div><div class=\"tip\">Nouveaux mots : <span class=\"fr\">un mot</span> = a short note, <span class=\"fr\">bisous</span> = kisses (at the end of a message to a friend or family).</div><div class=\"reading\"><p><b>Un mot sur la table</b></p><p><span class=\"fr\">Salut Arnav !</span> <span class=\"fr\">Aujourd'hui, je commence le travail tôt et je rentre tard.</span> <span class=\"fr\">Le soir, je mange avec une collègue.</span> <span class=\"fr\">Le week-end, nous cuisinons ensemble ?</span> <span class=\"fr\">Bisous, Leila</span></p></div>", tef: "<p>Lisez l'affiche.</p><div class=\"info\"><b>Format TEF.</b> Questions 1 to 7 of the reading test are everyday documents like this poster.</div><div class=\"tip\">Nouveaux mots : <span class=\"fr\">une affiche</span> = a poster, <span class=\"fr\">un club de marche</span> = a walking club, <span class=\"fr\">marcher</span> = to walk, <span class=\"fr\">gratuit</span> = free, <span class=\"fr\">appelez</span> = call.</div><div class=\"reading\"><p><b>Affiche</b></p><p><span class=\"fr\">Club de marche de Gatineau</span></p><p><span class=\"fr\">Vous aimez marcher ?</span> <span class=\"fr\">Nous nous promenons ensemble le week-end, le matin.</span> <span class=\"fr\">Nous sommes vingt.</span> <span class=\"fr\">C'est gratuit !</span> <span class=\"fr\">Appelez Paulo.</span></p></div>" } },
+      { t: "mc", kid: "d1", exam: "tcf", topic: "reading", q: "Aujourd'hui, Leila rentre…", o: ["tard", "tôt", "le midi"], a: 0, exp: "<span class='fr'>je commence le travail tôt et je rentre tard</span>" },
+      { t: "mc", kid: "d2", exam: "tcf", topic: "reading", q: "Le soir, Leila mange…", o: ["avec une collègue", "avec Arnav", "à la maison"], a: 0, exp: "<span class='fr'>Le soir, je mange avec une collègue.</span>" },
+      { t: "mc", kid: "d3", exam: "tcf", topic: "reading", q: "Vrai ou faux : Leila commence le travail tard.", o: ["Vrai", "Faux"], a: 1, exp: "Faux: <span class='fr'>je commence le travail tôt</span>. She comes home late." },
+      { t: "mc", kid: "e1", exam: "tef", topic: "reading", q: "Le club se promène…", o: ["le week-end, le matin", "le soir", "la nuit"], a: 0, exp: "<span class='fr'>Nous nous promenons ensemble le week-end, le matin.</span>" },
+      { t: "mc", kid: "e2", exam: "tef", topic: "reading", q: "Dans le club, ils sont…", o: ["vingt", "deux", "dix"], a: 0, exp: "<span class='fr'>Nous sommes vingt.</span>" },
+      { t: "mc", kid: "e3", exam: "tef", topic: "reading", q: "Vrai ou faux : le club est gratuit.", o: ["Vrai", "Faux"], a: 0, exp: "Vrai: <span class='fr'>C'est gratuit !</span>" }
     ]
   },
   /* ===================== STAGE 9: FINAL CHALLENGE + REVIEW 1 ===================== */
@@ -468,7 +488,7 @@ New words: <span class="fr">mes collègues</span> (my colleagues), <span class="
       { t: "mc", topic: "sounds", q: "Vous entendez : <button class='play' data-say='Nous commençons.'>Écouter</button> How is it written?", o: ["Nous commençons.", "Nous commencons.", "Nous commenssons."], a: 0, exp: "<span class='fr'>Nous commençons</span>: the sound <span class='ipa'>/s/</span> before o needs ç." },
       { t: "teach", html: `<h4>Part 2: writing</h4>` },
       { t: "write", id: "w1", title: "Write about your day",
-        prompt: "Write <b>50 to 80 words</b> in French about your normal day. Use only French you know from Lessons 1 to 3.",
+        prompt: { tcf: "<b>TCF, tâche 1 (version A1).</b> In the exam, Task 1 is a short message to a friend, a neighbour or a colleague, where you describe or give information. Write <b>50 to 80 words</b> in French about your normal day. Use only French you know from Lessons 1 to 3.", tef: "<b>TEF, section A (the base).</b> In the exam you continue a short news article; that needs the past tense, which comes later in Level 1. Here you train the base of every TEF text: short, correct sentences. Write <b>50 to 80 words</b> in French about your normal day. Use only French you know from Lessons 1 to 3." },
         checklist: ["At least two verbs like <b>je me lève</b>, <b>je m'habille</b> (me / m')", "At least two order words: <b>d'abord, ensuite, après, enfin</b>", "At least two time words: <b>le matin, le midi, le soir, le week-end</b>", "One negative sentence (<b>ne … pas</b>)", "One sentence describing people in the plural (<b>mes enfants sont…</b>, <b>mes collègues sont…</b>)"],
         checks: [
           function(t){ var m=t.match(/ (me|te|se|nous nous|vous vous) [a-zà-ÿ]+| (m'|t'|s')[a-zà-ÿ]+/g); return !!m && m.length>=2; },

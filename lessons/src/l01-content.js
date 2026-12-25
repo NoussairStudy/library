@@ -429,6 +429,7 @@ The examiner asks: <span class="fr">Quel âge avez-vous ?</span> = How old are y
       { t: "type", q: "Traduisez : <b>She is 11 years old.</b>", a: ["Elle a onze ans."], alt: ["Elle a 11 ans."], hint: "avoir with elle = a", exp: "Age uses avoir: elle + avoir = <span class='fr'>elle a</span>, then the number and <span class='fr'>ans</span>: <span class='fr'>Elle a onze ans.</span>" },
       { t: "order", q: "Construisez : <b>My son is six, my daughter is three.</b>", w: ["Mon", "fils", "a", "six", "ans,", "ma", "fille", "a", "trois", "ans."], exp: "Age uses avoir: <span class='fr'>mon fils a</span>, <span class='fr'>ma fille a</span>, and French always adds <span class='fr'>ans</span> after the number, even when English doesn't." },
       { t: "oral", kid: "o5", mode: "cue", title: "Dites-le en français", items: [{"cue": "16", "fr": "seize"}, {"cue": "12", "fr": "douze"}, {"cue": "17", "fr": "dix-sept"}, {"cue": "I am 20 years old.", "fr": "J'ai vingt ans."}, {"cue": "How old are you? (vous)", "fr": "Quel âge avez-vous ?"}, {"cue": "I'm 19 and I'm a student. (a woman)", "fr": "J'ai dix-neuf ans et je suis étudiante."}, {"cue": "He's 20 and he's an engineer.", "fr": "Il a vingt ans et il est ingénieur."}] },
+      { t: "teach", kid: "xl", html: { tcf: "<div class=\"tcf\"><b>Format TCF : compréhension orale.</b> The listening test (39 questions, 35 minutes) starts with short everyday dialogues and messages on familiar topics. Each recording plays <b>once</b>, then you see the question and choose one answer. This dialogue trains exactly that.</div>", tef: "<div class=\"tcf\"><b>Format TEF : compréhension orale.</b> The listening test (40 questions, 40 minutes) starts with short everyday conversations, then public announcements and phone messages. Each recording plays <b>once</b>, and you read the questions <b>before</b> it starts. This dialogue trains exactly that.</div>" } },
       { t: "listen", kid: "l1", id: "d1", title: "Carlos à l'accueil d'une école de langues",
         intro: "Your first listening dialogue. Carlos registers at a language school. Everything in it comes from this lesson. <span class='fr'>l'accueil</span> = the reception desk.",
         lines: [
@@ -520,7 +521,7 @@ The examiner asks: <span class="fr">Quel âge avez-vous ?</span> = How old are y
   },
   /* ===================== STAGE 7: READING ===================== */
   {
-    id: "s7", part: 2, minutes: 8, title: "Lecture : Sofia se présente",
+    id: "s7", part: 2, minutes: 8, title: { tcf: "TCF, compréhension écrite : Sofia se présente", tef: "TEF, compréhension écrite : Sofia se présente" },
     exam: { tcf: "The TCF reading test starts with short, simple texts like this one. And every sentence here is one you can reuse when you talk about yourself.",
       tef: "The TEF reading test (40 questions in 60 minutes) starts with short everyday texts like this one. And every sentence here is one you can reuse when you talk about yourself." },
     blocks: [
@@ -539,6 +540,22 @@ The examiner asks: <span class="fr">Quel âge avez-vous ?</span> = How old are y
       { t: "mc", topic: "reading", q: "Chidi vient d'où ?", o: ["du Nigeria", "d'Inde", "de Russie"], a: 0, exp: "Sofia writes <span class='fr'>Il vient du Nigeria.</span> le Nigeria is masculine, so du." },
       { t: "mc", topic: "reading", q: "Vrai ou faux : Aujourd'hui, Sofia et Chidi sont fatigués, mais très contents.", o: ["Vrai", "Faux"], a: 0, exp: "Vrai: they write <span class='fr'>nous sommes fatigués, mais nous sommes très contents</span>. mais = but." },
       { t: "type", topic: "reading", q: "Imaginez que vous êtes Sofia (relisez son texte). Répondez à sa place, avec je : <span class='fr'>Qu'est-ce que vous faites dans la vie ?</span>", a: ["Je suis étudiante."], alt: ["Je suis étudiante, j'ai dix-neuf ans."], hint: "Sofia is a woman: feminine form", exp: "In her text Sofia writes <span class='fr'>je suis étudiante</span>. You answer as Sofia, with je, and with the feminine étudiante because Sofia is a woman." }
+    ]
+  },
+  /* ===================== EXAM DOCUMENTS ===================== */
+  {
+    id: "s7d", part: 2, minutes: 8, title: { tcf: "TCF, compréhension écrite : un message", tef: "TEF, compréhension écrite : une annonce" },
+    exam: { tcf: "The TCF reading test (39 questions, 60 minutes) starts with very simple messages and short letters, then ads, menus and timetables. For each question, one answer is correct.", tef: "The TEF reading test (40 questions, 60 minutes) starts with everyday documents (flyers, notices, small ads), then a text with gaps. Read the questions first, then find the answer in the document." },
+    blocks: [
+      { t: "teach", html: { tcf: "<p>Lisez le message. Touchez l'icône du son après une phrase pour l'écouter.</p><div class=\"info\"><b>Format TCF.</b> The first reading questions are short messages like this one: a text message, a note, a short email.</div><div class=\"reading\"><p><b>Message</b></p><p><span class=\"fr\">Bonjour ! Je m'appelle Mei.</span> <span class=\"fr\">Je suis chinoise, je viens de Chine.</span> <span class=\"fr\">J'ai dix-huit ans et je suis étudiante.</span> <span class=\"fr\">Je ne suis pas mariée.</span> <span class=\"fr\">Au revoir ! Mei</span></p></div>", tef: "<p>Lisez l'annonce. Touchez l'icône du son après une phrase pour l'écouter.</p><div class=\"info\"><b>Format TEF.</b> Questions 1 to 7 of the reading test are everyday documents like this one: a flyer, a notice, a small ad.</div><div class=\"tip\">Nouveaux mots : <span class=\"fr\">des cours</span> = classes, <span class=\"fr\">gratuits</span> = free, <span class=\"fr\">de seize à vingt ans</span> = from 16 to 20 years old, <span class=\"fr\">appelez</span> = call.</div><div class=\"reading\"><p><b>Annonce</b></p><p><span class=\"fr\">École de langues de Montréal</span></p><p><span class=\"fr\">Vous êtes étudiant ?</span> <span class=\"fr\">Vous avez de seize à vingt ans ?</span> <span class=\"fr\">Cours de français gratuits !</span> <span class=\"fr\">Appelez madame Diallo.</span></p></div>" } },
+      { t: "mc", kid: "d1", exam: "tcf", topic: "reading", q: "Mei vient d'où ?", o: ["de Chine", "du Brésil", "d'Inde"], a: 0, exp: "<span class='fr'>Je suis chinoise, je viens de Chine.</span>" },
+      { t: "mc", kid: "d2", exam: "tcf", topic: "reading", q: "Quel âge a Mei ?", o: ["8 ans", "18 ans", "19 ans"], a: 1, exp: "<span class='fr'>J'ai dix-huit ans.</span> dix-huit = 10 + 8 = 18." },
+      { t: "mc", kid: "d3", exam: "tcf", topic: "reading", q: "Vrai ou faux : Mei est mariée.", o: ["Vrai", "Faux"], a: 1, exp: "Faux: <span class='fr'>Je ne suis pas mariée.</span>" },
+      { t: "mc", kid: "d4", exam: "tcf", topic: "reading", q: "Qu'est-ce que Mei fait dans la vie ?", o: ["Elle est étudiante.", "Elle est ingénieure.", "Elle est médecin."], a: 0, exp: "<span class='fr'>Je suis étudiante.</span>" },
+      { t: "mc", kid: "e1", exam: "tef", topic: "reading", q: "L'annonce est pour…", o: ["les étudiants de 16 à 20 ans", "les ingénieurs", "les médecins"], a: 0, exp: "<span class='fr'>Vous êtes étudiant ? Vous avez de seize à vingt ans ?</span>" },
+      { t: "mc", kid: "e2", exam: "tef", topic: "reading", q: "Vrai ou faux : les cours de français sont gratuits.", o: ["Vrai", "Faux"], a: 0, exp: "Vrai: <span class='fr'>Cours de français gratuits !</span> gratuits = free." },
+      { t: "mc", kid: "e3", exam: "tef", topic: "reading", q: "Pour les cours, vous appelez…", o: ["madame Diallo", "Carlos", "Ana"], a: 0, exp: "<span class='fr'>Appelez madame Diallo.</span>" },
+      { t: "mc", kid: "e4", exam: "tef", topic: "reading", q: "L'école de langues est à…", o: ["Montréal", "Paris", "Toronto"], a: 0, exp: "<span class='fr'>École de langues de Montréal</span>" }
     ]
   },
   /* ===================== STAGE 8: FINAL CHALLENGE ===================== */
@@ -579,7 +596,7 @@ The examiner asks: <span class="fr">Quel âge avez-vous ?</span> = How old are y
       { t: "order", topic: "countries", q: "Construisez : <b>Good evening, my name is Ali, I come from Lebanon.</b>", w: ["Bonsoir,", "je", "m'appelle", "Ali,", "je", "viens", "du", "Liban."], exp: "<span class='fr'>du Liban</span>: le Liban is masculine." },
       { t: "teach", html: `<h4>Part 2: writing</h4>` },
       { t: "write", id: "w1", title: "Écrivez votre présentation",
-        prompt: "Write <b>30 to 50 words</b> in French to introduce yourself, using only today's French.",
+        prompt: { tcf: "<b>TCF, tâche 1 (version A1).</b> In the exam, Task 1 is a short message to a friend, a neighbour or a colleague, where you describe or give information. Write <b>30 to 50 words</b> in French to introduce yourself, using only today's French.", tef: "<b>TEF, section A (the base).</b> In the exam you continue a short news article; that needs the past tense, which comes later in Level 1. Here you train the base of every TEF text: short, correct sentences. Write <b>30 to 50 words</b> in French to introduce yourself, using only today's French." },
         checklist: ["A greeting", "Your name with je m'appelle", "Your nationality and your country (du / de / d' / des)", "Your age with j'ai … ans", "Your job or studies", "One negative sentence with ne … pas"],
         checks: [
           function(t){ return / (bonjour|bonsoir|salut) /.test(t); },
