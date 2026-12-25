@@ -10,7 +10,7 @@ const LESSON = {
   total: 100,
   title: "Ma journée et les gens autour de moi",
   subtitle: "Describing people (masculine, feminine, plural adjectives), -er verbs that change their spelling, je me lève and the other pronominal verbs, telling your day",
-  short: { s0: "Échauffement", s1: "Les sons", s2: "Les adjectifs", s3: "Verbes en -er (2)", s4: "Je me lève", s5: "Ma journée", s6: "Écoute", s7: "TCF tâche 1", s7e: "TEF section A", s8: "Lecture", s9: "Défi final", hw: "Travail supplémentaire" },
+  short: { s8d: { tcf: "Documents TCF", tef: "Documents TEF" }, s0: "Échauffement", s1: "Les sons", s2: "Les adjectifs", s3: "Verbes en -er (2)", s4: "Je me lève", s5: "Ma journée", s6: "Écoute", s7: "TCF tâches 1 et 2", s7e: "TEF section A", s8: "Lecture", s9: "Défi final", hw: "Travail supplémentaire" },
   canSay: [
     "Describe people: <span class='fr'>Mes enfants sont petits et très actifs.</span> <span class='fr'>Ma sœur est sérieuse et gentille.</span>",
     "Say what you prefer and what you buy: <span class='fr'>Je préfère le thé.</span> <span class='fr'>J'achète des livres en français.</span>",

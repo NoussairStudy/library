@@ -7,7 +7,7 @@ const LESSON = {
   total: 100,
   title: "Révision : qui je suis, ma famille, ma journée",
   subtitle: "Review of Lessons 1 to 3 with many drills: être and avoir, -er verbs, pronominal verbs, adjectives, mon / ma / mes, places, negatives and questions, then a mini exam in 4 skills",
-  short: { s0: "Échauffement", s1: "Être et avoir", s2: "Verbes en -er", s3: "Je me lève", s4: "Décrire, lieux", s5: "Écoute", s6: "TCF tâche 1", s6e: "TEF section A", s7: "Lecture", s8: "Mini-examen", hw: "Travail supplémentaire" },
+  short: { s7d: { tcf: "Documents TCF", tef: "Documents TEF" }, s0: "Échauffement", s1: "Être et avoir", s2: "Verbes en -er", s3: "Je me lève", s4: "Décrire, lieux", s5: "Écoute", s6: "TCF tâches 1 et 2", s6e: "TEF section A", s7: "Lecture", s8: "Mini-examen", hw: "Travail supplémentaire" },
   canSay: [
     "Introduce yourself fully, in one go: name, origin, age, job, family, where you live",
     "Tell your day with order words and pronominal verbs, without stopping to think",
