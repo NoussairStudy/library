@@ -7,7 +7,7 @@
  * Saved in user meta ls_level (read by the lesson locks, Code Snippets 12) and ls_level_test (details).
  * Guests: localStorage "linguasolo:level", copied to the account the first time they are logged in.
  * Entry points: a box above "Add to cart" on product 67, at the top of course 45, and on the order received page.
- * Listening audio: base64 JSON in WP media, URL in option ls_lt_audio_url. Not an official TCF/TEF/NCLC result.
+ * Listening audio: base64 JSON in WP media, URL in option ls_lt_audio_url (default: media 334, level-test-audio-v1.txt). Not an official TCF/TEF/NCLC result.
  */
 if ( ! defined( 'ABSPATH' ) ) { return; }
 
@@ -107,7 +107,7 @@ add_shortcode( 'ls_level_test', function () {
 		'enrolled'   => ls_lt_enrolled(),
 		'productUrl' => get_permalink( LS_LT_PRODUCT ),
 		'levels'     => ls_lt_levels(),
-		'audioUrl'   => (string) get_option( 'ls_lt_audio_url' ),
+		'audioUrl'   => (string) get_option( 'ls_lt_audio_url', 'https://linguasolo.com/wp-content/uploads/2026/12/level-test-audio-v1.txt' ),
 	);
 	return '<style>' . LS_LT_CSS . '</style><div id="ls-level-test" class="lslt"></div><script>window.LS_LT=' . wp_json_encode( $cfg ) . ';' . LS_LT_JS . '</script>';
 } );
