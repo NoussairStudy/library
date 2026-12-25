@@ -1,6 +1,6 @@
 /*
  * LinguaSolo Students (admin only)
- * - wp-admin > Students: dropdown "Online classes" / "Self-learners".
+ * - wp-admin > Students: dropdown "Live students" (1:1 classes) / "Solo students" (self-study only).
  * - Online classes = bought the 1:1 class product (53) or added by hand (user meta ls_online = 1).
  * - Self-learners = enrolled in a self-study course, not an online-class student.
  * - Online-class students get the self-study course (45) automatically.
@@ -72,14 +72,14 @@ function ls_st_body( $base, $front = false ) {
 			if ( $u ) {
 				update_user_meta( $u->ID, 'ls_online', 1 );
 				ls_st_enroll( $u->ID );
-				$msg = esc_html( $u->display_name ) . ' now has online classes and the self-study course.';
+				$msg = esc_html( $u->display_name ) . ' is now a Live student (1:1 classes) and has the self-study course.';
 			} else {
 				$msg = 'No student found with that email or username. They need to sign up on the site first.';
 			}
 		} elseif ( $act === 'remove' ) {
 			$uid = (int) ( $_POST['ls_st_uid'] ?? 0 );
 			delete_user_meta( $uid, 'ls_online' );
-			$msg = 'Removed from online classes (added by hand). The self-study course was not taken away.';
+			$msg = 'Removed from Live students (added by hand). The self-study course was not taken away.';
 		}
 	}
 
@@ -92,7 +92,7 @@ function ls_st_body( $base, $front = false ) {
 	// Make sure every online-class student has the self-study course.
 	$added = 0;
 	foreach ( $online as $uid ) { if ( ls_st_enroll( $uid ) ) { $added++; } }
-	if ( $added ) { $msg .= ( $msg ? ' ' : '' ) . $added . ' online-class student(s) just got the self-study course.'; }
+	if ( $added ) { $msg .= ( $msg ? ' ' : '' ) . $added . ' Live student(s) just got the self-study course.'; }
 
 	global $wpdb;
 	$enrolled = $wpdb->get_results( $wpdb->prepare(
@@ -135,13 +135,13 @@ function ls_st_body( $base, $front = false ) {
 			.ls-st-front .button-link-delete{background:none;border:0;color:#b42318;cursor:pointer;text-decoration:underline}.ls-st-front .notice{background:#e3f5ec;border-radius:10px;padding:2px 14px;margin:10px 0}
 		</style>
 		<h1>Students</h1>
-		<p class="sub">Online classes: students who can book 1:1 classes with you. They also have the self-study course. Self-learners: students who only study the self-study course.</p>
+		<p class="sub"><b>Live students</b> have 1:1 classes with you and also get the self-study course. <b>Solo students</b> learn on their own with the self-study course only.</p>
 		<?php if ( $msg ) : ?><div class="notice notice-success"><p><?php echo esc_html( $msg ); ?></p></div><?php endif; ?>
 		<div class="bar">
 			<label for="ls-st-view"><strong>Show</strong></label>
 			<select id="ls-st-view" onchange="location.href=this.value">
-				<option value="<?php echo esc_url( add_query_arg( 'view', 'online', $base ) ); ?>" <?php selected( $view, 'online' ); ?>>Online classes</option>
-				<option value="<?php echo esc_url( add_query_arg( 'view', 'self', $base ) ); ?>" <?php selected( $view, 'self' ); ?>>Self-learners</option>
+				<option value="<?php echo esc_url( add_query_arg( 'view', 'online', $base ) ); ?>" <?php selected( $view, 'online' ); ?>>Live students</option>
+				<option value="<?php echo esc_url( add_query_arg( 'view', 'self', $base ) ); ?>" <?php selected( $view, 'self' ); ?>>Solo students</option>
 			</select>
 			<span class="count"><?php $c = $view === 'online' ? count( $online ) : count( $self ); echo (int) $c . ( $c === 1 ? ' student' : ' students' ); ?></span>
 		</div>
@@ -150,7 +150,7 @@ function ls_st_body( $base, $front = false ) {
 			<div class="tw"><table class="widefat striped">
 				<thead><tr><th>Student</th><th>Email</th><th>Class packs bought</th><th>Last purchase</th><th>Classes valid until</th><th>Self-study progress</th><th>Exam</th><th>Last active</th><th></th></tr></thead>
 				<tbody>
-				<?php if ( ! $online ) : ?><tr><td colspan="9">No online-class students yet.</td></tr><?php endif; ?>
+				<?php if ( ! $online ) : ?><tr><td colspan="9">No Live students yet.</td></tr><?php endif; ?>
 				<?php foreach ( $online as $uid ) : $u = get_userdata( $uid ); if ( ! $u ) { continue; } $o = $orders[ $uid ] ?? null; $hand = get_user_meta( $uid, 'ls_online', true ); ?>
 					<tr>
 						<td><a href="<?php echo esc_url( get_edit_user_link( $uid ) ); ?>"><?php echo esc_html( $u->display_name ); ?></a><?php if ( $hand ) : ?><span class="tag">added by you</span><?php endif; ?></td>
@@ -171,7 +171,7 @@ function ls_st_body( $base, $front = false ) {
 			<form method="post" class="add">
 				<?php wp_nonce_field( 'ls_st' ); ?>
 				<input type="hidden" name="ls_st_action" value="add">
-				<label for="ls-st-who"><strong>Give a student online classes by hand</strong> (for example someone who paid you another way)</label><br>
+				<label for="ls-st-who"><strong>Make a student a Live student by hand</strong> (for example someone who paid you another way)</label><br>
 				<input id="ls-st-who" name="ls_st_who" type="text" class="regular-text" placeholder="Student email or username" style="margin-top:8px">
 				<button class="button button-primary" type="submit" style="margin-top:8px">Add</button>
 				<p class="description">They also get the self-study course automatically.</p>
@@ -180,7 +180,7 @@ function ls_st_body( $base, $front = false ) {
 			<div class="tw"><table class="widefat striped">
 				<thead><tr><th>Student</th><th>Email</th><th>Enrolled on</th><th>Progress</th><th>Exam</th><th>Last active</th></tr></thead>
 				<tbody>
-				<?php if ( ! $self ) : ?><tr><td colspan="6">No self-learners yet.</td></tr><?php endif; ?>
+				<?php if ( ! $self ) : ?><tr><td colspan="6">No Solo students yet.</td></tr><?php endif; ?>
 				<?php foreach ( $self as $uid => $d ) : $u = get_userdata( $uid ); if ( ! $u ) { continue; } ?>
 					<tr>
 						<td><a href="<?php echo esc_url( get_edit_user_link( $uid ) ); ?>"><?php echo esc_html( $u->display_name ); ?></a></td>
