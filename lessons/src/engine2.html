@@ -32,6 +32,7 @@ var EXAM = hostVar("LS_EXAM");
 try { if(EXAM!=="tcf" && EXAM!=="tef") EXAM = localStorage.getItem(EXAM_KEY); } catch(e){}
 var EXAM_CHOSEN = EXAM==="tcf" || EXAM==="tef";
 if(!EXAM_CHOSEN) EXAM = "tcf";
+if(typeof L!=="undefined" && (L.exam==="tcf"||L.exam==="tef")){ EXAM=L.exam; EXAM_CHOSEN=true; }
 var EXNAME = EXAM==="tef" ? "TEF" : "TCF";
 function setExam(x){
   try { localStorage.setItem(EXAM_KEY, x); } catch(e){}
@@ -1042,7 +1043,7 @@ function viewIntro(m){
   if(L.aboutHtml) m.appendChild(el("div","card",L.aboutHtml));
   var plan='<h3>Le plan de la leçon</h3><table class="plan">', part=0;
   STAGES.forEach(function(s){
-    if(s.part && s.part!==part){ part=s.part; plan+='<tr class="part"><td>'+(part===1?"Partie 1":part===2?"Partie 2":"Après la leçon")+'</td><td></td></tr>'; }
+    if(s.part && s.part!==part){ part=s.part; plan+='<tr class="part"><td>'+((L.partNames&&L.partNames[part])||(part===1?"Partie 1":part===2?"Partie 2":"Après la leçon"))+'</td><td></td></tr>'; }
     if(s.isBreak) plan+='<tr><td>'+esc(s.title)+'</td><td>~5 min</td></tr>';
     else plan+='<tr><td>'+(s.homework?"":STAGE_NUM[s.id]+'. ')+esc(s.title)+'</td><td>~'+s.minutes+' min</td></tr>';
   });
