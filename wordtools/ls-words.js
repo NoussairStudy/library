@@ -654,7 +654,7 @@ function courseVerbs(){
 }
 function lessonVerbs(){
   var f = document.querySelector("#ls-lesson iframe, iframe[data-ls-lesson]"), txt = "";
-  try { txt = f.contentDocument.body.textContent || ""; } catch(e){}
+  try { var d = f.contentDocument; txt = d.body.innerText || ""; d.querySelectorAll("script").forEach(function(sc){ var m, re = /class=\\?["']fr\\?["'][^>]*>([^<]+)</g, t = sc.textContent; while ((m = re.exec(t))) txt += " " + m[1]; }); } catch(e){}
   var seen = {}, out = [];
   (norm(txt).match(/[a-zà-ÿœ'-]+/g) || []).forEach(function(t){ t = t.replace(/^[a-z]'/, "");
     if (seen["w" + t]) return; seen["w" + t] = 1;
