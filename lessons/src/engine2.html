@@ -654,6 +654,7 @@ var WRITE_MISTAKES=[
   [/ dans (toronto|montréal|montreal|paris|ottawa|québec|quebec|laval|calgary|vancouver|gatineau) /, "Before a city, use <b>à</b>: j'habite à Toronto."],
   [/ (je|tu|il|elle|on|nous|vous|ils|elles) (?!ne |n')[a-zéèêàç']+ pas /, "In written French, a negative needs <b>ne</b> (or n') before the verb: je <b>ne</b> parle <b>pas</b>."],
   [/ (n'ai|n'a|n'avons|n'avez|n'ont|n'as) pas (un|une|des) /, "After a negative, un / une / des become <b>de</b> (d'): je n'ai pas <b>d'</b>enfants."],
+  [/ (à|de) (le|les) /, "à and de join le and les: à + le = <b>au</b>, à + les = <b>aux</b>, de + le = <b>du</b>, de + les = <b>des</b> (au parc, près du parc)."],
   [/ je suis (un|une) (étudiant|étudiante|etudiant|etudiante|ingénieur|ingénieure|ingenieur|médecin|medecin|infirmier|infirmière|infirmiere|professeur|professeure|avocat|avocate|informaticien|informaticienne|comptable) /, "No article before a job after être: <b>je suis étudiant</b>."]
 ];
 var LANG_CAP=/(^|\s)(parle|parles|parlons|parlez|parlent|étudie|étudies|étudions|étudiez|étudient) (pas )?(Français|Anglais|Arabe|Espagnol|Russe|Chinois|Hindi|Ourdou|Persan|Portugais|Turc|Tagalog|Pendjabi|Allemand|Italien)(?=[\s.,!?]|$)/;
