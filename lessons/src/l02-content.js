@@ -366,7 +366,7 @@ So one sentence can have both: <span class="fr">Ma langue maternelle est le russ
   /* ===================== STAGE 6: LISTENING ===================== */
   {
     id: "s6", part: 2, minutes: 10, title: "Écoute : un nouvel étudiant à l'école de langues",
-    exam: { tcf: "In the TCF listening test you hear each recording <b>only once</b>, and the first documents are short everyday dialogues like this one. Train the exam habit from today: read the questions first, then listen and answer. Here you may listen again, but try to answer after one or two listens before you open the transcript.",
+    exam: { tcf: "The first documents of the TCF listening test are short everyday dialogues like this one. In the TCF listening test each recording plays <b>only once</b>, and the question comes <b>after</b> it. Train for that: press Écouter <b>before</b> you read the questions, listen once, then answer. Listen again only to check, then open the transcript.",
       tef: "In the TEF listening test (40 questions in 40 minutes), the first documents are short everyday dialogues like this one. Train the exam habit from today: read the questions first, then listen and answer. Here you may listen again, but try to answer after one or two listens before you open the transcript." },
     blocks: [
       { t: "listen", id: "d1", title: "Omar arrives at a language school in Montréal",

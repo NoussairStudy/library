@@ -220,7 +220,7 @@ Usually <b>masculine</b>: <b>-ment</b> (<span class="fr">un appartement</span>),
   /* ===================== STAGE 5: LISTENING ===================== */
   {
     id: "s5", part: 2, minutes: 12, title: "Écoute : au salon de l'emploi",
-    exam: { tcf: "In the TCF listening test you hear each recording only once. Read the questions first, then listen for the jobs: is it a man or a woman, one person or several?", tef: "In the TEF listening test, conversations about work are very common. Read the questions first, then listen for the jobs: is it a man or a woman, one person or several?" },
+    exam: { tcf: "In the TCF listening test each recording plays <b>only once</b>, and the question comes <b>after</b> it. Train for that: press Écouter <b>before</b> you read the questions, listen once, then answer. Listen again only to check, then open the transcript. Listen for the jobs: a man or a woman, one person or several?", tef: "In the TEF listening test, conversations about work are very common. Read the questions first, then listen for the jobs: is it a man or a woman, one person or several?" },
     blocks: [
       { t: "listen", id: "d1", title: "Kofi at a job fair in Montréal",
         intro: "Kofi talks to a recruiter at a job fair. New words: <span class='fr'>un salon de l'emploi</span> = a job fair, <span class='fr'>un hôtel</span> = a hotel, <span class='fr'>un réceptionniste</span> = a receptionist, <span class='fr'>du travail</span> = work.",

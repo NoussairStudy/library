@@ -193,7 +193,7 @@ Plural: <span class="fr">Ce sont des amis.</span> (They are friends.)</div>
   /* ===================== STAGE 5: LISTENING ===================== */
   {
     id: "s5", part: 2, minutes: 12, title: "Écoute : la visite d'un appartement",
-    exam: { tcf: "In the TCF listening test, visits and descriptions of places are common. Read the questions first: they tell you which rooms and places to listen for.", tef: "In the TEF listening test, visits and descriptions of places are common. Read the questions first: they tell you which rooms and places to listen for." },
+    exam: { tcf: "Visits and descriptions of places are common in the TCF listening test. In the TCF listening test each recording plays <b>only once</b>, and the question comes <b>after</b> it. Train for that: press Écouter <b>before</b> you read the questions, listen once, then answer. Listen again only to check, then open the transcript.", tef: "In the TEF listening test, visits and descriptions of places are common. Read the questions first: they tell you which rooms and places to listen for." },
     blocks: [
       { t: "listen", id: "d1", title: "Tomás visits an apartment in Laval",
         intro: "Madame Okafor shows her apartment to Tomás. New words: <span class='fr'>voici</span> = here is, <span class='fr'>combien de</span> = how many, <span class='fr'>beaucoup</span> = a lot.",

@@ -218,7 +218,7 @@ Your day: <span class="fr">le matin</span>, <span class="fr">le midi</span>, <sp
   /* ===================== STAGE 5: LISTENING ===================== */
   {
     id: "s5", part: 2, minutes: 12, title: "Écoute : un appel au centre communautaire",
-    exam: { tcf: "In the TCF listening test you hear each recording only once. Read the questions first, then listen. Here you may listen again, but try to answer after one or two listens.",
+    exam: { tcf: "In the TCF listening test each recording plays <b>only once</b>, and the question comes <b>after</b> it. Train for that: press Écouter <b>before</b> you read the questions, listen once, then answer. Listen again only to check, then open the transcript.",
       tef: "In the TEF listening test, phone calls to an office are common. Read the questions first, then listen. Here you may listen again, but try to answer after one or two listens." },
     blocks: [
       { t: "listen", id: "d1", title: "Amadou registers for a French class",

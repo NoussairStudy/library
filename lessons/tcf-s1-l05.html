@@ -462,7 +462,7 @@ Usually <b>masculine</b>: <b>-ment</b> (<span class="fr">un appartement</span>),
   /* ===================== STAGE 5: LISTENING ===================== */
   {
     id: "s5", part: 2, minutes: 12, title: "Écoute : au salon de l'emploi",
-    exam: { tcf: "In the TCF listening test you hear each recording only once. Read the questions first, then listen for the jobs: is it a man or a woman, one person or several?", tef: "In the TEF listening test, conversations about work are very common. Read the questions first, then listen for the jobs: is it a man or a woman, one person or several?" },
+    exam: { tcf: "In the TCF listening test each recording plays <b>only once</b>, and the question comes <b>after</b> it. Train for that: press Écouter <b>before</b> you read the questions, listen once, then answer. Listen again only to check, then open the transcript. Listen for the jobs: a man or a woman, one person or several?", tef: "In the TEF listening test, conversations about work are very common. Read the questions first, then listen for the jobs: is it a man or a woman, one person or several?" },
     blocks: [
       { t: "listen", id: "d1", title: "Kofi at a job fair in Montréal",
         intro: "Kofi talks to a recruiter at a job fair. New words: <span class='fr'>un salon de l'emploi</span> = a job fair, <span class='fr'>un hôtel</span> = a hotel, <span class='fr'>un réceptionniste</span> = a receptionist, <span class='fr'>du travail</span> = work.",
@@ -781,6 +781,10 @@ var CORE = ITEMS.filter(function(b){return !b.hw;}), HWI = ITEMS.filter(function
 var STAGE_NUM = {}; var sn=0;
 STAGES.forEach(function(st){ if(!st.isBreak && !st.homework){ sn++; STAGE_NUM[st.id]=sn; } });
 var NSTAGES = sn;
+/* Lesson length = sum of the stage estimates plus the 5-minute break (course review 2026-12-25: the fixed "90 minutes" was too low). */
+var LESSON_MIN = 0; STAGES.forEach(function(st){ if(st.isBreak) LESSON_MIN+=5; else if(!st.homework) LESSON_MIN+=(st.minutes||0); });
+var LESSON_MIN5 = Math.round(LESSON_MIN/5)*5;
+function lessonLen(){ var h=Math.floor(LESSON_MIN5/60), m=LESSON_MIN5%60; return h ? (h+" h"+(m?" "+(m<10?"0":"")+m:"")) : (m+" min"); }
 
 /* ---------- speech ---------- */
 var voice = null, slow = false, speaking = null;
@@ -847,7 +851,7 @@ setInterval(function(){
   var now = Date.now();
   if(!document.hidden && !S.finished && (now-lastAct < IDLE_MS || (curAudio && !curAudio.paused))){ var dt=Math.min(5,(now-tick)/1000); S.elapsed += dt; counted=true; S.st=S.st||{}; S.st[S.view]=(S.st[S.view]||0)+dt; }
   tick = now;
-  $("#timer").textContent = "Temps " + fmt(S.elapsed) + " / 90:00";
+  $("#timer").textContent = "Temps " + fmt(S.elapsed) + " / " + fmt(LESSON_MIN5*60);
   if(counted && Math.round(S.elapsed)%10===0) save(); counted=false;
 }, 1000);
 
@@ -1106,7 +1110,7 @@ function mcOrder(b){
   if(b.fixed || (plain.length===2 && /^(vrai|oui|yes)\b/.test(plain[0]))) return order;
   var k=String(b.key||b.q||""), h=2166136261;
   for(var i=0;i<k.length;i++){ h^=k.charCodeAt(i); h=Math.imul(h,16777619)>>>0; }
-  for(var j=order.length-1;j>0;j--){ h=Math.imul(h^(h>>>15),2246822507)>>>0; h^=h>>>13; var r=h%(j+1), t=order[j]; order[j]=order[r]; order[r]=t; }
+  for(var j=order.length-1;j>0;j--){ h=Math.imul(h^(h>>>15),2246822507)>>>0; h=(h^(h>>>13))>>>0; var r=h%(j+1), t=order[j]; order[j]=order[r]; order[r]=t; }
   return order;
 }
 function mcItem(b, body){
@@ -1291,7 +1295,7 @@ function renderVideos(key){
 function renderListen(b){
   var c=el("div","card listen");
   var st=S.listen||(S.listen={}); var me=st[b.id]||(st[b.id]={plays:0,open:false});
-  c.innerHTML='<div class="kicker">Compréhension orale</div><h3>'+esc(b.title)+'</h3><p>'+(b.intro||"")+'</p><div class="info">Read the questions below first. Then press <b>Écouter le dialogue</b> and answer. Open the transcript only after you have answered.</div>';
+  c.innerHTML='<div class="kicker">Compréhension orale</div><h3>'+esc(b.title)+'</h3><p>'+(b.intro||"")+'</p><div class="info">'+(EXAM==="tcf"?'Exam habit: press <b>Écouter le dialogue</b> before you read the questions (in the TCF the question comes after the recording). Listen once, then answer below. Listen again only to check, and open the transcript only after you have answered.':'Read the questions below first. Then press <b>Écouter le dialogue</b> and answer. Open the transcript only after you have answered.')+'</div>';
   var bt=el("div","btns"), pl=el("button","btn red","&#9654; Écouter le dialogue"), stp=el("button","btn ghost","Stop"), info=el("span","small");
   pl.type=stp.type="button"; bt.appendChild(pl); bt.appendChild(stp); bt.appendChild(info); c.appendChild(bt);
   var tr=el("div","transcript"); tr.style.display=me.open?"":"none";
@@ -1451,7 +1455,7 @@ function renderBuilder(){
 /* ---------- recorder ---------- */
 function renderRecorder(key){
   key=key||"main"; var R=L.recorders[key], c=el("div","card"); var RS=S.rec[key]||(S.rec[key]={});
-  c.innerHTML='<div class="kicker">Parlez à voix haute</div><h3>'+esc(R.title)+'</h3><div class="info">'+(R.how||'For each question: press <b>Écouter</b> to hear the examiner, then <b>Enregistrer</b> and answer out loud.')+' You have <b>'+R.seconds+' seconds</b> each, as in a real exam rhythm. Then play yourself back and compare with the model.</div>';
+  c.innerHTML='<div class="kicker">Parlez à voix haute</div><h3>'+esc(R.title)+'</h3><div class="info">'+(R.how||'For each question: press <b>Écouter</b> to hear the examiner, then <b>Enregistrer</b> and answer out loud.')+' You have <b>'+R.seconds+' seconds</b> each, a practice limit that trains you to answer without stopping, not an exam rule.'+(EXAM==="tcf"?' (In TCF Task 1 the examiner talks with you for 2 minutes in total, without preparation.)':'')+' Then play yourself back and compare with the model.</div>';
   var supported = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
   if(!supported) c.appendChild(el("div","warnbox","Recording isn't available in this browser. You can still do the task: press Démarrer and answer out loud, then read the model answer and compare."));
   var stream=null;
@@ -1707,7 +1711,7 @@ function stageNav(v, bottom){
 
 function viewIntro(m){
   var started=answered()>0;
-  m.appendChild(el("div","card",'<div class="kicker">'+esc(L.course)+' · Leçon '+L.number+'</div><h1>Leçon '+L.number+' : '+esc(L.title)+'</h1><p class="subtitle">'+esc(L.subtitle||"")+'</p>'+(L.introHtml||"")));
+  m.appendChild(el("div","card",'<div class="kicker">'+esc(L.course)+' · Leçon '+L.number+'</div><h1>Leçon '+L.number+' : '+esc(L.title)+'</h1><p class="subtitle">'+esc(L.subtitle||"")+'</p>'+String(L.introHtml||"").replace(/about <b>\d+ minutes<\/b>/,"about <b>"+lessonLen()+"</b> (you can do it in several sittings: your progress is saved)")));
   var ex, eb=el("div","btns");
   [["tcf","TCF Canada"],["tef","TEF Canada"]].forEach(function(o){ var bt=el("button","btn"+(EXAM_CHOSEN&&EXAM===o[0]?"":" ghost"),(EXAM_CHOSEN&&EXAM===o[0]?"&#10003; ":"")+o[1]); bt.type="button"; bt.onclick=function(){ if(EXAM_CHOSEN&&EXAM===o[0]) return; setExam(o[0]); }; eb.appendChild(bt); });
   if(EXAM_CHOSEN){ ex=null; } else {
@@ -1719,7 +1723,7 @@ function viewIntro(m){
   if(L.aboutHtml) m.appendChild(el("div","card",L.aboutHtml));
   var plan='<h3>Le plan de la leçon</h3><table class="plan">', part=0;
   STAGES.forEach(function(s){
-    if(s.part && s.part!==part){ part=s.part; plan+='<tr class="part"><td>'+(part===1?"Partie 1 : 45 premières minutes":part===2?"Partie 2 : 45 dernières minutes":"Après la leçon")+'</td><td></td></tr>'; }
+    if(s.part && s.part!==part){ part=s.part; plan+='<tr class="part"><td>'+(part===1?"Partie 1":part===2?"Partie 2":"Après la leçon")+'</td><td></td></tr>'; }
     if(s.isBreak) plan+='<tr><td>'+esc(s.title)+'</td><td>~5 min</td></tr>';
     else plan+='<tr><td>'+(s.homework?"":STAGE_NUM[s.id]+'. ')+esc(s.title)+'</td><td>~'+s.minutes+' min</td></tr>';
   });

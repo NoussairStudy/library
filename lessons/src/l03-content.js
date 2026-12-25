@@ -300,7 +300,7 @@ New words: <span class="fr">mes collègues</span> (my colleagues), <span class="
   /* ===================== STAGE 6: LISTENING ===================== */
   {
     id: "s6", part: 2, minutes: 10, title: "Écoute : deux collègues parlent de leur journée",
-    exam: { tcf: "In the TCF listening test you hear each recording <b>only once</b>. Read the questions first, then listen. Here you may listen again, but try to answer after one or two listens before you open the transcript.",
+    exam: { tcf: "In the TCF listening test each recording plays <b>only once</b>, and the question comes <b>after</b> it. Train for that: press Écouter <b>before</b> you read the questions, listen once, then answer. Listen again only to check (two listens at most), then open the transcript.",
       tef: "In the TEF listening test (40 questions in 40 minutes), dialogues about habits are common. Read the questions first, then listen. Here you may listen again, but try to answer after one or two listens before you open the transcript." },
     blocks: [
       { t: "listen", id: "d1", title: "Kwame and Priya at the hospital, in the morning",
