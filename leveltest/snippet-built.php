@@ -272,7 +272,14 @@ add_action( 'woocommerce_thankyou', function () {
 	if ( ! ls_lt_user_level() ) { echo ls_lt_box_html(); } // phpcs:ignore
 }, 5 );
 
+// The shortcode prints only the container: the script goes in the footer, because page content filters
+// (wptexturize) would turn "&&" inside an inline script into "&#038;&" and break it.
 add_shortcode( 'ls_level_test', function () {
+	$GLOBALS['ls_lt_on_page'] = true;
+	return '<div id="ls-level-test" class="lslt"></div>';
+} );
+add_action( 'wp_footer', function () {
+	if ( empty( $GLOBALS['ls_lt_on_page'] ) ) { return; }
 	$cfg = array(
 		'logged'     => is_user_logged_in(),
 		'api'        => rest_url( 'linguasolo/v1/level' ),
@@ -284,5 +291,5 @@ add_shortcode( 'ls_level_test', function () {
 		'levels'     => ls_lt_levels(),
 		'audioUrl'   => (string) get_option( 'ls_lt_audio_url', 'https://linguasolo.com/wp-content/uploads/2026/12/level-test-audio-v1.txt' ),
 	);
-	return '<style>' . LS_LT_CSS . '</style><div id="ls-level-test" class="lslt"></div><script>window.LS_LT=' . wp_json_encode( $cfg ) . ';' . LS_LT_JS . '</script>';
+	echo '<style>' . LS_LT_CSS . '</style><script>window.LS_LT=' . wp_json_encode( $cfg ) . ';' . LS_LT_JS . '</script>' . "\n"; // phpcs:ignore
 } );
